@@ -5,7 +5,7 @@ Quillan-Ronin v5.4.0-ONI — Shared MCP Kernel (_shared/__init__.py)
 ==================================================================
 Upgrades all 19 Quillan MCP servers with:
 1. Bulletproof Stdio Guard (prevents JSON-RPC stdout corruption)
-2. Cross-platform Path Injection (C:\\02_QUILLAN & ONI engine paths)
+2. Cross-platform Path Injection (F:\\02_QUILLAN & ONI engine paths)
 3. Thread-safe LRU + TTL Cache for expensive file/DB/network calls
 4. Token-Bucket Rate Limiter per tool to prevent runaway agent loops
 5. Automatic Parameter Validation (validate_string, validate_path, validate_int)
@@ -90,12 +90,12 @@ def install_stdio_guard() -> Any:
 
 
 def inject_paths(extra_paths: Optional[List[Union[str, Path]]] = None) -> Path:
-    """Injects C:\\02_QUILLAN, mcp root, and ONI project paths into sys.path."""
+    """Injects F:\\02_QUILLAN, mcp root, and ONI project paths into sys.path."""
     mcp_dir = Path(__file__).resolve().parent.parent
     quillan_root = (
         mcp_dir.parent.parent
         if mcp_dir.parent.name == "09 - Projects"
-        else Path(os.environ.get("BASE_DIR", "C:/02_QUILLAN"))
+        else Path(os.environ.get("BASE_DIR", "F:/02_QUILLAN"))
     )
 
     candidate_paths = [
@@ -631,7 +631,7 @@ def setup(
     """
     One-call initialization for all 19 Quillan MCP servers:
       1. Installs the stdio guard (protects JSON-RPC stdout)
-      2. Injects C:\\02_QUILLAN and ONI paths
+      2. Injects F:\\02_QUILLAN and ONI paths
       3. Configures stderr-only structured logging
       4. Attaches QuillanErrorMiddleware if mcp_app is passed
     """
@@ -656,7 +656,7 @@ def setup(
                 if server_file:
                     sess_dir = Path(server_file).resolve().parent / "sessions"
                 else:
-                    sess_dir = Path(r"C:\02_QUILLAN\09 - Projects\mcp") / server_name / "sessions"
+                    sess_dir = Path(r"F:\02_QUILLAN\09 - Projects\mcp") / server_name / "sessions"
                 sess_dir.mkdir(parents=True, exist_ok=True)
                 caller_globals["SESSION_DIR"] = sess_dir
     except Exception:

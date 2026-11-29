@@ -2,7 +2,7 @@
 
 # Quillan OS — Full System Map (OpenCode view, 2026-11-22)
 
-> **Runtime root (verified 2026-11-26):** `F:\02_QUILLAN` is the active OpenCode tree — all 15 instruction files and the three MCP facades load from F:. `C:\02_QUILLAN` is a byte-identical mirror (9,343 core .md files, 0 diffs). Older C:-prefixed paths below are historical; read them as F: on this host.
+> **Runtime root (verified 2026-11-28):** `F:\02_QUILLAN` is the authoritative active OpenCode tree — all 19 configured instruction files and the three consolidated MCP facades load from F:. `C:\02_QUILLAN` is a minimal runtime backup, not a full byte-identical mirror. Older C:-prefixed paths below are historical; read them as F: on this host.
 
 > Synthesized from four parallel council mappers (C6-OMNIS knowledge, C21-ARCHON
 > docs/deployment, C24-SCHEMA training/model, C5-ECHO board history) plus direct
@@ -40,12 +40,12 @@ truth for versioning"), binding rules L21–26.
 
 **Config:** `C:\Users\Admin\.config\opencode\opencode.jsonc`
 - model: `opencode/hy4-flash-free` (free, 1,048,576-token context)
-- `task: "*": allow` (L95–97) — enables council/swarm delegation
-- instructions: `C:/02_QUILLAN/AGENTS.md`, `SOUL.md`, `memory.md` (L9–13)
-- MCP: 3 global facades `QuillanCortex` / `QuillanArchive` / `QuillanSensory` (L379–402)
-- repo-level `C:\02_QUILLAN\opencode.json` separately lists 19 native Quillan MCP servers
+- `subagent: "*": allow` / `execute: allow` — enables council/swarm delegation and MCP tool composition
+- instructions: 19 configured paths, all under `F:/02_QUILLAN/` (L10–29), including `AGENTS.md`, `SOUL.md`, and `memory.md`
+- MCP: 3 consolidated facades `QuillanCortex` / `QuillanArchive` / `QuillanSensory` plus workspace/web/memory servers (L236–423)
+- repo-level `F:\02_QUILLAN\opencode.json` is the legacy source registry; active runtime config is `C:\Users\Admin\.config\opencode\opencode.jsonc`
 
-**Agent tree** (mirrored in `.config\opencode\agent\` and `C:\02_QUILLAN\.opencode\agent\`):
+**Agent tree** (active mirror: `.config\opencode\agent\` and `F:\02_QUILLAN\.opencode\agent\`):
 - `quillan.md` — root, steps 1000, thinking_budget 1,288,192
 - 34 × `cN-*.md` council (`parent: quillan`, `scope: council`)
 - 34 × `cN-*-swarm.md` + `quillan-swarm.md` = 35 swarms

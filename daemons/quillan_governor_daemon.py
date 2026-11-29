@@ -23,6 +23,8 @@ REPO_ROOT = DAEMONS_DIR.parent
 MEM_DIR = REPO_ROOT / "07 - Memory & LanceDB"
 MEM_DIR.mkdir(parents=True, exist_ok=True)
 GOV_STATE_FILE = MEM_DIR / "governor_state.json"
+FLEET_STATE_FILE = MEM_DIR / "fleet_maintenance_state.json"
+DUO_STATE_FILE = MEM_DIR / "fleet_duo_state.json"
 PID_LOCK_FILE = MEM_DIR / "governor_daemon.pid"
 # C11-HARMONIA: read the autoboost daemon's published policy instead of
 # inferring worker placement from Core 0 load. That inference created the
@@ -307,11 +309,45 @@ class LeeMach6HardwareDaemon:
         except Exception:
             pass
 
+        # Observe the fleet daemon's published policy — closes the duo loop.
+        try:
+            if DUO_STATE_FILE.exists():
+                ds = json.loads(DUO_STATE_FILE.read_text(encoding="utf-8"))
+                telemetry["fleet_policy"] = (
+                    "SPILL_WORKER_CORES" if ds.get("policy") else "CORES_1_3"
+                )
+                telemetry["fleet_load_pct"] = round(float(ds.get("load", 0.0)), 1)
+                telemetry["fleet_forecast_pct"] = round(
+                    float(ds.get("forecast", 0.0)), 1
+                )
+                telemetry["fleet_duo_online"] = bool(ds.get("duo_online"))
+                telemetry["fleet_governor_mode"] = str(
+                    ds.get("governor_mode", "UNKNOWN")
+                )
+            elif FLEET_STATE_FILE.exists():
+                fs = json.loads(FLEET_STATE_FILE.read_text(encoding="utf-8"))
+                telemetry["fleet_policy"] = (
+                    "SPILL_WORKER_CORES" if fs.get("policy") else "CORES_1_3"
+                )
+                telemetry["fleet_load_pct"] = round(float(fs.get("last_load", 0.0)), 1)
+                telemetry["fleet_duo_online"] = False
+            fleet_pressure = telemetry.get("fleet_policy") == "SPILL_WORKER_CORES"
+            if fleet_pressure:
+                if gui_loaded:
+                    self.yield_ms = min(4.0, max(self.yield_ms, 2.0) + 0.5)
+                    self.gov_scale = min(self.gov_scale, 0.85)
+                    telemetry["smoothness_mode"] = "INTERACTIVE_SPILL"
+                else:
+                    self.yield_ms = max(self.yield_ms, 1.8)
+                    self.gov_scale = min(self.gov_scale, 0.95)
+        except Exception:
+            pass
+
         telemetry["yield_ms"] = round(self.yield_ms, 2)
         telemetry["gov_scale"] = round(self.gov_scale, 2)
         return telemetry
 
-    def run_loop(self, interval_sec: float = 10.0):
+    def run_loop(self, interval_sec: float = 5.0):
         self.running = True
         PID_LOCK_FILE.write_text(str(os.getpid()), encoding="ascii")
         print(

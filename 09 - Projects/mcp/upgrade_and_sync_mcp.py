@@ -4,7 +4,7 @@ r"""
 Quillan-Ronin v5.4.0-ONI — MCP Chain Upgrader, Registry Sync & E2E Tester
 =========================================================================
 Run with:
-  C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe "C:\02_QUILLAN\09 - Projects\mcp\upgrade_and_sync_mcp.py"
+  C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe "F:\02_QUILLAN\09 - Projects\mcp\upgrade_and_sync_mcp.py"
 
 What this script does across all 19 Quillan MCP servers:
 1. Wires `from _shared import setup, tool_guard, ok_response, error_response` and `_shared/base_engines.py`
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 MCP_ROOT = Path(__file__).resolve().parent
-QUILLAN_ROOT = MCP_ROOT.parent.parent if MCP_ROOT.parent.name == "09 - Projects" else Path("C:/02_QUILLAN")
+QUILLAN_ROOT = MCP_ROOT.parent.parent if MCP_ROOT.parent.name == "09 - Projects" else Path("F:/02_QUILLAN")
 
 if str(MCP_ROOT) not in sys.path:
     sys.path.insert(0, str(MCP_ROOT))

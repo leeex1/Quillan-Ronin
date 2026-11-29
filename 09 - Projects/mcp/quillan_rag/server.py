@@ -31,15 +31,15 @@ builtins.print = _quillan_safe_print
 
 # --- Unified Cross-Platform PYTHONPATH Injection ---
 _BASE_PATHS = [
-    r"C:\02_QUILLAN\09 - Projects\mcp",
-    r"C:\02_QUILLAN\09 - Projects\projects\oni",
-    r"C:\02_QUILLAN\03 - Training & Model\scripts",
-    r"C:\02_QUILLAN",
+    r"F:\02_QUILLAN\09 - Projects\mcp",
+    r"F:\02_QUILLAN\09 - Projects\projects\oni",
+    r"F:\02_QUILLAN\03 - Training & Model\scripts",
+    r"F:\02_QUILLAN",
 ]
 for _bp in _BASE_PATHS:
     if os.name != "nt":
-        if _bp.startswith("C:") or _bp.startswith("c:"):
-            _bp = "/mnt/c/" + _bp[3:].replace("\\", "/")
+        if _bp.startswith("F:") or _bp.startswith("f:"):
+            _bp = "/mnt/f/" + _bp[3:].replace("\\", "/")
     if os.path.exists(_bp) and _bp not in sys.path:
         sys.path.insert(0, _bp)
 
@@ -57,7 +57,7 @@ except ImportError:
     _HAS_CHROMADB = False
 from fastmcp import FastMCP
 
-ALLOWED_ROOT = Path(r"C:\02_QUILLAN")
+ALLOWED_ROOT = Path(r"F:\02_QUILLAN")
 
 def _get_api_key() -> str:
     key = os.environ.get("NVIDIA_API_KEY", "")
@@ -72,7 +72,7 @@ def _get_api_key() -> str:
                     return str(val).strip()
         except Exception:
             pass
-    env_file = Path(r"C:\02_QUILLAN\.env")
+    env_file = Path(r"F:\02_QUILLAN\.env")
     if env_file.exists():
         try:
             for line in env_file.read_text(encoding="utf-8").splitlines():
@@ -86,7 +86,7 @@ NVIDIA_API_KEY = _get_api_key()
 NIM_BASE       = "https://integrate.api.nvidia.com/v1"
 EMBED_MODEL    = "nvidia/nemotron-3-embed-1b"
 GEN_MODEL      = "nvidia/nemotron-3.5-lightning-30b-a3b"
-CHROMA_PATH    = Path(os.environ.get("QUILLAN_RAG_DB", r"C:\02_QUILLAN\quillan_rag_db"))
+CHROMA_PATH    = Path(os.environ.get("QUILLAN_RAG_DB", r"F:\02_QUILLAN\quillan_rag_db"))
 COLLECTION     = "quillan_knowledge"
 CHUNK_SIZE     = 800
 CHUNK_OVERLAP  = 80
@@ -591,7 +591,7 @@ def rag_health() -> Dict[str, Any]:
     sessions = []
     try:
         from pathlib import Path as _P
-        session_dir = Path(r"C:\02_QUILLAN\09 - Projects\mcp\quillan_rag\sessions")
+        session_dir = Path(r"F:\02_QUILLAN\09 - Projects\mcp\quillan_rag\sessions")
         session_dir.mkdir(parents=True, exist_ok=True)
         for p in sorted(session_dir.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
             try:
@@ -617,7 +617,7 @@ def rag_health() -> Dict[str, Any]:
 
 # ── 8. SESSION PERSISTENCE ──────────────────────────────────────────────────
 
-SESSION_DIR = Path(r"C:\02_QUILLAN\09 - Projects\mcp\quillan_rag\sessions")
+SESSION_DIR = Path(r"F:\02_QUILLAN\09 - Projects\mcp\quillan_rag\sessions")
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 
 @mcp.tool()

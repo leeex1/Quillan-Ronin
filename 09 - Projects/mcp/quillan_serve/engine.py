@@ -33,8 +33,8 @@ import torch
 from tokenizers import Tokenizer
 
 # ── local imports (model + adapter live in the canonical training tree) ──────
-CORE_MODEL_DIR = Path(r"C:\02_QUILLAN\03 - Training & Model")
-SCRIPTS_DIR = Path(r"C:\02_QUILLAN\scripts")
+CORE_MODEL_DIR = Path(r"F:\02_QUILLAN\03 - Training & Model")
+SCRIPTS_DIR = Path(r"F:\02_QUILLAN\scripts")
 for _p in (str(CORE_MODEL_DIR), str(SCRIPTS_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -49,7 +49,7 @@ from quillan_v8_saturated import (  # noqa: E402
 
 # ── verified artefact identity (board #894) ──────────────────────────────────
 DEFAULT_CHECKPOINT = Path(
-    r"C:\02_QUILLAN\exports\quillan-mini-sovereign-bitnet158.safetensors"
+    r"F:\02_QUILLAN\exports\quillan-mini-sovereign-bitnet158.safetensors"
 )
 DEFAULT_TOKENIZER = Path(
     r"C:\Users\Admin\.cache\huggingface\hub\models--Qwen--Qwen2.5-0.5B-Instruct"

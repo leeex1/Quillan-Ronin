@@ -57,7 +57,7 @@ from fastmcp import FastMCP
 
 from pathlib import Path
 
-SESSION_DIR = Path(r"C:\02_QUILLAN\09 - Projects\mcp\quillan_orchestrator\sessions")
+SESSION_DIR = Path(r"F:\02_QUILLAN\09 - Projects\mcp\quillan_orchestrator\sessions")
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 mcp = FastMCP("QuillanOrchestrator")
 # [QUILLAN-v5.4.0-ONI-SHARED-WIRED]
@@ -99,7 +99,7 @@ def _get_mcp_base_path() -> Path:
     if base:
         return Path(base)
     # Default to the standard location
-    return Path(r"C:\02_QUILLAN\09 - Projects\mcp")
+    return Path(r"F:\02_QUILLAN\09 - Projects\mcp")
 
 
 _MCP_BASE = _get_mcp_base_path()

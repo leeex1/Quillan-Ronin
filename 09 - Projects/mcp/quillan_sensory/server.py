@@ -58,7 +58,7 @@ def _quillan_safe_print(*args: Any, **kwargs: Any) -> Any:
 
 builtins.print = _quillan_safe_print
 
-BASE = Path(os.environ.get("QUILLAN_BASE", r"C:\02_QUILLAN"))
+BASE = Path(os.environ.get("QUILLAN_BASE", r"F:\02_QUILLAN"))
 MCP_ROOT = BASE / "09 - Projects" / "mcp"
 
 # No special-env children in this group, but the common root paths are still
@@ -83,6 +83,13 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 for _p in reversed(_merged_pp):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+os.environ.setdefault("FASTMCP_SHOW_CLI_BANNER", "false")
+try:
+    import torch as _preload_torch
+    _preload_torch.set_num_threads(2)
+except Exception:
+    pass
 
 from fastmcp import FastMCP  # noqa: E402
 from fastmcp.exceptions import FastMCPDeprecationWarning  # noqa: E402

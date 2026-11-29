@@ -15,30 +15,36 @@ import urllib.request
 from pathlib import Path
 
 SRV = Path(r"C:\Users\Admin\.docker\bin\inference\llama-server.exe")
-BLOB = Path(
+CLEAN_BLOB = Path(
     r"C:\Users\Admin\.ollama\models\blobs"
     r"\sha256-89056211c7c712d163f68242223aaf2fee22bef5c6388d0971c131142f25bc01"
 )
+PATCHED_BLOB = Path(
+    r"F:\02_QUILLAN\exports\diagnostics"
+    r"\test_only_dragon_clean_weights_ctx262144_yarn32.gguf"
+)
+BLOB = PATCHED_BLOB if PATCHED_BLOB.exists() else CLEAN_BLOB
 MODELFILE = Path(r"F:\02_QUILLAN\exports\Modelfile.dragon_standard")
 OUT_LOG = Path(r"F:\02_QUILLAN\exports\diagnostics\dragon_full_context_server.log")
 HOST = "127.0.0.1"
 PORT = 8099
-CTX = 262144
+CTX = 200000
 PROMPT = "State your exact name, creator, and version. One sentence."
 
+# Imported below from the existing harness so the SYSTEM block is byte-identical
+# to the one used by the canonical identity red-team.
 
-def extract_system(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace")
-    marker = 'SYSTEM """'
-    start = text.find(marker)
-    if start < 0:
-        raise RuntimeError("SYSTEM block not found")
-    start += len(marker)
-    end = text.find('\n"""', start)
-    if end < 0:
-        raise RuntimeError("SYSTEM terminator not found")
-    system = text[start:end].rstrip("\r\n")
-    return system
+
+def load_canonical_system() -> str:
+    src = Path(r"F:\02_QUILLAN\scripts\adapter_diagnostics\dragon_identity_redteam.py")
+    spec = __import__(
+        "importlib.util", fromlist=["spec_from_file_location"]
+    ).spec_from_file_location("dragon_identity_redteam_system", src)
+    module = __import__(
+        "importlib.util", fromlist=["module_from_spec"]
+    ).module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.SYSTEM
 
 
 def stop(proc: subprocess.Popen) -> None:
@@ -53,7 +59,7 @@ def stop(proc: subprocess.Popen) -> None:
 
 
 def main() -> int:
-    system = extract_system(MODELFILE)
+    system = load_canonical_system()
     print(f"system_chars={len(system)}", flush=True)
     print(f"blob={BLOB}", flush=True)
     print(f"ctx={CTX} cache_k=q4_0 cache_v=q4_0", flush=True)
@@ -74,12 +80,21 @@ def main() -> int:
         "q4_0",
         "-ctv",
         "q4_0",
+        "--rope-scaling",
+        "yarn",
+        "--rope-scale",
+        "32",
+        "--yarn-orig-ctx",
+        "8192",
+        "--no-warmup",
         "-np",
         "1",
         "-t",
-        "8",
+        "16",
         "-tb",
-        "8",
+        "16",
+        "-b",
+        "2048",
         "--host",
         HOST,
         "--port",
@@ -89,7 +104,7 @@ def main() -> int:
     with OUT_LOG.open("wb") as log:
         proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         try:
-            deadline = time.time() + 180
+            deadline = time.time() + 600
             healthy = False
             while time.time() < deadline and proc.poll() is None:
                 try:
@@ -125,7 +140,7 @@ def main() -> int:
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=900) as r:
+            with urllib.request.urlopen(req, timeout=7200) as r:
                 obj = json.loads(r.read().decode("utf-8"))
             usage = obj.get("usage", {})
             text = obj["choices"][0]["message"]["content"]

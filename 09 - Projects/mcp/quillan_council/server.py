@@ -46,7 +46,7 @@ def _get_quillan_base() -> Path:
     base = os.environ.get("QUILLAN_BASE")
     if base:
         return Path(base)
-    return Path(r"C:\02_QUILLAN")
+    return Path(r"F:\02_QUILLAN")
 
 
 _QUILLAN_BASE = _get_quillan_base()
@@ -59,8 +59,8 @@ _BASE_PATHS = [
 ]
 for _bp in _BASE_PATHS:
     if os.name != "nt":
-        if _bp.startswith("C:") or _bp.startswith("c:"):
-            _bp = "/mnt/c/" + _bp[3:].replace("\\", "/")
+        if _bp.startswith("F:") or _bp.startswith("f:"):
+            _bp = "/mnt/f/" + _bp[3:].replace("\\", "/")
     if os.path.exists(_bp) and _bp not in sys.path:
         sys.path.insert(0, _bp)
 

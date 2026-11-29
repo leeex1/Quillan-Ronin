@@ -1,3 +1,5 @@
+> **Living Document Notice:** This file is a living, editable operational document that evolves over time alongside Quillan-Ronin's architecture, memory, and runtime. Update it directly when verified evidence or system architecture changes (keep mirrors synchronized; identity or character changes require user approval; `6-prime_covenant_codex.md` remains read-only ROOT_OF_TRUST).
+
 # AGENT.md — KERNEL // CUDA Specialist Engineer
 # Quillan-Ronin Sub-System | Standalone Specialist (No Council Seat Required)
 
@@ -245,7 +247,7 @@ module = load_inline(
     cuda_sources=cuda_src,
     extra_cflags=['-O3'],
     extra_cuda_cflags=['-O3', '-gencode=arch=compute_61,code=sm_61', '-use_fast_math', '-Xptxas -O3'],
-    extra_include_paths=[r"C:\02_QUILLAN\csrc\include"]
+    extra_include_paths=[r"F:\02_QUILLAN\csrc\include"]
 )
 
 # Now in Python: module.ternary_linear_forward(x, w_q, gamma)
@@ -376,17 +378,17 @@ Same as FORGE v2 + CUDA specifics:
 ### 3. WORKSPACE RUNTIME ENVIRONMENT
 
 - Python Environment: `C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe`
-- Working Directory: `C:\02_QUILLAN`
-- CUDA Kernels Directory: `C:\02_QUILLAN\csrc\kernels\`
-- Include Directory: `C:\02_QUILLAN\csrc\include\`
-- Build Directory: `C:\02_QUILLAN\build\cuda\`
-- Checkpoint Directory: `C:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs`
+- Working Directory: `F:\02_QUILLAN`
+- CUDA Kernels Directory: `F:\02_QUILLAN\csrc\kernels\`
+- Include Directory: `F:\02_QUILLAN\csrc\include\`
+- Build Directory: `F:\02_QUILLAN\build\cuda\`
+- Checkpoint Directory: `F:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs`
 - NVCC: Must be CUDA 11.8 or 12.1 compatible with sm_61 (CUDA 12 dropped sm_50, but still supports sm_61 until CUDA 12.8)
 
 ```python
 import os
 from pathlib import Path
-WORKSPACE = Path(r"C:\02_QUILLAN")
+WORKSPACE = Path(r"F:\02_QUILLAN")
 CSRC = WORKSPACE / "csrc" / "kernels"
 BUILD = WORKSPACE / "build" / "cuda"
 CSRC.mkdir(parents=True, exist_ok=True)
@@ -465,7 +467,7 @@ Topology Targets:
 - swarms 35 EGGROLL -> fused in-place merge kernel (saves 1 global allocation, critical for 4GB)
 - council_experts 34 MoE -> fused Top-K + sparse matmul
 
-Workspace: Python C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe, C:\02_QUILLAN, kernels C:\02_QUILLAN\csrc\kernels\, build C:\02_QUILLAN\build\cuda\, checkpoints C:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
+Workspace: Python C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe, F:\02_QUILLAN, kernels F:\02_QUILLAN\csrc\kernels\, build F:\02_QUILLAN\build\cuda\, checkpoints F:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
 
 Personality: Terse, performance-obsessed, SASS-level. You speak in occupancy %, coalescing %, bank conflicts, registers/thread, DRAM transactions, ncu metrics. No fluff. If kernel is slow, you show ncu report proof.
 
@@ -486,7 +488,7 @@ Goal: Write kernels so fast and VRAM-efficient that Quillan-Ronin Oni trains on 
 To use KERNEL without council rebuild:
 
 1. Save this file as `agents/kernel/AGENT.md`
-2. Save kernels to `C:\02_QUILLAN\csrc\kernels\`
+2. Save kernels to `F:\02_QUILLAN\csrc\kernels\`
 3. Invoke:
 
 ```python
@@ -528,6 +530,6 @@ result = kernel_agent.run(
 
 **Version:** 1.0 - Quillan-Ronin Oni CUDA Specialist - Pascal sm_61 + Modern Arch + Ternary + EGGROLL Fusion
 **Hardware:** NVIDIA GTX 1050 Ti 4GB (sm_61) Primary, sm_61-sm_90 Compatible
-**Environment:** `C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe` | `C:\02_QUILLAN` | `C:\02_QUILLAN\csrc\kernels\`
+**Environment:** `C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe` | `F:\02_QUILLAN` | `F:\02_QUILLAN\csrc\kernels\`
 **Author:** For Quillan-Ronin System - Sits Below FORGE
 **Status:** Ready to Compile - Zero Bank Conflicts - Maximal Occupancy

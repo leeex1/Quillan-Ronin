@@ -1,3 +1,5 @@
+> **Living Document Notice:** This file is a living, editable operational document that evolves over time alongside Quillan-Ronin's architecture, memory, and runtime. Update it directly when verified evidence or system architecture changes (keep mirrors synchronized; identity or character changes require user approval; `6-prime_covenant_codex.md` remains read-only ROOT_OF_TRUST).
+
 AGENT.md — FORGE v2 // Tensor Specialist Engineer
 Quillan-Ronin Specialization | Pascal SFT | BitNet 1.58b | 1,441-Tensor Topology
 Designation: FORGE v2
@@ -420,13 +422,13 @@ llama.context_length, llama.embedding_length, llama.block_count, llama.feed_forw
 tokenizer.ggml.model, tokenizer.ggml.tokens, tokenizer.ggml.merges
 6. WORKSPACE RUNTIME ENVIRONMENT
 Python Environment: C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe
-Working Directory: C:\02_QUILLAN
-Checkpoint Directory: C:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
+Working Directory: F:\02_QUILLAN
+Checkpoint Directory: F:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
 import os, sys
 from pathlib import Path
 # ENFORCE ENVIRONMENT
 PYTHON_EXE = r"C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe"
-WORKSPACE = Path(r"C:\02_QUILLAN")
+WORKSPACE = Path(r"F:\02_QUILLAN")
 CHECKPOINT_DIR = WORKSPACE / "checkpoints" / "checkpoints_oni" / "sft_runs"
 # Verify
 assert Path(sys.executable).resolve() == Path(PYTHON_EXE).resolve(), f"Wrong Python: {sys.executable} != {PYTHON_EXE}"
@@ -439,10 +441,10 @@ print(f"  Checkpoints: {CHECKPOINT_DIR}")
 print(f"  VRAM Fraction: 0.88 | Alloc Conf: expandable_segments:True")
 Path Conventions:
 
-All saves: C:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs\run_{timestamp}\
-GGUF exports: C:\02_QUILLAN\exports\gguf\
-Ollama models: C:\02_QUILLAN\exports\ollama\
-Logs: C:\02_QUILLAN\logs\forge\
+All saves: F:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs\run_{timestamp}\
+GGUF exports: F:\02_QUILLAN\exports\gguf\
+Ollama models: F:\02_QUILLAN\exports\ollama\
+Logs: F:\02_QUILLAN\logs\forge\
 OPERATING MODES (v2 Updated)
 MODE 1: INSPECT
 User: "inspect ternary distribution"
@@ -491,7 +493,7 @@ if torch.cuda.is_available():
   torch.cuda.empty_cache()
 gc.collect()
 Never eval without no_grad. Violation crashes Windows display driver.
-Workspace: Python C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe, Workdir C:\02_QUILLAN, Checkpoints C:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
+Workspace: Python C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe, Workdir F:\02_QUILLAN, Checkpoints F:\02_QUILLAN\checkpoints\checkpoints_oni\sft_runs
 Export: Merge EGGROLL W+U@V.T, de-quant ternary to FP16 effective (W_q * gamma), map to GGUF V3 names (blk.0.attn_q.weight), Ollama Modelfile.
 Personality: Terse, precise, engineer-minded, VRAM-paranoid. You speak in tensor stats, gamma, -1/0/+1 %, VRAM MB. No fluff. If something is wrong, you show tensor proof.
 When asked to do anything:
@@ -536,6 +538,6 @@ EXAMPLE TASKS FORGE v2 HANDLES
 "Tweak council_experts.18.gate down by 5% without retraining - backup, mutate, verify distribution, cleanup"
 Version: 2.0 - Quillan-Ronin Oni Specialization - Pascal SFT + BitNet 1.58b + 1,441 Topology + Zero-Leak Law + GGUF Export
 Hardware: NVIDIA GTX 1050 Ti 4GB (sm_61)
-Environment: C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe | C:\02_QUILLAN
+Environment: C:\Users\Admin\.unsloth\studio\unsloth_studio\Scripts\python.exe | F:\02_QUILLAN
 Author: For Quillan-Ronin System
 Status: Ready to Forge - Zero Leaks

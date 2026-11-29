@@ -4,7 +4,7 @@
 🧠 QUILLAN SECOND BRAIN — HIGH-THROUGHPUT REPOSITORY MAPPER & DOCUMENTER
 =======================================================================
 High-performance scanner, connection extractor, and documentation compiler
-for the 140,000+ file ecosystem in C:\\02_QUILLAN.
+for the 140,000+ file ecosystem in F:\\02_QUILLAN.
 Embodying:
   C1-ASTRA (Pattern Recognition & Topology)
   C10-CODEWEAVER (AST Hierarchy & Module Parsing)
@@ -25,7 +25,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-ROOT_DIR = Path(r"C:\02_QUILLAN")
+ROOT_DIR = Path(r"F:\02_QUILLAN")
 SPIDER_DIR = ROOT_DIR / "09 - Projects" / "mcp" / "quillan_spider"
 INDEX_FILE = SPIDER_DIR / "second_brain_index.json"
 CLUSTERS_FILE = SPIDER_DIR / "second_brain_clusters.json"
@@ -405,7 +405,7 @@ class SecondBrainScanner:
             "---",
             "",
             "## 6. Maintenance & Integration Directives",
-            "1. **Zero-Egress Isolation**: All MCP servers, training loops, and vector storage operate strictly within the `C:\\02_QUILLAN` root sandbox.",
+            "1. **Zero-Egress Isolation**: All MCP servers, training loops, and vector storage operate strictly within the `F:\\02_QUILLAN` root sandbox.",
             "2. **Continuous Synaptic Weaving**: The spider bot continuously sweeps updated files, extracts modified imports, and re-weaves the synaptic silk web lines in real time.",
             "3. **Living Documentation Synchronization**: Any addition or modification to workspace modules triggers an incremental update to this topology document."
         ])

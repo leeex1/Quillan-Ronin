@@ -3,7 +3,7 @@
 """In-process smoke test. No sockets, no Ollama, no llama.cpp, no network.
 
   & 'C:\\Users\\Admin\\.local\\bin\\python3.11.exe' \\
-      'C:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_serve\\smoke_test.py'
+      'F:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_serve\\smoke_test.py'
 
 Loads the verified 815M checkpoint, prints health, generates from a short prompt
 through the repaired KV-cache path, and prints exact output + measured tok/s.

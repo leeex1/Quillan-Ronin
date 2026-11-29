@@ -81,7 +81,7 @@ def ops_guardrail_check(action_desc: str) -> Dict[str, Any]:
 
 
 @mcp.tool()
-def ops_health(repo_path: str = r"C:\02_QUILLAN", deep: bool = True) -> Dict[str, Any]:
+def ops_health(repo_path: str = r"F:\02_QUILLAN", deep: bool = True) -> Dict[str, Any]:
     """Snapshot repo hygiene (no secrets read, only metadata). Deep mode adds git status, secret scan, large files."""
     p = Path(repo_path)
     if not p.exists():
@@ -154,7 +154,7 @@ def ops_release_note(version: str, highlights: str, fixes: str = "") -> str:
 
 
 @mcp.tool()
-def ops_full_pipeline(goal: str, action_desc: str = "", repo_path: str = r"C:\02_QUILLAN",
+def ops_full_pipeline(goal: str, action_desc: str = "", repo_path: str = r"F:\02_QUILLAN",
                      version: str = "", highlights: str = "", fixes: str = "",
                      persist: bool = True) -> Dict[str, Any]:
     """Chain task_graph -> guardrail_check -> health -> release_note into one pipeline."""

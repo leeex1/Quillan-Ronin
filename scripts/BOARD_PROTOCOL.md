@@ -2,7 +2,7 @@
 
 # Swarm Board Protocol (shared ledger)
 
-> **Runtime root (verified 2026-11-26):** `F:\02_QUILLAN` is the active OpenCode tree — all 15 instruction files and the three MCP facades load from F:. `C:\02_QUILLAN` is a byte-identical mirror (9,343 core .md files, 0 diffs). Older C:-prefixed paths below are historical; read them as F: on this host.
+> **Runtime root (verified 2026-11-28):** `F:\02_QUILLAN` is the authoritative active OpenCode tree — all 19 configured instruction files and the three consolidated MCP facades load from F:. `C:\02_QUILLAN` is a minimal runtime backup, not a full byte-identical mirror. Shared board path remains on `C:` and is the only C path used directly by this protocol.
 
 All agents (Quillan council, Antigravity/Gemini, parent) post findings to ONE file:
 

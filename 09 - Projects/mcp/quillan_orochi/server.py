@@ -75,7 +75,7 @@ except Exception as _shared_err:
     import sys as _sys
     print(f'[quillan_orochi] _shared warning: {_shared_err}', file=_sys.stderr)
 
-OROCHI_DIR = Path(r"C:\02_QUILLAN\orochi_state")
+OROCHI_DIR = Path(r"F:\02_QUILLAN\orochi_state")
 OROCHI_DIR.mkdir(parents=True, exist_ok=True)
 SESSION_DIR = OROCHI_DIR / "sessions"
 SESSION_DIR.mkdir(parents=True, exist_ok=True)

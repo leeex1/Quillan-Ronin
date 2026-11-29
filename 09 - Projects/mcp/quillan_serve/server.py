@@ -11,7 +11,7 @@ Endpoints: GET /health, /api/version, /api/tags, /api/show; POST /api/generate.
 Launch (exact):
   & 'C:\\Users\\Admin\\.local\\bin\\python3.11.exe' -m uvicorn \
       quillan_serve.server:app --app-dir \
-      'C:\\02_QUILLAN\\09 - Projects\\mcp' --host 127.0.0.1 --port 11435
+      'F:\\02_QUILLAN\\09 - Projects\\mcp' --host 127.0.0.1 --port 11435
 """
 
 from __future__ import annotations

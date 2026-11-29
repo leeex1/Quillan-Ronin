@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-DEFAULT_ALLOWED_ROOT = Path(os.environ.get("QUILLAN_BASE", r"C:\02_QUILLAN")).resolve()
+DEFAULT_ALLOWED_ROOT = Path(os.environ.get("QUILLAN_BASE", r"F:\02_QUILLAN")).resolve()
 
 
 def resolve_ffmpeg_bin(binary_name: str = "ffmpeg") -> Optional[Path]:

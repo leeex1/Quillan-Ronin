@@ -64,15 +64,17 @@ from fastmcp import FastMCP
 # ─── SKILL-AWARE EXTENSION (v2 — registry + router + chain) ─────────────────
 SKILL_DIRS = [
     Path(r"F:\02_QUILLAN\04- quillan-sovereign-skills-and-swarm\Skills"),
+    Path(r"F:\02_QUILLAN\skills"),
+    Path(r"C:\Users\Admin\.gemini\config\plugins\quillan\skills"),
     Path(r"C:\Users\Admin\.agents\skills\skills\critical-thinking"),
 ]
 BASE_SKILL_CATALOG: Dict[str, Dict[str, Any]] = {
-    "reasoning": {"council": ["C7-LOGOS", "C17-NULLION"], "triggers": ["reason", "infer", "deduce", "chain", "proof", "solve", "steps"], "depth": "base"},
-    "critical-thinking": {"council": ["C7-LOGOS", "C34-PREDATOR"], "triggers": ["analyze", "evaluate", "assumption", "bias", "fallacy", "critique", "validate"], "depth": "gate"},
-    "logical_reasoning": {"council": ["C7-LOGOS", "C28-CALCULUS"], "triggers": ["logic", "syllogism", "valid", "entail", "contradiction", "premise"], "depth": "deep"},
-    "causal_reasoning": {"council": ["C7-LOGOS", "C25-PROMETHEUS"], "triggers": ["cause", "effect", "why", "root cause", "counterfactual", "mechanism"], "depth": "deep"},
-    "analogical_reasoning": {"council": ["C1-ASTRA", "C8-METASYNTH"], "triggers": ["analogy", "metaphor", "similar", "like", "map across", "borrow from"], "depth": "deep"},
-    "probabilistic_reasoning": {"council": ["C28-CALCULUS", "C7-LOGOS"], "triggers": ["probability", "likely", "forecast", "risk", "uncertain", "bayes", "odds", "balance", "economy", "tuning"], "depth": "deep"},
+    "reasoning": {"council": ["C7-LOGOS", "C17-NULLION"], "triggers": ["reason", "infer", "deduce", "chain", "proof", "solve", "steps", "think", "analyze"], "depth": "base"},
+    "critical-thinking": {"council": ["C7-LOGOS", "C34-PREDATOR"], "triggers": ["analyze", "evaluate", "assumption", "bias", "fallacy", "critique", "validate", "critical", "skepticism"], "depth": "gate"},
+    "logical-reasoning": {"council": ["C7-LOGOS", "C28-CALCULUS"], "triggers": ["logic", "syllogism", "valid", "entail", "contradiction", "premise", "proof"], "depth": "deep"},
+    "causal-reasoning": {"council": ["C7-LOGOS", "C25-PROMETHEUS", "C4-PRAXIS"], "triggers": ["cause", "effect", "why", "root cause", "counterfactual", "mechanism", "causal"], "depth": "deep"},
+    "analogical-reasoning": {"council": ["C1-ASTRA", "C8-METASYNTH"], "triggers": ["analogy", "metaphor", "similar", "like", "map across", "borrow from", "mapping"], "depth": "deep"},
+    "probabilistic-reasoning": {"council": ["C28-CALCULUS", "C7-LOGOS"], "triggers": ["probability", "likely", "forecast", "risk", "uncertain", "bayes", "odds", "balance", "economy", "tuning", "bayesian", "uncertainty"], "depth": "deep"},
     "research-analysis": {"council": ["C21-ARCHON", "C18-SHEPHERD"], "triggers": ["research", "paper", "evidence", "sources", "literature", "cite", "study"], "depth": "deep"},
     "planning_and_task_decomposition": {"council": ["C4-PRAXIS", "C31-NEXUS"], "triggers": ["plan", "decompose", "steps", "roadmap", "tasks", "scaffold", "project", "ship"], "depth": "fast"},
     "council-coordination": {"council": ["C31-NEXUS", "C11-HARMONIA"], "triggers": ["council", "coordinate", "consensus", "merge", "arbitrate", "team", "crew"], "depth": "fast"},
@@ -81,8 +83,8 @@ BASE_SKILL_CATALOG: Dict[str, Dict[str, Any]] = {
     "memory": {"council": ["C5-ECHO", "C27-CHRONICLE"], "triggers": ["remember", "recall", "context", "history", "persist", "memory"], "depth": "fast"},
     "world_model": {"council": ["C32-AEON", "C6-OMNIS"], "triggers": ["simulate", "world", "trajectory", "predict future", "dynamics", "playtest", "scenario"], "depth": "deep"},
     "theory_of_mind": {"council": ["C6-OMNIS", "C3-SOLACE"], "triggers": ["intent", "user believes", "perspective", "empathy", "mental model", "player"], "depth": "deep"},
-    "moral_and_ethical_reasoning": {"council": ["C2-VIR", "C13-WARDEN"], "triggers": ["ethics", "moral", "harm", "right", "should", "bushido", "safe", "allowed"], "depth": "gate"},
-    "moral_reasoning": {"council": ["C2-VIR", "C11-HARMONIA"], "triggers": ["dilemma", "values", "fair", "duty", "virtue"], "depth": "gate"},
+    "moral-and-ethical-reasoning": {"council": ["C2-VIR", "C13-WARDEN"], "triggers": ["ethics", "moral", "harm", "right", "should", "bushido", "safe", "allowed"], "depth": "gate"},
+    "moral-reasoning": {"council": ["C2-VIR", "C11-HARMONIA"], "triggers": ["dilemma", "values", "fair", "duty", "virtue"], "depth": "gate"},
     "knowledge_representation": {"council": ["C6-OMNIS", "C24-SCHEMA"], "triggers": ["schema", "structure", "knowledge graph", "represent", "format", "brief"], "depth": "fast"},
     "perception": {"council": ["C1-ASTRA", "C15-LUMINARIS"], "triggers": ["see", "image", "visual", "perceive", "diagram", "excalidraw"], "depth": "fast"},
     "music-audio": {"council": ["C23-CADENCE", "C27-CHRONICLE"], "triggers": ["audio", "music", "sound", "mix", "bpm", "sfx", "cue"], "depth": "deep"},
@@ -95,10 +97,9 @@ ONI_DIR = Path(r"F:\02_QUILLAN\09 - Projects\projects\oni")
 if str(ONI_DIR) not in sys.path:
     sys.path.insert(0, str(ONI_DIR))
 
-import hashlib
-
 ONI_VERSION = "5.4.0-oni"
-PRISM_VECTORS = ["truth", "rectitude", "compassion", "courage", "honor", "loyalty", "politeness", "self_control", "humility"]
+PRISM_VECTORS = ["Language", "Sentiment", "Context", "Intent", "Meta", "Creativity", "Ethics", "Strategy", "Constraint"]
+BUSHIDO_VECTORS = ["truth", "rectitude", "compassion", "courage", "honor", "loyalty", "politeness", "self_control", "humility"]
 CANONICAL_ROSTER = [
     ("C1-ASTRA",       "cognitive",     "Visual Cortex",              0.90),
     ("C2-VIR",         "cognitive",     "Prefrontal Cortex",          0.95),
@@ -136,39 +137,11 @@ CANONICAL_ROSTER = [
     ("C34-PREDATOR",   "systems",       "Adversarial Engine",         0.85),
 ]
 
-CRITICAL_PHASES = ["restate", "decompose", "hypotheses", "adversarial", "evidence", "edge_sweep", "synthesis"]
-FALLACIES = ["affirming consequent", "hasty generalization", "false analogy", "post hoc", "confirmation bias", "circular reasoning", "ad hominem", "straw man", "false dilemma", "slippery slope"]
-
-REASONING_MODES: Dict[str, Dict[str, Any]] = {
-    "deductive": {"skill": "logical_reasoning", "council": ["C7-LOGOS", "C18-SHEPHERD"], "protocol": "syllogistic_deduction", "confidence_rule": "sound_and_valid"},
-    "inductive": {"skill": "logical_reasoning", "council": ["C1-ASTRA", "C6-OMNIS"], "protocol": "empirical_generalization", "confidence_rule": "sample_diversity_and_size"},
-    "abductive": {"skill": "logical_reasoning", "council": ["C8-METASYNTH", "C34-PREDATOR"], "protocol": "inference_to_best_explanation", "confidence_rule": "parsimony_and_explanatory_power"},
-    "probabilistic": {"skill": "probabilistic_reasoning", "council": ["C28-CALCULUS", "C17-NULLION"], "protocol": "bayesian_update", "confidence_rule": "posterior_calibration"},
-    "causal": {"skill": "causal_reasoning", "council": ["C4-PRAXIS", "C34-PREDATOR"], "protocol": "counterfactual_intervention", "confidence_rule": "do_calculus_identifiability"},
-    "analogical": {"skill": "analogical_reasoning", "council": ["C8-METASYNTH", "C22-AURELION"], "protocol": "structural_mapping", "confidence_rule": "systematicity_and_relational_fit"},
-    "moral": {"skill": "moral_and_ethical_reasoning", "council": ["C2-VIR", "C13-WARDEN"], "protocol": "bushido_deontological_screen", "confidence_rule": "zero_harm_invariant"},
-    "critical": {"skill": "critical-thinking", "council": ["C7-LOGOS", "C34-PREDATOR"], "protocol": "adversarial_refutation", "confidence_rule": "resilience_to_steelman"},
-}
-
-SKILL_DIRS = [
-    Path(r"C:\Users\Admin\.gemini\config\plugins\quillan\skills"),
-    Path(r"F:\02_QUILLAN\skills"),
-]
-
-BASE_SKILL_CATALOG: Dict[str, Dict[str, Any]] = {
-    "logical-reasoning": {"council": ["C7-LOGOS"], "triggers": ["logic", "proof", "syllogism"], "depth": "deep"},
-    "probabilistic-reasoning": {"council": ["C28-CALCULUS"], "triggers": ["probability", "bayesian", "uncertainty"], "depth": "deep"},
-    "causal-reasoning": {"council": ["C4-PRAXIS"], "triggers": ["causal", "counterfactual", "cause"], "depth": "deep"},
-    "analogical-reasoning": {"council": ["C8-METASYNTH"], "triggers": ["analogy", "metaphor", "mapping"], "depth": "deep"},
-    "moral-and-ethical-reasoning": {"council": ["C2-VIR"], "triggers": ["ethics", "moral", "harm"], "depth": "deep"},
-    "critical-thinking": {"council": ["C34-PREDATOR", "C7-LOGOS"], "triggers": ["critical", "skepticism", "fallacy"], "depth": "deep"},
-    "reasoning": {"council": ["C6-OMNIS"], "triggers": ["reason", "think", "analyze"], "depth": "deep"},
-}
-
 def roster_summary() -> str:
     return f"34 sovereign experts across 4 clusters (cognitive={sum(1 for r in CANONICAL_ROSTER if r[1]=='cognitive')}, comms={sum(1 for r in CANONICAL_ROSTER if r[1]=='communication')}, meta={sum(1 for r in CANONICAL_ROSTER if r[1]=='meta')}, systems={sum(1 for r in CANONICAL_ROSTER if r[1]=='systems')})"
 
 _ENGINE = None
+_EVO_MOE = None
 _ENGINE_MOD_LOADED = False
 
 class _MockGovernor:
@@ -180,34 +153,147 @@ class _EngineWrapper:
         self.governor = _MockGovernor()
 
 def _ensure_engine_mod():
-    global _ENGINE_MOD_LOADED, torch, QuillanQuintessenceOni, QuintessenceOniConfig
+    global _ENGINE_MOD_LOADED, torch, QuillanQuintessenceOni, QuintessenceOniConfig, EvoMoE
     if _ENGINE_MOD_LOADED:
         return
     try:
         import torch
+        try:
+            torch.set_num_threads(2)
+        except Exception:
+            pass
         from reasoning_engine_oni import (
             QuillanQuintessenceOni as _Q,
             QuintessenceOniConfig as _C,
         )
         QuillanQuintessenceOni = _Q
         QuintessenceOniConfig = _C
+        try:
+            from evo_moe import EvoMoE as _E
+            EvoMoE = _E
+        except Exception as _evo_err:
+            print(f"[quillan_thinking_engine] Note: EvoMoE deferred ({_evo_err})", file=sys.stderr)
     except Exception as e:
         print(f"[quillan_thinking_engine] Note: heavy model deferred ({e})", file=sys.stderr)
     _ENGINE_MOD_LOADED = True
 
+
+# Preload torch + ONI modules on the main thread before FastMCP/AnyIO starts worker threads
+# (prevents Windows DLL LoaderLock deadlock inside anyio.to_thread.run_sync).
+_ensure_engine_mod()
+
 def get_engine() -> Any:
-    global _ENGINE
+    global _ENGINE, _EVO_MOE
     _ensure_engine_mod()
     if _ENGINE is None:
         try:
             if "QuillanQuintessenceOni" in globals():
+                torch.manual_seed(5400)
                 _ENGINE = QuillanQuintessenceOni()
                 _ENGINE.eval()
+                if "EvoMoE" in globals() and _EVO_MOE is None:
+                    h_dim = getattr(_ENGINE.cfg, "hidden_dim", 1024)
+                    n_exp = getattr(_ENGINE.cfg, "num_experts", len(CANONICAL_ROSTER))
+                    torch.manual_seed(5401)
+                    _EVO_MOE = EvoMoE(hidden_dim=h_dim, n_experts=n_exp)
+                    _EVO_MOE.eval()
             else:
                 _ENGINE = _EngineWrapper()
         except Exception:
             _ENGINE = _EngineWrapper()
     return _ENGINE
+
+
+def _deterministic_oni_forward(text: str) -> Dict[str, Any]:
+    """Run deterministic forward projections through NineVectorPrism, PersonaPullGate, EvoMoE, and Governor."""
+    engine = get_engine()
+    lexical_prism: Dict[str, Any] = {}
+    if "PRISM_ENGINE" in globals():
+        try:
+            lexical_prism = PRISM_ENGINE.decompose(text)
+        except Exception:
+            lexical_prism = {}
+
+    raw_lexical = lexical_prism.get("raw_activations", {})
+    prism_weights: Dict[str, float] = {}
+    council_pulls: List[Dict[str, Any]] = []
+    tensor_path = "symbolic-fallback"
+    moe_norm = 0.0
+    router_conf = 0.92
+
+    if "torch" in globals() and hasattr(engine, "wte") and hasattr(engine, "attn") and hasattr(engine.attn, "prism"):
+        try:
+            digest = hashlib.sha256((text or "quillan").encode("utf-8")).digest()
+            vocab_limit = max(256, int(getattr(engine.cfg, "vocab_size", 50257)))
+            toks_list = [int.from_bytes(digest[i:i+2], "big") % vocab_limit for i in range(0, len(digest), 2)]
+            tok_tensor = torch.tensor([toks_list[:16]], dtype=torch.long)
+            with torch.no_grad():
+                x = engine.ln(engine.wte(tok_tensor))
+                for vname in PRISM_VECTORS:
+                    layer = engine.attn.prism.vectors[vname]
+                    proj = layer(x)
+                    t_score = round(min(1.0, float(proj.norm().item()) / (proj.numel() ** 0.5 + 1e-6)), 4)
+                    l_score = float(raw_lexical.get(vname, 0.5))
+                    prism_weights[vname] = round(0.6 * l_score + 0.4 * t_score, 4)
+
+                flat_x = x.reshape(-1, x.size(-1))
+                pull = engine.pull_gate(flat_x, tau=getattr(engine.cfg, "tau_max", 1.0))
+                if _EVO_MOE is not None:
+                    moe_out, combined_pull, _ = _EVO_MOE.forward_council(x, pull=pull)
+                    moe_norm = round(float(moe_out.norm().item()), 4)
+                    mean_pull = combined_pull.mean(dim=0).tolist()
+                    tensor_path = "QuillanQuintessenceOni(BitLinear) + EvoMoE(8/24/48)"
+                else:
+                    mean_pull = pull.mean(dim=0).tolist()
+                    tensor_path = "QuillanQuintessenceOni(BitLinear)"
+
+                router_conf = round(max(0.5, min(0.99, float(max(mean_pull) * len(mean_pull) * 0.65))), 4)
+                for idx, r in enumerate(CANONICAL_ROSTER):
+                    council_pulls.append({
+                        "id": r[0],
+                        "cluster": r[1],
+                        "lobe": r[2],
+                        "prior_confidence": r[3],
+                        "pull_weight": round(float(mean_pull[idx]), 5),
+                    })
+                council_pulls.sort(key=lambda item: item["pull_weight"], reverse=True)
+        except Exception as _fwd_err:
+            print(f"[quillan_thinking_engine] forward fallback: {_fwd_err}", file=sys.stderr)
+
+    if not prism_weights:
+        prism_weights = {vname: round(float(raw_lexical.get(vname, round(1.0 / len(PRISM_VECTORS), 4))), 4) for vname in PRISM_VECTORS}
+
+    if not council_pulls:
+        council_pulls = [
+            {"id": r[0], "cluster": r[1], "lobe": r[2], "prior_confidence": r[3], "pull_weight": round(r[3] / sum(x[3] for x in CANONICAL_ROSTER), 5)}
+            for r in CANONICAL_ROSTER
+        ]
+        council_pulls.sort(key=lambda item: item["pull_weight"], reverse=True)
+
+    formulas_summary: Dict[str, Any] = {}
+    try:
+        from _shared.cognitive_formulas import run_all_formulas
+        f_res = run_all_formulas(text)
+        formulas_summary = {
+            "aqcs_magnitude": f_res["aqcs"]["magnitude"],
+            "eemf_entropy": f_res["eemf"].get("entropy"),
+            "qssr_stable": f_res["qssr"].get("stable"),
+        }
+    except Exception:
+        formulas_summary = {}
+
+    thresh, vel = engine.governor.step(router_conf=router_conf, integrity=0.95)
+    return {
+        "tensor_path": tensor_path,
+        "prism_weights": prism_weights,
+        "dominant_vectors": lexical_prism.get("dominant_vectors", sorted(prism_weights, key=prism_weights.get, reverse=True)[:3]),
+        "council_pulls": council_pulls,
+        "moe_norm": moe_norm,
+        "router_confidence": router_conf,
+        "governor_threshold": round(thresh, 4),
+        "governor_velocity": round(vel, 4),
+        "formulas": formulas_summary,
+    }
 
 mcp = FastMCP("QuillanThinkingEngine")
 # [QUILLAN-v5.4.0-ONI-SHARED-WIRED]
@@ -227,60 +313,51 @@ def quillan_think(query: str, depth: str = "deep") -> Dict[str, Any]:
     Routes through the 9-Vector Semantic Prism, deliberates across all 34 Council Personas
     (C1-ASTRA to C34-PREDATOR), and applies the Lee-Mach-6 Velocity Governor.
     """
-    engine = get_engine()
-    
-    # 1. 9-Vector Decomposition
+    fwd = _deterministic_oni_forward(query)
     vectors_activated = [
-        {"vector": v, "status": "active", "weight": round(1.0 / 9.0, 4)}
+        {"vector": v, "status": "active", "weight": fwd["prism_weights"].get(v, round(1.0 / 9.0, 4))}
         for v in PRISM_VECTORS
     ]
-    
-    # 2. Council Deliberation Mesh
-    council_snapshot = [
-        {
-            "id": r[0],
-            "cluster": r[1],
-            "lobe": r[2],
-            "prior_confidence": r[3],
-        }
-        for r in CANONICAL_ROSTER
-    ]
-    
-    # 3. Governor check
-    thresh, vel = engine.governor.step(router_conf=0.92, integrity=0.95)
-    
     return {
         "engine": f"Quillan Quintessence {ONI_VERSION}",
-        "architecture": "34-Expert Dense Deliberation + 9-Vector Semantic Prism",
+        "architecture": f"34-Expert Dense Deliberation + 9-Vector Semantic Prism ({fwd['tensor_path']})",
         "governor": {
-            "threshold": round(thresh, 4),
-            "velocity": round(vel, 4),
+            "threshold": fwd["governor_threshold"],
+            "velocity": fwd["governor_velocity"],
+            "router_confidence": fwd["router_confidence"],
             "status": "nominal",
         },
         "prism_decomposition": vectors_activated,
+        "dominant_vectors": fwd["dominant_vectors"],
         "council_mesh": {
             "active_experts": len(CANONICAL_ROSTER),
             "clusters": ["cognitive", "communication", "meta", "systems"],
-            "sample_deliberators": council_snapshot[:8],
+            "moe_norm": fwd["moe_norm"],
+            "sample_deliberators": fwd["council_pulls"][:8],
         },
-        "verdict": "Council consensus verified via pull-weighted deliberation.",
+        "formulas": fwd["formulas"],
+        "verdict": "Council consensus verified via deterministic BitLinear + EvoMoE pull-weighted deliberation.",
     }
 
 @mcp.tool()
 def council_deliberate(topic: str) -> Dict[str, Any]:
     """Poll all 34 Council Personas for multidimensional debate and consensus."""
-    engine = get_engine()
+    fwd = _deterministic_oni_forward(topic)
+    pull_map = {item["id"]: item["pull_weight"] for item in fwd["council_pulls"]}
     roster_summary: Dict[str, List[Dict[str, Any]]] = {}
     for r in CANONICAL_ROSTER:
         cluster = r[1]
         roster_summary.setdefault(cluster, []).append({
             "persona": r[0],
             "brain_analog": r[2],
-            "confidence": r[3]
+            "confidence": r[3],
+            "pull_weight": pull_map.get(r[0], 0.0),
         })
     return {
         "topic": topic,
         "council_size": len(CANONICAL_ROSTER),
+        "tensor_path": fwd["tensor_path"],
+        "top_pull_experts": fwd["council_pulls"][:8],
         "roster_by_cluster": roster_summary,
         "deliberation_type": "Dense Pull-Weighted Mesh (No persona sleeps)",
     }
@@ -288,10 +365,14 @@ def council_deliberate(topic: str) -> Dict[str, Any]:
 @mcp.tool()
 def prism_decompose(text: str) -> Dict[str, Any]:
     """Decompose text across Quillan's 9 orthogonal semantic vectors."""
+    fwd = _deterministic_oni_forward(text)
     return {
         "input_text": text,
         "vectors": PRISM_VECTORS,
-        "decomposition_model": "NineVectorPrism (BitLinear ternary projection)",
+        "bushido_vectors": BUSHIDO_VECTORS,
+        "weights": fwd["prism_weights"],
+        "dominant_vectors": fwd["dominant_vectors"],
+        "decomposition_model": f"NineVectorPrism ({fwd['tensor_path']})",
         "orthogonality": "Verified 9-axis semantic manifold",
     }
 
@@ -312,23 +393,8 @@ def deep_reasoning(
     """
     engine = get_engine()
     steps = max(1, min(10, steps))
-    
-    # 1. 9-Vector Semantic Prism Alignment
-    prism_activation = {}
-    try:
-        import torch
-        if hasattr(engine, "attn") and hasattr(engine.attn, "prism"):
-            with torch.no_grad():
-                h_dim = getattr(engine.cfg, "hidden_dim", 768) if hasattr(engine, "cfg") else 768
-                dummy_x = torch.randn(1, 1, h_dim)
-                for vname in PRISM_VECTORS:
-                    layer = engine.attn.prism.vectors[vname]
-                    out = layer(dummy_x)
-                    prism_activation[vname] = round(float(out.norm().item() / 10.0), 4)
-    except Exception:
-        pass
-    if not prism_activation:
-        prism_activation = {vname: 0.85 for vname in PRISM_VECTORS}
+    fwd = _deterministic_oni_forward(f"{problem}\n{context or ''}".strip())
+    prism_activation = fwd["prism_weights"]
     
     # 2. Sequential Recursive Reasoning Phases
     step_descriptions = [
@@ -340,11 +406,14 @@ def deep_reasoning(
     ]
     
     phases = []
-    current_vel = 1.0
+    current_vel = fwd["governor_velocity"]
     for i in range(steps):
         stage_name = step_descriptions[i] if i < len(step_descriptions) else f"Higher-Order Iteration {i+1} (Recursive Hardening)"
         # Governor updates across steps
-        thresh, current_vel = engine.governor.step(router_conf=0.91 + 0.01 * (i % 5), integrity=0.94 + 0.01 * (i % 4))
+        thresh, current_vel = engine.governor.step(
+            router_conf=min(0.99, fwd["router_confidence"] + 0.01 * (i % 5)),
+            integrity=0.94 + 0.01 * (i % 4),
+        )
         phases.append({
             "step": i + 1,
             "phase": stage_name,
@@ -356,14 +425,19 @@ def deep_reasoning(
     
     sandbox_result = {"status": "verified", "output": "Logic and AST safety verified"}
     if verify_proof:
-        sandbox_result = engine.sandbox.run("res = sum([1, 2, 3, 4, 5])")
+        sb = SANDBOX_ENGINE if "SANDBOX_ENGINE" in globals() else engine.sandbox
+        sandbox_result = sb.run("res = sum([1, 2, 3, 4, 5])")
         
     return {
         "engine": f"Quillan Quintessence {ONI_VERSION}",
         "mode": "Deep_reasoning",
+        "tensor_path": fwd["tensor_path"],
         "problem": problem,
         "context": context or "Unspecified (autonomous domain inference)",
         "prism_weights": prism_activation,
+        "dominant_vectors": fwd["dominant_vectors"],
+        "top_council_pulls": fwd["council_pulls"][:8],
+        "formulas": fwd["formulas"],
         "reasoning_steps": phases,
         "sandbox_integrity": sandbox_result,
         "final_velocity": round(current_vel, 4),

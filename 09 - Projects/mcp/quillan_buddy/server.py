@@ -32,15 +32,15 @@ builtins.print = _quillan_safe_print
 
 # --- Unified Cross-Platform PYTHONPATH Injection ---
 _BASE_PATHS = [
-    r"C:\02_QUILLAN\09 - Projects\mcp",
-    r"C:\02_QUILLAN\09 - Projects\projects\oni",
-    r"C:\02_QUILLAN\03 - Training & Model\scripts",
-    r"C:\02_QUILLAN",
+    r"F:\02_QUILLAN\09 - Projects\mcp",
+    r"F:\02_QUILLAN\09 - Projects\projects\oni",
+    r"F:\02_QUILLAN\03 - Training & Model\scripts",
+    r"F:\02_QUILLAN",
 ]
 for _bp in _BASE_PATHS:
     if os.name != "nt":
-        if _bp.startswith("C:") or _bp.startswith("c:"):
-            _bp = "/mnt/c/" + _bp[3:].replace("\\", "/")
+        if _bp.startswith("F:") or _bp.startswith("f:"):
+            _bp = "/mnt/f/" + _bp[3:].replace("\\", "/")
     if os.path.exists(_bp) and _bp not in sys.path:
         sys.path.insert(0, _bp)
 

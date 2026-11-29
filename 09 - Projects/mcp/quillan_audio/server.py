@@ -50,7 +50,7 @@ except Exception as _shared_err:
     print(f'[quillan_audio] _shared warning: {_shared_err}', file=_sys.stderr)
 
 if "SESSION_DIR" not in globals():
-    _QUILLAN_BASE = Path(os.environ.get("QUILLAN_BASE", r"C:\02_QUILLAN"))
+    _QUILLAN_BASE = Path(os.environ.get("QUILLAN_BASE", r"F:\02_QUILLAN"))
     SESSION_DIR = _QUILLAN_BASE / "09 - Projects" / "mcp" / "quillan_audio" / "sessions"
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 

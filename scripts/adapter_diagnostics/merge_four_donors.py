@@ -85,19 +85,38 @@ def force_shape(W, target_shape):
 
 
 def ties_multi(weights, trim=0.2):
-    """Sign-aware merge of N matrices: per-element majority sign, mean of agreeing, max-mag of disagreeing."""
+    """Sign-aware merge of N matrices with host-scale preservation.
+
+    The previous implementation took the raw mean of agreeing donor matrices.
+    With aligned donor bases of different magnitudes that injects a large
+    positive bias and catastrophic scale drift after requantization. Each
+    donor delta is now z-scored by its own standard deviation before merging,
+    then rescaled to the host matrix std. This keeps four-donor contribution
+    while staying in the host numerical regime.
+    """
     stack = torch.stack([w.float() for w in weights])  # (N,...)
-    signs = torch.sign(stack)
-    mags = stack.abs()
-    # majority sign
+    host = stack[0]
+    host_std = float(host.std().item())
+    if host_std <= 1e-8:
+        host_std = 1.0
+    normalized = []
+    for i, w in enumerate(stack):
+        w_std = float(w.std().item())
+        if i == 0:
+            normalized.append(w / host_std)
+        elif w_std > 1e-8:
+            normalized.append(w / w_std)
+        else:
+            normalized.append(torch.zeros_like(w))
+    stack_n = torch.stack(normalized)
+    signs = torch.sign(stack_n)
     pos = (signs > 0).sum(0)
     neg = (signs < 0).sum(0)
     majority = torch.where(pos >= neg, 1.0, -1.0)
-    # mean of weights agreeing with majority sign
     agree = signs == majority.unsqueeze(0)
-    num = (stack * agree).sum(0)
+    num = (stack_n * agree).sum(0)
     den = agree.sum(0).clamp_min(1)
-    out = num / den
+    out = (num / den) * host_std
     k = int(trim * out.numel())
     if k > 0:
         th = torch.kthvalue(out.abs().flatten(), k + 1).values

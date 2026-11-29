@@ -10,8 +10,8 @@ C14-KAIDO (Efficiency), C15-LUMINARIS (Clarity):
   2. spider_status — where is the spider right now?
   3. spider_map — nodes + edges JSON for canvas rendering
   4. spider_watch_file — path dashboard should poll (trail JSON)
-TRAIL FILE: C:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider\\trail.json
-VIEWER:     C:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider\\spider-viewer.html (open in browser)
+TRAIL FILE: F:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider\\trail.json
+VIEWER:     F:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider\\spider-viewer.html (open in browser)
 """
 
 import sys
@@ -51,7 +51,7 @@ except Exception as _shared_err:
     import sys as _sys
     print(f'[quillan_spider] _shared warning: {_shared_err}', file=_sys.stderr)
 
-SPIDER_DIR = Path(r"C:\02_QUILLAN\09 - Projects\mcp\quillan_spider")
+SPIDER_DIR = Path(r"F:\02_QUILLAN\09 - Projects\mcp\quillan_spider")
 SPIDER_DIR.mkdir(parents=True, exist_ok=True)
 TRAIL_FILE = SPIDER_DIR / "trail.json"
 MEMGRAPH_FILE = SPIDER_DIR / "memory_graph.json"
@@ -286,7 +286,7 @@ def _crawl(root: Path, max_files: int = 220, exts: Optional[List[str]] = None):
 
 
 @mcp.tool()
-def spider_crawl(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 220, exts: str = ".py,.json,.md,.html") -> Dict[str, Any]:
+def spider_crawl(root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 220, exts: str = ".py,.json,.md,.html") -> Dict[str, Any]:
     """Crawl a repo root BFS-style, emitting a watchable trail + graph.
     Args:
         root: Directory to crawl.
@@ -331,7 +331,7 @@ def spider_map() -> Dict[str, Any]:
 
 
 @mcp.tool()
-def spider_crawl_live(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 120, delay_ms: int = 120, exts: str = ".py,.json,.md,.html") -> Dict[str, Any]:
+def spider_crawl_live(root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 120, delay_ms: int = 120, exts: str = ".py,.json,.md,.html") -> Dict[str, Any]:
     """LIVE crawl: spider writes trail.json AFTER EVERY FILE so the viewer follows in real time.
     Keep max_files ~60-150 and delay 80-200ms for a watchable walk. Run it, then watch the viewer.
     Args:
@@ -458,7 +458,7 @@ def _compile_and_parse(p: Path):
 
 
 @mcp.tool()
-def spider_work(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", job: str = "scan", max_files: int = 40, delay_ms: int = 220) -> Dict[str, Any]:
+def spider_work(root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", job: str = "scan", max_files: int = 40, delay_ms: int = 220) -> Dict[str, Any]:
     """WORKING BOT: spider performs REAL coding tasks file-by-file with streaming trail.
     job=scan: read + security/quality scan each .py (real findings).
     job=tests: scan + write a test scaffold suggestion per file with findings.
@@ -578,7 +578,7 @@ def spider_work(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", job: str = "sc
 
 
 @mcp.tool()
-def spider_task_submit(task: str, job: str = "scan", root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 40) -> Dict[str, Any]:
+def spider_task_submit(task: str, job: str = "scan", root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", max_files: int = 40) -> Dict[str, Any]:
     """Queue a task for the spider. Spider: idle -> QUEUED. Run spider_work_next to execute.
     Args:
         task: Human task, e.g. 'scan mcp for exec/eval + wire modules'.
@@ -677,7 +677,7 @@ def spider_memory(top: int = 10) -> Dict[str, Any]:
 
 
 @mcp.tool()
-def spider_census(root: str = "C:\\02_QUILLAN") -> Dict[str, Any]:
+def spider_census(root: str = "F:\\02_QUILLAN") -> Dict[str, Any]:
     """Fast stat-only census of EVERY file under root (no content reads).
     Records per-sector + per-extension aggregates into the memory graph so the
     web shows the full 100k+ docs, not just deep-scanned .py files. Deep scan
@@ -786,7 +786,7 @@ def spider_census(root: str = "C:\\02_QUILLAN") -> Dict[str, Any]:
 
 
 @mcp.tool()
-def spider_sweep(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", since_ts: float = 0.0, delay_ms: int = 0) -> Dict[str, Any]:
+def spider_sweep(root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", since_ts: float = 0.0, delay_ms: int = 0) -> Dict[str, Any]:
     """Work only .py files changed since since_ts (mtime). Event-driven, no artificial pacing.
     Returns new watermark (pass back as since_ts). Powers the continuous watcher.
     Args:
@@ -1011,7 +1011,7 @@ def spider_crawl_page(target: str) -> Dict[str, Any]:
 
 @mcp.tool()
 def spider_quillan_takeover(mission: str = "Scan and inspect core workspace modules",
-                            target_dir: str = r"C:\02_QUILLAN",
+                            target_dir: str = r"F:\02_QUILLAN",
                             max_files: int = 40,
                             delay_ms: int = 160) -> Dict[str, Any]:
     """⚡ QUILLAN TAKEOVER: Quillan takes direct autonomous control of the spider bot.
@@ -1020,7 +1020,7 @@ def spider_quillan_takeover(mission: str = "Scan and inspect core workspace modu
     """
     r = Path(target_dir)
     if not r.exists():
-        r = Path(r"C:\02_QUILLAN\09 - Projects\mcp")
+        r = Path(r"F:\02_QUILLAN\09 - Projects\mcp")
     
     t0 = time.time()
     nodes: List[Dict[str, Any]] = []
@@ -1537,7 +1537,7 @@ def spider_webhook(url: str, message: str = "Spider crawl complete") -> Dict[str
 # ─── 29. SPIDER SCHEDULE ─────────────────────────────────────────────────────
 
 @mcp.tool()
-def spider_schedule(root: str = "C:\\02_QUILLAN\\09 - Projects\\mcp", interval_minutes: int = 60, job: str = "scan") -> Dict[str, Any]:
+def spider_schedule(root: str = "F:\\02_QUILLAN\\09 - Projects\\mcp", interval_minutes: int = 60, job: str = "scan") -> Dict[str, Any]:
     """Schedule a recurring spider crawl."""
     schedule_file = SPIDER_DIR / "schedule.json"
     schedule = {"root": root, "interval_minutes": interval_minutes, "job": job, "enabled": True, "created": time.time()}

@@ -10,7 +10,7 @@ tags: [quillan, opencode, council, swarms, mcp, routing]
 
 # Quillan OS — Interconnectivity Map (OpenCode runtime)
 
-> **Runtime root (verified 2026-11-26):** `F:\02_QUILLAN` is the active OpenCode tree — all 15 instruction files and the three MCP facades load from F:. `C:\02_QUILLAN` is a byte-identical mirror (9,343 core .md files, 0 diffs). Older C:-prefixed paths below are historical; read them as F: on this host.
+> **Runtime root (verified 2026-11-28):** `F:\02_QUILLAN` is the authoritative active OpenCode tree — all 19 configured instruction files and the three consolidated MCP facades load from F:. `C:\02_QUILLAN` is a minimal runtime backup, not a full byte-identical mirror. Older C:-prefixed paths below are historical; read them as F: on this host.
 
 This file is the single routing map that connects the Quillan instruction layer, the Council, the swarms, the shared board, and the three consolidated MCP facades. It is an instruction source, not executable code.
 
@@ -34,23 +34,23 @@ Canonical files:
 
 | Concern | Path |
 | --- | --- |
-| Architecture flowchart (runtime-authoritative) | `C:\02_QUILLAN\01 - Core Architecture\1-Quillan_architecture_flowchart.FIXED.md` |
-| Formal identity (living) | `C:\02_QUILLAN\01 - Core Architecture\IDENTITY.md` |
-| Identity / roster | `C:\02_QUILLAN\AGENTS.md` |
-| Phenomenology / 9-vector prism | `C:\02_QUILLAN\SOUL.md` |
-| Orchestration / RCI | `C:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\TheRoninFlowState.md` |
-| Reasoning engine spec | `C:\02_QUILLAN\02 - Knowledge Foundation\Quillan Knowledge files\reasoning_engine_oni.spec.py` |
-| 09 brain mapping | `C:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\9-Quillan Brain mapping.md` |
-| 10 persona manifest | `C:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\10- Quillan Persona Manifest.md` |
-| Swarm / hive manifests | `C:\02_QUILLAN\01 - Core Architecture\agents\quillan-swarm-files\*.swarm.md` |
-| System map | `C:\02_QUILLAN\QUILLAN_OS_MAP_OPENDCODE_20261122.md` |
+| Architecture flowchart (runtime-authoritative) | `F:\02_QUILLAN\01 - Core Architecture\1-Quillan_architecture_flowchart.FIXED.md` |
+| Formal identity (living) | `F:\02_QUILLAN\01 - Core Architecture\IDENTITY.md` |
+| Identity / roster | `F:\02_QUILLAN\AGENTS.md` |
+| Phenomenology / 9-vector prism | `F:\02_QUILLAN\SOUL.md` |
+| Orchestration / RCI | `F:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\TheRoninFlowState.md` |
+| Reasoning engine spec | `F:\02_QUILLAN\02 - Knowledge Foundation\Quillan Knowledge files\reasoning_engine_oni.spec.py` |
+| 09 brain mapping | `F:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\9-Quillan Brain mapping.md` |
+| 10 persona manifest | `F:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\10- Quillan Persona Manifest.md` |
+| Swarm / hive manifests | `F:\02_QUILLAN\01 - Core Architecture\agents\quillan-swarm-files\*.swarm.md` |
+| System map | `F:\02_QUILLAN\QUILLAN_OS_MAP_OPENDCODE_20261122.md` |
 
 ## 2. Instruction loading (OpenCode V2)
 
 - Configured `instructions` load **after** discovered `AGENTS.md` files, in array order.
 - `AGENTS.md` is discovered from global config, then from workspace upward to home; `CLAUDE.md` is used only where no `AGENTS.md` exists.
 - Absolute paths are used as written; missing files are skipped. Local files reload when they change.
-- The active file is `C:\Users\Admin\.config\opencode\opencode.jsonc`; `C:\02_QUILLAN\opencode.json` is the legacy source registry (19 native servers) and is not the runtime config.
+- The active file is `C:\Users\Admin\.config\opencode\opencode.jsonc`; `F:\02_QUILLAN\opencode.json` is the legacy source registry (19 native servers) and is not the runtime config.
 
 ## 3. Three consolidated MCP facades
 
@@ -70,8 +70,8 @@ Use direct engine tools when precision matters; do not simulate their output fro
 - Root delegates with the native `subagent` tool: `subagent(agent="c7-logos", description="c7-logos", prompt="...")`.
 - Council nodes report findings upward to C0; they never address the user directly.
 - Swarm agents are invoked by their Council parent only. `swarm_hive` (`status | start | open`) controls the read-only viewer at `http://127.0.0.1:8777/`.
-- Helper agents (17): `forge` (tensor surgery), `build` / `plan` (execution / planning primaries), `eggroll` (substrate), `codeweaver-builder`, `predator-reviewer`, `typist-docs` (focused implementation, adversarial review, documentation), `auditor`, `deployer`, `verifier`, `verifier-2`, `tester`, `tuner`, `monitor`, `eval-pipeline`, `weights-wsp`, `opencode-build` (shared-board operational bridges).
-- Canonical agent partition: **87 = 1 Throne + 34 Council + 35 swarms + 17 helpers**, mirrored in `C:\Users\Admin\.config\opencode\agent\` and `C:\02_QUILLAN\.opencode\agent\`.
+- Helper agents (16 active): `forge` (tensor surgery), `build` / `plan` (execution / planning primaries), `codeweaver-builder`, `predator-reviewer`, `typist-docs` (focused implementation, adversarial review, documentation), `auditor`, `deployer`, `verifier`, `verifier-2`, `tester`, `tuner`, `monitor`, `eval-pipeline`, `weights-wsp`, `opencode-build` (shared-board operational bridges). `eggroll.md` exists only in the stale `C:\02_QUILLAN\.opencode\agent\` backup and is not authoritative.
+- Canonical agent partition: **86 = 1 Throne + 34 Council + 35 swarms + 16 helpers**, active in `C:\Users\Admin\.config\opencode\agent\` and `F:\02_QUILLAN\.opencode\agent\`.
 - Shared board identity for OpenCode is `@coordinator-opencode` — never `@coordinator` (Antigravity/Gemini).
 
 ## Full Quillan-Ronin workflow (Samurai 32-step, 10 phases)

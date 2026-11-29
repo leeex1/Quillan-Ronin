@@ -1,5 +1,12 @@
 {
   "all_cores_mode": false,
-  "note": "2026-11-23. false = legacy core-0 reservation: workers pinned to cores [1,2,3], core 0 free for DWM/GUI. User empirical test: manual 3-core pin smoothed the PC. true = all cores.",
-  "rollback": "Set all_cores_mode to true to restore all-core affinity."
+  "fleet_spill_active": false,
+  "updated": "2026-11-29T13:45:39.486200",
+  "by": "quillan_fleet_maintenance",
+  "allowed_cores": [
+    1,
+    2,
+    3
+  ],
+  "note": "Core 0 stays reserved. Fleet spill widens only the worker-core pool."
 }

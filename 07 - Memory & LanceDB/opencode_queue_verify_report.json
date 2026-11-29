@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "time": "2026-11-28 12:43:10",
+  "stale_sec": 600.0,
+  "nonterminal_count": 1,
+  "jobs": [
+    {
+      "id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+      "session_id": "ses_dfb287b36ffeB7srq7ZgsD2bIW",
+      "child_session_id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+      "kind": "subagent",
+      "title": "rebuild provenance Qwen merge",
+      "status": "running",
+      "time_created": 1795886076154,
+      "time_updated": 1795886076154,
+      "error": null,
+      "recovery": "{\"kind\":\"subagent\",\"parentSessionID\":\"ses_dfb287b36ffeB7srq7ZgsD2bIW\",\"childSessionID\":\"ses_ddcd92f50ffeN0oEH7tfLL94nB\",\"agent\":\"codeweaver-builder\",\"description\":\"rebuild provenance Qwen merge\"}",
+      "age_sec": 1714.4,
+      "signals": {
+        "session": {
+          "id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+          "title": "rebuild provenance Qwen merge",
+          "agent": "codeweaver-builder",
+          "time_updated": 1795887776048,
+          "time_idle": null,
+          "idle_outcome": null
+        },
+        "session_age_sec": 14.5,
+        "last_message_age_sec": 14.5
+      },
+      "newest_signal_age_sec": 14.5,
+      "verdict": "ACTIVE"
+    }
+  ]
+}

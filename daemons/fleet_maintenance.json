@@ -16,5 +16,7 @@
   "reap_orphans_enabled": true,
   "reap_interval_sec": 30,
   "reap_min_age_sec": 20,
-  "note": "Predictive maintenance tuned for 4-core i5. Load is summed process CPU deltas (core-equivalents; 4 cores = 400%). Forecast = load + trend x (predict_ahead_cycles x interval). Rising processes are demoted early before lag builds; GUI/editor/browser protected; all actions reversible."
+  "shell_lane_enabled": true,
+  "shell_congestion_threshold": 2,
+  "note": "Predictive maintenance tuned for 4-core i5. Load is summed process CPU deltas (core-equivalents; 4 cores = 400%). Forecast = load + trend x (predict_ahead_cycles x interval). Rising processes are demoted early before lag builds; shell commands are tiered BelowNormal on cores [1,2,3] when multiple agents run shells; GUI/editor/browser protected; all actions reversible."
 }

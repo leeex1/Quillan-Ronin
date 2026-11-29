@@ -5,7 +5,7 @@
 Uses FastAPI TestClient (ASGI transport, NO socket, NO network, NO Ollama).
 
   & 'C:\\Users\\Admin\\.local\\bin\\python3.11.exe' \\
-      'C:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_serve\\smoke_test_api.py'
+      'F:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_serve\\smoke_test_api.py'
 """
 
 from __future__ import annotations

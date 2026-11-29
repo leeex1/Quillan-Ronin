@@ -49,7 +49,7 @@ from pathlib import Path
 
 # Ensure the canonical ONI directory and current directory are on sys.path so all 135 formal papers wire 100%
 _THIS_DIR = Path(__file__).resolve().parent
-_CANONICAL_ONI_DIR = Path(r"C:\02_QUILLAN\09 - Projects\projects\oni")
+_CANONICAL_ONI_DIR = Path(r"F:\02_QUILLAN\09 - Projects\projects\oni")
 for _p in [str(_THIS_DIR), str(_CANONICAL_ONI_DIR)]:
     if _p not in sys.path:
         sys.path.insert(0, _p)

@@ -28,6 +28,8 @@ MEM_DIR.mkdir(parents=True, exist_ok=True)
 REGISTRY_FILE = MEM_DIR / "daemons_registry.json"
 SUPERVISOR_PID_FILE = MEM_DIR / "daemon_supervisor.pid"
 CHAIN_STATE_FILE = MEM_DIR / "chain_state.json"
+MAINTENANCE_BUS_FILE = MEM_DIR / "daemon_maintenance_bus.json"
+MAINTENANCE_BUS_LOG = MEM_DIR / "daemon_maintenance_bus.log"
 
 
 class LazyDaemonWrapper:
@@ -131,6 +133,45 @@ def verify_mcp_servers() -> Dict[str, bool]:
     return status
 
 
+def harden_supervised_child(pid: int) -> None:
+    """Keep supervisor-restarted maintenance daemons on worker cores/below normal."""
+    try:
+        import psutil
+
+        p = psutil.Process(pid)
+        if hasattr(p, "nice"):
+            p.nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
+        if hasattr(p, "cpu_affinity"):
+            cores = list(range(1, psutil.cpu_count() or 4)) or [0]
+            p.cpu_affinity(cores)
+    except Exception:
+        pass
+
+
+def find_daemon_processes(needle: str) -> list[dict[str, Any]]:
+    """Find only our own python daemon processes by exact cmdline needle."""
+    try:
+        import psutil
+    except Exception:
+        return []
+    out: list[dict[str, Any]] = []
+    for p in psutil.process_iter(["pid", "name", "cmdline", "create_time"]):
+        try:
+            cmd = " ".join(p.info.get("cmdline") or [])
+            name = (p.info.get("name") or "").lower()
+            if needle.lower() in cmd.lower() and "python" in name:
+                out.append(
+                    {
+                        "pid": int(p.info.get("pid") or 0),
+                        "cmd": cmd,
+                        "create_time": float(p.info.get("create_time") or 0.0),
+                    }
+                )
+        except Exception:
+            continue
+    return out
+
+
 class QuillanDaemonSupervisor:
     def __init__(self):
         # 2026-11-23 self-heal state (Kaido audit: backoff + observability)
@@ -197,19 +238,55 @@ class QuillanDaemonSupervisor:
             )
 
     def is_governor_running(self) -> bool:
-        pid_file = MEM_DIR / "governor_daemon.pid"
-        if pid_file.exists():
-            try:
-                pid = int(pid_file.read_text().strip())
-                import psutil
+        """Detect the governor by live command line, never by stale PID file."""
+        procs = find_daemon_processes("quillan_governor_daemon.py")
+        if not procs:
+            return False
+        keeper = sorted(procs, key=lambda p: p.get("create_time", 0.0))[0]
+        pid = int(keeper["pid"])
+        self.daemons["governor_daemon"]["status"] = "ONLINE"
+        self.daemons["governor_daemon"]["pid"] = pid
+        try:
+            (MEM_DIR / "governor_daemon.pid").write_text(str(pid), encoding="ascii")
+        except Exception:
+            pass
+        return True
 
-                if psutil.pid_exists(pid):
-                    self.daemons["governor_daemon"]["status"] = "ONLINE"
-                    self.daemons["governor_daemon"]["pid"] = pid
-                    return True
-            except Exception:
-                pass
-        return False
+    def reconcile_duplicate_daemons(self) -> None:
+        """Keep one live instance of each maintenance daemon.
+
+        Scope is restricted to our own daemon cmdlines. This prevents stale PID
+        files and restart races from creating duplicate workers that fight over
+        the same state files.
+        """
+        try:
+            import psutil
+        except Exception:
+            return
+        targets = {
+            "governor": "quillan_governor_daemon.py",
+            "fleet": "quillan_fleet_maintenance.py",
+            "autoboost": "quillan_autoboost_daemon.py",
+        }
+        for key, needle in targets.items():
+            procs = sorted(
+                find_daemon_processes(needle),
+                key=lambda p: p.get("create_time", 0.0),
+            )
+            if len(procs) <= 1:
+                continue
+            keeper = procs[0]
+            for dup in procs[1:]:
+                try:
+                    psutil.Process(int(dup["pid"])).terminate()
+                    self._journal(
+                        f"DUPLICATE_RECONCILED: terminated extra {key} pid={dup['pid']} "
+                        f"kept={keeper['pid']}"
+                    )
+                except Exception as exc:
+                    self._journal(
+                        f"DUPLICATE_RECONCILE_FAILED: {key} pid={dup['pid']} {exc}"
+                    )
 
     def update_registry(self):
         self.is_governor_running()
@@ -239,6 +316,118 @@ class QuillanDaemonSupervisor:
         except Exception:
             pass
         print(f"[SUPERVISOR] {msg}", flush=True)
+
+    def publish_maintenance_bus(self) -> Dict[str, Any]:
+        """Act as the team's instruction/telemetry courier.
+
+        This is read-only toward the worker daemons: it collects their own
+        published state files and writes one small shared bus snapshot. Daemons
+        already read these files directly; the supervisor now makes the shared
+        picture explicit and auditable without touching projects or models.
+        """
+        bus: Dict[str, Any] = {
+            "timestamp": time.time(),
+            "role": "instruction_delivery_and_shared_situational_awareness",
+            "scope": "pc_maintenance_only",
+            "members": ["governor", "fleet", "autoboost", "supervisor"],
+            "signals": {},
+            "directives": [],
+        }
+
+        def load(path: Path) -> Dict[str, Any]:
+            try:
+                data = json.loads(path.read_text(encoding="utf-8-sig"))
+                return data if isinstance(data, dict) else {}
+            except Exception:
+                return {}
+
+        gov = load(MEM_DIR / "governor_state.json")
+        fleet = load(MEM_DIR / "fleet_duo_state.json")
+        auto = (
+            load(BACKEND_PATH / "tier_state.json")
+            if (
+                BACKEND_PATH := (
+                    REPO_ROOT
+                    / "09 - Projects"
+                    / "projects"
+                    / "testing"
+                    / "Validation-test-kit"
+                    / "backend"
+                )
+            ).exists()
+            else {}
+        )
+        policy = load(MEM_DIR / "affinity_policy.json")
+
+        gov_free = float(gov.get("ram_free_gb", 0.0) or 0.0)
+        fleet_load = float(fleet.get("load", 0.0) or 0.0)
+        fleet_forecast = float(fleet.get("forecast", 0.0) or 0.0)
+
+        bus["signals"] = {
+            "governor": {
+                "smoothness_mode": gov.get("smoothness_mode"),
+                "ram_free_gb": gov_free,
+                "core0_pct": gov.get("cpu_core0_pct"),
+                "gov_scale": gov.get("gov_scale"),
+                "yield_ms": gov.get("yield_ms"),
+            },
+            "fleet": {
+                "load": fleet_load,
+                "forecast": fleet_forecast,
+                "policy": "SPILL_WORKER_CORES" if fleet.get("policy") else "CORES_1_3",
+                "sweeps": fleet.get("sweeps"),
+            },
+            "autoboost": {
+                "last_loop": auto.get("last_loop"),
+                "priority_only": auto.get("priority_only"),
+                "boot_count": auto.get("boot_count"),
+            },
+            "policy": {
+                "all_cores_mode": policy.get("all_cores_mode"),
+                "fleet_spill_active": policy.get("fleet_spill_active"),
+                "allowed_cores": policy.get("allowed_cores"),
+            },
+        }
+
+        if gov_free > 0.0 and gov_free < 2.5:
+            bus["directives"].append(
+                "LOW_RAM_PRESSURE: fleet/autoboost avoid new high-memory scans; worker lane stays BelowNormal"
+            )
+        if fleet_forecast >= 100.0:
+            bus["directives"].append(
+                "FORECAST_PRESSURE: keep shell lane tiered; governor preserve interactive priority"
+            )
+        if fleet_load <= 25.0 and gov_free >= 5.0:
+            bus["directives"].append(
+                "FRESH_SMOOTH_PATH: no corrective action; maintain worker-core reservation"
+            )
+        if not bus["directives"]:
+            bus["directives"].append("NORMAL: maintain current reversible tuning")
+
+        try:
+            tmp = MAINTENANCE_BUS_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(bus, indent=2), encoding="utf-8")
+            os.replace(tmp, MAINTENANCE_BUS_FILE)
+        except Exception:
+            pass
+        try:
+            line = (
+                f"{time.strftime('%Y-%m-%d %H:%M:%S')} BUS "
+                f"ram_free={gov_free:.2f} fleet_load={fleet_load:.1f} "
+                f"forecast={fleet_forecast:.1f} directives={len(bus['directives'])}\n"
+            )
+            with open(MAINTENANCE_BUS_LOG, "a", encoding="utf-8") as fh:
+                fh.write(line)
+            if MAINTENANCE_BUS_LOG.stat().st_size > 128 * 1024:
+                lines = MAINTENANCE_BUS_LOG.read_text(
+                    encoding="utf-8", errors="replace"
+                ).splitlines()
+                MAINTENANCE_BUS_LOG.write_text(
+                    "\n".join(lines[-256:]) + "\n", encoding="utf-8"
+                )
+        except Exception:
+            pass
+        return bus
 
     def _heal_critical_daemons(self):
         """2026-11-23: detect + restart the two PC-performance daemons if dead.
@@ -370,13 +559,14 @@ class QuillanDaemonSupervisor:
                         _ps.Process(pids[key]).terminate()
                     except Exception:
                         pass
-                _sp.Popen(
+                proc = _sp.Popen(
                     args,
                     stdout=_sp.DEVNULL,
                     stderr=_sp.DEVNULL,
                     creationflags=getattr(_sp, "CREATE_NO_WINDOW", 0),
                     cwd=str(script.parent),
                 )
+                harden_supervised_child(proc.pid)
                 self._last_restart[key] = time.time()
                 self._hung_strikes[key] = 0
                 self._restart_count[key] = self._restart_count.get(key, 0) + 1
@@ -402,6 +592,18 @@ class QuillanDaemonSupervisor:
             # 30s keeps it fresh with 90% less write amplification.
             while True:
                 self.update_registry()
+                # 2026-11-28 DUPLICATE GUARD: converge to one live worker each.
+                try:
+                    self.reconcile_duplicate_daemons()
+                except Exception as _dup_exc:
+                    self._journal(f"DUPLICATE_RECONCILE_ERROR: {_dup_exc}")
+                # 2026-11-28 TEAM COORDINATION: supervisor is the courier.
+                # Publishes a small shared bus so governor/fleet/autoboost can
+                # react to the same situational picture. No project/model edits.
+                try:
+                    self.publish_maintenance_bus()
+                except Exception as _bus_exc:
+                    self._journal(f"BUS error: {_bus_exc}")
                 # 2026-11-23 SELF-HEAL: restart critical daemons if they die.
                 # Root cause of the 23h outage: supervisor launched once and
                 # only rewrote status; nothing restart a dead daemon.

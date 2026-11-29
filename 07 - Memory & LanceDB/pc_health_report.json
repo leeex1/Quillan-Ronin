@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "time": "2026-11-28 12:43:11",
+  "thresholds": {
+    "cpu_max_pct": 85.0,
+    "ram_min_free_gb": 3.0,
+    "disk_min_free_gb": 2.0,
+    "net_timeout_sec": 4.0
+  },
+  "failures": [],
+  "checks": {
+    "daemon_team": {
+      "exit": 0,
+      "ok": true,
+      "data": {
+        "ok": true,
+        "time": "2026-11-28 12:43:10",
+        "failures": [],
+        "checks": {
+          "governor": {
+            "process_count": 1,
+            "live_process_count": 1,
+            "processes": [
+              {
+                "pid": 13200,
+                "name": "pythonw.exe",
+                "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_governor_daemon.py --daemon",
+                "status": "running"
+              }
+            ],
+            "hardening": {
+              "checked": true,
+              "pid": 13200,
+              "priority": 16384,
+              "priority_ok": true,
+              "affinity": [
+                1,
+                2,
+                3
+              ],
+              "affinity_ok": true,
+              "status": "running"
+            },
+            "state_age_sec": 3.29,
+            "state_ok": true,
+            "heartbeat": {
+              "ok": true,
+              "age_sec": 3.29
+            },
+            "compile_ok": true
+          },
+          "fleet": {
+            "process_count": 1,
+            "live_process_count": 1,
+            "processes": [
+              {
+                "pid": 20788,
+                "name": "pythonw.exe",
+                "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_fleet_maintenance.py",
+                "status": "running"
+              }
+            ],
+            "hardening": {
+              "checked": true,
+              "pid": 20788,
+              "priority": 16384,
+              "priority_ok": true,
+              "affinity": [
+                1,
+                2,
+                3
+              ],
+              "affinity_ok": true,
+              "status": "running"
+            },
+            "state_age_sec": 4.38,
+            "state_ok": true,
+            "heartbeat": {
+              "ok": true,
+              "age_sec": 2.9,
+              "last_line": "2026-11-28 12:43:03 HEARTBEAT sweep=8349 load=16%core-eq trend=-0.0%/s forecast=16% policy=CORES_1_3 duo=INTERACTIVE_PRIORITY shells=1/1 watched=247 demoted=0 released=0 actions=0"
+            },
+            "compile_ok": true
+          },
+          "autoboost": {
+            "process_count": 1,
+            "live_process_count": 1,
+            "processes": [
+              {
+                "pid": 18820,
+                "name": "pythonw.exe",
+                "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\09 - Projects\\projects\\testing\\Validation-test-kit\\backend\\quillan_autoboost_daemon.py",
+                "status": "running"
+              }
+            ],
+            "hardening": {
+              "checked": true,
+              "pid": 18820,
+              "priority": 16384,
+              "priority_ok": true,
+              "affinity": [
+                1,
+                2,
+                3
+              ],
+              "affinity_ok": true,
+              "status": "running"
+            },
+            "state_age_sec": 14.5,
+            "state_ok": true,
+            "heartbeat": {
+              "ok": true,
+              "age_sec": 14.5
+            },
+            "compile_ok": true
+          },
+          "supervisor_process": {
+            "process_count": 1,
+            "live_process_count": 1,
+            "processes": [
+              {
+                "pid": 28936,
+                "name": "pythonw.exe",
+                "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_daemon_supervisor.py start",
+                "status": "running"
+              }
+            ],
+            "registry_age_sec": 12.44,
+            "registry_fresh": true,
+            "registry_pid": 28936
+          },
+          "policy": {
+            "all_cores_mode": false,
+            "fleet_spill_active": false,
+            "allowed_cores": [
+              1,
+              2,
+              3
+            ],
+            "core0_reserved": true
+          },
+          "shell_lane": {
+            "enabled": true,
+            "threshold": 2,
+            "governor_present": true,
+            "heartbeat_field_present": true,
+            "self_hardening_present": true
+          },
+          "supervisor_logic": {
+            "registry_targets": {
+              "governor": true,
+              "fleet": true,
+              "autoboost": true
+            },
+            "autoheal_present": true,
+            "child_hardening_present": true,
+            "hung_detection_present": true,
+            "restart_cooldown_present": true,
+            "event_journal_present": true
+          }
+        }
+      },
+      "stderr_tail": ""
+    },
+    "opencode_queue": {
+      "exit": 0,
+      "ok": true,
+      "data": {
+        "ok": true,
+        "time": "2026-11-28 12:43:10",
+        "stale_sec": 600.0,
+        "nonterminal_count": 1,
+        "jobs": [
+          {
+            "id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+            "session_id": "ses_dfb287b36ffeB7srq7ZgsD2bIW",
+            "child_session_id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+            "kind": "subagent",
+            "title": "rebuild provenance Qwen merge",
+            "status": "running",
+            "time_created": 1795886076154,
+            "time_updated": 1795886076154,
+            "error": null,
+            "recovery": "{\"kind\":\"subagent\",\"parentSessionID\":\"ses_dfb287b36ffeB7srq7ZgsD2bIW\",\"childSessionID\":\"ses_ddcd92f50ffeN0oEH7tfLL94nB\",\"agent\":\"codeweaver-builder\",\"description\":\"rebuild provenance Qwen merge\"}",
+            "age_sec": 1714.4,
+            "signals": {
+              "session": {
+                "id": "ses_ddcd92f50ffeN0oEH7tfLL94nB",
+                "title": "rebuild provenance Qwen merge",
+                "agent": "codeweaver-builder",
+                "time_updated": 1795887776048,
+                "time_idle": null,
+                "idle_outcome": null
+              },
+              "session_age_sec": 14.5,
+              "last_message_age_sec": 14.5
+            },
+            "newest_signal_age_sec": 14.5,
+            "verdict": "ACTIVE"
+          }
+        ]
+      },
+      "stderr_tail": ""
+    },
+    "host": {
+      "ok": true,
+      "cpu_pct": 0.8,
+      "ram_free_gb": 11.28,
+      "disks": {
+        "C:": {
+          "free_gb": 79.04,
+          "ok": true
+        },
+        "E:": {
+          "free_gb": 5.37,
+          "ok": true
+        },
+        "F:": {
+          "free_gb": 1454.67,
+          "ok": true
+        }
+      }
+    },
+    "network": {
+      "tcp_google.com_443": {
+        "ok": true
+      },
+      "tcp_github.com_443": {
+        "ok": true
+      },
+      "http_https://www.google.com": {
+        "ok": true,
+        "status": 200
+      },
+      "http_https://api.github.com": {
+        "ok": true,
+        "status": 200
+      }
+    },
+    "mcp_facade_config": {
+      "QuillanCortex": true,
+      "QuillanArchive": true,
+      "QuillanSensory": true
+    },
+    "log_scan": {
+      "fleet": {
+        "ok": true,
+        "error_hits": []
+      },
+      "supervisor": {
+        "ok": true,
+        "error_hits": []
+      },
+      "autoboost": {
+        "ok": true,
+        "error_hits": []
+      }
+    }
+  }
+}

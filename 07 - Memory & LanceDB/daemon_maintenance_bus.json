@@ -1,0 +1,43 @@
+{
+  "timestamp": 1795979916.555231,
+  "role": "instruction_delivery_and_shared_situational_awareness",
+  "scope": "pc_maintenance_only",
+  "members": [
+    "governor",
+    "fleet",
+    "autoboost",
+    "supervisor"
+  ],
+  "signals": {
+    "governor": {
+      "smoothness_mode": "FULL_THROUGHPUT",
+      "ram_free_gb": 13.07,
+      "core0_pct": 32.0,
+      "gov_scale": 1.0,
+      "yield_ms": 1.5
+    },
+    "fleet": {
+      "load": 4.5,
+      "forecast": 6.6,
+      "policy": "CORES_1_3",
+      "sweeps": 26849
+    },
+    "autoboost": {
+      "last_loop": null,
+      "priority_only": false,
+      "boot_count": null
+    },
+    "policy": {
+      "all_cores_mode": false,
+      "fleet_spill_active": false,
+      "allowed_cores": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "directives": [
+    "FRESH_SMOOTH_PATH: no corrective action; maintain worker-core reservation"
+  ]
+}

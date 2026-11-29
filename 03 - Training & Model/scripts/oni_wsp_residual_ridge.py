@@ -874,11 +874,33 @@ def verify_stage(model_key: str) -> None:
     with open(rp, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2, sort_keys=True)
     if promoted:
-        meta["promoted"] = True
-        meta["promotion_report"] = str(rp)
-        torch.save(
-            {"state_dict": ck["state_dict"], "metadata": meta},
-            str(candidate_ckpt_path(model_key)),
+        # Do not rewrite the checkpoint here: `ck` was loaded with mmap=True and
+        # Windows file locking makes replace() fail on the mmap-backed file.
+        # A sidecar is the auditable promotion record for this narrow WSP gate.
+        final_path = candidate_ckpt_path(model_key)
+        sidecar = final_path.with_suffix(
+            final_path.suffix + ".narrow_gate.promoted.json"
+        )
+        sidecar.write_text(
+            json.dumps(
+                {
+                    "narrow_wsp_gate_promoted": True,
+                    "canonical_promotion": False,
+                    "model": model_key,
+                    "donor": meta["donor"],
+                    "candidate_checkpoint": str(final_path),
+                    "gate_report": str(rp),
+                    "gates": report["gates"],
+                    "decision": report["decision"],
+                    "note": (
+                        "Narrow WSP gate only. Canonical/model completion requires "
+                        "free-running generation and donor-exclusive ablation evidence."
+                    ),
+                },
+                indent=2,
+                sort_keys=True,
+            ),
+            encoding="utf-8",
         )
     log(
         f"GATES protected={gate_protected} finite={gate_finite} "

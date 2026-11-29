@@ -60,7 +60,7 @@ logging.basicConfig(
 ONION_VERSION = "5.4.0-oni"
 CHAIN_VERSION = "5.4.0-oni"
 
-REPO_ROOT = Path(r"C:\02_QUILLAN")
+REPO_ROOT = Path(r"F:\02_QUILLAN")
 LEDGER_PATH = REPO_ROOT / "07 - Memory & LanceDB" / "chain_state.json"
 
 # Canonical PYTHONPATH for every Quillan MCP child process.

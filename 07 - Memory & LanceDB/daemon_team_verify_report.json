@@ -1,0 +1,148 @@
+{
+  "ok": true,
+  "time": "2026-11-28 12:43:10",
+  "failures": [],
+  "checks": {
+    "governor": {
+      "process_count": 1,
+      "live_process_count": 1,
+      "processes": [
+        {
+          "pid": 13200,
+          "name": "pythonw.exe",
+          "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_governor_daemon.py --daemon",
+          "status": "running"
+        }
+      ],
+      "hardening": {
+        "checked": true,
+        "pid": 13200,
+        "priority": 16384,
+        "priority_ok": true,
+        "affinity": [
+          1,
+          2,
+          3
+        ],
+        "affinity_ok": true,
+        "status": "running"
+      },
+      "state_age_sec": 3.29,
+      "state_ok": true,
+      "heartbeat": {
+        "ok": true,
+        "age_sec": 3.29
+      },
+      "compile_ok": true
+    },
+    "fleet": {
+      "process_count": 1,
+      "live_process_count": 1,
+      "processes": [
+        {
+          "pid": 20788,
+          "name": "pythonw.exe",
+          "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_fleet_maintenance.py",
+          "status": "running"
+        }
+      ],
+      "hardening": {
+        "checked": true,
+        "pid": 20788,
+        "priority": 16384,
+        "priority_ok": true,
+        "affinity": [
+          1,
+          2,
+          3
+        ],
+        "affinity_ok": true,
+        "status": "running"
+      },
+      "state_age_sec": 4.38,
+      "state_ok": true,
+      "heartbeat": {
+        "ok": true,
+        "age_sec": 2.9,
+        "last_line": "2026-11-28 12:43:03 HEARTBEAT sweep=8349 load=16%core-eq trend=-0.0%/s forecast=16% policy=CORES_1_3 duo=INTERACTIVE_PRIORITY shells=1/1 watched=247 demoted=0 released=0 actions=0"
+      },
+      "compile_ok": true
+    },
+    "autoboost": {
+      "process_count": 1,
+      "live_process_count": 1,
+      "processes": [
+        {
+          "pid": 18820,
+          "name": "pythonw.exe",
+          "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\09 - Projects\\projects\\testing\\Validation-test-kit\\backend\\quillan_autoboost_daemon.py",
+          "status": "running"
+        }
+      ],
+      "hardening": {
+        "checked": true,
+        "pid": 18820,
+        "priority": 16384,
+        "priority_ok": true,
+        "affinity": [
+          1,
+          2,
+          3
+        ],
+        "affinity_ok": true,
+        "status": "running"
+      },
+      "state_age_sec": 14.5,
+      "state_ok": true,
+      "heartbeat": {
+        "ok": true,
+        "age_sec": 14.5
+      },
+      "compile_ok": true
+    },
+    "supervisor_process": {
+      "process_count": 1,
+      "live_process_count": 1,
+      "processes": [
+        {
+          "pid": 28936,
+          "name": "pythonw.exe",
+          "cmd": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe F:\\02_QUILLAN\\daemons\\quillan_daemon_supervisor.py start",
+          "status": "running"
+        }
+      ],
+      "registry_age_sec": 12.44,
+      "registry_fresh": true,
+      "registry_pid": 28936
+    },
+    "policy": {
+      "all_cores_mode": false,
+      "fleet_spill_active": false,
+      "allowed_cores": [
+        1,
+        2,
+        3
+      ],
+      "core0_reserved": true
+    },
+    "shell_lane": {
+      "enabled": true,
+      "threshold": 2,
+      "governor_present": true,
+      "heartbeat_field_present": true,
+      "self_hardening_present": true
+    },
+    "supervisor_logic": {
+      "registry_targets": {
+        "governor": true,
+        "fleet": true,
+        "autoboost": true
+      },
+      "autoheal_present": true,
+      "child_hardening_present": true,
+      "hung_detection_present": true,
+      "restart_cooldown_present": true,
+      "event_journal_present": true
+    }
+  }
+}

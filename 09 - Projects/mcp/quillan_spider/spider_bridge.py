@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 🕷️ QUILLAN SPIDER BRIDGE — CORS static server + task API for the dashboard.
-Serves C:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider on 127.0.0.1:8082
+Serves F:\\02_QUILLAN\\09 - Projects\\mcp\\quillan_spider on 127.0.0.1:8082
   GET  /api/trail -> trail.json (live crawl state)
   GET  /api/tasks -> tasks.json (queue)
   POST /api/task  {task, job, root, max_files, delay_ms} -> queues + worker runs spider_work_next
@@ -19,8 +19,8 @@ import urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
-SPIDER_DIR = Path(r"C:\02_QUILLAN\09 - Projects\mcp\quillan_spider")
-DASH_DIR = Path(r"C:\02_QUILLAN\06 - Deployment & Platforms")
+SPIDER_DIR = Path(r"F:\02_QUILLAN\09 - Projects\mcp\quillan_spider")
+DASH_DIR = Path(r"F:\02_QUILLAN\06 - Deployment & Platforms")
 sys.path.insert(0, str(SPIDER_DIR))
 import server as spider  # noqa: E402
 
@@ -28,7 +28,7 @@ WORK_LOCK = threading.Lock()
 STARTED = time.time()
 STATS = {"tasks_done": 0, "files": 0, "findings": 0, "wires": 0, "task_secs": 0.0,
          "sweeps": 0, "sweep_files": 0}
-WATCH = {"on": False, "root": r"C:\02_QUILLAN\09 - Projects\mcp", "interval": 30,
+WATCH = {"on": False, "root": r"F:\02_QUILLAN\09 - Projects\mcp", "interval": 30,
          "watermark": 0.0, "heartbeat": 0, "last": None}
 
 # ---- live agent roster: one spider body per agent, minis per sub-agent ----
@@ -426,7 +426,7 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception:
                 payload = {}
             mission = payload.get("mission", "Scan core workspace modules")
-            target_dir = payload.get("root", r"C:\02_QUILLAN")
+            target_dir = payload.get("root", r"F:\02_QUILLAN")
             max_files = int(payload.get("max_files", 30))
             delay_ms = int(payload.get("delay_ms", 160))
 
@@ -458,7 +458,7 @@ class Handler(SimpleHTTPRequestHandler):
                 sub = spider.spider_task_submit(
                     payload.get("task", ""),
                     payload.get("job", "scan"),
-                    payload.get("root", r"C:\02_QUILLAN\09 - Projects\mcp"),
+                    payload.get("root", r"F:\02_QUILLAN\09 - Projects\mcp"),
                     int(payload.get("max_files", 40)),
                 )
             except Exception as e:

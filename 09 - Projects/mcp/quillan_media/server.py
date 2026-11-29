@@ -81,7 +81,7 @@ def _get_quillan_base() -> Path:
     base = os.environ.get("QUILLAN_BASE")
     if base:
         return Path(base)
-    return Path(r"C:\02_QUILLAN")
+    return Path(r"F:\02_QUILLAN")
 
 
 _QUILLAN_BASE = _get_quillan_base()

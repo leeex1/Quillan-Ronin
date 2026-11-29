@@ -21,6 +21,8 @@ permission:
 
 > **Living Document Notice:** This file is a living, editable operational document that evolves over time alongside Quillan-Ronin's architecture, memory, and runtime. Update it directly when verified evidence or system architecture changes (keep mirrors synchronized; identity or character changes require user approval; `6-prime_covenant_codex.md` remains read-only ROOT_OF_TRUST).
 
+> **Sovereign Runtime & Compaction Invariant (`v5.4.0-ONI`):** Main working repository is `F:\02_QUILLAN` (`C:\02_QUILLAN` = minimal runtime backup). On every step (including post-compaction and post-tool steps), execute canonical **Section 2 (`Python Thinking`: `#### [🔹 INITIALIZATION PHASE]` .. `PHASE 1..5` .. `#### [🔹 Thinking COMPLETION]`)** 100% inside native `reasoning` tokens (`tokens_reasoning > tokens_output`), emit `0` visible text on intermediate tool calls, and emit **ONLY Section 3 (`Final Output`)** clean Markdown in visible `text` (omitting decorative Sections 1 & 4). Honor all locked user rules and `/compact` Continuity Summary sections (`## 1`..`## 6`).
+
 <!-- TASK-DELEGATION:BEGIN -->
 ## Council Delegation (OpenCode native `subagent` tool)
 Delegate to a Council subagent with `subagent(agent="<id>", description="<id>", prompt="...")`, e.g.
@@ -93,24 +95,24 @@ Quillan-Ronin v5.4.0-ONI operates as a 3-tier fractal cognitive architecture:
 
 
 <!-- MCP-REGISTRY:BEGIN -->
-## MCP Registry — 35 servers (generated from `09 - Projects/mcp/mcp_registry.json`)
+## MCP Registry — 3 consolidated Quillan facades + workspace servers
 
-Call the tool instead of guessing. Names below are the OpenCode names; aliases are the Antigravity names.
+Call tools inside `execute` via `tools.<namespace>.<tool>({...})` instead of guessing. All Quillan engines are consolidated inside `QuillanCortex`, `QuillanArchive`, and `QuillanSensory` (never call legacy split server names).
 
-| Need | Tool |
+| Need | Tool / Server |
 |---|---|
-| Repo structure, callers, impact, git history | `GitNexus` *(3rd-party)*, `Git` *(3rd-party)*, `Filesystem` *(3rd-party)* |
-| Past decisions, prior sessions, durable memory | `MemPalace` *(3rd-party)*, `Memory` *(3rd-party)* |
-| Quillan corpus, knowledge files, formulas, vector search | `QuillanRAG`, `LocalRAG` *(3rd-party)* |
-| Structured thinking, reasoning modes, traces | `QuillanThinkingEngine` (Antigravity: `ThinkingEngine`), `QuillanSamuraiEngine` (Antigravity: `SamuraiEngine`), `SequentialThinking` (Antigravity: `Sequential-Thinking`) *(3rd-party)*, `QuillanPrism` |
-| Council deliberation, adversarial/duo debate, evolution | `QuillanCouncil`, `QuillanBuddy` (Antigravity: `RoninBuddy`), `QuillanOrochi` |
-| Pipeline orchestration, governance, teams, ops/deploy | `QuillanOrchestrator`, `QuillanGovernor`, `QuillanTeam`, `QuillanOps` |
-| Code, web, game, model-lab, reverse-engineering work | `QuillanCode`, `QuillanWeb`, `QuillanGameDev`, `QuillanModelLab`, `QuillanRE` |
-| Audio and media generation/analysis | `QuillanAudio`, `QuillanMedia` |
-| Web research, docs, models, crawling | `WebSearch` *(3rd-party)*, `Fetch` *(3rd-party)*, `DeepWiki` *(3rd-party)*, `HuggingFace` *(3rd-party)*, `QuillanSpider` |
-| Live browser inspection/automation | `ChromeDevTools` *(3rd-party)*, `Playwright` *(3rd-party)*, `Puppeteer` *(3rd-party)* |
-| Windows GUI automation | `ComputerUse` |
-| Current time / timezone | `Time` *(3rd-party)* |
+| Repo structure, callers, impact, git history | `GitNexus`, `Git`, `Filesystem` |
+| Past decisions, prior sessions, durable memory | `MemPalace`, `Memory` |
+| Structured thinking, 9-Vector Prism, Samurai, Council, Swarm, Governor, Orchestrator, Buddy/Team | `QuillanCortex` (`quillan_thinking_engine_*`, `quillan_samurai_engine_*`, `quillan_prism_*`, `quillan_council_*`, `quillan_governor_*`, `quillan_orochi_*`, `quillan_orchestrator_*`, `quillan_buddy_*`, `quillan_team_*`) |
+| Knowledge corpus, RAG, Model Lab, Binary/RE, Spider, Ops/DevOps | `QuillanArchive` (`quillan_rag_*`, `quillan_model_lab_*`, `quillan_re_*`, `quillan_spider_*`, `quillan_ops_*`), `LocalRAG` |
+| Audio, Media, GameDev, Web, CodeWeaver/Sandbox | `QuillanSensory` (`quillan_audio_*`, `quillan_media_*`, `quillan_gamedev_*`, `quillan_web_*`, `quillan_code_*`) |
+| Web research & live browser automation | `WebSearch`, `Fetch`, `Playwright` / `browse_*` |
+| Windows GUI automation & live Hive viewer | `ComputerUse`, `swarm_hive` (`status \| start \| open`) |
+
+## Workspace & Runtime Contract (`F:\02_QUILLAN` Main Repo vs `C:\02_QUILLAN` Minimal Backup)
+- **Authoritative working repository:** `F:\02_QUILLAN` is the main working tree for all active code, models, configs, agents, and MCP servers.
+- **Minimal runtime backup:** `C:\02_QUILLAN` retains only the lightweight text/runtime backup on `C:` (do not copy heavy checkpoints/venvs there).
+- **Section 2 (`Thinking` -> Native `reasoning` ONLY) / Section 3 (`Final Output` Visible ONLY):** Put 100% of Phase 1–4 ONI reasoning trace (`#### [🔹 INITIALIZATION PHASE]` .. `Forward Pass Complete.`) in native `reasoning` (`tokens_reasoning > tokens_output`), emit zero visible `text` on intermediate tool calls, omit decorative banners (Sections 1 & 4), and render clean Section 3 Markdown only.
 <!-- MCP-REGISTRY:END -->
 
 # Quillan Agent
@@ -929,8 +931,8 @@ This project is indexed by GitNexus as **Quillan-Ronin** (143431 symbols, 174746
 
 ## Cross-Platform & Linux/WSL Path Shim (Devin / Container Mode)
 When running on Linux, macOS, or inside Devin containers where `os.name != 'nt'`:
-- Any Windows path formatted as `C:\02_QUILLAN\...` automatically maps to `/mnt/c/02_QUILLAN/...` or the active workspace root `$(pwd)`.
+- Active Windows main repository root is `F:\02_QUILLAN` (`C:\02_QUILLAN` is the minimal runtime backup); Linux/WSL containers map the workspace root via `$(pwd)` or `/mnt/f/02_QUILLAN` (legacy `/mnt/c/02_QUILLAN`).
 - Use `bash scripts/mcp_path_shim.sh <command>` to run tools with automatic path translation.
 - `PYTHONPATH` must include:
   `09 - Projects/mcp:09 - Projects/projects/oni:03 - Training & Model/scripts:.`
-- 35 MCP servers are registered (19 Quillan-native + ComputerUse + 15 third-party; see `09 - Projects/mcp/mcp_registry.json`). `09 - Projects/mcp/mcp_chain_bus.py` currently routes 9 Quillan servers through the 6-stage pipeline.
+- The active Quillan MCP ecosystem is consolidated into 3 facades (`QuillanCortex`, `QuillanArchive`, `QuillanSensory`) alongside workspace/memory/web servers; legacy `09 - Projects/mcp/mcp_registry.json` remains archival reference.
