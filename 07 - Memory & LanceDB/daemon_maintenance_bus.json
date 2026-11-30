@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796003795.2065053,
+  "timestamp": 1796003932.6774464,
   "role": "instruction_delivery_and_shared_situational_awareness",
   "scope": "pc_maintenance_only",
   "members": [
@@ -11,16 +11,16 @@
   "signals": {
     "governor": {
       "smoothness_mode": "FULL_THROUGHPUT",
-      "ram_free_gb": 10.08,
-      "core0_pct": 45.0,
+      "ram_free_gb": 9.71,
+      "core0_pct": 25.2,
       "gov_scale": 1.0,
       "yield_ms": 1.5
     },
     "fleet": {
-      "load": 3.5,
-      "forecast": 3.4,
+      "load": 11.9,
+      "forecast": 17.7,
       "policy": "CORES_1_3",
-      "sweeps": 31477
+      "sweeps": 31503
     },
     "autoboost": {
       "last_loop": null,
