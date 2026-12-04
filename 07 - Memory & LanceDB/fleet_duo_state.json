@@ -1,10 +1,10 @@
 {
-  "timestamp": 1796004374.5840497,
-  "policy": false,
-  "load": 2.7,
-  "forecast": 3.2,
-  "trend": 0.1,
-  "sweeps": 31586,
+  "timestamp": 1796343931.8861766,
+  "policy": true,
+  "load": 117.6,
+  "forecast": 212.2,
+  "trend": 9.5,
+  "sweeps": 95644,
   "allowed_cores": [
     1,
     2,
@@ -12,7 +12,7 @@
   ],
   "duo_online": true,
   "governor_mode": "FULL_THROUGHPUT",
-  "governor_age_sec": 2.5,
+  "governor_age_sec": 4.9,
   "aggressive_smoothness": false,
   "effective": {
     "enabled": true,

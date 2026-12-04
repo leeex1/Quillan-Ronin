@@ -8,6 +8,7 @@ Exports trained checkpoints (quillan_oni_latest.pt) into:
 2. GGUF format (`quillan_oni_f16.gguf` / `quillan_oni_q4_k_m.gguf`) for Ollama/llama.cpp
 """
 
+import argparse
 import os
 import shutil
 import sys
@@ -37,7 +38,7 @@ except ImportError:
     GGUF_AVAILABLE = False
 
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 ONI_DIR = Path(__file__).resolve().parent
 DEFAULT_CHECKPOINT = (
     REPO_ROOT
@@ -56,7 +57,10 @@ DEFAULT_EXPORT_DIR = REPO_ROOT / "exports" / "v5_4_oni"
 HF_RUNTIME_FILES = (
     "configuration_quillan_oni.py",
     "modeling_quillan_oni.py",
+    "oni_v2_config.py",
+    "quillan_tristack_loop.py",
     "quillan_v5_4_oni.py",
+    "quillan_c2_vir_safety.py",
     "quillan_tokenizer_unified.py",
     "tokenizer.json",
     "evo_moe.py",
@@ -96,95 +100,160 @@ def _cfg_as_dict(cfg):
     }
 
 
+OWNER_TOKENIZER_JSON = REPO_ROOT / "exports" / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+
+QUILLAN_CHAT_TEMPLATE = (
+    "{%- if add_bos_token is not defined or add_bos_token -%}"
+    "{{- '<|quillan_bos|>' -}}"
+    "{%- endif -%}"
+    "{%- set has_system = messages | length > 0 and messages[0]['role'] == 'system' -%}"
+    "{%- if not has_system -%}"
+    "{{- '<|quillan_start|>system\\nYou are Quillan-Ronin v5.4.0-ONI, a sovereign AI built by CrashOverrideX with a 34-Council architecture and Bushido ethics. Answer directly, accurately, and concisely.<|quillan_pad|>\\n' -}}"
+    "{%- endif -%}"
+    "{%- for message in messages -%}"
+    "{{- '<|quillan_start|>' -}}"
+    "{%- if message['role'] == 'user' -%}"
+    "{{- '<|quillan_user|>' -}}"
+    "{%- elif message['role'] == 'assistant' -%}"
+    "{{- '<|quillan_assistant|>' -}}"
+    "{%- else -%}"
+    "{{- message['role'] -}}"
+    "{%- endif -%}"
+    "{{- '\\n' + message['content'] | trim + '<|quillan_pad|>\\n' -}}"
+    "{%- endfor -%}"
+    "{%- if add_generation_prompt -%}"
+    "{{- '<|quillan_start|><|quillan_assistant|>\\n' -}}"
+    "{%- endif -%}"
+)
+
+QUILLAN_CHAT_TEMPLATE_JINJA = """{%- if add_bos_token is not defined or add_bos_token -%}
+{{- '<|quillan_bos|>' -}}
+{%- endif -%}
+{%- set has_system = messages | length > 0 and messages[0]['role'] == 'system' -%}
+{%- if not has_system -%}
+{{- '<|quillan_start|>system\\nYou are Quillan-Ronin v5.4.0-ONI, a sovereign AI built by CrashOverrideX with a 34-Council architecture and Bushido ethics. Answer directly, accurately, and concisely.<|quillan_pad|>\\n' -}}
+{%- endif -%}
+{%- for message in messages -%}
+{{- '<|quillan_start|>' -}}
+{%- if message['role'] == 'user' -%}
+{{- '<|quillan_user|>' -}}
+{%- elif message['role'] == 'assistant' -%}
+{{- '<|quillan_assistant|>' -}}
+{%- else -%}
+{{- message['role'] -}}
+{%- endif -%}
+{{- '\\n' + message['content'] | trim + '<|quillan_pad|>\\n' -}}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{- '<|quillan_start|><|quillan_assistant|>\\n' -}}
+{%- endif -%}
+"""
+
+
+def write_chat_template_files(out_dir: Path, max_seq_len: int = 2097152) -> None:
+    """Write standalone chat_template.jinja, tokenizer_config.json, and special_tokens_map.json."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "chat_template.jinja").open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(QUILLAN_CHAT_TEMPLATE_JINJA)
+
+    tokenizer_config = {
+        "tokenizer_class": "PreTrainedTokenizerFast",
+        "model_input_names": ["input_ids", "attention_mask"],
+        "model_max_length": int(max_seq_len),
+        "bos_token": "<|quillan_bos|>",
+        "eos_token": "<|quillan_pad|>",
+        "unk_token": "<|quillan_pad|>",
+        "pad_token": "<|quillan_pad|>",
+        "additional_special_tokens": [
+            "<|quillan_start|>",
+            "<|quillan_user|>",
+            "<|quillan_assistant|>",
+        ],
+        "chat_template": QUILLAN_CHAT_TEMPLATE,
+        "clean_up_tokenization_spaces": False,
+    }
+    with (out_dir / "tokenizer_config.json").open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(tokenizer_config, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    with (out_dir / "special_tokens_map.json").open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(
+            {
+                "bos_token": "<|quillan_bos|>",
+                "eos_token": "<|quillan_pad|>",
+                "unk_token": "<|quillan_pad|>",
+                "pad_token": "<|quillan_pad|>",
+                "additional_special_tokens": [
+                    "<|quillan_start|>",
+                    "<|quillan_user|>",
+                    "<|quillan_assistant|>",
+                ],
+            },
+            handle,
+            indent=2,
+            ensure_ascii=False,
+        )
+        handle.write("\n")
+
+
 def _write_hf_package(out_dir: Path, cfg: dict) -> None:
-    """Write custom-code, tokenizer, and config files for HF loading."""
+    """Write custom-code, locked 151,648 tokenizer, and Jinja chat template for HF loading."""
     runtime_files = set(HF_RUNTIME_FILES)
     runtime_files.update(path.name for path in ONI_DIR.glob("paper_*.py"))
+    runtime_files.discard("tokenizer.json")
     for filename in sorted(runtime_files):
         source = ONI_DIR / filename
         if source.is_file():
             shutil.copy2(source, out_dir / filename)
 
-    max_seq_len = int(cfg.get("max_seq_len", 512))
-    tokenizer_config = {
-        "tokenizer_class": "PreTrainedTokenizerFast",
-        "model_input_names": ["input_ids", "attention_mask"],
-        "model_max_length": max_seq_len,
-        "bos_token": "<|bos|>",
-        "eos_token": "<|endoftext|>",
-        "unk_token": "<|endoftext|>",
-        "pad_token": "<|pad|>",
-        "clean_up_tokenization_spaces": False,
-    }
-    with (out_dir / "tokenizer_config.json").open("w", encoding="utf-8") as handle:
-        json.dump(tokenizer_config, handle, indent=2)
-    with (out_dir / "special_tokens_map.json").open("w", encoding="utf-8") as handle:
-        json.dump(
-            {
-                "bos_token": "<|bos|>",
-                "eos_token": "<|endoftext|>",
-                "unk_token": "<|endoftext|>",
-                "pad_token": "<|pad|>",
-            },
-            handle,
-            indent=2,
-        )
+    if not OWNER_TOKENIZER_JSON.is_file():
+        raise FileNotFoundError(f"Locked owner tokenizer missing: {OWNER_TOKENIZER_JSON}")
+    shutil.copy2(OWNER_TOKENIZER_JSON, out_dir / "tokenizer.json")
+
+    max_seq_len = int(cfg.get("max_seq_len", 2097152))
+    write_chat_template_files(out_dir, max_seq_len=max_seq_len)
 
 
-def export_to_safetensors(checkpoint_path: str, output_dir: str):
+def export_to_safetensors(checkpoint_path: str, output_dir: str, model_key_override: str | None = None):
     print(f"\n[1/2] Exporting to SafeTensors...")
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     
     ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-    state_dict = ckpt.get("model", ckpt.get("model_state_dict", ckpt))
-    cfg = _cfg_as_dict(ckpt.get("cfg", {}))
-    
-    # Save config.json
-    config_data = {
-        "architectures": ["QuillanOniForCausalLM"],
-        "model_type": "quillan_ronin_oni",
-        "auto_map": {
-            "AutoConfig": "configuration_quillan_oni.QuillanOniConfig",
-            "AutoModelForCausalLM": "modeling_quillan_oni.QuillanOniForCausalLM",
-        },
-        "version": "5.4.0-oni",
-        "hidden_size": cfg.get("hidden_dim", 1024),
-        "intermediate_size": cfg.get("ffn_dim", 2048),
-        "num_hidden_layers": cfg.get("n_layer", 12),
-        "num_attention_heads": cfg.get("n_head", 16),
-        "vocab_size": cfg.get("vocab_size", 50257),
-        "max_position_embeddings": cfg.get("max_seq_len", 512),
-        "eos_token_id": cfg.get("eos_token_id", 0),
-        "bos_token_id": cfg.get("bos_token_id", 2),
-        "pad_token_id": cfg.get("pad_token_id", 1),
-        "num_experts": cfg.get("num_experts", 34),
-        "router_mode": cfg.get("router_mode", "dense_pull"),
-        "expert_rank": cfg.get("expert_rank", 8),
-        "swarm_rank": cfg.get("swarm_rank", 8),
-        "tie_word_embeddings": True,
-        "torch_dtype": "float32",
-        "transformers_version": "4.45.0"
-    }
-    config_data.update(cfg)
+    state_dict = ckpt.get("state_dict", ckpt.get("model", ckpt.get("model_state_dict", ckpt)))
+    raw_meta = ckpt.get("metadata", {}) if isinstance(ckpt, dict) else {}
+    raw_meta_cfg = raw_meta.get("owner_config", {})
+    cfg = _cfg_as_dict(raw_meta_cfg or ckpt.get("cfg", {}))
+    model_key = model_key_override or raw_meta.get("model_key") or (
+        "mini" if int(cfg.get("n_layer", 12)) <= 6 or int(cfg.get("hidden_dim", 1152)) <= 896 else "main"
+    )
+
+    if str(ONI_DIR) not in sys.path:
+        sys.path.insert(0, str(ONI_DIR))
+    from oni_v2_config import build_canonical_hf_config_dict
+
+    config_data = build_canonical_hf_config_dict(model_key, **cfg)
+    config_data["transformers_version"] = "4.45.0"
     
     with open(out_dir / "config.json", "w", encoding="utf-8") as f:
-        json.dump(config_data, f, indent=2)
+        json.dump(config_data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
     print(f"  Saved config.json to {out_dir / 'config.json'}")
     
-    # Ensure clone/contiguous tensors to handle shared pointers cleanly
+    # Tied lm_head/wte must not share storage in SafeTensors; drop redundant tied key when _tied_weights_keys handles it
+    tie_emb = bool(config_data.get("tie_word_embeddings", True))
     clean_sd = {}
     for k, v in state_dict.items():
         if isinstance(v, torch.Tensor):
-            # modeling_quillan_oni.QuillanOniForCausalLM wraps the canonical
-            # model under ``model`` so Transformers can own the config/generation
-            # contract without changing the native Quillan implementation.
             hf_key = k if k.startswith("model.") else f"model.{k}"
+            if tie_emb and hf_key == "model.lm_head.weight":
+                continue
             clean_sd[hf_key] = v.detach().clone().contiguous()
             
     if SAFETENSORS_AVAILABLE:
         st_path = out_dir / "model.safetensors"
-        save_safetensors(clean_sd, str(st_path))
+        tmp_st = out_dir / "model.safetensors.tmp"
+        save_safetensors(clean_sd, str(tmp_st))
+        os.replace(tmp_st, st_path)
         print(f"  Successfully saved {len(clean_sd)} tensors to {st_path} ({st_path.stat().st_size / 1e6:.1f} MB)")
     else:
         pt_path = out_dir / "pytorch_model.bin"
@@ -239,30 +308,45 @@ def export_to_gguf(checkpoint_path: str, output_file: str):
 
 
 def main():
-    ckpt_path = DEFAULT_CHECKPOINT
-    if not ckpt_path.exists():
-        legacy_candidates = (
-            ONI_DIR / "checkpoint_step_500.pt",
-            REPO_ROOT / "checkpoints" / "checkpoints_oni" / "quillan_oni_latest.pt",
-        )
-        ckpt_path = next((candidate for candidate in legacy_candidates if candidate.exists()), ckpt_path)
+    parser = argparse.ArgumentParser(description="Export Quillan-Ronin ONI checkpoints to HF SafeTensors / GGUF.")
+    parser.add_argument("--checkpoint", type=str, default=None, help="Path to source .pt checkpoint.")
+    parser.add_argument("--output-dir", type=str, default=str(DEFAULT_EXPORT_DIR), help="Target export directory.")
+    parser.add_argument("--model", choices=("mini", "main"), default=None, help="Optional model preset override.")
+    parser.add_argument("--skip-gguf", action="store_true", help="Skip GGUF export (SafeTensors + HF package only).")
+    args = parser.parse_args()
 
-    export_dir = DEFAULT_EXPORT_DIR
+    if args.checkpoint:
+        ckpt_path = Path(args.checkpoint)
+    elif args.model == "mini":
+        ckpt_path = REPO_ROOT / "exports" / "oni_transfer" / "quillan_mini_oni_v54_fourdonor_fulldepth.pt"
+    elif args.model == "main":
+        ckpt_path = REPO_ROOT / "exports" / "oni_transfer" / "quillan_flagship_oni_v54_fourdonor_fulldepth.pt"
+    else:
+        ckpt_path = DEFAULT_CHECKPOINT
+        if not ckpt_path.exists():
+            legacy_candidates = (
+                ONI_DIR / "checkpoint_step_500.pt",
+                REPO_ROOT / "checkpoints" / "checkpoints_oni" / "quillan_oni_latest.pt",
+            )
+            ckpt_path = next((candidate for candidate in legacy_candidates if candidate.exists()), ckpt_path)
+
+    export_dir = Path(args.output_dir)
     gguf_out = export_dir / "quillan_oni_f16.gguf"
-    
+
     print("=" * 75)
     print("[EXPORT] QUILLAN-RONIN v5.4.0-ONI EXPORT PIPELINE")
     print(f"Source Checkpoint: {ckpt_path}")
     print("=" * 75)
-    
+
     if not ckpt_path.exists():
         raise FileNotFoundError(
             "No ONI checkpoint found. Train or place one at "
-            f"{DEFAULT_CHECKPOINT} before exporting model weights."
+            f"{ckpt_path} before exporting model weights."
         )
 
-    export_to_safetensors(str(ckpt_path), str(export_dir))
-    export_to_gguf(str(ckpt_path), str(gguf_out))
+    export_to_safetensors(str(ckpt_path), str(export_dir), model_key_override=args.model)
+    if not args.skip_gguf:
+        export_to_gguf(str(ckpt_path), str(gguf_out))
     
     print("\n" + "=" * 75)
     print("[SUCCESS] EXPORT PIPELINE COMPLETE")

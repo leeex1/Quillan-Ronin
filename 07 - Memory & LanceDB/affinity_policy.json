@@ -1,7 +1,7 @@
 {
   "all_cores_mode": false,
-  "fleet_spill_active": false,
-  "updated": "2026-11-29T19:28:39.353544",
+  "fleet_spill_active": true,
+  "updated": "2026-12-03T19:25:45.956732",
   "by": "quillan_fleet_maintenance",
   "allowed_cores": [
     1,

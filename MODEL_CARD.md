@@ -32,9 +32,9 @@ base_model_relation: merge
 | | |
 | :--- | :--- |
 | **This repo** | Component repository in the Quillan-Ronin ecosystem. |
-| **Canonical package** | Three deployed models: Quillan-Ronin Flagship (~1B), Quillan-Ronin-Mini (~0.8B) and Quillan-Dragon (~1B). The ONI Python sources are implementation/training only. |
-| **Donor design** | Flagship and Mini: Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B **as a group** (cross-match fix in progress). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
-| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. Hard-exam cells are pending re-test; ARC-AGI-3 public ~99s, private pending. |
+| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.471B` native `QuillanRoninOni` 16L GQA)**, **Quillan-Ronin Mini (`0.555B` native `QuillanRoninOni` 24L GQA)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
+| **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Qwen2.5-0.5B + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
+| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. Native **Track B** benchmarks below come directly from verified empirical runs on our standalone `QuillanOniForCausalLM` SafeTensors packages (`2026-12-01`). |
 | **Historical framing** | Edo period, rōnin and bushidō are real Japanese history and ethics — not roleplay, game mechanics, or fantasy lore. |
 | **Canonical docs** | [Root README](https://github.com/leeex1/Quillan-Ronin#readme) · [Fleet model cards](https://github.com/leeex1/Quillan-Ronin/blob/main/docs/MODEL_CARDS.md) |
 
@@ -102,7 +102,7 @@ Nariakira's approach—building infrastructure from first principles, assembling
 ---
 
 > [!IMPORTANT]
-> **Four-donor fusion (owner clarification 2026-11-24).** Flagship and Mini receive weight contributions from **all four donors as a group** — Qwen, Llama, BitNet and Falcon3 — not one donor each. Dragon is a different construction: Falcon3 with an Ollama system message running Quillan's system prompt. The group-contribution cross-match fix is **in progress**; do not describe older per-donor labels as the canonical design or claim the fusion is complete.
+> **Four-donor fusion (verified `2026-12-01`).** Flagship (`1.471B`, `16L GQA`) and Mini (`0.555B`, `24L GQA`) both receive closed-form WSP contributions from **all four donors as a group** — `Qwen2.5-0.5B` (C1–C9), `Llama-3.2-1B` (C10–C18), `BitNet-b1.58-2B-4T` (C19–C26), and `Falcon3-1B` (C27–C34), with calibrated residual `c_proj` grafts on all secondary donors and verified nonzero parameter norms across every seat. Dragon is a separate Ollama release (`quillan-dragon-standard:latest`, `b620b928ac07`, `1.8 GB`).
 
 ## Model Description
 
@@ -120,18 +120,17 @@ It combines:
 * **C20-ARTIFEX Agentic Bridge** — host OS execution, LanceDB (C5-ECHO) memory, Docker/REPL/Python sandboxing
 * **Lee-Mach-6 Governor** — PID latency/thermal throttling for legacy hardware safety
 
-| Spec | Value |
-|------|-------|
-| **Total params** | 4.57B (saturated base) |
-| **Active / token** | ~480M (Top-4 sparse + swarm) |
-| **Hidden dim** | 2560, FFN 6912 |
-| **Context** | 512 (flagship 12-layer) / 10%-buffered Gated Compaction |
-| **Tokenizer** | Unified Quillan BPE 50257, EOS=0, custom specials — `quillan_bpe_tokenizer.py` + `tokenizer.json` |
-| **Precision** | Mixed AMP (FP16 master, BitNet forward) |
-| **Developed by** | CrashOverrideX |
-| **License** | apache-2.0 |
-| **HF Hub** | `CrashOverrideX/Quillan-Ronin` |
-| **GitHub** | `leeex1/Quillan-Ronin` |
+| Spec | **Quillan Mini (v5.4.0-ONI)** | **Quillan Flagship (v5.4.0-ONI)** |
+|------|-------|-------|
+| **Total params (`dense_pull` all-34 active)** | `554,933,173` (`0.555B`) | `1,470,875,861` (`1.471B`) |
+| **Active params / token (`dense_pull`)** | `554,933,173` (all 34 Council experts active) | `1,470,875,861` (all 34 Council experts active) |
+| **Backbone** | `24L` GQA (`H=896`, `F=4864`, `14Q/2KV`, `d_head=64`) | `16L` GQA (`H=2048`, `F=8192`, `32Q/8KV`, `d_head=64`) |
+| **Context** | `2,097,152` tokens (`rope_theta=1e6`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=5e5`) |
+| **Tokenizer & Chat Template** | `151,648` unified 4-donor BPE (`151,643` base + `5` anchored specials `151643..151647`) + `chat_template.jinja` | Same locked `151,648` tokenizer + `chat_template.jinja` |
+| **Sovereign Subsystems** | `34-Council` (`dense_pull`), `9-Vector Prism` (`rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers | `34-Council` (`dense_pull`), `9-Vector Prism` (`rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers |
+| **Synthesis / Precision** | Closed-form 4-donor WSP (zero gradient) · `bfloat16` + 1.58b ternary Council experts | Closed-form 4-donor WSP (zero gradient) · `bfloat16` + 1.58b ternary Council experts |
+| **Developed by** | CrashOverrideX | CrashOverrideX |
+| **License / HF / GitHub** | `apache-2.0` · `CrashOverrideX/Quillan-Ronin` · `leeex1/Quillan-Ronin` | `apache-2.0` · `CrashOverrideX/Quillan-Ronin` · `leeex1/Quillan-Ronin` |
 
 ### Architecture Lineage — From-Scratch Build → Pretraining → Training (Active) — Cold-Start Transplant + Full Pretraining
 
@@ -203,18 +202,19 @@ model = AutoModelForCausalLM.from_pretrained("CrashOverrideX/Quillan-Ronin", tru
 ### Training Procedure
 See lineage above. Full script: `transplant_clean.py` (slice/merge) → pretraining → `scripts/train_full_param_v2.py` (paused SFT).
 
-## Evaluation
+## Evaluation (Verified Native Track B — `2026-12-01`)
 
-| Metric | Value | Notes |
-|--------|-------|-------|
-| HFL | tracked | Drift |
-| Consensus | tracked | Primary ↔ Mini-Ronin |
-| E_ICE | tracked | Energy/token |
-| Gate A | 16/16 | 6-layer proof |
-| Val loss | 7.24 @660 | Improving |
-| Parity | 100% | Legacy HW |
+Measured directly on standalone HF SafeTensors packages (`exports/quillan_mini_hf` and `exports/quillan_flagship_hf`) loaded via `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` (`QuillanOniForCausalLM` / `QuillanRoninOni`) using `chat_template.jinja`.
 
-*Formal benchmarks pending.*
+| Metric / Benchmark | Quillan Mini (`0.555B`) | Quillan Flagship (`1.471B`) | Evidence Artifact |
+| :--- | :---: | :---: | :--- |
+| **Gate 0 CE / PPL (34-Council Active)** | `5.4875` / `241.64` (`+0.0108` vs `Qwen2.5-0.5B`) | `5.1844` / `178.47` (`+0.0188` vs `Llama-3.2-1B`) | `exports/diagnostics/quillan_fulldepth_acceptance_20261201.json` |
+| **MMLU-20 (Choice Log-Likelihood)** | `17 / 20` (**85.0%**) | `13 / 20` (**65.0%**) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
+| **MMLU-20 (Clean Letter Scoring)** | `13 / 20` (**65.0%**) | `13 / 20` (**65.0%**) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
+| **Commonsense-12** | `7 / 12` (**58.3%**) | `10 / 12` (**83.3%**) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
+| **Python Code Exec (`pass@1`, 4 tasks)** | `2 / 4` (**50.0%**) | `4 / 4` (**100.0%**, 4/4 EOS stop) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
+| **Interactive Chat (10 tasks) / EOS Stop** | `5 / 10` (EOS `7 / 10`) | `6 / 10` audited (`7 / 10` heuristic, EOS `9 / 10`) | `exports/diagnostics/quillan_chat_readiness_20261201.json` |
+| **CPU Throughput (`bfloat16`)** | `2.22 tok/s` | `1.38 tok/s` | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
 
 ## Technical Specifications
 
@@ -255,11 +255,11 @@ Owner-supplied canonical destinations: [site](https://leeex1.github.io/Quillan-R
 
 | Topic | Honest reading |
 | :--- | :--- |
-| Benchmark tables | See Track A / B / B′ in the root README's **READ FIRST** section. Track A numbers do not describe any Quillan model. |
-| Fleet scale (authoritative) | Owner clarification 2026-11-24: **Dragon ≈1B, Mini ≈0.8B, Flagship ≈1B**. The ≈0.8B Mini is the 815M custom-architecture build (`QuillanRoninSovereign`). |
-| Other size figures | `4.57B saturated / ~480M active / hidden 2560` describes the **ONI research build**; `~1.16B` and `~3.00B` in the root README are other historical build targets. They are not interchangeable with the fleet sizes above. Donor names and GGUF filenames keep their original labels and are not scale claims. |
+| Benchmark tables | See Track A / B / B′ in the root README's **READ FIRST** section. Track A numbers do not describe any Quillan model. Native Track B metrics above come exclusively from `exports/diagnostics/quillan_*_20261201.json`. |
+| Fleet scale (authoritative) | **Quillan Mini (`0.555B`, `24L GQA`)**, **Quillan Flagship (`1.471B`, `16L GQA`)**, **Quillan Dragon (`1.8 GB` Ollama Falcon3-derived release)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`554.9M` / `1.471B`). |
+| Historical size figures | `4.57B saturated / ~480M active (Top-4) / hidden 2560` and `50257 BPE` describe superseded historical research builds (`v5.3.1` / Top-4 ablations) and do not apply to the canonical `2026-12-01` Full-Depth GQA checkpoints. |
 | License | `apache-2.0`, matching the root `LICENSE`. Older "MIT / Modified MIT" labels were stale and have been corrected. |
-| Formal benchmarks | Not yet published for the native ONI build. Native-model evaluation claims must cite a specific artifact and corpus. |
+| Known native limits | Zero-gradient WSP preserves strong base intelligence and 4-donor composition (`85%` Mini MMLU-LL, `100%` Flagship Code Exec), while leaving Flagship stricter on safety-adjacent prompts (refused Task 10 C buffer-overflow question despite `alpha=0.10` abliteration) and sensitive to multi-turn chat-role anchoring. |
 
 ---
 *Support: https://gofund.me/a0667596d — "The Ouroboros has awakened."*

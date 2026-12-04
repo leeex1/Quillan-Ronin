@@ -709,8 +709,8 @@ except ImportError:
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.set_float32_matmul_precision("high")
 
-EOS_TOKEN_ID = 0  # unified custom BPE: <|endoftext|> at 0 (50256 legacy compat)
-VOCAB_SIZE = 50262  # +5 custom specials (<|start|>, <|user|>, <|assistant|>, <|im_start|>, <|im_end|>) ids 50257-50261
+EOS_TOKEN_ID = 151643  # <|quillan_pad|> / eos in locked 151,648 sovereign vocab
+VOCAB_SIZE = 151648  # 151,643 four-donor base + 5 sovereign specials (151643..151647)
 ONI_VERSION = "5.4.0-oni"
 USE_INTEGER_ONLY = False  # NITRO-D/PocketNN (2407.11698) â€” set True via cfg.use_nitro
 
@@ -722,14 +722,20 @@ USE_INTEGER_ONLY = False  # NITRO-D/PocketNN (2407.11698) â€” set True via 
 
 @dataclass
 class QuillanOniConfig:
+    model_flavor: str = "flagship_1.1b"
     vocab_size: int = VOCAB_SIZE
+    bos_token_id: int = 151644
     eos_token_id: int = EOS_TOKEN_ID
+    pad_token_id: int = 151643
     max_seq_len: int = 512
     hidden_dim: int = 1024
     n_layer: int = 12
     n_head: int = 16
+    num_key_value_heads: Optional[int] = None
     head_dim: int = 64
     ffn_dim: int = 2048
+    first_dense_intermediate_size: Optional[int] = None
+    num_dense_blocks: int = 0
     num_experts: int = 34
     # Dense council (user canon): all 34 deliberate every token, pull-weighted.
     router_mode: str = "dense_pull"  # 'dense_pull' | 'gumbel_topk'
@@ -737,10 +743,37 @@ class QuillanOniConfig:
     expert_rank: int = 8  # dense rank-8 (option C: cheaper than sparse-4/64)
     swarm_rank: int = 8
     lora_alpha: float = 16.0
+    moe_expert_output_rms_norm: bool = False
+    moe_routed_scaling_factor: float = 0.05
+    moe_load_balance_strategy: str = "kl_uniform_stmoe"
+    local_attention_window: Optional[int] = None
+    global_attention_every_n_layers: int = 1
     couil_sparse_heads: bool = (
         False  # False enables fast C++ fused F.scaled_dot_product_attention
     )
     couil_sparse_ratio: float = 0.5
+    # Closed-form WSP carrier compatibility. Defaults preserve historical behavior.
+    rope_base: float = 500000.0
+    rope_style: str = "half"  # "half" or "interleaved"
+    rope_scaling: Optional[Dict[str, Any]] = None
+    prism_rank: int = 0
+    rms_norm_eps: float = 1e-5
+    tie_word_embeddings: bool = True
+    torch_dtype: str = "bfloat16"
+    final_logit_softcapping: Optional[float] = None
+    quantization_method: str = "bitnet_158"
+    quantization_bits: float = 1.58
+    activation_quant: str = "int8"
+    router_dtype: str = "float32"
+    use_early_probe: bool = True
+    use_mor: bool = True
+    use_diverse_moe: bool = True
+    use_diffusion_refiner: bool = True
+    body_carrier_mode: bool = False
+    # Logical 2 x 34 x 34 topology contract. Metadata only; low-rank modules realize it.
+    sovereign_core_count: int = 2
+    council_clone_count: int = 34
+    council_swarm_count: int = 34
     e_ice_limit_ms: int = 100
     tau_max: float = 1.0
     tau_min: float = 0.1
@@ -751,6 +784,9 @@ class QuillanOniConfig:
     aux_spectral_weight: float = 0.01
     aux_aszr_weight: float = 0.01
     use_packed_ternary: bool = False
+    ternary_planes: int = 1
+    ternary_group_size: int = 65
+    ternary_hadamard_block: int = 0
     dropout: float = 0.0
     grad_checkpoint: bool = True
     # --- C14-KAIDO batched execution (Phase 1) ---
@@ -876,6 +912,8 @@ class QuillanOniConfig:
         assert self.hidden_dim % self.n_head == 0
         if self.head_dim * self.n_head != self.hidden_dim:
             self.head_dim = self.hidden_dim // self.n_head
+        if self.num_key_value_heads is not None:
+            assert self.n_head % int(self.num_key_value_heads) == 0
 
     @classmethod
     def mini_6l(cls, **kwargs):
@@ -1025,6 +1063,67 @@ def unpack_ternary(
     return unpacked.reshape(orig_shape)
 
 
+def _build_trit5_lut() -> torch.Tensor:
+    """Build [243, 5] int8 lookup table mapping base-3 byte 0..242 -> 5 ternary weights {-1,0,+1}."""
+    idx = torch.arange(243, dtype=torch.int32)
+    cols = []
+    for p in (1, 3, 9, 27, 81):
+        cols.append(((idx // p) % 3 - 1).to(torch.int8))
+    return torch.stack(cols, dim=-1)
+
+
+TRIT5_LUT = _build_trit5_lut()  # [243, 5] int8; byte 121 -> [0,0,0,0,0]
+_HADAMARD_CACHE: Dict[int, torch.Tensor] = {}
+
+
+def _get_hadamard_matrix(n: int) -> torch.Tensor:
+    """Build cached orthogonal symmetric Walsh-Hadamard matrix H / sqrt(n) for BitNet-v2 outlier smoothing."""
+    n = int(n)
+    if n in _HADAMARD_CACHE:
+        return _HADAMARD_CACHE[n]
+    if n <= 0 or (n & (n - 1)) != 0:
+        raise ValueError(f"Hadamard block size must be a positive power of 2, got {n}")
+    h = torch.tensor([[1.0]], dtype=torch.float32)
+    while h.size(0) < n:
+        h = torch.cat([torch.cat([h, h], dim=1), torch.cat([h, -h], dim=1)], dim=0)
+    h = h / math.sqrt(float(n))
+    _HADAMARD_CACHE[n] = h
+    return h
+
+
+def _apply_block_hadamard(x: torch.Tensor, h_mat: torch.Tensor) -> torch.Tensor:
+    """Apply exact block-diagonal symmetric Hadamard rotation along last dimension."""
+    b = int(h_mat.size(0))
+    shape = x.shape
+    return (x.reshape(*shape[:-1], -1, b) @ h_mat).reshape(shape)
+
+
+def pack_5trit(x_ternary: torch.Tensor) -> torch.Tensor:
+    """Pack 5 ternary weights {-1, 0, +1} per uint8 byte (1.60 bits/weight, 3^5=243 <= 256)."""
+    orig_shape = x_ternary.shape
+    last = orig_shape[-1]
+    pad = (5 - (last % 5)) % 5
+    flat = x_ternary.reshape(-1, last)
+    if pad:
+        flat = F.pad(flat, (0, pad), value=0.0)
+    q = (torch.clamp(torch.round(flat), -1.0, 1.0) + 1.0).to(torch.uint8).view(flat.size(0), -1, 5)
+    packed = (
+        q[..., 0]
+        + 3 * q[..., 1]
+        + 9 * q[..., 2]
+        + 27 * q[..., 3]
+        + 81 * q[..., 4]
+    )
+    return packed.reshape(*orig_shape[:-1], packed.size(-1))
+
+
+def unpack_5trit(packed: torch.Tensor, in_features: int, dtype: torch.dtype = torch.float32) -> torch.Tensor:
+    """Decode base-3 5-trit uint8 bytes back to {-1, 0, +1} (used only offline / editing, never in forward)."""
+    lut = TRIT5_LUT.to(device=packed.device)
+    dec = lut[packed.to(torch.long)].reshape(*packed.shape[:-1], -1)[..., :in_features]
+    return dec.to(dtype=dtype)
+
+
 class BitLinear(nn.Linear):
     """BitNet 1.58b linear with STE and INT8-style activation quant."""
 
@@ -1051,6 +1150,258 @@ class BitLinear(nn.Linear):
         return F.linear(x_q, w, self.bias)
 
 
+class PackedTernaryLinear(nn.Module):
+    """True 1.58-bit (5-trit Base-3, 1.60 bpw) Packed Ternary + Multiplication-Free TL2 LUT Linear.
+
+    Storage:
+      - `weight_packed`: uint8 [planes, out_features, G] where G = ceil(padded_in / 5), storing 5 trits/byte.
+      - `weight_scale`: float16 [planes, out_features, n_groups] per-group/per-row scale fitted via PT^2-LLM ITF (+AGA).
+    Runtime inference (`forward`):
+      - Quantizes activations per-token to int8, builds a 243-entry int32 LUT via pure add/sub,
+        indexes directly by `weight_packed` uint8 bytes, sums in int32, and multiplies scales once.
+      - ZERO float32 weight matrix materialized and ZERO weight multiplications executed at runtime.
+    """
+
+    def __init__(
+        self,
+        in_features: int,
+        out_features: int,
+        bias: bool = True,
+        planes: int = 1,
+        group_size: int = 65,
+        quantize_act: bool = True,
+        hadamard_block: int = 0,
+    ):
+        super().__init__()
+        self.in_features = int(in_features)
+        self.out_features = int(out_features)
+        self.planes = max(1, int(planes))
+        self.quantize_act = bool(quantize_act)
+        hb = int(hadamard_block)
+        self.hadamard_block = hb if (hb > 0 and self.in_features % hb == 0) else 0
+        if self.hadamard_block > 0:
+            self.register_buffer("_h_mat", _get_hadamard_matrix(self.hadamard_block), persistent=False)
+        else:
+            self._h_mat = None
+
+        gs = int(group_size)
+        if gs <= 0:
+            self.group_size = 0
+            self.n_groups = 1
+            self.g_bytes = (self.in_features + 4) // 5
+            self.eff_group_size = self.g_bytes * 5
+            self.padded_in = self.eff_group_size
+        else:
+            # Snap group size up to exact multiple of 5 so each group aligns cleanly with 5-trit bytes
+            self.eff_group_size = ((gs + 4) // 5) * 5
+            self.group_size = self.eff_group_size
+            self.g_bytes = self.eff_group_size // 5
+            self.n_groups = (self.in_features + self.eff_group_size - 1) // self.eff_group_size
+            self.padded_in = self.n_groups * self.eff_group_size
+
+        self.packed_cols = self.padded_in // 5  # G = exact number of 5-trit bytes per row
+
+        # Byte 121 = 1 + 3 + 9 + 27 + 81 -> [0, 0, 0, 0, 0]
+        self.register_buffer(
+            "weight_packed",
+            torch.full((self.planes, self.out_features, self.packed_cols), 121, dtype=torch.uint8),
+        )
+        self.register_buffer(
+            "weight_scale",
+            torch.zeros((self.planes, self.out_features, self.n_groups), dtype=torch.float16),
+        )
+        self.register_buffer(
+            "_g_offsets",
+            (torch.arange(self.packed_cols, dtype=torch.long) * 243).unsqueeze(0),
+            persistent=False,
+        )
+        if bias:
+            self.bias = nn.Parameter(torch.zeros(self.out_features))
+        else:
+            self.register_parameter("bias", None)
+
+    @torch.no_grad()
+    def pack_from_float(
+        self,
+        w_float: torch.Tensor,
+        bias_float: Optional[torch.Tensor] = None,
+        act_rms: Optional[torch.Tensor] = None,
+        itf_iters: int = 6,
+    ) -> Dict[str, Any]:
+        """Pack [out, in] float weight into 5-trit 1.60 bpw planes via PT^2-LLM ITF (+AGA if act_rms given)."""
+        w_f = w_float.detach().float()
+        if w_f.shape != (self.out_features, self.in_features):
+            raise ValueError(
+                f"Expected weight shape {(self.out_features, self.in_features)}, got {tuple(w_f.shape)}"
+            )
+        if self._h_mat is not None:
+            w_f = _apply_block_hadamard(w_f, self._h_mat.to(w_f.device))
+        pad_len = self.padded_in - self.in_features
+        valid_mask = torch.ones((1, self.in_features), dtype=torch.float32, device=w_f.device)
+        if act_rms is not None:
+            a_vec = act_rms.detach().float().to(w_f.device).view(1, self.in_features).clamp(min=1e-4)
+            a_sq = (a_vec * a_vec) * valid_mask
+            if self._h_mat is not None:
+                # Under orthogonal block Hadamard, expected per-coordinate variance equals block-mean variance
+                b = self.hadamard_block
+                a_sq = a_sq.view(1, -1, b).mean(dim=-1, keepdim=True).expand(-1, -1, b).reshape(1, self.in_features)
+        else:
+            a_sq = valid_mask
+        if pad_len > 0:
+            a_sq_pad = F.pad(a_sq, (0, pad_len), value=0.0)
+        else:
+            a_sq_pad = a_sq
+        a_g = a_sq_pad.view(1, self.n_groups, self.eff_group_size)
+
+        res = w_f.clone()
+        neg1 = 0
+        zero = 0
+        pos1 = 0
+        for p in range(self.planes):
+            res_pad = F.pad(res, (0, pad_len), value=0.0) if pad_len > 0 else res
+            res_g = res_pad.view(self.out_features, self.n_groups, self.eff_group_size)
+
+            # PT^2-LLM Iterative Ternary Fitting (ITF + AGA weighting)
+            active_cnt = max(1.0, float(self.in_features)) if self.n_groups == 1 else self.eff_group_size
+            s = (res_g.abs().sum(dim=-1, keepdim=True) / active_cnt).clamp(min=1e-6)
+            t_g = torch.zeros_like(res_g)
+            for _ in range(max(1, int(itf_iters))):
+                t_g = torch.where(res_g.abs() > (0.5 * s), torch.sign(res_g), torch.zeros_like(res_g))
+                if pad_len > 0:
+                    t_g = t_g * (a_g > 0).to(t_g.dtype)
+                denom = (a_g * t_g * t_g).sum(dim=-1, keepdim=True)
+                numer = (a_g * res_g * t_g).sum(dim=-1, keepdim=True)
+                s_new = torch.where(denom > 1e-8, (numer / denom.clamp(min=1e-8)), s)
+                s = s_new.clamp(min=1e-6)
+
+            t_pad_pack = t_g.view(self.out_features, self.padded_in)
+            if pad_len > 0:
+                t_pad_pack[:, self.in_features :] = 0.0
+            t_flat = t_pad_pack[:, : self.in_features]
+            neg1 += int((t_flat == -1.0).sum().item())
+            zero += int((t_flat == 0.0).sum().item())
+            pos1 += int((t_flat == 1.0).sum().item())
+
+            self.weight_packed[p].copy_(pack_5trit(t_pad_pack))
+            sc_fp16 = s.squeeze(-1).to(torch.float16)
+            self.weight_scale[p].copy_(sc_fp16)
+
+            recon = (t_g * sc_fp16.float().unsqueeze(-1)).view(self.out_features, self.padded_in)[:, : self.in_features]
+            res = res - recon
+
+        if bias_float is not None and self.bias is not None:
+            self.bias.data.copy_(bias_float.to(self.bias.dtype))
+        rel_err = float(res.norm().item() / max(1e-8, float(w_f.norm().item())))
+        return {
+            "neg1": neg1,
+            "zero": zero,
+            "pos1": pos1,
+            "zero_density": round(zero / max(1, neg1 + zero + pos1), 4),
+            "rel_rmse": round(rel_err, 5),
+        }
+
+    def unpack_to_float(self, dtype: torch.dtype = torch.float32) -> torch.Tensor:
+        """Offline-only reconstruction from 5-trit bytes + scales (never called inside forward)."""
+        res = torch.zeros((self.out_features, self.in_features), dtype=dtype, device=self.weight_packed.device)
+        for p in range(self.planes):
+            tern = unpack_5trit(self.weight_packed[p], self.in_features, dtype=dtype)
+            sc = self.weight_scale[p].to(dtype)
+            if self.n_groups == 1:
+                res = res + tern * sc
+            else:
+                pad_len = self.padded_in - self.in_features
+                tp = F.pad(tern, (0, pad_len), value=0.0) if pad_len > 0 else tern
+                res = res + (tp.view(self.out_features, self.n_groups, self.eff_group_size) * sc.unsqueeze(-1)).view(
+                    self.out_features, self.padded_in
+                )[:, : self.in_features]
+        if self._h_mat is not None:
+            res = _apply_block_hadamard(res.float(), self._h_mat.to(res.device)).to(dtype)
+        return res
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Multiplication-free TL2-style integer LUT forward pass directly on packed uint8 5-trit bytes."""
+        orig_shape = x.shape
+        orig_dtype = x.dtype
+        x_2d = x.reshape(-1, self.in_features).float()
+        if self._h_mat is not None:
+            x_2d = _apply_block_hadamard(x_2d, self._h_mat.to(x_2d.device))
+        N = x_2d.size(0)
+        G = self.packed_cols
+
+        # 1. Symmetric per-token INT8 activation quantization (bypass only if quantize_act=False via FP32 LUT)
+        if self.quantize_act:
+            act_scale = x_2d.abs().amax(dim=-1, keepdim=True).clamp(min=1e-5) / 127.0  # [N, 1]
+            x_q = torch.round(x_2d / act_scale).clamp(-127, 127).to(torch.int32)
+            lut_dtype = torch.int32
+        else:
+            act_scale = None
+            x_q = x_2d
+            lut_dtype = torch.float32
+
+        pad_len = self.padded_in - self.in_features
+        x_pad = F.pad(x_q, (0, pad_len), value=0) if pad_len > 0 else x_q
+        x_5 = x_pad.view(N, G, 5)
+
+        # 2. Pure add/sub 243-entry TL2 lookup table construction: zero multiplications!
+        # Order k=0..4 produces idx = c0 + 3*c1 + 9*c2 + 27*c3 + 81*c4 matching pack_5trit.
+        lut = torch.zeros((N, G, 1), dtype=lut_dtype, device=x.device)
+        for k in range(5):
+            xk = x_5[..., k : k + 1]
+            lut = torch.cat((lut - xk, lut, lut + xk), dim=-1)  # ends [N, G, 243]
+
+        # Rearrange LUT to [G * 243, N] (or 1D [G * 243] when N == 1) for fast contiguous indexing
+        g_offsets = self._g_offsets
+        tile_out = 2048
+        if N == 1:
+            lut_1d = lut[0].reshape(G * 243)
+            out_acc = torch.empty((1, self.out_features), dtype=torch.float32, device=x.device)
+            for o0 in range(0, self.out_features, tile_out):
+                o1 = min(self.out_features, o0 + tile_out)
+                tile_sum = torch.zeros((o1 - o0,), dtype=torch.float32, device=x.device)
+                for p in range(self.planes):
+                    idx = (self.weight_packed[p, o0:o1, :].to(torch.long) + g_offsets).reshape(-1)
+                    gathered = lut_1d[idx].view(o1 - o0, G)
+                    sc = self.weight_scale[p, o0:o1, :].float()
+                    if self.n_groups == 1:
+                        tile_sum = tile_sum + gathered.sum(dim=1).float() * sc.squeeze(1)
+                    else:
+                        grp_sum = gathered.view(o1 - o0, self.n_groups, self.g_bytes).sum(dim=2).float()
+                        tile_sum = tile_sum + (grp_sum * sc).sum(dim=1)
+                out_acc[0, o0:o1] = tile_sum
+        else:
+            lut_flat = lut.permute(1, 2, 0).reshape(G * 243, N)
+            out_acc = torch.empty((N, self.out_features), dtype=torch.float32, device=x.device)
+            # Keep gathered [tile_out, G, N] int32 buffer bounded under ~16 MB (4M elements)
+            tile_n = max(32, min(self.out_features, 4_000_000 // max(1, G * N)))
+            for o0 in range(0, self.out_features, tile_n):
+                o1 = min(self.out_features, o0 + tile_n)
+                tile_sum = torch.zeros((N, o1 - o0), dtype=torch.float32, device=x.device)
+                for p in range(self.planes):
+                    idx = (self.weight_packed[p, o0:o1, :].to(torch.long) + g_offsets).reshape(-1)
+                    gathered = lut_flat[idx].view(o1 - o0, G, N)
+                    sc = self.weight_scale[p, o0:o1, :].float()
+                    if self.n_groups == 1:
+                        grp_sum = gathered.sum(dim=1)
+                        tile_sum = tile_sum + (grp_sum.float() * sc).T
+                    else:
+                        grp_sum = gathered.view(o1 - o0, self.n_groups, self.g_bytes, N).sum(dim=2)
+                        tile_sum = tile_sum + torch.einsum("tgn,tg->nt", grp_sum.float(), sc)
+                out_acc[:, o0:o1] = tile_sum
+
+        if act_scale is not None:
+            out_acc = out_acc * act_scale
+        if self.bias is not None:
+            out_acc = out_acc + self.bias.float().unsqueeze(0)
+        return out_acc.view(*orig_shape[:-1], self.out_features).to(orig_dtype)
+
+    def extra_repr(self) -> str:
+        return (
+            f"in_features={self.in_features}, out_features={self.out_features}, "
+            f"bias={self.bias is not None}, planes={self.planes}, group_size={self.group_size}, "
+            f"hadamard={self.hadamard_block}, bpw={round(self.planes * 8.0 / 5.0, 2)}"
+        )
+
+
 # ------------------------------------------------------------------
 # 9-VECTOR SEMANTIC PRISM (Samurai spec, exact - Parallel Batched GEMM)
 # ------------------------------------------------------------------
@@ -1069,11 +1420,23 @@ PRISM_VECTORS = [
 
 
 class NineVectorPrismDecomposition(nn.Module):
-    def __init__(self, dim: int, vectorized: bool = True):
+    def __init__(self, dim: int, vectorized: bool = True, rank: int = 0):
         super().__init__()
-        self.vectors = nn.ModuleDict(
-            {k: BitLinear(dim, dim, bias=False) for k in PRISM_VECTORS}
-        )
+        self.rank = max(0, int(rank))
+        if self.rank > 0:
+            self.down = nn.ModuleDict(
+                {k: BitLinear(dim, self.rank, bias=False) for k in PRISM_VECTORS}
+            )
+            self.up = nn.ModuleDict(
+                {k: BitLinear(self.rank, dim, bias=False) for k in PRISM_VECTORS}
+            )
+            self.vectors = None
+        else:
+            self.vectors = nn.ModuleDict(
+                {k: BitLinear(dim, dim, bias=False) for k in PRISM_VECTORS}
+            )
+            self.down = None
+            self.up = None
         self.w_gate = nn.Linear(dim, dim, bias=False)
         self.vectorized = bool(vectorized)
         self._cache = None
@@ -1108,7 +1471,50 @@ class NineVectorPrismDecomposition(nn.Module):
             self._cache, self._cache_key = W, key
         return W
 
+    def _stacked_lowrank_weights(self, dtype: torch.dtype):
+        if not torch.is_grad_enabled():
+            key = (
+                "lr",
+                dtype,
+                tuple(self.down[k].weight._version for k in PRISM_VECTORS),
+                tuple(self.up[k].weight._version for k in PRISM_VECTORS),
+            )
+            if self._cache_key == key and self._cache is not None:
+                return self._cache
+        else:
+            self._cache, self._cache_key = None, None
+        W_down = torch.stack(
+            [_weight_quant(self.down[k].weight).t() for k in PRISM_VECTORS], dim=0
+        )  # [9, D, rank]
+        W_up = torch.stack(
+            [_weight_quant(self.up[k].weight).t() for k in PRISM_VECTORS], dim=0
+        )  # [9, rank, D]
+        if W_down.dtype != dtype:
+            W_down = W_down.to(dtype)
+        if W_up.dtype != dtype:
+            W_up = W_up.to(dtype)
+        res = (W_down, W_up)
+        if not torch.is_grad_enabled():
+            self._cache, self._cache_key = res, key
+        return res
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.rank > 0:
+            if self.vectorized:
+                W_down, W_up = self._stacked_lowrank_weights(x.dtype)
+                xq = _quantize_act(x) if _QUANT_ACT_SUPPORTED else x
+                mid = torch.einsum("...d,edr->...er", xq, W_down)
+                mid_q = _quantize_act(mid) if _QUANT_ACT_SUPPORTED else mid
+                prism = torch.einsum("...er,erh->...h", mid_q, W_up) / 9.0
+                prism = F.rms_norm(prism, (prism.size(-1),), eps=1e-5)
+                return self.w_gate(prism)
+            out_sum = None
+            for k in PRISM_VECTORS:
+                proj = self.up[k](self.down[k](x))
+                out_sum = proj if out_sum is None else (out_sum + proj)
+            prism = out_sum / 9.0
+            prism = F.rms_norm(prism, (prism.size(-1),), eps=1e-5)
+            return self.w_gate(prism)
         if self.vectorized:
             W9 = self._stacked_weight(x.dtype)  # [9, D, D]
             xq = _quantize_act(x) if _QUANT_ACT_SUPPORTED else x
@@ -2691,11 +3097,42 @@ class ComplexityRouter(nn.Module):
 
 
 class RotaryEmbedding(nn.Module):
-    def __init__(self, head_dim: int, max_seq_len: int = 4096, base: float = 500000.0):
+    def __init__(
+        self,
+        head_dim: int,
+        max_seq_len: int = 4096,
+        base: float = 500000.0,
+        style: str = "half",
+        rope_scaling: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__()
         inv_freq = 1.0 / (base ** (torch.arange(0, head_dim, 2).float() / head_dim))
+        if (
+            isinstance(rope_scaling, dict)
+            and str(rope_scaling.get("rope_type", "")).lower() == "llama3"
+        ):
+            factor = float(rope_scaling.get("factor", 32.0))
+            low_freq_factor = float(rope_scaling.get("low_freq_factor", 1.0))
+            high_freq_factor = float(rope_scaling.get("high_freq_factor", 4.0))
+            old_ctx = float(rope_scaling.get("original_max_position_embeddings", 8192))
+            low_freq_wavelen = old_ctx / low_freq_factor
+            high_freq_wavelen = old_ctx / high_freq_factor
+            wavelen = 2.0 * math.pi / inv_freq
+            inv_freq_llama = torch.where(
+                wavelen > low_freq_wavelen, inv_freq / factor, inv_freq
+            )
+            smooth_factor = (old_ctx / wavelen - low_freq_factor) / (
+                high_freq_factor - low_freq_factor
+            )
+            smoothed_inv_freq = (
+                (1.0 - smooth_factor) * inv_freq_llama / factor
+                + smooth_factor * inv_freq_llama
+            )
+            is_medium_freq = ~(wavelen < high_freq_wavelen) * ~(wavelen > low_freq_wavelen)
+            inv_freq = torch.where(is_medium_freq, smoothed_inv_freq, inv_freq_llama)
         self.register_buffer("inv_freq", inv_freq, persistent=False)
         self.max_seq_len = max_seq_len
+        self.style = str(style).lower()
         self.register_buffer("_cos", torch.zeros(1), persistent=False)
         self.register_buffer("_sin", torch.zeros(1), persistent=False)
         self._built_len = 0
@@ -2724,15 +3161,28 @@ class RotaryEmbedding(nn.Module):
             else self._sin[offset : offset + T].view(1, 1, T, -1)
         )
 
-        def rot(x, c, s):
-            x1, x2 = x[..., : x.size(-1) // 2], x[..., x.size(-1) // 2 :]
-            return torch.cat(
-                (
-                    x1 * c[..., : x1.size(-1)] - x2 * s[..., : x1.size(-1)],
-                    x1 * s[..., : x1.size(-1)] + x2 * c[..., : x1.size(-1)],
-                ),
-                dim=-1,
-            )
+        if getattr(self, "style", "half") == "interleaved":
+
+            def rot(x, c, s):
+                x1, x2 = x[..., 0::2], x[..., 1::2]
+                return torch.stack(
+                    (
+                        x1 * c[..., : x1.size(-1)] - x2 * s[..., : x1.size(-1)],
+                        x2 * c[..., : x1.size(-1)] + x1 * s[..., : x1.size(-1)],
+                    ),
+                    dim=-1,
+                ).flatten(-2)
+        else:
+
+            def rot(x, c, s):
+                x1, x2 = x[..., : x.size(-1) // 2], x[..., x.size(-1) // 2 :]
+                return torch.cat(
+                    (
+                        x1 * c[..., : x1.size(-1)] - x2 * s[..., : x1.size(-1)],
+                        x1 * s[..., : x1.size(-1)] + x2 * c[..., : x1.size(-1)],
+                    ),
+                    dim=-1,
+                )
 
         return rot(q, cos, sin), rot(k, cos, sin)
 
@@ -2743,12 +3193,23 @@ class RotaryEmbedding(nn.Module):
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(self, cfg: QuillanOniConfig):
+    def __init__(self, cfg: QuillanOniConfig, layer_idx: int = 0):
         super().__init__()
+        self.layer_idx = int(layer_idx)
         self.n_head, self.n_embd, self.head_dim = (
             cfg.n_head,
             cfg.hidden_dim,
             cfg.head_dim,
+        )
+        n_kv = getattr(cfg, "num_key_value_heads", None)
+        self.n_kv_head = int(n_kv) if n_kv is not None else self.n_head
+        self.kv_dim = self.n_kv_head * self.head_dim
+        self.local_attention_window = getattr(cfg, "local_attention_window", None)
+        self.global_attention_every_n_layers = max(
+            1, int(getattr(cfg, "global_attention_every_n_layers", 1))
+        )
+        self.is_global_layer = (
+            (self.layer_idx + 1) % self.global_attention_every_n_layers == 0
         )
         self.use_ma = getattr(cfg, "use_memory_attention", False)
         if self.use_ma:
@@ -2767,13 +3228,52 @@ class CausalSelfAttention(nn.Module):
             self.register_buffer("_folded_memory", None, persistent=False)
             self.is_folded = False
         else:
-            self.c_attn = nn.Linear(cfg.hidden_dim, 3 * cfg.hidden_dim)
-        self.c_proj = nn.Linear(cfg.hidden_dim, cfg.hidden_dim)
+            q_planes = int(getattr(cfg, "ternary_planes", 1))
+            q_group = int(getattr(cfg, "ternary_group_size", 64))
+            q_had = int(getattr(cfg, "ternary_hadamard_block", 0))
+            q_act = str(getattr(cfg, "activation_quant", "int8")).lower() != "none"
+            attn_out_dim = (
+                3 * cfg.hidden_dim
+                if self.n_kv_head == self.n_head
+                else self.n_head * self.head_dim + 2 * self.kv_dim
+            )
+            if bool(getattr(cfg, "use_packed_ternary", False)):
+                self.c_attn = PackedTernaryLinear(
+                    cfg.hidden_dim,
+                    attn_out_dim,
+                    bias=True,
+                    planes=q_planes,
+                    group_size=q_group,
+                    quantize_act=q_act,
+                    hadamard_block=q_had,
+                )
+            else:
+                self.c_attn = nn.Linear(cfg.hidden_dim, attn_out_dim)
+        if bool(getattr(cfg, "use_packed_ternary", False)):
+            self.c_proj = PackedTernaryLinear(
+                cfg.hidden_dim,
+                cfg.hidden_dim,
+                bias=True,
+                planes=int(getattr(cfg, "ternary_planes", 1)),
+                group_size=int(getattr(cfg, "ternary_group_size", 64)),
+                quantize_act=str(getattr(cfg, "activation_quant", "int8")).lower() != "none",
+                hadamard_block=int(getattr(cfg, "ternary_hadamard_block", 0)),
+            )
+        else:
+            self.c_proj = nn.Linear(cfg.hidden_dim, cfg.hidden_dim)
         self.prism = NineVectorPrismDecomposition(
-            cfg.hidden_dim, vectorized=bool(getattr(cfg, "vectorized_prism", True))
+            cfg.hidden_dim,
+            vectorized=bool(getattr(cfg, "vectorized_prism", True)),
+            rank=int(getattr(cfg, "prism_rank", 0)),
         )
         self.attn_dim = self.n_head * self.head_dim
-        self.rope = RotaryEmbedding(cfg.head_dim, cfg.max_seq_len * 4)
+        self.rope = RotaryEmbedding(
+            cfg.head_dim,
+            cfg.max_seq_len * 4,
+            base=float(getattr(cfg, "rope_base", 500000.0)),
+            style=str(getattr(cfg, "rope_style", "half")),
+            rope_scaling=getattr(cfg, "rope_scaling", None),
+        )
         self.couil_sparse = cfg.couil_sparse_heads
         self.sparse_ratio = cfg.couil_sparse_ratio
         # Absolute keep-window: identical across full/cached passes (cache-exact)
@@ -2848,10 +3348,20 @@ class CausalSelfAttention(nn.Module):
             v = k + mem
         else:
             qkv = self.c_attn(x)
-            q, k, v = qkv.chunk(3, dim=-1)
-        q = q.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
-        k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
-        v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+            if self.n_kv_head == self.n_head:
+                q, k, v = qkv.chunk(3, dim=-1)
+                k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+                v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+            else:
+                q_dim = self.n_head * self.head_dim
+                q, k, v = qkv.split((q_dim, self.kv_dim, self.kv_dim), dim=-1)
+                k = k.view(B, T, self.n_kv_head, self.head_dim).transpose(1, 2)
+                v = v.view(B, T, self.n_kv_head, self.head_dim).transpose(1, 2)
+            q = q.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+        if self.use_ma:
+            q = q.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+            k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+            v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         # RoPE on Q/K (position-aware, cache-compatible)
         q, k = self.rope(q, k, offset=past_len)
         if layer_past is not None:
@@ -2859,6 +3369,10 @@ class CausalSelfAttention(nn.Module):
             k = torch.cat((pk, k), dim=-2)
             v = torch.cat((pv, v), dim=-2)
         present = (k, v) if use_cache else None
+        if k.size(1) != self.n_head:
+            rep = self.n_head // k.size(1)
+            k = k.repeat_interleave(rep, dim=1)
+            v = v.repeat_interleave(rep, dim=1)
         # Session 3 (Paper 8 TieredKV, default ON): read-only side record of the
         # newest KV slice. Zero behavior change — real kv_cache path untouched.
         _tiered = getattr(self, "_tiered", None)
@@ -2875,7 +3389,12 @@ class CausalSelfAttention(nn.Module):
                 pass
 
         kv_len = k.size(-2)
-        if layer_past is None and T > 1:
+        use_sliding_mask = (
+            self.local_attention_window is not None
+            and int(self.local_attention_window) > 0
+            and not self.is_global_layer
+        )
+        if layer_past is None and T > 1 and not use_sliding_mask:
             attn_mask = None
             is_causal = True
         else:
@@ -2883,6 +3402,10 @@ class CausalSelfAttention(nn.Module):
             idx_q = torch.arange(T, device=x.device).unsqueeze(-1)
             idx_k = torch.arange(kv_len, device=x.device).unsqueeze(0)
             attn_mask = idx_k <= idx_q + offset
+            if use_sliding_mask:
+                attn_mask = attn_mask & (
+                    idx_k > idx_q + offset - int(self.local_attention_window)
+                )
             is_causal = False
 
         if self.use_moba and self.moba is not None and is_causal:
@@ -2960,9 +3483,12 @@ class UnrolledCouncilMoEBlock(nn.Module):
     """Dense SwiGLU + full-council deliberation (dense_pull) or legacy top-k.
     When cfg.use_evo_moe, delegates to EvoMoE heterogeneous (EvoMoE 2505.23830)."""
 
-    def __init__(self, cfg: QuillanOniConfig):
+    def __init__(
+        self, cfg: QuillanOniConfig, ffn_dim_override: Optional[int] = None
+    ):
         super().__init__()
         self.cfg = cfg
+        eff_ffn = int(ffn_dim_override) if ffn_dim_override is not None else cfg.ffn_dim
         self.router = nn.Linear(cfg.hidden_dim, cfg.num_experts, bias=False)
         self.pull_gate = PersonaPullGate(cfg.hidden_dim, cfg.num_experts)
         if cfg.use_evo_moe and _FORMAL_PAPERS_WIRED:
@@ -2978,8 +3504,32 @@ class UnrolledCouncilMoEBlock(nn.Module):
                 ]
             )
             self.evo_moe = None
-        self.c_fc = nn.Linear(cfg.hidden_dim, cfg.ffn_dim * 2)
-        self.c_proj = nn.Linear(cfg.ffn_dim, cfg.hidden_dim)
+        if bool(getattr(cfg, "use_packed_ternary", False)):
+            q_planes = int(getattr(cfg, "ternary_planes", 1))
+            q_group = int(getattr(cfg, "ternary_group_size", 64))
+            q_had = int(getattr(cfg, "ternary_hadamard_block", 0))
+            q_act = str(getattr(cfg, "activation_quant", "int8")).lower() != "none"
+            self.c_fc = PackedTernaryLinear(
+                cfg.hidden_dim,
+                eff_ffn * 2,
+                bias=True,
+                planes=q_planes,
+                group_size=q_group,
+                quantize_act=q_act,
+                hadamard_block=q_had,
+            )
+            self.c_proj = PackedTernaryLinear(
+                eff_ffn,
+                cfg.hidden_dim,
+                bias=True,
+                planes=q_planes,
+                group_size=q_group,
+                quantize_act=q_act,
+                hadamard_block=q_had,
+            )
+        else:
+            self.c_fc = nn.Linear(cfg.hidden_dim, eff_ffn * 2)
+            self.c_proj = nn.Linear(eff_ffn, cfg.hidden_dim)
         self.moe_gate = nn.Linear(cfg.hidden_dim, 1)
         self.tau = cfg.tau_max
         # C14-KAIDO: batched council fast path. Plain object (not nn.Module) so
@@ -2998,7 +3548,13 @@ class UnrolledCouncilMoEBlock(nn.Module):
     def set_tau(self, tau: float):
         self.tau = float(max(0.05, min(2.0, tau)))
 
-    def forward(self, x, gov_scale: float = 1.0):
+    def forward(
+        self,
+        x,
+        gov_scale: float = 1.0,
+        force_dense: bool = False,
+        compute_aux: bool = True,
+    ):
         B, T, C = x.size()
         flat_x = x.reshape(-1, C)
 
@@ -3007,16 +3563,31 @@ class UnrolledCouncilMoEBlock(nn.Module):
         h_swiglu = F.silu(gate) * act
         h_dense = self.c_proj(h_swiglu)
 
+        if force_dense or (
+            bool(getattr(self.cfg, "body_carrier_mode", False)) and not self.training
+        ):
+            uniform = torch.full(
+                (flat_x.size(0), self.cfg.num_experts),
+                1.0 / self.cfg.num_experts,
+                device=x.device,
+                dtype=flat_x.dtype,
+            )
+            zeros = torch.zeros((), device=x.device)
+            return h_dense, uniform, zeros, zeros, zeros
+
         entropy = torch.zeros((), device=x.device)
         lb_loss = torch.zeros((), device=x.device)
         z_loss = torch.zeros((), device=x.device)
+        need_router_aux = bool(self.training or compute_aux)
         if self.cfg.router_mode == "dense_pull":
-            # Compute router projection to anchor classical ST-MoE router and receive gradients
-            r_dev = next(self.router.parameters()).device
-            r_inp = flat_x.to(r_dev) if flat_x.device != r_dev else flat_x
-            r_logits = self.router(r_inp).to(flat_x.device).float()
-            r_probs = F.softmax(r_logits, dim=-1)
-            z_loss = torch.logsumexp(r_logits, dim=-1).pow(2).mean()
+            r_probs = None
+            if need_router_aux:
+                # Compute router projection to anchor classical ST-MoE router and receive gradients
+                r_dev = next(self.router.parameters()).device
+                r_inp = flat_x.to(r_dev) if flat_x.device != r_dev else flat_x
+                r_logits = self.router(r_inp).to(flat_x.device).float()
+                r_probs = F.softmax(r_logits, dim=-1)
+                z_loss = torch.logsumexp(r_logits, dim=-1).pow(2).mean()
 
             if self.evo_moe is not None:
                 # EvoMoE heterogeneous (2505.23830) — full 34-Council + individualized micro-agent swarms
@@ -3037,16 +3608,17 @@ class UnrolledCouncilMoEBlock(nn.Module):
                         self._aqcs_m = moe_out.mean(dim=0)
                 except Exception:
                     pass
-                lb_loss = F.kl_div(
-                    (r_probs.float().clamp_min(1e-6)).log(),
-                    pull.detach().float(),
-                    reduction="batchmean",
-                )
-                entropy = (
-                    -(probs.float() * torch.log(probs.float().clamp_min(1e-6)))
-                    .sum(dim=-1)
-                    .mean()
-                )
+                if need_router_aux and r_probs is not None:
+                    lb_loss = F.kl_div(
+                        (r_probs.float().clamp_min(1e-6)).log(),
+                        pull.detach().float(),
+                        reduction="batchmean",
+                    )
+                    entropy = (
+                        -(probs.float() * torch.log(probs.float().clamp_min(1e-6)))
+                        .sum(dim=-1)
+                        .mean()
+                    )
             else:
                 # FULL-COUNCIL DELIBERATION: all 34 parse every token (Throne pull)
                 pull = self.pull_gate(flat_x, tau=self.tau)  # [BT,34] fp32
@@ -3060,10 +3632,10 @@ class UnrolledCouncilMoEBlock(nn.Module):
                         e_all = e_all.to(flat_x.device)
                     # moe_out[p,h] = sum_e pull[p,e] * e_all[e,p,h]
                     moe_out = torch.einsum("pe,eph->ph", pull.to(flat_x.dtype), e_all)
-                    _aqcs_v = e_all.mean(dim=1)  # was stack(_stk,dim=1).mean(0)
+                    _aqcs_v = e_all.mean(dim=1) if need_router_aux else None
                 else:
                     moe_out = torch.zeros_like(flat_x)
-                    _stk = []
+                    _stk = [] if need_router_aux else None
                     for e in range(self.cfg.num_experts):
                         e_dev = next(self.experts[e].parameters()).device
                         e_inp = flat_x.to(e_dev) if flat_x.device != e_dev else flat_x
@@ -3073,31 +3645,33 @@ class UnrolledCouncilMoEBlock(nn.Module):
                             e_out = self.experts[e](e_inp)
                         if e_out.device != flat_x.device:
                             e_out = e_out.to(flat_x.device)
-                        _stk.append(e_out)
+                        if _stk is not None:
+                            _stk.append(e_out)
                         moe_out = moe_out + pull[:, e : e + 1].to(flat_x.dtype) * e_out
-                    _aqcs_v = torch.stack(_stk, dim=1).mean(dim=0)
+                    _aqcs_v = torch.stack(_stk, dim=1).mean(dim=0) if _stk is not None else None
                     del _stk
 
                 probs = pull
                 try:
                     # AQCS stage: pooled expert states + pulls stashed for Born
                     # consensus in _aux_losses (pooled = KBs, not GBs).
-                    if not self.training:
+                    if not self.training and need_router_aux and _aqcs_v is not None:
                         self._aqcs_p = pull.mean(dim=0)
                         self._aqcs_v = _aqcs_v
                         self._aqcs_m = moe_out.mean(dim=0)
                 except Exception:
                     pass
-                lb_loss = F.kl_div(
-                    (r_probs.float().clamp_min(1e-6)).log(),
-                    pull.detach().float(),
-                    reduction="batchmean",
-                )
-                entropy = (
-                    -(probs.float() * torch.log(probs.float().clamp_min(1e-6)))
-                    .sum(dim=-1)
-                    .mean()
-                )
+                if need_router_aux and r_probs is not None:
+                    lb_loss = F.kl_div(
+                        (r_probs.float().clamp_min(1e-6)).log(),
+                        pull.detach().float(),
+                        reduction="batchmean",
+                    )
+                    entropy = (
+                        -(probs.float() * torch.log(probs.float().clamp_min(1e-6)))
+                        .sum(dim=-1)
+                        .mean()
+                    )
         else:
             r_dev = next(self.router.parameters()).device
             r_inp = flat_x.to(r_dev) if flat_x.device != r_dev else flat_x
@@ -3145,24 +3719,42 @@ class UnrolledCouncilMoEBlock(nn.Module):
             z_loss = torch.logsumexp(logits, dim=-1).pow(2).mean()
             entropy = -(probs * torch.log(probs + 1e-10)).sum(dim=-1).mean()
 
+        if bool(getattr(self.cfg, "moe_expert_output_rms_norm", False)):
+            moe_out = F.rms_norm(
+                moe_out, (C,), eps=float(getattr(self.cfg, "rms_norm_eps", 1e-5))
+            )
+
         if self.training:
             g = torch.tanh(self.moe_gate(flat_x))
             out = h_dense + (moe_out * g).view(B, T, C)
         else:
-            out = h_dense + 0.05 * moe_out.view(B, T, C)
+            routed_scale = float(getattr(self.cfg, "moe_routed_scaling_factor", 0.05))
+            out = h_dense + routed_scale * moe_out.view(B, T, C)
         return out, probs, lb_loss, z_loss, entropy
 
 
 class UnrolledTransformerBlock(nn.Module):
-    def __init__(self, cfg: QuillanOniConfig):
+    def __init__(self, cfg: QuillanOniConfig, layer_idx: int = 0):
         super().__init__()
-        self.ln_1 = nn.RMSNorm(cfg.hidden_dim, eps=1e-5)
+        self.layer_idx = int(layer_idx)
+        self.is_dense_block = self.layer_idx < int(getattr(cfg, "num_dense_blocks", 0))
+        self.ln_1 = nn.RMSNorm(
+            cfg.hidden_dim, eps=float(getattr(cfg, "rms_norm_eps", 1e-5))
+        )
         if cfg.use_mamba and _FORMAL_PAPERS_WIRED and MambaBlock is not None:
             self.attn = MambaBlock(cfg.hidden_dim)
         else:
-            self.attn = CausalSelfAttention(cfg)
-        self.ln_2 = nn.RMSNorm(cfg.hidden_dim, eps=1e-5)
-        self.moe = UnrolledCouncilMoEBlock(cfg)
+            self.attn = CausalSelfAttention(cfg, layer_idx=self.layer_idx)
+        self.ln_2 = nn.RMSNorm(
+            cfg.hidden_dim, eps=float(getattr(cfg, "rms_norm_eps", 1e-5))
+        )
+        first_dense_ffn = getattr(cfg, "first_dense_intermediate_size", None)
+        ffn_override = (
+            int(first_dense_ffn)
+            if (self.is_dense_block and first_dense_ffn is not None)
+            else None
+        )
+        self.moe = UnrolledCouncilMoEBlock(cfg, ffn_dim_override=ffn_override)
 
     def forward(
         self,
@@ -3171,6 +3763,7 @@ class UnrolledTransformerBlock(nn.Module):
         use_cache=False,
         gov_scale: float = 1.0,
         token_ids=None,
+        compute_aux: bool = True,
     ):
         if (
             _FORMAL_PAPERS_WIRED
@@ -3187,7 +3780,12 @@ class UnrolledTransformerBlock(nn.Module):
                 use_cache=use_cache,
             )
         x = x + a
-        m, probs, lb, z, ent = self.moe(self.ln_2(x), gov_scale)
+        m, probs, lb, z, ent = self.moe(
+            self.ln_2(x),
+            gov_scale,
+            force_dense=self.is_dense_block,
+            compute_aux=compute_aux,
+        )
         x = x + m
         return x, present, probs, lb, z, ent
 
@@ -3452,7 +4050,7 @@ class QuillanRoninOni(nn.Module):
         nn.init.normal_(self.ingest_gate.weight, mean=0.0, std=0.02)
 
         self.h = nn.ModuleList(
-            [UnrolledTransformerBlock(cfg) for _ in range(cfg.n_layer)]
+            [UnrolledTransformerBlock(cfg, layer_idx=i) for i in range(cfg.n_layer)]
         )
 
         # C14-KAIDO: bind every layer's memory-attention table to the shared wte.
@@ -3463,7 +4061,9 @@ class QuillanRoninOni(nn.Module):
             _attn = getattr(_blk, "attn", None)
             if _attn is not None and _attn.tie_token_memory_to(self.wte):
                 self._token_memory_tied += 1
-        self.ln_f = nn.RMSNorm(cfg.hidden_dim, eps=1e-5)
+        self.ln_f = nn.RMSNorm(
+            cfg.hidden_dim, eps=float(getattr(cfg, "rms_norm_eps", 1e-5))
+        )
 
         # Dual Quillan Finalizers + comm gate
         self.quillan_finalizer_q1 = BitLinear(
@@ -3474,9 +4074,10 @@ class QuillanRoninOni(nn.Module):
         )
         self.quillan_comm_gate = nn.Linear(cfg.hidden_dim * 2, cfg.hidden_dim)
 
-        # Tied embeddings (spec: lm_head.weight = wte.weight)
+        # Tied embeddings (spec: lm_head.weight = wte.weight when tie_word_embeddings=True)
         self.lm_head = nn.Linear(cfg.hidden_dim, cfg.vocab_size, bias=False)
-        self.lm_head.weight = self.wte.weight
+        if bool(getattr(cfg, "tie_word_embeddings", True)):
+            self.lm_head.weight = self.wte.weight
 
         # Cognitive engine stack
         self.governor = LeeMach6Governor(cfg.e_ice_limit_ms)
@@ -3490,7 +4091,11 @@ class QuillanRoninOni(nn.Module):
         self.complexity_router = ComplexityRouter(cfg.hidden_dim)
         self.agentic = QuillanAgenticExecutor(cfg.hidden_dim)
         self.memory = QuillanMemory(cfg.hidden_dim)
-        self.diffusion = ModalityIsolatedThermoDiffusion(cfg.hidden_dim)
+        self.diffusion = (
+            ModalityIsolatedThermoDiffusion(cfg.hidden_dim)
+            if bool(getattr(cfg, "use_diffusion_refiner", True))
+            else None
+        )
         self.distill = DistillationHead(cfg.hidden_dim)
         self.recirc_proj = nn.Linear(cfg.hidden_dim, cfg.hidden_dim, bias=False)
         nn.init.zeros_(self.recirc_proj.weight)
@@ -3948,7 +4553,9 @@ class QuillanRoninOni(nn.Module):
             else None
         )
         self.diverse_moe = (
-            DiverseSizeMoE(cfg.hidden_dim) if DiverseSizeMoE is not None else None
+            DiverseSizeMoE(cfg.hidden_dim)
+            if (bool(getattr(cfg, "use_diverse_moe", True)) and DiverseSizeMoE is not None)
+            else None
         )
         self.cpu_gpu_mgr = (
             CPUGPUExpertManager(
@@ -3966,7 +4573,7 @@ class QuillanRoninOni(nn.Module):
         )
         self.mixture_of_recursions = (
             MixtureOfRecursions(cfg.hidden_dim, n_layer=2, max_recursion=3)
-            if MixtureOfRecursions is not None
+            if (bool(getattr(cfg, "use_mor", True)) and MixtureOfRecursions is not None)
             else None
         )
         self.nitrod_quant = (
@@ -3995,7 +4602,7 @@ class QuillanRoninOni(nn.Module):
         )
         self.early_probe = (
             EarlyAnswerProbe(hidden_dim=cfg.hidden_dim, vocab=cfg.vocab_size)
-            if EarlyAnswerProbe is not None
+            if (bool(getattr(cfg, "use_early_probe", True)) and EarlyAnswerProbe is not None)
             else None
         )
         self.protrain_sched = (
@@ -5382,7 +5989,12 @@ class QuillanRoninOni(nn.Module):
 
                 def _ckpt_fwd(h, _blk=block):
                     return _blk(
-                        h, None, False, gov_scale=gov_scale, token_ids=input_ids
+                        h,
+                        None,
+                        False,
+                        gov_scale=gov_scale,
+                        token_ids=input_ids,
+                        compute_aux=compute_aux,
                     )
 
                 out = checkpoint(_ckpt_fwd, x, use_reentrant=False)
@@ -5394,6 +6006,7 @@ class QuillanRoninOni(nn.Module):
                     use_cache=use_cache,
                     gov_scale=gov_scale,
                     token_ids=input_ids,
+                    compute_aux=compute_aux,
                 )
                 if use_cache:
                     presents.append(present)
@@ -5440,7 +6053,7 @@ class QuillanRoninOni(nn.Module):
 
         # Cognitive Governing Filters (spec: runtime modulation + differentiable ethics in training)
         e_ice_out = None
-        if last_probs is not None:
+        if last_probs is not None and (self.training or compute_aux or deliberation):
             if self.training:
                 # Differentiable forward pass so aux["ethics"] trains model and E_ICE parameters
                 e_ice_out = self.e_ice(x, last_probs.reshape(B, T, -1))
@@ -5520,7 +6133,13 @@ class QuillanRoninOni(nn.Module):
 
             # Throne deliberation control (inference only, pass-level):
             # pull confidence -> PID velocity governor -> hard tokens -> Langevin refinement
-            if deliberation and not self.training and not use_cache and T > 1:
+            if (
+                deliberation
+                and not self.training
+                and not use_cache
+                and T > 1
+                and getattr(self, "diffusion", None) is not None
+            ):
                 with torch.no_grad():
                     try:
                         _diff_dev = getattr(
@@ -5618,7 +6237,18 @@ class QuillanRoninOni(nn.Module):
             self._last_fused = fused.detach()
             self._last_tristack_state = tristack_next.detach()
 
-        logits = self.lm_head(fused)
+        if fused.device.type == "cpu" and fused.dtype == torch.bfloat16:
+            logits = F.linear(
+                fused.float(),
+                self.lm_head.weight.float(),
+                self.lm_head.bias.float() if self.lm_head.bias is not None else None,
+            ).to(fused.dtype)
+        else:
+            logits = self.lm_head(fused)
+        softcap = getattr(cfg, "final_logit_softcapping", None)
+        if softcap is not None and float(softcap) > 0.0:
+            cap = float(softcap)
+            logits = cap * torch.tanh(logits / cap)
 
         if labels is not None or teacher_tokens is not None or proxy_logits is not None:
             shift_logits = logits[..., :-1, :].contiguous()
@@ -5711,8 +6341,15 @@ class QuillanRoninOni(nn.Module):
         )
         if spectral_weight > 0.0 and len(self.h) > 0:
             try:
-                w_sample = self.h[0].attn.prism.vectors["Language"].weight
-                aux["spectral_gap"] = self.quantum.spectral_gap_loss(w_sample)
+                _prism = self.h[0].attn.prism
+                if _prism.vectors is not None:
+                    w_sample = _prism.vectors["Language"].weight
+                elif _prism.down is not None:
+                    w_sample = _prism.down["Language"].weight
+                else:
+                    w_sample = None
+                if w_sample is not None:
+                    aux["spectral_gap"] = self.quantum.spectral_gap_loss(w_sample)
             except (AttributeError, KeyError, RuntimeError):
                 pass
         # Session 1: Papers 22-23 coordination (use_coordination, default ON).
