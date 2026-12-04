@@ -95,6 +95,31 @@ except (ImportError, ModuleNotFoundError):
         DeepOptimizerSharding = None
         _FORMAL_PAPERS_WIRED = False
 
+# Paper Execution Registry (P0 Fix: Track actual implementation vs import)
+# States: imported, instantiated, executed, output_consumed, gradients_verified, fidelity_verified
+_PAPER_REGISTRY = {
+    # Core modules
+    "evo_moe": {"imported": EvoMoE is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "mamba_block": {"imported": MambaBlock is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "flash_attn": {"imported": quillan_flash_attn is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "real_swarm": {"imported": RealSwarmMesh is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "world_model": {"imported": HighFidelityWorldModel is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "speculative_decode": {"imported": SpeculativeDecoder is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "nitro_pocket": {"imported": integer_only_forward is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "es_at_scale": {"imported": ESAtScale is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+    "protrian_memo": {"imported": ProTrainScheduler is not None, "instantiated": False, "executed": False, "output_consumed": False, "gradients_verified": False, "fidelity_verified": False},
+}
+
+def _mark_instantiated(paper_name: str) -> None:
+    """Helper to mark a paper as instantiated in the registry."""
+    if paper_name in _PAPER_REGISTRY:
+        _PAPER_REGISTRY[paper_name]["instantiated"] = True
+
+def _mark_executed(paper_name: str) -> None:
+    """Helper to mark a paper as executed in the registry."""
+    if paper_name in _PAPER_REGISTRY:
+        _PAPER_REGISTRY[paper_name]["executed"] = True
+
 # Paper 1/135 (2309.02521v3): Comparative Analysis of CPU and GPU Profiling
 try:
     from paper_01_profiler import StepProfiler, StepProfile, CUDATimer
@@ -4029,8 +4054,9 @@ class QuillanRoninOni(nn.Module):
     """
 
     def __setattr__(self, name: str, value: Any) -> None:
-        if name.startswith("_last_") and getattr(self, "training", False):
-            value = None
+        # FIXED: Removed blanket _last_ suppression during training
+        # This was breaking telemetry storage - _last_abductive_loss, _last_comp_loss, etc.
+        # were all being set to None during training, breaking downstream loss construction
         super().__setattr__(name, value)
 
     def __init__(self, cfg: Optional[QuillanOniConfig] = None):
@@ -4753,10 +4779,8 @@ class QuillanRoninOni(nn.Module):
 
         # Session 1 trace: reset per forward; each integrated module appends below
         self._fired = []
-        if self.training:
-            for k in list(self.__dict__.keys()):
-                if k.startswith("_last_"):
-                    self.__dict__[k] = None
+        # FIXED: Removed blanket _last_ clearing during training
+        # This was breaking all telemetry storage - _last_* values should persist for loss construction
 
         # Paper 33: Prefix Sliding telemetry
         if getattr(self, "_last_slide", None) is not None:
@@ -6968,31 +6992,12 @@ class QuillanRoninOni(nn.Module):
         # 100% wiring: SpeculativeDecoding (DFlash) â€” draft 1-2 tokens via low-depth path, target verifies
         if _FORMAL_PAPERS_WIRED and getattr(self.cfg, "use_speculative", False):
             try:
-                from speculative_decode import SpeculativeDecoder
-
-                dec = SpeculativeDecoder(draft_model=self, target_model=self, gamma=2)
-                draft_tokens = (
-                    self.forward(
-                        torch.tensor(
-                            [self._slide_tokens(list(input_tokens))],
-                            dtype=torch.long,
-                            device=next(self.parameters()).device,
-                        ),
-                        path_override=1,
-                    )
-                    .argmax(dim=-1)[0][-2:]
-                    .tolist()
-                )
-                return self._generate_verify(
-                    input_tokens,
-                    draft_tokens,
-                    max_tokens,
-                    temp,
-                    top_k,
-                    top_p,
-                    repetition_penalty,
-                    frequency_penalty,
-                    presence_penalty,
+                # Exact speculative sampling (Leviathan et al. 2023): self-speculative
+                # draft = first layers of this model (path_override), target = full depth.
+                # Penalties are not applied on this path (draft/target must share one
+                # filter for the lossless guarantee); use_speculative=False restores them.
+                return self._generate_speculative(
+                    input_tokens, max_tokens, temp, top_k, top_p
                 )
             except Exception:
                 return self._generate_legacy(
@@ -7016,6 +7021,62 @@ class QuillanRoninOni(nn.Module):
             presence_penalty,
         )
 
+    @torch.no_grad()
+    def _generate_speculative(
+        self,
+        input_tokens,
+        max_tokens,
+        temp,
+        top_k,
+        top_p,
+        gamma: int = 3,
+        draft_layers: int = 2,
+    ):
+        """Self-speculative decoding with exact accept/reject sampling.
+
+        Per block: the first `draft_layers` layers autoregressively draft `gamma` tokens
+        (recording draft distributions q); the full-depth model scores the block in ONE
+        forward pass (distributions p); `speculative_accept` applies min(1, p/q) with
+        residual resampling, so emitted tokens follow the target distribution exactly.
+        """
+        from speculative_sampling import filtered_probs, speculative_accept
+
+        device = next(self.parameters()).device
+        gen = list(input_tokens)
+        goal = len(gen) + int(max_tokens)
+        stats = {"blocks": 0, "drafted": 0, "accepted": 0}
+
+        def _logits(ids, depth):
+            inp = torch.tensor(
+                [self._slide_tokens(list(ids))], dtype=torch.long, device=device
+            )
+            out = self.forward(
+                inp, use_cache=False, compute_aux=False, path_override=depth
+            )
+            lg = out[0] if isinstance(out, tuple) else out
+            return lg[0]
+
+        while len(gen) < goal:
+            g = min(gamma, goal - len(gen))
+            work = list(gen)
+            draft, q_rows = [], []
+            for _ in range(g):
+                q = filtered_probs(_logits(work, draft_layers)[-1], temp, top_k, top_p)
+                t = int(torch.multinomial(q, 1))
+                draft.append(t)
+                q_rows.append(q)
+                work.append(t)
+            tgt = _logits(work, len(self.h))
+            # row i of tgt (counted from the end) scores the token after position i
+            p_rows = filtered_probs(tgt[-(g + 1):], temp, top_k, top_p)
+            emitted, n_acc = speculative_accept(draft, torch.stack(q_rows), p_rows)
+            gen.extend(emitted[: goal - len(gen)])
+            stats["blocks"] += 1
+            stats["drafted"] += g
+            stats["accepted"] += n_acc
+        self._last_speculative_stats = stats
+        return gen
+
     def _generate_verify(
         self,
         input_tokens,
@@ -7028,7 +7089,8 @@ class QuillanRoninOni(nn.Module):
         frequency_penalty,
         presence_penalty,
     ):
-        """Speculative verify (DFlash 2602.06036): target accepts draft in one parallel pass."""
+        """Deprecated one-shot verifier kept for API compatibility; generate() now uses
+        _generate_speculative (exact accept/reject)."""
         gen = list(input_tokens)
         device = next(self.parameters()).device
         for d in draft_tokens:

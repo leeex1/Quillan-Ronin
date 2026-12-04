@@ -200,10 +200,14 @@ def _write_hf_package(out_dir: Path, cfg: dict) -> None:
     runtime_files = set(HF_RUNTIME_FILES)
     runtime_files.update(path.name for path in ONI_DIR.glob("paper_*.py"))
     runtime_files.discard("tokenizer.json")
+    # quillan_v5_4_oni.py lives one level above scripts/ since the 2026-12-04 relocation
+    search_dirs = (ONI_DIR, ONI_DIR.parent)
     for filename in sorted(runtime_files):
-        source = ONI_DIR / filename
-        if source.is_file():
-            shutil.copy2(source, out_dir / filename)
+        for base in search_dirs:
+            source = base / filename
+            if source.is_file():
+                shutil.copy2(source, out_dir / filename)
+                break
 
     if not OWNER_TOKENIZER_JSON.is_file():
         raise FileNotFoundError(f"Locked owner tokenizer missing: {OWNER_TOKENIZER_JSON}")
