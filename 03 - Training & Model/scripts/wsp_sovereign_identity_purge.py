@@ -349,7 +349,11 @@ def audit_bare_probes(model: QuillanRoninOni, tok: Tokenizer, tag: str) -> Dict[
 
 
 @torch.no_grad()
-def apply_ternary_wsp_identity_purge(model: QuillanRoninOni, tok: Tokenizer) -> Dict[str, Any]:
+def apply_ternary_wsp_identity_purge(
+    model: QuillanRoninOni,
+    tok: Tokenizer,
+    prefer_margin: bool = False,
+) -> Dict[str, Any]:
     L = len(model.h)
     target_layers = [L - 3, L - 2, L - 1]
     ce_before = quick_gate0_ce(model, tok)
@@ -545,7 +549,18 @@ def apply_ternary_wsp_identity_purge(model: QuillanRoninOni, tok: Tokenizer) -> 
                 flush=True,
             )
 
-            score_tuple = (int(leaks_all == 0), clean_all, -leaks_all, -ce_now)
+            if prefer_margin:
+                # Prefer highest 8/8 clean scale within tight CE guard (dce <= 0.05) so margin survives ternary packing
+                score_tuple = (
+                    int(leaks_all == 0),
+                    clean_all,
+                    -leaks_all,
+                    int(dce <= 0.05),
+                    scale if dce <= 0.05 else -ce_now,
+                    -ce_now,
+                )
+            else:
+                score_tuple = (int(leaks_all == 0), clean_all, -leaks_all, -ce_now)
             if dce <= 0.15:
                 if best_strict is None or score_tuple > best_strict[0]:
                     best_strict = (score_tuple, scale, rec)

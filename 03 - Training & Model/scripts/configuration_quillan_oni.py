@@ -43,6 +43,12 @@ class QuillanOniConfig(PretrainedConfig):
                 kwargs.setdefault("ternary_group_size", q_cfg["ternary_group_size"])
             if "hadamard_block" in q_cfg:
                 kwargs.setdefault("ternary_hadamard_block", q_cfg["hadamard_block"])
+            if "hadamard_projections" in q_cfg:
+                kwargs.setdefault("ternary_hadamard_projections", q_cfg["hadamard_projections"])
+            if "hadamard_seed" in q_cfg:
+                kwargs.setdefault("ternary_hadamard_seed", q_cfg["hadamard_seed"])
+            if "scale_dtype" in q_cfg:
+                kwargs.setdefault("ternary_scale_dtype", q_cfg["scale_dtype"])
 
         topo_cfg = kwargs.get("sovereign_topology")
         if isinstance(topo_cfg, dict):
@@ -55,7 +61,13 @@ class QuillanOniConfig(PretrainedConfig):
         tri_cfg = kwargs.get("tristack_loop")
         if isinstance(tri_cfg, dict):
             kwargs.setdefault("use_tristack", tri_cfg.get("enabled", True))
-            kwargs.setdefault("use_recurrent_diffusion", tri_cfg.get("recirculation", True))
+            kwargs.setdefault("recirc_enabled", tri_cfg.get("recirculation", False))
+            if "recirc_src_layer" in tri_cfg:
+                kwargs.setdefault("recirc_src_layer", tri_cfg["recirc_src_layer"])
+            if "recirc_dst_layer" in tri_cfg:
+                kwargs.setdefault("recirc_dst_layer", tri_cfg["recirc_dst_layer"])
+            if "recirc_alpha" in tri_cfg:
+                kwargs.setdefault("recirc_alpha", tri_cfg["recirc_alpha"])
             kwargs.setdefault("use_grt", tri_cfg.get("grt_recurrent_core", True))
             kwargs.setdefault("grt_recurrence", tri_cfg.get("grt_recurrence", 2))
 

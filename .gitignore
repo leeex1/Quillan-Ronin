@@ -18,6 +18,7 @@ package-lock.json
 *.pt
 *.pth
 *.safetensors
+*.qlon
 *.bin
 *.onnx
 checkpoints/
@@ -174,6 +175,7 @@ worker/node_modules/
 **/*.pt
 **/*.pth
 **/*.safetensors
+*.qlon
 **/*.bin
 **/*.gguf
 **/*.arrow
@@ -334,6 +336,7 @@ scripts/_*.out
 *.pt
 *.pth
 *.safetensors
+*.qlon
 lyrics/
 datasets/
 *.tpz

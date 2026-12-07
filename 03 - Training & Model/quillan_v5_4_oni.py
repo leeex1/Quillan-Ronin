@@ -495,7 +495,7 @@ except ImportError:
 try:
     from paper_46_50_mamba_moe_pack import (
         MambaMoEPack,
-        MambaBlock,
+        MambaBlock as MambaPackStub,
         GumbelRouter,
         FlashAttention2Wrapper,
     )
@@ -503,7 +503,7 @@ try:
     _PAPER_46_50_WIRED = True
 except ImportError:
     MambaMoEPack = None
-    MambaBlock = None
+    MambaPackStub = None
     GumbelRouter = None
     FlashAttention2Wrapper = None
     _PAPER_46_50_WIRED = False
@@ -812,6 +812,14 @@ class QuillanOniConfig:
     ternary_planes: int = 1
     ternary_group_size: int = 65
     ternary_hadamard_block: int = 0
+    ternary_hadamard_projections: str = "all"  # "all" (legacy) | "out_down" (BitNet v2 Wo/Wdown)
+    ternary_hadamard_seed: int = 0  # >0 enables NVFP4 Rademacher random-sign RHT
+    ternary_scale_dtype: str = "float16"  # "float16" (legacy) | "float32" (high-precision 3-plane scales)
+    # Inference-time Recirculation (arXiv:2608.17981v1 Eq. 1-2, deep -> shallow norm-matched mixing)
+    recirc_enabled: bool = False
+    recirc_src_layer: int = -1
+    recirc_dst_layer: int = -1
+    recirc_alpha: float = 0.08
     dropout: float = 0.0
     grad_checkpoint: bool = True
     # --- C14-KAIDO batched execution (Phase 1) ---
@@ -1101,26 +1109,36 @@ TRIT5_LUT = _build_trit5_lut()  # [243, 5] int8; byte 121 -> [0,0,0,0,0]
 _HADAMARD_CACHE: Dict[int, torch.Tensor] = {}
 
 
-def _get_hadamard_matrix(n: int) -> torch.Tensor:
-    """Build cached orthogonal symmetric Walsh-Hadamard matrix H / sqrt(n) for BitNet-v2 outlier smoothing."""
+def _get_hadamard_matrix(n: int, seed: int = 0) -> torch.Tensor:
+    """Build cached orthogonal Walsh-Hadamard (or NVFP4 RHT if seed > 0) matrix along last dim."""
     n = int(n)
-    if n in _HADAMARD_CACHE:
-        return _HADAMARD_CACHE[n]
+    seed = int(seed)
+    cache_key = (n, seed)
+    if cache_key in _HADAMARD_CACHE:
+        return _HADAMARD_CACHE[cache_key]
     if n <= 0 or (n & (n - 1)) != 0:
         raise ValueError(f"Hadamard block size must be a positive power of 2, got {n}")
     h = torch.tensor([[1.0]], dtype=torch.float32)
     while h.size(0) < n:
         h = torch.cat([torch.cat([h, h], dim=1), torch.cat([h, -h], dim=1)], dim=0)
     h = h / math.sqrt(float(n))
-    _HADAMARD_CACHE[n] = h
+    if seed > 0:
+        gen = torch.Generator().manual_seed(seed)
+        signs = torch.where(
+            torch.randint(0, 2, (n,), generator=gen) == 0,
+            torch.tensor(-1.0, dtype=torch.float32),
+            torch.tensor(1.0, dtype=torch.float32),
+        )
+        h = signs.unsqueeze(1) * h
+    _HADAMARD_CACHE[cache_key] = h
     return h
 
 
 def _apply_block_hadamard(x: torch.Tensor, h_mat: torch.Tensor) -> torch.Tensor:
-    """Apply exact block-diagonal symmetric Hadamard rotation along last dimension."""
+    """Apply exact block-diagonal Hadamard/RHT rotation along last dimension."""
     b = int(h_mat.size(0))
     shape = x.shape
-    return (x.reshape(*shape[:-1], -1, b) @ h_mat).reshape(shape)
+    return (x.reshape(*shape[:-1], -1, b) @ h_mat.to(device=x.device, dtype=x.dtype)).reshape(shape)
 
 
 def pack_5trit(x_ternary: torch.Tensor) -> torch.Tensor:
@@ -1196,16 +1214,25 @@ class PackedTernaryLinear(nn.Module):
         group_size: int = 65,
         quantize_act: bool = True,
         hadamard_block: int = 0,
+        hadamard_seed: int = 0,
+        scale_dtype: str = "float16",
     ):
         super().__init__()
         self.in_features = int(in_features)
         self.out_features = int(out_features)
         self.planes = max(1, int(planes))
         self.quantize_act = bool(quantize_act)
+        self.hadamard_seed = int(hadamard_seed)
+        self.scale_dtype_str = str(scale_dtype).lower()
+        self._scale_torch_dtype = torch.float32 if self.scale_dtype_str == "float32" else torch.float16
         hb = int(hadamard_block)
         self.hadamard_block = hb if (hb > 0 and self.in_features % hb == 0) else 0
         if self.hadamard_block > 0:
-            self.register_buffer("_h_mat", _get_hadamard_matrix(self.hadamard_block), persistent=False)
+            self.register_buffer(
+                "_h_mat",
+                _get_hadamard_matrix(self.hadamard_block, seed=self.hadamard_seed),
+                persistent=False,
+            )
         else:
             self._h_mat = None
 
@@ -1233,7 +1260,7 @@ class PackedTernaryLinear(nn.Module):
         )
         self.register_buffer(
             "weight_scale",
-            torch.zeros((self.planes, self.out_features, self.n_groups), dtype=torch.float16),
+            torch.zeros((self.planes, self.out_features, self.n_groups), dtype=self._scale_torch_dtype),
         )
         self.register_buffer(
             "_g_offsets",
@@ -1251,9 +1278,10 @@ class PackedTernaryLinear(nn.Module):
         w_float: torch.Tensor,
         bias_float: Optional[torch.Tensor] = None,
         act_rms: Optional[torch.Tensor] = None,
-        itf_iters: int = 6,
+        itf_iters: int = 8,
+        hessian: Optional[torch.Tensor] = None,
     ) -> Dict[str, Any]:
-        """Pack [out, in] float weight into 5-trit 1.60 bpw planes via PT^2-LLM ITF (+AGA if act_rms given)."""
+        """Pack [out, in] float weight into 5-trit 1.60 bpw planes via PT^2-LLM ITF (+AGA / optional Cholesky GPTQ)."""
         w_f = w_float.detach().float()
         if w_f.shape != (self.out_features, self.in_features):
             raise ValueError(
@@ -1267,52 +1295,123 @@ class PackedTernaryLinear(nn.Module):
             a_vec = act_rms.detach().float().to(w_f.device).view(1, self.in_features).clamp(min=1e-4)
             a_sq = (a_vec * a_vec) * valid_mask
             if self._h_mat is not None:
-                # Under orthogonal block Hadamard, expected per-coordinate variance equals block-mean variance
                 b = self.hadamard_block
                 a_sq = a_sq.view(1, -1, b).mean(dim=-1, keepdim=True).expand(-1, -1, b).reshape(1, self.in_features)
         else:
             a_sq = valid_mask
-        if pad_len > 0:
-            a_sq_pad = F.pad(a_sq, (0, pad_len), value=0.0)
-        else:
-            a_sq_pad = a_sq
+        a_sq_pad = F.pad(a_sq, (0, pad_len), value=0.0) if pad_len > 0 else a_sq
         a_g = a_sq_pad.view(1, self.n_groups, self.eff_group_size)
+
+        h_inv_mat = None
+        if hessian is not None and hessian.shape == (self.in_features, self.in_features):
+            H_mat = hessian.detach().float().to(w_f.device).clone()
+            if self._h_mat is not None:
+                # Transform Hessian into Hadamard basis: H' = R^T H R
+                h_blk = self._h_mat.to(w_f.device)
+                b = self.hadamard_block
+                H_4d = H_mat.view(-1, b, self.in_features)
+                H_mat = torch.einsum("ia,gaj->gij", h_blk.T, H_4d).reshape(self.in_features, self.in_features)
+                H_mat = torch.einsum("iaj,jb->iab", H_mat.view(self.in_features, -1, b), h_blk).reshape(self.in_features, self.in_features)
+            damp = 0.05 * torch.diag(H_mat).mean().clamp(min=1e-6)
+            H_mat.diagonal().add_(damp)
+            try:
+                L_chol = torch.linalg.cholesky(H_mat)
+                H_inv = torch.cholesky_inverse(L_chol)
+                h_inv_mat = torch.linalg.cholesky(H_inv, upper=True)
+            except Exception:
+                h_inv_mat = None
 
         res = w_f.clone()
         neg1 = 0
         zero = 0
         pos1 = 0
-        for p in range(self.planes):
-            res_pad = F.pad(res, (0, pad_len), value=0.0) if pad_len > 0 else res
-            res_g = res_pad.view(self.out_features, self.n_groups, self.eff_group_size)
-
-            # PT^2-LLM Iterative Ternary Fitting (ITF + AGA weighting)
-            active_cnt = max(1.0, float(self.in_features)) if self.n_groups == 1 else self.eff_group_size
-            s = (res_g.abs().sum(dim=-1, keepdim=True) / active_cnt).clamp(min=1e-6)
-            t_g = torch.zeros_like(res_g)
-            for _ in range(max(1, int(itf_iters))):
-                t_g = torch.where(res_g.abs() > (0.5 * s), torch.sign(res_g), torch.zeros_like(res_g))
+        if h_inv_mat is not None and self.n_groups > 1:
+            # Groupwise GPTQ error-compensated 3-plane joint quantization
+            w_work = res.clone()
+            total_recon = torch.zeros_like(w_work)
+            g_size = self.eff_group_size
+            t_planes = torch.empty((self.planes, self.out_features, self.n_groups, g_size), dtype=torch.float32, device=w_f.device)
+            s_planes = torch.empty((self.planes, self.out_features, self.n_groups), dtype=self._scale_torch_dtype, device=w_f.device)
+            for g_idx in range(self.n_groups):
+                c0 = g_idx * g_size
+                c1 = min(self.in_features, c0 + g_size)
+                w_blk = w_work[:, c0:c1].clone()
+                pad_g = g_size - (c1 - c0)
+                a_blk = a_sq[:, c0:c1]
+                if pad_g > 0:
+                    a_blk = F.pad(a_blk, (0, pad_g), value=0.0)
+                a_blk = a_blk.view(1, g_size)
+                r_blk = F.pad(w_blk, (0, pad_g), value=0.0) if pad_g > 0 else w_blk.clone()
+                q_blk_sum = torch.zeros((self.out_features, c1 - c0), dtype=torch.float32, device=w_f.device)
+                for p in range(self.planes):
+                    active_cnt = float(c1 - c0)
+                    s = (r_blk.abs().sum(dim=-1, keepdim=True) / active_cnt).clamp(min=1e-6)
+                    for _ in range(max(1, int(itf_iters))):
+                        t_b = torch.where(r_blk.abs() > (0.5 * s), torch.sign(r_blk), torch.zeros_like(r_blk))
+                        if pad_g > 0:
+                            t_b = t_b * (a_blk > 0).to(t_b.dtype)
+                        denom = (a_blk * t_b * t_b).sum(dim=-1, keepdim=True)
+                        numer = (a_blk * r_blk * t_b).sum(dim=-1, keepdim=True)
+                        s = torch.where(denom > 1e-8, (numer / denom.clamp(min=1e-8)), s).clamp(min=1e-6)
+                    sc_store = s.squeeze(-1).to(self._scale_torch_dtype)
+                    t_planes[p, :, g_idx, :] = t_b
+                    s_planes[p, :, g_idx] = sc_store
+                    plane_recon = t_b[:, : c1 - c0] * sc_store.float().unsqueeze(-1)
+                    q_blk_sum = q_blk_sum + plane_recon
+                    r_blk = r_blk - (t_b * sc_store.float().unsqueeze(-1))
+                total_recon[:, c0:c1] = q_blk_sum
+                if c1 < self.in_features:
+                    err = w_work[:, c0:c1] - q_blk_sum
+                    # Blocked GPTQ update using H_inv_upper[c0:c1, c0:c1] & [c0:c1, c1:]
+                    h_bb = h_inv_mat[c0:c1, c0:c1]
+                    try:
+                        err_scaled = torch.linalg.solve_triangular(h_bb, err.T, upper=True).T
+                        w_work[:, c1:] -= err_scaled @ h_inv_mat[c0:c1, c1:]
+                    except Exception:
+                        pass
+            for p in range(self.planes):
+                t_pad_pack = t_planes[p].view(self.out_features, self.padded_in)
                 if pad_len > 0:
-                    t_g = t_g * (a_g > 0).to(t_g.dtype)
-                denom = (a_g * t_g * t_g).sum(dim=-1, keepdim=True)
-                numer = (a_g * res_g * t_g).sum(dim=-1, keepdim=True)
-                s_new = torch.where(denom > 1e-8, (numer / denom.clamp(min=1e-8)), s)
-                s = s_new.clamp(min=1e-6)
+                    t_pad_pack[:, self.in_features :] = 0.0
+                t_flat = t_pad_pack[:, : self.in_features]
+                neg1 += int((t_flat == -1.0).sum().item())
+                zero += int((t_flat == 0.0).sum().item())
+                pos1 += int((t_flat == 1.0).sum().item())
+                self.weight_packed[p].copy_(pack_5trit(t_pad_pack))
+                self.weight_scale[p].copy_(s_planes[p])
+            res = w_f - total_recon
+        else:
+            for p in range(self.planes):
+                res_pad = F.pad(res, (0, pad_len), value=0.0) if pad_len > 0 else res
+                res_g = res_pad.view(self.out_features, self.n_groups, self.eff_group_size)
 
-            t_pad_pack = t_g.view(self.out_features, self.padded_in)
-            if pad_len > 0:
-                t_pad_pack[:, self.in_features :] = 0.0
-            t_flat = t_pad_pack[:, : self.in_features]
-            neg1 += int((t_flat == -1.0).sum().item())
-            zero += int((t_flat == 0.0).sum().item())
-            pos1 += int((t_flat == 1.0).sum().item())
+                # PT^2-LLM Iterative Ternary Fitting (Laplace b=mean(|r|) -> Delta*=b/2 -> weighted least-squares scale)
+                active_cnt = max(1.0, float(self.in_features)) if self.n_groups == 1 else self.eff_group_size
+                s = (res_g.abs().sum(dim=-1, keepdim=True) / active_cnt).clamp(min=1e-6)
+                t_g = torch.zeros_like(res_g)
+                for _ in range(max(1, int(itf_iters))):
+                    t_g = torch.where(res_g.abs() > (0.5 * s), torch.sign(res_g), torch.zeros_like(res_g))
+                    if pad_len > 0:
+                        t_g = t_g * (a_g > 0).to(t_g.dtype)
+                    denom = (a_g * t_g * t_g).sum(dim=-1, keepdim=True)
+                    numer = (a_g * res_g * t_g).sum(dim=-1, keepdim=True)
+                    s_new = torch.where(denom > 1e-8, (numer / denom.clamp(min=1e-8)), s)
+                    s = s_new.clamp(min=1e-6)
 
-            self.weight_packed[p].copy_(pack_5trit(t_pad_pack))
-            sc_fp16 = s.squeeze(-1).to(torch.float16)
-            self.weight_scale[p].copy_(sc_fp16)
+                t_pad_pack = t_g.view(self.out_features, self.padded_in)
+                if pad_len > 0:
+                    t_pad_pack[:, self.in_features :] = 0.0
+                t_flat = t_pad_pack[:, : self.in_features]
+                neg1 += int((t_flat == -1.0).sum().item())
+                zero += int((t_flat == 0.0).sum().item())
+                pos1 += int((t_flat == 1.0).sum().item())
 
-            recon = (t_g * sc_fp16.float().unsqueeze(-1)).view(self.out_features, self.padded_in)[:, : self.in_features]
-            res = res - recon
+                self.weight_packed[p].copy_(pack_5trit(t_pad_pack))
+                sc_store = s.squeeze(-1).to(self._scale_torch_dtype)
+                self.weight_scale[p].copy_(sc_store)
+
+                recon = (t_g * sc_store.float().unsqueeze(-1)).view(self.out_features, self.padded_in)[:, : self.in_features]
+                res = res - recon
 
         if bias_float is not None and self.bias is not None:
             self.bias.data.copy_(bias_float.to(self.bias.dtype))
@@ -1340,7 +1439,7 @@ class PackedTernaryLinear(nn.Module):
                     self.out_features, self.padded_in
                 )[:, : self.in_features]
         if self._h_mat is not None:
-            res = _apply_block_hadamard(res.float(), self._h_mat.to(res.device)).to(dtype)
+            res = _apply_block_hadamard(res.float(), self._h_mat.to(res.device).T).to(dtype)
         return res
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -3220,6 +3319,7 @@ class RotaryEmbedding(nn.Module):
 class CausalSelfAttention(nn.Module):
     def __init__(self, cfg: QuillanOniConfig, layer_idx: int = 0):
         super().__init__()
+        self.cfg = cfg
         self.layer_idx = int(layer_idx)
         self.n_head, self.n_embd, self.head_dim = (
             cfg.n_head,
@@ -3256,6 +3356,10 @@ class CausalSelfAttention(nn.Module):
             q_planes = int(getattr(cfg, "ternary_planes", 1))
             q_group = int(getattr(cfg, "ternary_group_size", 64))
             q_had = int(getattr(cfg, "ternary_hadamard_block", 0))
+            q_seed = int(getattr(cfg, "ternary_hadamard_seed", 0))
+            q_sc_dt = str(getattr(cfg, "ternary_scale_dtype", "float16"))
+            q_proj_mode = str(getattr(cfg, "ternary_hadamard_projections", "all")).lower()
+            q_had_qkv = 0 if q_proj_mode == "out_down" else q_had
             q_act = str(getattr(cfg, "activation_quant", "int8")).lower() != "none"
             attn_out_dim = (
                 3 * cfg.hidden_dim
@@ -3270,7 +3374,9 @@ class CausalSelfAttention(nn.Module):
                     planes=q_planes,
                     group_size=q_group,
                     quantize_act=q_act,
-                    hadamard_block=q_had,
+                    hadamard_block=q_had_qkv,
+                    hadamard_seed=q_seed,
+                    scale_dtype=q_sc_dt,
                 )
             else:
                 self.c_attn = nn.Linear(cfg.hidden_dim, attn_out_dim)
@@ -3283,6 +3389,8 @@ class CausalSelfAttention(nn.Module):
                 group_size=int(getattr(cfg, "ternary_group_size", 64)),
                 quantize_act=str(getattr(cfg, "activation_quant", "int8")).lower() != "none",
                 hadamard_block=int(getattr(cfg, "ternary_hadamard_block", 0)),
+                hadamard_seed=int(getattr(cfg, "ternary_hadamard_seed", 0)),
+                scale_dtype=str(getattr(cfg, "ternary_scale_dtype", "float16")),
             )
         else:
             self.c_proj = nn.Linear(cfg.hidden_dim, cfg.hidden_dim)
@@ -3533,6 +3641,10 @@ class UnrolledCouncilMoEBlock(nn.Module):
             q_planes = int(getattr(cfg, "ternary_planes", 1))
             q_group = int(getattr(cfg, "ternary_group_size", 64))
             q_had = int(getattr(cfg, "ternary_hadamard_block", 0))
+            q_seed = int(getattr(cfg, "ternary_hadamard_seed", 0))
+            q_sc_dt = str(getattr(cfg, "ternary_scale_dtype", "float16"))
+            q_proj_mode = str(getattr(cfg, "ternary_hadamard_projections", "all")).lower()
+            q_had_fc = 0 if q_proj_mode == "out_down" else q_had
             q_act = str(getattr(cfg, "activation_quant", "int8")).lower() != "none"
             self.c_fc = PackedTernaryLinear(
                 cfg.hidden_dim,
@@ -3541,7 +3653,9 @@ class UnrolledCouncilMoEBlock(nn.Module):
                 planes=q_planes,
                 group_size=q_group,
                 quantize_act=q_act,
-                hadamard_block=q_had,
+                hadamard_block=q_had_fc,
+                hadamard_seed=q_seed,
+                scale_dtype=q_sc_dt,
             )
             self.c_proj = PackedTernaryLinear(
                 eff_ffn,
@@ -3551,6 +3665,8 @@ class UnrolledCouncilMoEBlock(nn.Module):
                 group_size=q_group,
                 quantize_act=q_act,
                 hadamard_block=q_had,
+                hadamard_seed=q_seed,
+                scale_dtype=q_sc_dt,
             )
         else:
             self.c_fc = nn.Linear(cfg.hidden_dim, eff_ffn * 2)
@@ -3761,6 +3877,7 @@ class UnrolledCouncilMoEBlock(nn.Module):
 class UnrolledTransformerBlock(nn.Module):
     def __init__(self, cfg: QuillanOniConfig, layer_idx: int = 0):
         super().__init__()
+        self.cfg = cfg
         self.layer_idx = int(layer_idx)
         self.is_dense_block = self.layer_idx < int(getattr(cfg, "num_dense_blocks", 0))
         self.ln_1 = nn.RMSNorm(
@@ -4549,7 +4666,7 @@ class QuillanRoninOni(nn.Module):
             )
         # Papers 76-85: Attention, SSM, Gumbel Router, GQA Packs
         self.mamba_ssm = (
-            MambaBlock(cfg.hidden_dim, state_dim=16) if MambaBlock is not None else None
+            MambaPackStub(cfg.hidden_dim, state_dim=16) if MambaPackStub is not None else None
         )
         self.gumbel_router = (
             GumbelRouter(cfg.hidden_dim, cfg.num_experts)
@@ -5978,54 +6095,62 @@ class QuillanRoninOni(nn.Module):
                     )
                 )
 
-        for i, block in enumerate(self.h):
-            if i >= n_run:
-                break
-            # Paper 62 MoD (use_mod, active in-graph routing): per-layer token mask
-            # Differentiable soft mask with STE passthrough to train mod_routers parameters
-            if cfg.use_mod and self.mod_routers is not None:
-                _scores = torch.sigmoid(self.mod_routers[i](x)).squeeze(-1)  # [B,T]
-                _k = max(1, int(_scores.size(1) * min(0.95, cfg.mod_capacity)))
-                _, _top = torch.topk(_scores, _k, dim=1)
-                _hard_mask = torch.zeros_like(_scores).scatter_(1, _top, 1.0)
-                # Differentiable Straight-Through Estimator (STE)
-                _mask = (_hard_mask - _scores).detach() + _scores
-                self._fired.append(
-                    (
-                        "mod_mask",
-                        {
-                            "layer": i,
-                            "kept": int(_hard_mask.sum().item()),
-                            "total": int(_hard_mask.numel()),
-                        },
-                    )
-                )
-            else:
-                _mask = None
-            layer_past = (
-                past_key_values[i]
-                if (past_key_values is not None and i < len(past_key_values))
-                else None
-            )
-            x_in = x
-            use_ckpt = self.training and cfg.grad_checkpoint and layer_past is None
-            if use_ckpt:
+        _recirc_active = (
+            bool(getattr(cfg, "recirc_enabled", False))
+            and float(getattr(cfg, "recirc_alpha", 0.0)) > 0.0
+            and 0 <= int(getattr(cfg, "recirc_dst_layer", -1)) < int(getattr(cfg, "recirc_src_layer", -1)) < n_run
+        )
+        _r_dst = int(getattr(cfg, "recirc_dst_layer", -1))
+        _r_src = int(getattr(cfg, "recirc_src_layer", -1))
+        _r_alpha = float(getattr(cfg, "recirc_alpha", 0.0))
 
-                def _ckpt_fwd(h, _blk=block):
-                    return _blk(
-                        h,
-                        None,
-                        False,
+        def _apply_recirc_mix(z_dst: torch.Tensor, z_src: torch.Tensor, alpha_w: Any) -> torch.Tensor:
+            d_f = z_dst.float()
+            s_f = z_src.float()
+            scale = d_f.norm(dim=-1, keepdim=True) / s_f.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+            return (alpha_w * (scale * s_f) + (1.0 - alpha_w) * d_f).to(z_dst.dtype)
+
+        if _recirc_active and use_cache and T == 1 and past_key_values[0] is not None:
+            # Autoregressive cached decode step (Mozer et al. 2608.17981v1 Eqs. 1-2)
+            _step_idx = int(getattr(self, "_recirc_step", 1))
+            _alpha_t = min(float(_step_idx) / 10.0, 1.0) * _r_alpha
+            _z_prev_s = getattr(self, "_recirc_cache", None)
+            if _z_prev_s is not None and _z_prev_s.device == x.device and _z_prev_s.size(0) == B:
+                for i, block in enumerate(self.h):
+                    if i >= n_run:
+                        break
+                    if i == _r_dst:
+                        x = _apply_recirc_mix(x, _z_prev_s, _alpha_t)
+                    layer_past = past_key_values[i] if i < len(past_key_values) else None
+                    x, present, probs, lb, z, ent = block(
+                        x,
+                        layer_past=layer_past,
+                        use_cache=True,
                         gov_scale=gov_scale,
                         token_ids=input_ids,
                         compute_aux=compute_aux,
                     )
-
-                out = checkpoint(_ckpt_fwd, x, use_reentrant=False)
-                x, _, probs, lb, z, ent = out
+                    presents.append(present)
+                    if i == _r_src:
+                        self._recirc_cache = x.detach()
+                    last_probs = probs
+                    total_lb, total_z, total_ent = total_lb + lb, total_z + z, total_ent + ent
+                self._recirc_step = _step_idx + 1
+                self._fired.append(("recirculation_decode", {"dst": _r_dst, "src": _r_src, "alpha_t": round(_alpha_t, 4)}))
+                _recirc_handled = True
             else:
-                x, present, probs, lb, z, ent = block(
-                    x,
+                _recirc_handled = False
+        elif _recirc_active and T > 1:
+            # 1-iteration prefill Recirculation (Mozer et al. Fig. 3c): Pass 1 collects source s, Pass 2 mixes s_{t-1} -> d_t for layers d..n_run-1
+            _x_pass1 = x
+            _z_src_all = None
+            _presents_pre = [] if use_cache else None
+            for i, block in enumerate(self.h):
+                if i >= _r_dst:
+                    break
+                layer_past = past_key_values[i] if (past_key_values is not None and i < len(past_key_values)) else None
+                _x_pass1, present, probs, lb, z, ent = block(
+                    _x_pass1,
                     layer_past=layer_past,
                     use_cache=use_cache,
                     gov_scale=gov_scale,
@@ -6033,24 +6158,133 @@ class QuillanRoninOni(nn.Module):
                     compute_aux=compute_aux,
                 )
                 if use_cache:
-                    presents.append(present)
-            if _mask is not None:
-                # Consumed (MoD semantics): kept tokens take the block output; skipped tokens retain residual input x_in
-                _m = _mask.unsqueeze(-1).to(x.dtype)
-                x = x * _m + x_in * (1.0 - _m)
-
-            # Paper 4 Memo token-wise activation management
-            if getattr(self, "memo", None) is not None:
-                try:
-                    self.memo.on_layer_forward(i, {"input": x, "hidden": x})
-                    self._fired.append(
-                        ("memo_layer", {"layer": i, "alpha": self.memo.rounding.alpha})
+                    _presents_pre.append(present)
+                last_probs = probs
+                total_lb, total_z, total_ent = total_lb + lb, total_z + z, total_ent + ent
+            _x_at_d = _x_pass1
+            _h_tmp = _x_at_d
+            for i in range(_r_dst, n_run):
+                layer_past = past_key_values[i] if (past_key_values is not None and i < len(past_key_values)) else None
+                _h_tmp, _, _, _, _, _ = self.h[i](
+                    _h_tmp,
+                    layer_past=layer_past,
+                    use_cache=False,
+                    gov_scale=gov_scale,
+                    token_ids=input_ids,
+                    compute_aux=False,
+                )
+                if i == _r_src:
+                    _z_src_all = _h_tmp.detach()
+                    break
+            if _z_src_all is not None:
+                _z_shifted = torch.zeros_like(_z_src_all)
+                _z_shifted[:, 1:, :] = _z_src_all[:, :-1, :]
+                _ramp = torch.clamp(torch.arange(T, device=x.device, dtype=torch.float32) / 10.0, max=1.0).view(1, T, 1) * _r_alpha
+                _ramp[:, 0, :] = 0.0
+                x = _apply_recirc_mix(_x_at_d, _z_shifted, _ramp)
+                if use_cache:
+                    presents = list(_presents_pre)
+                for i in range(_r_dst, n_run):
+                    layer_past = past_key_values[i] if (past_key_values is not None and i < len(past_key_values)) else None
+                    x, present, probs, lb, z, ent = self.h[i](
+                        x,
+                        layer_past=layer_past,
+                        use_cache=use_cache,
+                        gov_scale=gov_scale,
+                        token_ids=input_ids,
+                        compute_aux=compute_aux,
                     )
-                except Exception:
-                    pass
+                    if use_cache:
+                        presents.append(present)
+                    if i == _r_src:
+                        self._recirc_cache = x[:, -1:, :].detach()
+                    last_probs = probs
+                    total_lb, total_z, total_ent = total_lb + lb, total_z + z, total_ent + ent
+                self._recirc_step = T
+                self._fired.append(("recirculation_prefill", {"dst": _r_dst, "src": _r_src, "alpha": _r_alpha}))
+                _recirc_handled = True
+            else:
+                _recirc_handled = False
+        else:
+            _recirc_handled = False
 
-            last_probs = probs
-            total_lb, total_z, total_ent = total_lb + lb, total_z + z, total_ent + ent
+        if not _recirc_handled:
+            for i, block in enumerate(self.h):
+                if i >= n_run:
+                    break
+                # Paper 62 MoD (use_mod, active in-graph routing): per-layer token mask
+                # Differentiable soft mask with STE passthrough to train mod_routers parameters
+                if cfg.use_mod and self.mod_routers is not None:
+                    _scores = torch.sigmoid(self.mod_routers[i](x)).squeeze(-1)  # [B,T]
+                    _k = max(1, int(_scores.size(1) * min(0.95, cfg.mod_capacity)))
+                    _, _top = torch.topk(_scores, _k, dim=1)
+                    _hard_mask = torch.zeros_like(_scores).scatter_(1, _top, 1.0)
+                    # Differentiable Straight-Through Estimator (STE)
+                    _mask = (_hard_mask - _scores).detach() + _scores
+                    self._fired.append(
+                        (
+                            "mod_mask",
+                            {
+                                "layer": i,
+                                "kept": int(_hard_mask.sum().item()),
+                                "total": int(_hard_mask.numel()),
+                            },
+                        )
+                    )
+                else:
+                    _mask = None
+                layer_past = (
+                    past_key_values[i]
+                    if (past_key_values is not None and i < len(past_key_values))
+                    else None
+                )
+                x_in = x
+                use_ckpt = self.training and cfg.grad_checkpoint and layer_past is None
+                if use_ckpt:
+
+                    def _ckpt_fwd(h, _blk=block):
+                        return _blk(
+                            h,
+                            None,
+                            False,
+                            gov_scale=gov_scale,
+                            token_ids=input_ids,
+                            compute_aux=compute_aux,
+                        )
+
+                    out = checkpoint(_ckpt_fwd, x, use_reentrant=False)
+                    x, _, probs, lb, z, ent = out
+                else:
+                    x, present, probs, lb, z, ent = block(
+                        x,
+                        layer_past=layer_past,
+                        use_cache=use_cache,
+                        gov_scale=gov_scale,
+                        token_ids=input_ids,
+                        compute_aux=compute_aux,
+                    )
+                    if use_cache:
+                        presents.append(present)
+                    if _recirc_active and i == _r_src:
+                        self._recirc_cache = x[:, -1:, :].detach()
+                        self._recirc_step = int(past_key_values[0][0].size(-2) + T) if (past_key_values is not None and past_key_values[0] is not None) else T
+                if _mask is not None:
+                    # Consumed (MoD semantics): kept tokens take the block output; skipped tokens retain residual input x_in
+                    _m = _mask.unsqueeze(-1).to(x.dtype)
+                    x = x * _m + x_in * (1.0 - _m)
+
+                # Paper 4 Memo token-wise activation management
+                if getattr(self, "memo", None) is not None:
+                    try:
+                        self.memo.on_layer_forward(i, {"input": x, "hidden": x})
+                        self._fired.append(
+                            ("memo_layer", {"layer": i, "alpha": self.memo.rounding.alpha})
+                        )
+                    except Exception:
+                        pass
+
+                last_probs = probs
+                total_lb, total_z, total_ent = total_lb + lb, total_z + z, total_ent + ent
 
         # Session 4: Paper 21 Gated Recurrent Transformers (GRT) core recurrence
         if (
@@ -6324,6 +6558,12 @@ class QuillanRoninOni(nn.Module):
 
     def complexity_classifier_path(self, pooled: torch.Tensor) -> torch.Tensor:
         return self.complexity_router(pooled)
+
+    @staticmethod
+    def compute_prophet_margin(logits: torch.Tensor) -> torch.Tensor:
+        """Training-free Prophet top-2 logit gap L^(1) - L^(2) (arXiv:2508.19982)."""
+        top2 = torch.topk(logits.float(), k=2, dim=-1).values
+        return top2[..., 0] - top2[..., 1]
 
     def _aux_losses(
         self,
