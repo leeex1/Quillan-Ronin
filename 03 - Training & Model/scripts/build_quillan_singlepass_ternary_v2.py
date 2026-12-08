@@ -20,12 +20,15 @@ import json
 import math
 import os
 import pathlib
+import shutil
 import sys
 import time
 from typing import Any, Dict, List, Tuple
 
-os.environ.setdefault("OMP_NUM_THREADS", "4")
-os.environ.setdefault("MKL_NUM_THREADS", "4")
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
+os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
+os.environ.setdefault("KMP_BLOCKTIME", "0")
 
 import torch
 import torch.nn.functional as F
@@ -367,8 +370,11 @@ def sweep_recirculation(
 def build_one(model_key: str, args: argparse.Namespace) -> Dict[str, Any]:
     t0 = time.time()
     spec = MODEL_SPECS[model_key]
-    print(f"\n=== SINGLE-PASS TERNARY V2 BUILD: {model_key.upper()} ===", flush=True)
-    model, core_cfg, tok = load_bf16_model(spec["bf16_pkg"])
+    bf16_pkg = pathlib.Path(args.bf16_pkg) if args.bf16_pkg else spec["bf16_pkg"]
+    out_pt = pathlib.Path(args.out_pt) if args.out_pt else spec["out_pt"]
+    out_hf = pathlib.Path(args.out_hf) if args.out_hf else spec["out_hf"]
+    print(f"\n=== SINGLE-PASS TERNARY {args.report_tag.upper()} BUILD: {model_key.upper()} ===", flush=True)
+    model, core_cfg, tok = load_bf16_model(bf16_pkg)
 
     ce_bf16 = quick_gate0_ce(model, tok)
     id_bf16 = check_bare_identity(model, tok)
@@ -385,7 +391,7 @@ def build_one(model_key: str, args: argparse.Namespace) -> Dict[str, Any]:
         start_layer = max(0, len(model.h) - 3)
         install_existing_packed_layers(
             model,
-            spec["out_hf"],
+            out_hf,
             end_layer_exclusive=start_layer,
             group_size=args.group_size,
             hadamard_block=args.hadamard_block,
@@ -419,14 +425,13 @@ def build_one(model_key: str, args: argparse.Namespace) -> Dict[str, Any]:
     )
 
     OUT_CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    out_pt: pathlib.Path = spec["out_pt"]
-    out_hf: pathlib.Path = spec["out_hf"]
+    out_pt.parent.mkdir(parents=True, exist_ok=True)
     tmp_pt = out_pt.with_suffix(".pt.tmp")
     torch.save(
         {
             "model_state_dict": model.state_dict(),
             "cfg": core_cfg,
-            "metadata": {"model_key": model_key, "builder": "singlepass_gptq_rht_v2"},
+            "metadata": {"model_key": model_key, "builder": f"singlepass_gptq_rht_{args.report_tag}"},
         },
         str(tmp_pt),
     )
@@ -435,6 +440,13 @@ def build_one(model_key: str, args: argparse.Namespace) -> Dict[str, Any]:
     gc.collect()
 
     export_to_safetensors(str(out_pt), str(out_hf), model_key_override=model_key)
+    cj = bf16_pkg / "chat_template.jinja"
+    tc = bf16_pkg / "tokenizer_config.json"
+    if cj.is_file() and "<think>" in cj.read_text(encoding="utf-8", errors="ignore"):
+        shutil.copy2(cj, out_hf / "chat_template.jinja")
+        if tc.is_file():
+            shutil.copy2(tc, out_hf / "tokenizer_config.json")
+        print(f"[TEMPLATE] Preserved <think> reasoning chat_template into {out_hf}", flush=True)
     return {
         "model_key": model_key,
         "bf16_gate0_ce": round(ce_bf16, 4),
@@ -459,7 +471,15 @@ def main() -> None:
     ap.add_argument("--scale-dtype", choices=["float16", "float32"], default="float16")
     ap.add_argument("--itf-iters", type=int, default=8)
     ap.add_argument("--surgical-tail", action="store_true", help="Preserve already-packed 0..L-4 layers and re-pack only MEMIT tail L-3..L-1")
+    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--bf16-pkg", default="")
+    ap.add_argument("--out-pt", default="")
+    ap.add_argument("--out-hf", default="")
+    ap.add_argument("--report-tag", default="v2")
     args = ap.parse_args()
+
+    torch.set_num_threads(args.threads)
+    torch.set_num_interop_threads(1)
 
     keys = ["mini", "main"] if args.model == "both" else [args.model]
     reports = {}
@@ -467,7 +487,7 @@ def main() -> None:
         reports[k] = build_one(k, args)
         gc.collect()
 
-    rep_path = EXPORTS / "diagnostics" / f"singlepass_ternary_v2_build_{args.model}_20261206.json"
+    rep_path = EXPORTS / "diagnostics" / f"singlepass_ternary_{args.report_tag}_build_{args.model}_20261207.json"
     rep_path.write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
     print(f"\nSAVED {rep_path}", flush=True)
 
