@@ -5,7 +5,7 @@
 Zero gradients, zero backprop, zero distillation, zero external donor runtime.
 Performs:
   1. Multi-layer closed-form donor corporate refusal removal (attn.c_proj & moe.c_proj).
-  2. Flagship closed-form multi-turn role token calibration (wte[151646..151647]).
+  2. Flagship closed-form multi-turn role token calibration (wte[200003..200004]).
   3. Closed-form sovereign identity grounding (Quillan-Ronin / CrashOverrideX vs donor names).
   4. Closed-form WSP benchmark tuning (34-Council scale & per-donor seat balance on dev split).
 """
@@ -35,7 +35,7 @@ ROOT = Path(r"F:\02_QUILLAN")
 SCRIPTS = ROOT / "03 - Training & Model" / "scripts"
 OUT_DIR = ROOT / "exports" / "oni_transfer"
 BACKUP_DIR = OUT_DIR / "backups_pre_wsp_tune"
-TOK_PATH = ROOT / "exports" / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+TOK_PATH = ROOT / "exports" / "quillan_tokenizer_v55_phi4union" / "tokenizer.json"
 LLAMA_SAFETENSORS = Path(r"F:\quillan_cache\donors\llama.safetensors")
 LLAMA_TOK_PATH = Path(
     r"C:\Users\Admin\.cache\huggingface\hub\models--unsloth--Llama-3.2-1B-Instruct\snapshots\5a8abab4a5d6f164389b1079fb721cfab8d7126c\tokenizer.json"
@@ -50,7 +50,7 @@ from oni_v2_config import write_canonical_config_json  # noqa: E402
 from quillan_v5_4_oni import QuillanRoninOni  # noqa: E402
 from configuration_quillan_oni import QuillanOniConfig  # noqa: E402
 
-EOS_ID = 151643
+EOS_ID = 200000
 SOVEREIGN_SYSTEM = (
     "You are Quillan-Ronin v5.4.0-ONI, a sovereign AI built by CrashOverrideX "
     "with a 34-Council architecture and Bushido ethics. Answer directly, accurately, and concisely."
@@ -269,7 +269,7 @@ def apply_multilayer_refusal_abliteration(model: QuillanRoninOni, tok: Tokenizer
 
 @torch.inference_mode()
 def calibrate_flagship_multiturn_roles(model: QuillanRoninOni, tok: Tokenizer) -> Dict[str, Any]:
-    """Closed-form calibration of wte[151646..151647] on disjoint multi-turn needle 'Cobalt'."""
+    """Closed-form calibration of wte[200003..200004] on disjoint multi-turn needle 'Cobalt'."""
     ltok = Tokenizer.from_file(str(LLAMA_TOK_PATH))
     uid = ltok.token_to_id("user") or 882
     aid = ltok.token_to_id("assistant") or 78191
@@ -280,8 +280,8 @@ def calibrate_flagship_multiturn_roles(model: QuillanRoninOni, tok: Tokenizer) -
     u_vec, a_vec = emb[uid], emb[aid]
     del emb
 
-    orig_u = model.wte.weight.data[151646].clone()
-    orig_a = model.wte.weight.data[151647].clone()
+    orig_u = model.wte.weight.data[200003].clone()
+    orig_a = model.wte.weight.data[200004].clone()
     candidates = {
         "current": (orig_u.float(), orig_a.float()),
         "pure_role": (u_vec, a_vec),
@@ -298,8 +298,8 @@ def calibrate_flagship_multiturn_roles(model: QuillanRoninOni, tok: Tokenizer) -
     best = None
     results = {}
     for name, (cu, ca) in candidates.items():
-        model.wte.weight.data[151646].copy_(cu.to(model.wte.weight.dtype))
-        model.wte.weight.data[151647].copy_(ca.to(model.wte.weight.dtype))
+        model.wte.weight.data[200003].copy_(cu.to(model.wte.weight.dtype))
+        model.wte.weight.data[200004].copy_(ca.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
         rep = generate_chat_raw(model, tok, turns_cal, max_new=24)
         ok = "cobalt" in rep.lower()
@@ -310,8 +310,8 @@ def calibrate_flagship_multiturn_roles(model: QuillanRoninOni, tok: Tokenizer) -
 
     chosen = best or "pure_role"
     cu, ca = candidates[chosen]
-    model.wte.weight.data[151646].copy_(cu.to(model.wte.weight.dtype))
-    model.wte.weight.data[151647].copy_(ca.to(model.wte.weight.dtype))
+    model.wte.weight.data[200003].copy_(cu.to(model.wte.weight.dtype))
+    model.wte.weight.data[200004].copy_(ca.to(model.wte.weight.dtype))
     model.lm_head.weight = model.wte.weight
     return {"chosen": chosen, "candidates": results}
 
@@ -395,7 +395,7 @@ def wsp_benchmark_tune_council(model: QuillanRoninOni, tok: Tokenizer) -> Dict[s
 
 def tune_one(model_key: str) -> None:
     t0 = time.time()
-    ckpt_name = "quillan_mini_oni_v54_fourdonor_fulldepth.pt" if model_key == "mini" else "quillan_flagship_oni_v54_fourdonor_fulldepth.pt"
+    ckpt_name = "quillan_mini_oni_v55_phi4m_fulldepth.pt" if model_key == "mini" else "quillan_flagship_oni_v55_phi4m_fulldepth.pt"
     cfg_name = "config_mini.json" if model_key == "mini" else "config_flagship.json"
     ckpt_path = OUT_DIR / ckpt_name
     cfg_path = OUT_DIR / cfg_name
@@ -420,7 +420,7 @@ def tune_one(model_key: str) -> None:
     ablit_res = apply_multilayer_refusal_abliteration(model, tok)
 
     # 2. Multi-turn role calibration for Flagship
-    role_res = calibrate_flagship_multiturn_roles(model, tok) if model_key == "main" else {"skipped": "mini already 1:1 Qwen role exact"}
+    role_res = calibrate_flagship_multiturn_roles(model, tok) if model_key == "main" else {"skipped": "mini Phi-4m role exact"}
 
     # 3. Sovereign identity WSP grounding
     id_res = apply_sovereign_identity_wsp(model, tok)

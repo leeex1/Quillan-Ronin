@@ -47,12 +47,23 @@ from torch.utils.checkpoint import checkpoint
 import sys
 from pathlib import Path
 
-# Ensure the canonical ONI directory and current directory are on sys.path so all 135 formal papers wire 100%
+# Ensure the current directory, scripts directory, and canonical ONI directory are on sys.path
+# without hard-coded drive assumptions (resolved via QUILLAN_ROOT or relative __file__).
 _THIS_DIR = Path(__file__).resolve().parent
-_CANONICAL_ONI_DIR = Path(r"C:\02_QUILLAN\09 - Projects\projects\oni")
-for _p in [str(_THIS_DIR), str(_CANONICAL_ONI_DIR)]:
+_SCRIPTS_DIR = _THIS_DIR / "scripts"
+for _p in (str(_THIS_DIR), str(_SCRIPTS_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+try:
+    from oni_paths import get_canonical_oni_dir as _get_canonical_oni_dir
+
+    _CANONICAL_ONI_DIR = _get_canonical_oni_dir(_THIS_DIR)
+except (ImportError, FileNotFoundError):
+    _CANONICAL_ONI_DIR = _THIS_DIR.parent / "09 - Projects" / "projects" / "oni"
+
+if _CANONICAL_ONI_DIR.is_dir() and str(_CANONICAL_ONI_DIR) not in sys.path:
+    sys.path.insert(0, str(_CANONICAL_ONI_DIR))
 
 # 100% Formal Papers wiring — EvoMoE, Mamba, FA3, RealSwarm, WorldModel, Speculative, NITRO/PocketNN, ES-at-Scale
 try:
@@ -731,11 +742,95 @@ except ImportError:
     solve_optimal_alpha = None
     _PAPER_04_WIRED = False
 
+
+_PAPER_PACK_FLAGS: Tuple[str, ...] = (
+    "_FORMAL_PAPERS_WIRED",
+    "_PAPER_01_WIRED",
+    "_PAPER_02_WIRED",
+    "_PAPER_03_WIRED",
+    "_PAPER_04_WIRED",
+    "_PAPER_05_07_WIRED",
+    "_PAPER_08_10_WIRED",
+    "_PAPER_11_15_WIRED",
+    "_PAPER_16_20_WIRED",
+    "_PAPER_21_25_WIRED",
+    "_PAPER_26_30_WIRED",
+    "_PAPER_27_ECDYSIS_WIRED",
+    "_PAPER_31_35_WIRED",
+    "_PAPER_36_40_WIRED",
+    "_PAPER_41_45_WIRED",
+    "_PAPER_46_50_WIRED",
+    "_PAPER_51_WIRED",
+    "_PAPER_56_60_WIRED",
+    "_PAPER_61_65_WIRED",
+    "_PAPER_66_70_WIRED",
+    "_PAPER_71_75_WIRED",
+    "_PAPER_76_80_WIRED",
+    "_PAPER_81_85_WIRED",
+    "_PAPER_86_90_WIRED",
+    "_PAPER_91_95_WIRED",
+    "_PAPER_96_100_WIRED",
+    "_PAPER_101_105_WIRED",
+    "_PAPER_106_110_WIRED",
+    "_PAPER_111_115_WIRED",
+    "_PAPER_116_120_WIRED",
+    "_PAPER_121_WIRED",
+    "_PAPER_122_WIRED",
+    "_PAPER_123_WIRED",
+)
+
+
+def get_paper_wiring_registry(model: Optional["QuillanRoninOni"] = None) -> Dict[str, Any]:
+    """Return a JSON-serializable report of optional research modules loaded vs degraded.
+
+    Args:
+        model: Optional instantiated ``QuillanRoninOni``; when supplied, also
+            reports runtime ``_fired`` telemetry module names from the latest pass.
+    """
+    mod_globals = globals()
+    packs: Dict[str, Dict[str, Any]] = {}
+    loaded_packs = 0
+    for flag_name in _PAPER_PACK_FLAGS:
+        loaded = bool(mod_globals.get(flag_name, False))
+        if loaded:
+            loaded_packs += 1
+        key = flag_name.lstrip("_").removesuffix("_WIRED").lower()
+        packs[key] = {
+            "flag": flag_name,
+            "loaded": loaded,
+            "status": "loaded" if loaded else "degraded",
+        }
+
+    core_modules: Dict[str, Dict[str, Any]] = {}
+    for mod_name, state in _PAPER_REGISTRY.items():
+        entry = {k: bool(v) for k, v in state.items()}
+        entry["status"] = "loaded" if entry.get("imported", False) else "degraded"
+        core_modules[mod_name] = entry
+
+    total_packs = len(_PAPER_PACK_FLAGS)
+    result: Dict[str, Any] = {
+        "summary": {
+            "total_packs": total_packs,
+            "loaded_packs": loaded_packs,
+            "degraded_packs": total_packs - loaded_packs,
+            "formal_papers_wired": bool(_FORMAL_PAPERS_WIRED),
+        },
+        "packs": packs,
+        "core_modules": core_modules,
+    }
+    if model is not None:
+        fired = getattr(model, "_fired", []) or []
+        result["model_fired_modules"] = [
+            item[0] if isinstance(item, (tuple, list)) and item else str(item)
+            for item in fired
+        ]
+    return result
+
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.set_float32_matmul_precision("high")
 
-EOS_TOKEN_ID = 151643  # <|quillan_pad|> / eos in locked 151,648 sovereign vocab
-VOCAB_SIZE = 151648  # 151,643 four-donor base + 5 sovereign specials (151643..151647)
+EOS_TOKEN_ID = 200000  # <|quillan_pad|> / eos in locked 200,005 sovereign vocab
+VOCAB_SIZE = 200005  # 200,000 four-donor base + 5 sovereign specials (200000..200004)
 ONI_VERSION = "5.4.0-oni"
 USE_INTEGER_ONLY = False  # NITRO-D/PocketNN (2407.11698) â€” set True via cfg.use_nitro
 
@@ -749,9 +844,9 @@ USE_INTEGER_ONLY = False  # NITRO-D/PocketNN (2407.11698) â€” set True via 
 class QuillanOniConfig:
     model_flavor: str = "flagship_1.1b"
     vocab_size: int = VOCAB_SIZE
-    bos_token_id: int = 151644
+    bos_token_id: int = 200001
     eos_token_id: int = EOS_TOKEN_ID
-    pad_token_id: int = 151643
+    pad_token_id: int = 200000
     max_seq_len: int = 512
     hidden_dim: int = 1024
     n_layer: int = 12
@@ -765,9 +860,10 @@ class QuillanOniConfig:
     # Dense council (user canon): all 34 deliberate every token, pull-weighted.
     router_mode: str = "dense_pull"  # 'dense_pull' | 'gumbel_topk'
     top_k: int = 4  # only used in gumbel_topk mode
-    expert_rank: int = 8  # dense rank-8 (option C: cheaper than sparse-4/64)
-    swarm_rank: int = 8
+    expert_rank: int = 4  # Canonical ONI v2 default (saturation path: 8/16/32; Samurai max: 64)
+    swarm_rank: int = 4  # Canonical ONI v2 EGGROLL default (saturation path: 8/16; Samurai max: 24)
     lora_alpha: float = 16.0
+    assert_finite_logits: bool = False  # Optional runtime shape + NaN/Inf guard after forward()
     moe_expert_output_rms_norm: bool = False
     moe_routed_scaling_factor: float = 0.05
     moe_load_balance_strategy: str = "kl_uniform_stmoe"
@@ -1678,12 +1774,12 @@ class Conv1D(nn.Module):
 
 
 # ------------------------------------------------------------------
-# COUNCIL EXPERT SWARM - Rank-24 EGGROLL (Samurai spec, exact)
+# COUNCIL EXPERT SWARM - EGGROLL (Canonical ONI v2 rank-4; saturation 8/16; Samurai max 24)
 # ------------------------------------------------------------------
 
 
 class CouncilExpertSwarm(nn.Module):
-    def __init__(self, dim: int, rank: int = 24):
+    def __init__(self, dim: int, rank: int = 4):
         super().__init__()
         self.dim, self.rank = dim, rank
         self.A = nn.Parameter(torch.randn(dim, rank) * 0.01)
@@ -1721,7 +1817,11 @@ class CouncilExpertSwarm(nn.Module):
 
 
 class CouncilExpert(nn.Module):
-    """Named Council Expert: rank-64 LoRA adapter + rank-24 swarm core."""
+    """Named Council Expert: low-rank LoRA adapter + EGGROLL swarm core.
+
+    Canonical ONI v2 defaults: ``expert_rank=4``, ``swarm_rank=4``
+    (saturation path: 8/16/32; theoretical Samurai spec upper bound: 64/24).
+    """
 
     def __init__(self, expert_id: int, name: str, cfg: QuillanOniConfig):
         super().__init__()
@@ -3230,7 +3330,26 @@ class RotaryEmbedding(nn.Module):
         rope_scaling: Optional[Dict[str, Any]] = None,
     ):
         super().__init__()
-        inv_freq = 1.0 / (base ** (torch.arange(0, head_dim, 2).float() / head_dim))
+        rotary_dim = int(head_dim)
+        mscale = 1.0
+        if (
+            isinstance(rope_scaling, dict)
+            and str(rope_scaling.get("rope_type", "")).lower() == "longrope"
+        ):
+            rotary_dim = int(rope_scaling.get("rotary_dim", head_dim))
+            short_factor = torch.tensor(
+                rope_scaling.get("short_factor", [1.0] * (rotary_dim // 2)),
+                dtype=torch.float32,
+            )
+            inv_freq = 1.0 / (
+                base ** (torch.arange(0, rotary_dim, 2).float() / rotary_dim)
+            )
+            inv_freq = inv_freq / short_factor
+            mscale = float(rope_scaling.get("mscale", 1.0))
+        else:
+            inv_freq = 1.0 / (
+                base ** (torch.arange(0, head_dim, 2).float() / head_dim)
+            )
         if (
             isinstance(rope_scaling, dict)
             and str(rope_scaling.get("rope_type", "")).lower() == "llama3"
@@ -3255,6 +3374,8 @@ class RotaryEmbedding(nn.Module):
             is_medium_freq = ~(wavelen < high_freq_wavelen) * ~(wavelen > low_freq_wavelen)
             inv_freq = torch.where(is_medium_freq, smoothed_inv_freq, inv_freq_llama)
         self.register_buffer("inv_freq", inv_freq, persistent=False)
+        self.rotary_dim = rotary_dim
+        self.mscale = mscale
         self.max_seq_len = max_seq_len
         self.style = str(style).lower()
         self.register_buffer("_cos", torch.zeros(1), persistent=False)
@@ -3265,8 +3386,8 @@ class RotaryEmbedding(nn.Module):
         t = torch.arange(seq_len, device=device, dtype=torch.float32)
         freqs = torch.outer(t, self.inv_freq.float())
         emb = torch.cat((freqs, freqs), dim=-1)
-        self._cos = emb.cos().to(dtype)
-        self._sin = emb.sin().to(dtype)
+        self._cos = (emb.cos() * self.mscale).to(dtype)
+        self._sin = (emb.sin() * self.mscale).to(dtype)
         self._built_len = seq_len
 
     def forward(self, q: torch.Tensor, k: torch.Tensor, offset: int = 0):
@@ -3285,6 +3406,12 @@ class RotaryEmbedding(nn.Module):
             else self._sin[offset : offset + T].view(1, 1, T, -1)
         )
 
+        rotary_dim = getattr(self, "rotary_dim", q.size(-1))
+        q_rot, q_rest = q[..., :rotary_dim], q[..., rotary_dim:]
+        k_rot, k_rest = k[..., :rotary_dim], k[..., rotary_dim:]
+        cos = cos[..., :rotary_dim]
+        sin = sin[..., :rotary_dim]
+
         if getattr(self, "style", "half") == "interleaved":
 
             def rot(x, c, s):
@@ -3296,6 +3423,7 @@ class RotaryEmbedding(nn.Module):
                     ),
                     dim=-1,
                 ).flatten(-2)
+
         else:
 
             def rot(x, c, s):
@@ -3308,7 +3436,11 @@ class RotaryEmbedding(nn.Module):
                     dim=-1,
                 )
 
-        return rot(q, cos, sin), rot(k, cos, sin)
+        q_out, k_out = rot(q_rot, cos, sin), rot(k_rot, cos, sin)
+        if q_rest.size(-1):
+            q_out = torch.cat((q_out, q_rest), dim=-1)
+            k_out = torch.cat((k_out, k_rest), dim=-1)
+        return q_out, k_out
 
 
 # ------------------------------------------------------------------
@@ -4837,6 +4969,7 @@ class QuillanRoninOni(nn.Module):
         persona_id: Optional[torch.Tensor] = None,
         return_aux: bool = True,
         compute_aux: bool = True,
+        assert_finite_logits: Optional[bool] = None,
     ):
         cfg = self.cfg
         B, T = input_ids.size()
@@ -5781,13 +5914,13 @@ class QuillanRoninOni(nn.Module):
                 except Exception:
                     pass
 
-            # Paper 113: Quillan Architecture Deep Dive Audit (Ternary Bound, Rank-24 & Deadlock Check)
+            # Paper 113: Quillan Architecture Deep Dive Audit (Ternary Bound, EGGROLL Rank & Deadlock Check)
             self._fired.append(
                 (
                     "architecture_audit_deep_dive",
                     {
                         "bitnet_bound_check": True,
-                        "eggroll_rank": 24,
+                        "eggroll_rank": int(cfg.swarm_rank),
                         "zero_deadlock": True,
                     },
                 )
@@ -5852,7 +5985,7 @@ class QuillanRoninOni(nn.Module):
                 (
                     "sovereign_cognition_hnmoe",
                     {
-                        "eggroll_rank": 24,
+                        "eggroll_rank": int(cfg.swarm_rank),
                         "bottleneck_broken": True,
                         "hierarchical_routing": True,
                     },
@@ -6507,6 +6640,26 @@ class QuillanRoninOni(nn.Module):
         if softcap is not None and float(softcap) > 0.0:
             cap = float(softcap)
             logits = cap * torch.tanh(logits / cap)
+
+        _check_logits = (
+            bool(getattr(cfg, "assert_finite_logits", False))
+            if assert_finite_logits is None
+            else bool(assert_finite_logits)
+        )
+        if _check_logits:
+            expected_shape = (B, T, int(cfg.vocab_size))
+            if tuple(logits.shape) != expected_shape:
+                raise ValueError(
+                    f"QuillanRoninOni.forward logits shape mismatch: "
+                    f"got {tuple(logits.shape)}, expected {expected_shape}"
+                )
+            if not torch.isfinite(logits).all():
+                n_nan = int(torch.isnan(logits).sum().item())
+                n_inf = int(torch.isinf(logits).sum().item())
+                raise RuntimeError(
+                    f"QuillanRoninOni.forward produced non-finite logits: "
+                    f"nan={n_nan}, inf={n_inf}, shape={tuple(logits.shape)}, dtype={logits.dtype}"
+                )
 
         if labels is not None or teacher_tokens is not None or proxy_logits is not None:
             shift_logits = logits[..., :-1, :].contiguous()

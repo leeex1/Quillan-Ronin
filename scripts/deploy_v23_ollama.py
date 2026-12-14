@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT_DIR = Path(r"C:\02_QUILLAN")
+ROOT_DIR = Path(__file__).resolve().parents[1]
 OLLAMA_HOST = "http://127.0.0.1:11434"
 
 MODELS = [

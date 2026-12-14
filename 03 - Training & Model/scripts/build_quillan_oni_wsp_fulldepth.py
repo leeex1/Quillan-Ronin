@@ -7,8 +7,8 @@ Builds BOTH:
   - Quillan Flagship (`16L`, `H=2048`, `F=8192`, `32Q/8KV`, ~1.471B)
 
 Owner laws enforced:
-  - `qwen + llama + bitnet + falcon = Quillan`
-  - Vocab `151,648` (`quillan_tokenizer_v54_fourdonor`) and context `2,097,152`
+  - `phi4m + llama + bitnet + falcon = Quillan`
+  - Vocab `200,005` (`quillan_tokenizer_v55_phi4union`) and context `2,097,152`
   - 100% closed-form Weight-Space Programming (WSP): zero gradients, zero backprop,
     zero optimizer, zero donor-native runtime wrapper
   - Full-depth carrier + 34-Council ternary low-rank experts + Swarm cores +
@@ -41,17 +41,18 @@ ROOT = Path(r"F:\02_QUILLAN")
 SCRIPTS = ROOT / "03 - Training & Model" / "scripts"
 EXPORTS = ROOT / "exports"
 OUT_DIR = EXPORTS / "oni_transfer"
-TOKENIZER_PATH = EXPORTS / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+TOKENIZER_PATH = EXPORTS / "quillan_tokenizer_v55_phi4union" / "tokenizer.json"
+PHI4_TOKENIZER_PATH = EXPORTS / "donor_cache_v23" / "phi4_mini_reasoning_hf" / "tokenizer.json"
 LLAMA_TOKENIZER_PATH = Path(
     r"C:\Users\Admin\.cache\huggingface\hub\models--unsloth--Llama-3.2-1B-Instruct\snapshots\5a8abab4a5d6f164389b1079fb721cfab8d7126c\tokenizer.json"
 )
 DONOR_FILES = {
-    "qwen": Path(r"F:\quillan_cache\donors\qwen.safetensors"),
+    "phi4m": Path(r"F:\quillan_cache\donors\phi4m.safetensors"),
     "llama": Path(r"F:\quillan_cache\donors\llama.safetensors"),
     "bitnet": Path(r"F:\quillan_cache\donors\bitnet.safetensors"),
     "falcon": Path(r"F:\quillan_cache\donors\falcon.safetensors"),
 }
-DONOR_LAYERS = {"qwen": 24, "llama": 16, "bitnet": 30, "falcon": 18}
+DONOR_LAYERS = {"phi4m": 24, "llama": 16, "bitnet": 30, "falcon": 18}
 
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
@@ -62,7 +63,7 @@ from quillan_v5_4_oni import QuillanRoninOni  # noqa: E402
 
 # Partition 34 Council seats across all 4 donors
 SEAT_DONORS: Tuple[Tuple[str, range], ...] = (
-    ("qwen", range(0, 9)),     # C1..C9
+    ("phi4m", range(0, 9)),    # C1..C9
     ("llama", range(9, 18)),   # C10..C18
     ("bitnet", range(18, 26)), # C19..C26
     ("falcon", range(26, 34)), # C27..C34
@@ -162,26 +163,38 @@ def top_svd_resize(M: torch.Tensor, rows: int, cols: int, rank: int, seed: int) 
     return (Up * S[:r].unsqueeze(0)) @ Vp
 
 
-def build_mini_carrier(model: QuillanRoninOni) -> None:
+def build_mini_carrier(model: QuillanRoninOni, idx: Dict[str, Any]) -> None:
     """Populate Full-Depth 24L GQA Mini carrier directly in native QuillanRoninOni."""
     cfg = model.cfg
     H, F_dim, L = int(cfg.hidden_dim), int(cfg.ffn_dim), int(cfg.n_layer)
     assert (H, F_dim, L) == (896, 4864, 24)
-    print("[MINI 24L] Transplanting Qwen2.5-0.5B full 24L GQA carrier into QuillanRoninOni...", flush=True)
-    with safe_open(str(DONOR_FILES["qwen"]), framework="pt", device="cpu") as fh:
+    print("[MINI 24L] Transplanting Phi-4-mini-reasoning compressed carrier into QuillanRoninOni...", flush=True)
+    with safe_open(str(DONOR_FILES["phi4m"]), framework="pt", device="cpu") as fh:
         emb = fh.get_tensor("model.embed_tokens.weight").float()
         wte = torch.empty((cfg.vocab_size, H), dtype=torch.float32)
-        # 151643/151643 exact ID parity on base vocabulary
-        wte[:151643].copy_(emb[:151643])
-        # Sovereign chat special tokens (151643..151647) anchored cleanly to Qwen chat roles/delimiters
-        qtok = Tokenizer.from_file(str(TOKENIZER_PATH))
-        uid = qtok.token_to_id("user") or 872
-        aid = qtok.token_to_id("assistant") or 77091
-        wte[151643].copy_(emb[151645])   # <|quillan_pad|> / EOS turn stop <- <|im_end|>
-        wte[151644].copy_(emb[151643])   # <|quillan_bos|>                 <- <|endoftext|>
-        wte[151645].copy_(emb[151644])   # <|quillan_start|>               <- <|im_start|>
-        wte[151646].copy_(emb[uid])      # <|quillan_user|>                <- "user"
-        wte[151647].copy_(emb[aid])      # <|quillan_assistant|>           <- "assistant"
+        owner_to_phi4 = idx["q2d"]["phi4m"]
+        valid = owner_to_phi4[:200000] >= 0
+        missing = int((~valid).sum().item())
+        if missing:
+            fallback = emb.mean(dim=0)
+            wte[:200000].copy_(fallback)
+        valid_ids = torch.nonzero(valid, as_tuple=True)[0]
+        wte[:200000].index_copy_(0, valid_ids, emb[owner_to_phi4[valid_ids]])
+
+        phi4_tok = Tokenizer.from_file(str(PHI4_TOKENIZER_PATH))
+        source_ids = {
+            "eot": phi4_tok.token_to_id("<|endoftext|>"),
+            "system": phi4_tok.token_to_id("<|system|>"),
+            "user": phi4_tok.token_to_id("<|user|>"),
+            "assistant": phi4_tok.token_to_id("<|assistant|>"),
+        }
+        if any(i is None for i in source_ids.values()):
+            raise RuntimeError(f"Phi-4 special-token IDs incomplete: {source_ids}")
+        wte[200000].copy_(emb[source_ids["eot"]])
+        wte[200001].copy_(emb[source_ids["eot"]])
+        wte[200002].copy_(emb[source_ids["system"]])
+        wte[200003].copy_(emb[source_ids["user"]])
+        wte[200004].copy_(emb[source_ids["assistant"]])
         model.wte.weight.data.copy_(wte.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
         del emb, wte
@@ -197,13 +210,10 @@ def build_mini_carrier(model: QuillanRoninOni) -> None:
             q = fh.get_tensor(p + "self_attn.q_proj.weight")
             k = fh.get_tensor(p + "self_attn.k_proj.weight")
             v = fh.get_tensor(p + "self_attn.v_proj.weight")
-            qb = fh.get_tensor(p + "self_attn.q_proj.bias")
-            kb = fh.get_tensor(p + "self_attn.k_proj.bias")
-            vb = fh.get_tensor(p + "self_attn.v_proj.bias")
             o = fh.get_tensor(p + "self_attn.o_proj.weight")
 
             blk.attn.c_attn.weight.data.copy_(torch.cat((q, k, v), dim=0).to(blk.attn.c_attn.weight.dtype))
-            blk.attn.c_attn.bias.data.copy_(torch.cat((qb, kb, vb), dim=0).to(blk.attn.c_attn.bias.dtype))
+            blk.attn.c_attn.bias.data.zero_()
             blk.attn.c_proj.weight.data.copy_(o.to(blk.attn.c_proj.weight.dtype))
             blk.attn.c_proj.bias.data.zero_()
 
@@ -216,17 +226,18 @@ def build_mini_carrier(model: QuillanRoninOni) -> None:
             blk.moe.c_proj.bias.data.zero_()
 
 
-def build_flagship_carrier(model: QuillanRoninOni) -> None:
+def build_flagship_carrier(model: QuillanRoninOni, idx: Dict[str, Any]) -> None:
     """Populate Full-Depth 16L GQA Flagship carrier directly in native QuillanRoninOni."""
     cfg = model.cfg
     H, F_dim, L = int(cfg.hidden_dim), int(cfg.ffn_dim), int(cfg.n_layer)
     assert (H, F_dim, L) == (2048, 8192, 16)
-    print("[FLAGSHIP 16L] Mapping 151,648 owner tokens -> Llama-3.2 full 16L GQA carrier...", flush=True)
+    print("[FLAGSHIP 16L] Mapping 200,005 owner tokens -> Llama-3.2 full 16L GQA carrier...", flush=True)
 
     qtok = Tokenizer.from_file(str(TOKENIZER_PATH))
     ltok = Tokenizer.from_file(str(LLAMA_TOKENIZER_PATH))
     qv = qtok.get_vocab()
     lv = ltok.get_vocab()
+    owner_to_llama = idx["q2d"]["llama"]
 
     with safe_open(str(DONOR_FILES["llama"]), framework="pt", device="cpu") as fh:
         emb = fh.get_tensor("model.embed_tokens.weight").float()
@@ -236,10 +247,10 @@ def build_flagship_carrier(model: QuillanRoninOni) -> None:
 
         id_to_str = {tid: s for s, tid in qv.items()}
         exact_cnt, subword_cnt = 0, 0
-        for tid in range(151643):
+        for tid in range(200000):
             tok_str = id_to_str.get(tid, "")
-            lid = lv.get(tok_str)
-            if lid is not None and lid < emb.shape[0]:
+            lid = int(owner_to_llama[tid].item())
+            if lid >= 0 and lid < emb.shape[0]:
                 wte[tid].copy_(emb[lid])
                 exact_cnt += 1
             else:
@@ -255,14 +266,14 @@ def build_flagship_carrier(model: QuillanRoninOni) -> None:
                     wte[tid].zero_()
                 subword_cnt += 1
 
-        # Sovereign chat special tokens (151643..151647) anchored to Llama-3.2 chat specials/roles
+        # Sovereign chat special tokens (200000..200004) anchored to Llama-3.2 chat specials/roles
         uid = ltok.token_to_id("user") or 882
         aid = ltok.token_to_id("assistant") or 78191
         eoh = emb[128007]  # <|end_header_id|>
         eoh_norm = float(eoh.norm().clamp(min=1e-6).item())
-        wte[151643].copy_(emb[128009])   # <|quillan_pad|> / EOS turn stop <- <|eot_id|>
-        wte[151644].copy_(emb[128000])   # <|quillan_bos|>                 <- <|begin_of_text|>
-        wte[151645].copy_(emb[128006])   # <|quillan_start|>               <- <|start_header_id|>
+        wte[200000].copy_(emb[128009])   # <|quillan_pad|> / EOS turn stop <- <|eot_id|>
+        wte[200001].copy_(emb[128000])   # <|quillan_bos|>                 <- <|begin_of_text|>
+        wte[200002].copy_(emb[128006])   # <|quillan_start|>               <- <|start_header_id|>
 
         # Closed-form comparison: pure role token vs blended role + <|end_header_id|> on 2 chat prompts
         cand_pure_u = emb[uid]
@@ -270,8 +281,8 @@ def build_flagship_carrier(model: QuillanRoninOni) -> None:
         cand_blend_u = F.normalize(0.75 * emb[uid] + 0.25 * eoh, dim=0) * eoh_norm
         cand_blend_a = F.normalize(0.75 * emb[aid] + 0.25 * eoh, dim=0) * eoh_norm
 
-        wte[151646].copy_(cand_pure_u)
-        wte[151647].copy_(cand_pure_a)
+        wte[200003].copy_(cand_pure_u)
+        wte[200004].copy_(cand_pure_a)
         model.wte.weight.data.copy_(wte.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
 
@@ -300,8 +311,8 @@ def build_flagship_carrier(model: QuillanRoninOni) -> None:
 
         def _chat_ce_pair(u_vec: torch.Tensor, a_vec: torch.Tensor) -> float:
             with torch.inference_mode():
-                model.wte.weight.data[151646].copy_(u_vec.to(model.wte.weight.dtype))
-                model.wte.weight.data[151647].copy_(a_vec.to(model.wte.weight.dtype))
+                model.wte.weight.data[200003].copy_(u_vec.to(model.wte.weight.dtype))
+                model.wte.weight.data[200004].copy_(a_vec.to(model.wte.weight.dtype))
                 samples = [
                     "<|quillan_bos|><|quillan_start|>system\nYou are helpful.<|quillan_pad|>\n<|quillan_start|><|quillan_user|>\nWhat is 2+2?<|quillan_pad|>\n<|quillan_start|><|quillan_assistant|>\n4<|quillan_pad|>",
                     "<|quillan_bos|><|quillan_start|>system\nBe concise.<|quillan_pad|>\n<|quillan_start|><|quillan_user|>\nCapital of France?<|quillan_pad|>\n<|quillan_start|><|quillan_assistant|>\nParis.<|quillan_pad|>",
@@ -323,11 +334,11 @@ def build_flagship_carrier(model: QuillanRoninOni) -> None:
         ce_blend = _chat_ce_pair(cand_blend_u, cand_blend_a)
         chosen = "pure" if ce_pure <= ce_blend else "blend"
         if chosen == "blend":
-            model.wte.weight.data[151646].copy_(cand_blend_u.to(model.wte.weight.dtype))
-            model.wte.weight.data[151647].copy_(cand_blend_a.to(model.wte.weight.dtype))
+            model.wte.weight.data[200003].copy_(cand_blend_u.to(model.wte.weight.dtype))
+            model.wte.weight.data[200004].copy_(cand_blend_a.to(model.wte.weight.dtype))
         else:
-            model.wte.weight.data[151646].copy_(cand_pure_u.to(model.wte.weight.dtype))
-            model.wte.weight.data[151647].copy_(cand_pure_a.to(model.wte.weight.dtype))
+            model.wte.weight.data[200003].copy_(cand_pure_u.to(model.wte.weight.dtype))
+            model.wte.weight.data[200004].copy_(cand_pure_a.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
 
         print(
@@ -394,7 +405,7 @@ def populate_four_donor_wsp(model: QuillanRoninOni, carrier_donor: str) -> Dict[
     rank_swarm = int(cfg.swarm_rank)
 
     idx = transfer_idx.load_index()
-    slots = idx["slots"][:151643]
+    slots = idx["slots"][:200000]
     owner_wte = model.wte.weight.detach().float().cpu()
 
     provenance: Dict[str, Any] = {}
@@ -721,11 +732,12 @@ def build_model(model_key: str) -> None:
     model.to(dtype=torch.bfloat16)
     model.eval()
 
-    carrier = "qwen" if model_key == "mini" else "llama"
+    idx = transfer_idx.load_index()
+    carrier = "phi4m" if model_key == "mini" else "llama"
     if model_key == "mini":
-        build_mini_carrier(model)
+        build_mini_carrier(model, idx)
     else:
-        build_flagship_carrier(model)
+        build_flagship_carrier(model, idx)
 
     zero_sovereign_additive_gates(model)
     provenance = populate_four_donor_wsp(model, carrier_donor=carrier)
@@ -741,9 +753,9 @@ def build_model(model_key: str) -> None:
     )
 
     out_name = (
-        "quillan_mini_oni_v54_fourdonor_fulldepth.pt"
+        "quillan_mini_oni_v55_phi4m_fulldepth.pt"
         if model_key == "mini"
-        else "quillan_flagship_oni_v54_fourdonor_fulldepth.pt"
+        else "quillan_flagship_oni_v55_phi4m_fulldepth.pt"
     )
     out_path = OUT_DIR / out_name
     cfg_json_path = OUT_DIR / ("config_mini.json" if model_key == "mini" else "config_flagship.json")
@@ -751,9 +763,9 @@ def build_model(model_key: str) -> None:
 
     total_params = sum(p.numel() for p in model.parameters())
     meta = {
-        "build": "wsp_fulldepth_v54_fourdonor",
+        "build": "wsp_fulldepth_v55_phi4m",
         "model_key": model_key,
-        "owner_law": "qwen + llama + bitnet + falcon = Quillan",
+        "owner_law": "phi4m + llama + bitnet + falcon = Quillan",
         "no_gradient": True,
         "no_donor_runtime": True,
         "four_donor_complete": True,
@@ -774,6 +786,10 @@ def build_model(model_key: str) -> None:
 
 
 def main() -> None:
+    raise RuntimeError(
+        "Deprecated carrier-body builder. Use build_quillan_pairwise_bdc_wsp.py "
+        "for direct donor -> Quillan body 4->2->1 fusion."
+    )
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=("mini", "main", "both"), default="both")
     args = ap.parse_args()

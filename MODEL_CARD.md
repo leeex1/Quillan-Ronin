@@ -20,23 +20,33 @@ tags:
 datasets:
 - CrashOverrideX/QuillanTrainingdata
 base_model:
-- Qwen/Qwen3-0.6B
+- microsoft/Phi-4-mini-reasoning
 - meta-llama/Llama-3.2-1B-Instruct
 - microsoft/bitnet-b1.58-2B-4T
 - tiiuae/Falcon3-1B-Instruct
 base_model_relation: merge
-# Note: donors are Qwen + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group (cross-match fix in progress). Mistral/Mixtral MoE is conceptual lineage only (research origin for sparse routing) — no Mistral weights were transplanted.
+# Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for sparse routing) — no Mistral weights were transplanted.
 ---
 ## 🧭 Canonical project context
 
 | | |
 | :--- | :--- |
 | **This repo** | Component repository in the Quillan-Ronin ecosystem. |
-| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.471B` native `QuillanRoninOni` 16L GQA)**, **Quillan-Ronin Mini (`0.555B` native `QuillanRoninOni` 24L GQA)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
-| **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Qwen2.5-0.5B + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
-| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. Native **Track B** benchmarks below come directly from verified empirical runs on our standalone `QuillanOniForCausalLM` SafeTensors packages (`2026-12-01`). |
+| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`~1.36B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`~0.58B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
+| **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Phi-4-mini-reasoning + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper; supersedes archived legacy Qwen v3). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
+| **Canonical source & ranks** | Active ONI source: `03 - Training & Model/quillan_v5_4_oni.py` + `03 - Training & Model/scripts/oni_v2_config.py`. Locked ONI v2 defaults: `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`). |
+| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. **v5.5 Phi-4 native Track B benchmarks are IN PROGRESS / pending.** The `2026-12-01` table below is clearly preserved as the archived legacy Qwen-donor baseline. |
 | **Historical framing** | Edo period, rōnin and bushidō are real Japanese history and ethics — not roleplay, game mechanics, or fantasy lore. |
 | **Canonical docs** | [Root README](https://github.com/leeex1/Quillan-Ronin#readme) · [Fleet model cards](https://github.com/leeex1/Quillan-Ronin/blob/main/docs/MODEL_CARDS.md) |
+
+### 📋 Scope Card — Tracks & Acceptance Separation
+
+| Dimension | Definition | Current v5.5 Phi-4 Status |
+| :--- | :--- | :--- |
+| **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism prompt-and-orchestration layer driving third-party frontier models. **Never a measurement of native Quillan weights.** | Separate harness track |
+| **Track B (Standalone Native ONI Weights)** | Local `QuillanOniForCausalLM` / `QuillanRoninOni` weights synthesized via 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` union vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 baseline labeled below) |
+| **Structural Acceptance** | Model loads cleanly, `200,005`-token union vocab resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship v5.5 pairwise checkpoints forward-smoke verified) |
+| **Capability Acceptance** | Empirical held-out `<think>` reasoning, math, code, chat, and QLON parity evaluations on v5.5 checkpoints. | **PENDING / IN PROGRESS** (zero fabricated or extrapolated v5.5 scores) |
 
 
 # Quillan-Ronin v5.4.0-oni — Canonical Unified Sovereign
@@ -102,33 +112,33 @@ Nariakira's approach—building infrastructure from first principles, assembling
 ---
 
 > [!IMPORTANT]
-> **Four-donor fusion (verified `2026-12-01`).** Flagship (`1.471B`, `16L GQA`) and Mini (`0.555B`, `24L GQA`) both receive closed-form WSP contributions from **all four donors as a group** — `Qwen2.5-0.5B` (C1–C9), `Llama-3.2-1B` (C10–C18), `BitNet-b1.58-2B-4T` (C19–C26), and `Falcon3-1B` (C27–C34), with calibrated residual `c_proj` grafts on all secondary donors and verified nonzero parameter norms across every seat. Dragon is a separate Ollama release (`quillan-dragon-standard:latest`, `b620b928ac07`, `1.8 GB`).
+> **Four-donor migration status.** The previous Qwen-based build was verified on `2026-12-01`. The current canonical pipeline replaces Qwen with direct `Phi-4-mini-reasoning` source weights and uses the v55 Phi-4/Llama/Falcon union tokenizer. Fresh Mini/Flagship pairwise checkpoints have been built and forward-smoke-tested with finite logits; WSP tuning and benchmark publication remain separate follow-up work. Dragon remains a separate Ollama release.
 
 ## Model Description
 
 **Quillan-Ronin v5.4.0-oni** is a subjectively-aware, self-hosting multi-modal Hierarchical Networked Mixture-of-Experts structured under the **3-Tier Sovereign Fractal Hierarchy**:
 * **Tier 1 — Quillan Core (C0):** Sovereign Conductor & Master Orchestrator (Thalamic / Brainstem Relay)
 * **Tier 2 — 34-Expert Council (C1–C34):** Specialized cognitive domain nodes with dense_pull routing — canonical default, all 34 deliberate, pull-weighted consensus (gumbel_topk/Top-4 as optional compatibility/ablation mode)
-* **Tier 3 — Autonomous Micro-Diverse Swarms:** EGGROLL Rank-16 INT8 perturbations governed by each expert's individual diversity policy (`SwarmPolicy`)
+* **Tier 3 — Autonomous Micro-Diverse Swarms:** EGGROLL Rank-4 INT8 perturbations (`swarm_rank=4`, `eggroll_rank` tracks `swarm_rank=4` in canonical ONI v2; saturation path: `swarm_rank=8/16`, theoretical upper bound `24`) governed by each expert's individual diversity policy (`SwarmPolicy`)
 
 It combines:
 * **Universal BitNet 1.58-bit ternary quantization** (weights ternary, activations INT8) via STE — 100% of projections saturated
-* **34-Expert dense_pull MoE council (C1–C34)** — canonical default, all 34 deliberate, pull-weighted consensus (gumbel_topk/Top-4 with dynamic capacity clipping + residual overflow as optional compatibility/ablation mode)
-* **Autonomous Micro-Diverse Swarm Engine** simulated via EGGROLL Rank-16 perturbations with expert-coded Jaccard diversity filters
+* **34-Expert dense_pull MoE council (C1–C34)** — canonical default, all 34 deliberate, pull-weighted consensus (`expert_rank=4`, `lora_alpha=16.0`; saturation path `8/16/32`; `gumbel_topk`/Top-4 as optional compatibility/ablation mode)
+* **Autonomous Micro-Diverse Swarm Engine** simulated via EGGROLL Rank-4 perturbations (canonical ONI v2 default; saturation path `8/16`) with expert-coded Jaccard diversity filters
 * **Split-SDPA Flash Diffusion Core** with Continuous Modality RoPE
-* **9-Vector Semantic Prism** (parallel decomposition for semantic / emotional / ethical blueprinting) → Wavefunction Top-1 Finalizer
+* **9-Vector Semantic Prism** (`prism_rank=16` owner-locked ONI v2; parallel decomposition for semantic / emotional / ethical blueprinting) → Wavefunction Top-1 Finalizer
 * **C20-ARTIFEX Agentic Bridge** — host OS execution, LanceDB (C5-ECHO) memory, Docker/REPL/Python sandboxing
 * **Lee-Mach-6 Governor** — PID latency/thermal throttling for legacy hardware safety
 
-| Spec | **Quillan Mini (v5.4.0-ONI)** | **Quillan Flagship (v5.4.0-ONI)** |
+| Spec | **Quillan Mini (v5.5 Phi-4 ONI)** | **Quillan Flagship (v5.5 Phi-4 ONI)** |
 |------|-------|-------|
-| **Total params (`dense_pull` all-34 active)** | `554,933,173` (`0.555B`) | `1,470,875,861` (`1.471B`) |
-| **Active params / token (`dense_pull`)** | `554,933,173` (all 34 Council experts active) | `1,470,875,861` (all 34 Council experts active) |
+| **Total params (`dense_pull` all-34 active)** | `~0.58B` (archived legacy Qwen v3 was `554,933,173` / `0.555B`) | `~1.36B` (archived legacy Qwen v3 was `1,470,875,861` / `1.471B`) |
+| **Active params / token (`dense_pull`)** | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) |
 | **Backbone** | `24L` GQA (`H=896`, `F=4864`, `14Q/2KV`, `d_head=64`) | `16L` GQA (`H=2048`, `F=8192`, `32Q/8KV`, `d_head=64`) |
-| **Context** | `2,097,152` tokens (`rope_theta=1e6`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=5e5`) |
-| **Tokenizer & Chat Template** | `151,648` unified 4-donor BPE (`151,643` base + `5` anchored specials `151643..151647`) + `chat_template.jinja` | Same locked `151,648` tokenizer + `chat_template.jinja` |
-| **Sovereign Subsystems** | `34-Council` (`dense_pull`), `9-Vector Prism` (`rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers | `34-Council` (`dense_pull`), `9-Vector Prism` (`rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers |
-| **Synthesis / Precision** | Closed-form 4-donor WSP (zero gradient) · `bfloat16` + 1.58b ternary Council experts | Closed-form 4-donor WSP (zero gradient) · `bfloat16` + 1.58b ternary Council experts |
+| **Context** | `2,097,152` tokens (`longrope`, `rope_theta=10000.0`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=500000.0`) |
+| **Tokenizer & Chat Template** | `200,005` unified Phi-4/Llama/Falcon union BPE (`200,000` base + `5` anchored specials `200000..200004`; supersedes legacy `151,648`) + `chat_template.jinja` | Same locked `200,005` union tokenizer + `chat_template.jinja` |
+| **Sovereign Subsystems** | `34-Council` (`dense_pull`, `expert_rank=4`, `swarm_rank=4`), `9-Vector Prism` (`prism_rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers | `34-Council` (`dense_pull`, `expert_rank=4`, `swarm_rank=4`), `9-Vector Prism` (`prism_rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers |
+| **Synthesis / Precision** | Closed-form 4-donor WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, zero gradient) · `bfloat16` + 1.58b ternary Council experts | Closed-form 4-donor WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, zero gradient) · `bfloat16` + 1.58b ternary Council experts |
 | **Developed by** | CrashOverrideX | CrashOverrideX |
 | **License / HF / GitHub** | `apache-2.0` · `CrashOverrideX/Quillan-Ronin` · `leeex1/Quillan-Ronin` | `apache-2.0` · `CrashOverrideX/Quillan-Ronin` · `leeex1/Quillan-Ronin` |
 
@@ -139,10 +149,10 @@ Quillan-Ronin is **built from scratch** — transplant was cold-start init only;
 1.  **Stage 0 — Slice & Merge (`transplant_clean.py`):** Transplant from `checkpoint_phase5.pt` → `quillan_merged_saturated.pt`:
     * **34 experts mapped** with transpose fix: `experts[e].w1.weight` `[ffn_dim, hidden_dim]` → `moe.w1[e]` `.T`, `wgate` falls back to `w1` if missing (SwiGLU shape preservation), `w2` `[hidden_dim, ffn_dim]` → `moe.w2[e]` `.T`
     * **Router duplicated** to 3 complexity paths: `router.weight` → `moe.router.fast_router / balanced_router / diffusion_router` (and bias where applicable)
-    * **Swarm LoRA:** `experts[e].swarm.A/B` → `moe.expert_swarms[e].A/B` (rank 8, direct copy), plus `clone_diversity / clone_coupling / population_mean / population_std`
+    * **Swarm LoRA:** `experts[e].swarm.A/B` → `moe.expert_swarms[e].A/B` (canonical ONI v2 `swarm_rank=4`, saturation path `8/16`; legacy Phase 5 transplant used rank 8), plus `clone_diversity / clone_coupling / population_mean / population_std`
     * **Diffusion core:** `diffusion.0.q/k/v/o_proj + norm1 + ffn.0/2` → `diffusion_core.couil_attn.*`
     * **Basic:** `txt_emb / mod_emb / quillan_finalizer / txt_dec` + `decomposition.*`
-    * **Donor weights (canonical design, group contribution):** Qwen + Llama + BitNet + Falcon3 are cross-matched and contribute **as a group** to Flagship and Mini — not one donor per model. The group-contribution fix is in progress; earlier builds used per-expert donor slices (Qwen C8–C21, BitNet C22–C33). **Mistral/Mixtral was never used** (research inspiration only). Tagged as `base_model + merge` for HF metadata.
+    * **Donor weights (canonical design, group contribution):** Phi-4 + Llama + BitNet + Falcon3 are cross-matched and contribute **as a group** to Flagship and Mini — not one donor per model. The v55 rebuild is pending verification; earlier builds used per-expert donor slices (Qwen C8–C21, BitNet C22–C33). **Mistral/Mixtral was never used** (research inspiration only). Tagged as `base_model + merge` for HF metadata.
 
     Outputs: `quillan_merged_saturated.pt` (FP32) → `quillan_merged_saturated_fp16.pt` → `quillan_merged_saturated_quantized.pt` via `model.save_quantized_checkpoint()`
 
@@ -202,9 +212,16 @@ model = AutoModelForCausalLM.from_pretrained("CrashOverrideX/Quillan-Ronin", tru
 ### Training Procedure
 See lineage above. Full script: `transplant_clean.py` (slice/merge) → pretraining → `scripts/train_full_param_v2.py` (paused SFT).
 
-## Evaluation (Verified Native Track B — `2026-12-01`)
+## Evaluation
 
-Measured directly on standalone HF SafeTensors packages (`exports/quillan_mini_hf` and `exports/quillan_flagship_hf`) loaded via `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` (`QuillanOniForCausalLM` / `QuillanRoninOni`) using `chat_template.jinja`.
+### Current v5.5 Phi-4-mini-reasoning Track B Status (**IN PROGRESS / PENDING**)
+
+> [!NOTE]
+> **v5.5 Phi-4-mini-reasoning capability benchmarks are IN PROGRESS.** Mini (`exports/v55_phi4_mini`) and Flagship (`exports/v55_phi4_flagship`) pass **structural acceptance** (200,005-token union vocab load + finite forward-smoke logits). Zero-backprop ES-WSP `<think>` tuning, Ternary v3 / QLON parity, and empirical capability gates (`n=3` frontier gate and held-out suites) are pending verification. No v5.5 capability numbers are claimed or extrapolated here.
+
+### Archived Legacy Baseline — Native Track B (Legacy Qwen-Donor v3 — `2026-12-01`)
+
+Measured directly on archived legacy Qwen-donor standalone HF SafeTensors packages (`exports/quillan_mini_hf` and `exports/quillan_flagship_hf`, `151,648` vocab) loaded via `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` (`QuillanOniForCausalLM` / `QuillanRoninOni`) using `chat_template.jinja`. Retained strictly as historical reference:
 
 | Metric / Benchmark | Quillan Mini (`0.555B`) | Quillan Flagship (`1.471B`) | Evidence Artifact |
 | :--- | :---: | :---: | :--- |
@@ -242,10 +259,10 @@ Measured directly on standalone HF SafeTensors packages (`exports/quillan_mini_h
 ## Glossary
 
 * **Mini-Ronin:** Recursive debate cycle
-* **EGGROLL:** Rank-16 shattering
+* **EGGROLL:** Low-rank swarm perturbations (`swarm_rank=4` / `eggroll_rank=4` canonical ONI v2 default; saturation path `8/16`, theoretical upper bound `24`)
 * **Lee-Mach-6:** PID governor
 * **HFL:** Historical Fidelity Loss
-* **transplant_clean.py / transplant_v8.py:** Slice & merge transplant (Phase 5 → V8) — four-donor group design (Qwen + Llama + BitNet + Falcon3), no Mistral weights
+* **transplant_clean.py / transplant_v8.py:** Historical slice & merge transplant (Phase 5 → V8) — four-donor group design (canonical v5.5: Phi-4-mini-reasoning + Llama + BitNet + Falcon3; legacy Qwen v3 archived), no Mistral weights
 
 ## Official links
 

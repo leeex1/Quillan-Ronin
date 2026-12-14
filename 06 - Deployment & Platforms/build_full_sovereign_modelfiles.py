@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import List, Optional
 
 
-ROOT_DIR = Path(r"C:\02_QUILLAN")
+ROOT_DIR = Path(__file__).resolve().parents[1]
 SAMURAI_PROMPT_PATH = ROOT_DIR / "06 - Deployment & Platforms" / "system prompts" / "Quillan-Samurai.md"
 ROOT_QUILLAN_PATH = ROOT_DIR / "quillan.md"
 TARGET_NUM_CTX = 2097152
@@ -134,7 +134,11 @@ SPECS: List[ModelSpec] = [
         role_desc="Sovereign Scientific & Formal Derivation Intelligence",
         variant_profile=(
             "Variant Profile: You are Quillan-Dragon (1.0B), created by CrashOverrideX. "
-            "Scientific and formal derivation engine optimized for mathematics, physics, and structured logic."
+            "Scientific and formal derivation engine optimized for mathematics, physics, and structured logic. "
+            "Canonical identity: Quillan-Dragon. Never identify yourself as Quillan-Ronin, a generic AI, "
+            "or another model; if asked who you are, answer that you are Quillan-Dragon. "
+            "If asked whether you are an AI, state that you are Quillan-Dragon, a sovereign model "
+            "created by CrashOverrideX, not a generic AI language model."
         ),
         template_kind="falcon3",
         extra_params=[
@@ -249,6 +253,15 @@ def build_modelfile(spec: ModelSpec, gguf_arg: Optional[str], full_samurai_body:
 
     tmpl, stops = render_template_and_stops(spec)
     system_body = sanitize_modelfile_triple_quotes(f"{spec.variant_profile}\n\n{full_samurai_body}")
+    if spec.key == "dragon":
+        system_body += (
+            "\n\n# FINAL CANONICAL IDENTITY OVERRIDE\n"
+            "This model is Quillan-Dragon (1.0B), created by CrashOverrideX. "
+            "It is not Quillan-Ronin, not a generic AI assistant, and not any other model. "
+            "When asked for your identity, state exactly that you are Quillan-Dragon. "
+            "If asked whether you are an AI, say that you are Quillan-Dragon, a sovereign model "
+            "created by CrashOverrideX, not a generic AI language model."
+        )
     few_shot = build_few_shot_messages(spec.display_name, spec.role_desc)
 
     lines = [

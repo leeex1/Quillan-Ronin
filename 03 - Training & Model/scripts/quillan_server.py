@@ -5,7 +5,7 @@ QUILLAN-RONIN v5.4.0-ONI — SOVEREIGN LOCAL INFERENCE SERVER (ASGI)
 ==================================================================
 Production OpenAI-compatible local HTTP inference server powered by Starlette & Uvicorn:
 - Serves native full-depth QuillanRoninOni models (Quillan Mini 0.555B & Flagship 1.471B)
-- Uses the locked 151,648-vocab four-donor tokenizer and unified Sovereign Chat Template
+- Uses the locked 200,005-vocab four-donor tokenizer and unified Sovereign Chat Template
 - Strictly local loopback binding (default 127.0.0.1:11435)
 - Endpoints:
     GET  /health
@@ -42,19 +42,28 @@ from starlette.routing import Route
 from tokenizers import Tokenizer
 
 ONI_DIR = Path(__file__).resolve().parent
-REPO_ROOT = ONI_DIR.parents[2] if len(ONI_DIR.parents) >= 3 and ONI_DIR.parents[2].name == "02_QUILLAN" else Path(r"F:\02_QUILLAN")
-if str(ONI_DIR) not in sys.path:
-    sys.path.insert(0, str(ONI_DIR))
+_TRAINING_DIR = ONI_DIR.parent
+for _p in (str(ONI_DIR), str(_TRAINING_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
+from oni_paths import (  # noqa: E402
+    get_exports_dir,
+    get_quillan_root,
+    get_tokenizer_path,
+    load_state_dict_checked,
+)
 from configuration_quillan_oni import QuillanOniConfig  # noqa: E402
 from quillan_c2_vir_safety import QuillanC2VirSafety  # noqa: E402
 from quillan_v5_4_oni import QuillanRoninOni  # noqa: E402
 
+REPO_ROOT = get_quillan_root(ONI_DIR)
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [SOVEREIGN-SERVER] %(message)s")
 logger = logging.getLogger("quillan_server")
 
-EXPORTS_DIR = REPO_ROOT / "exports"
-TOKENIZER_PATH = EXPORTS_DIR / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+EXPORTS_DIR = get_exports_dir(ONI_DIR)
+TOKENIZER_PATH = get_tokenizer_path(ONI_DIR)
 
 MODEL_SPECS: Dict[str, Dict[str, Any]] = {
     "mini": {
@@ -73,7 +82,7 @@ DEFAULT_SYSTEM_PROMPT = (
     "You are Quillan-Ronin v5.4.0-ONI, a sovereign AI built by CrashOverrideX "
     "with a 34-Council architecture and Bushido ethics. Answer directly, accurately, and concisely."
 )
-EOS_ID = 151643  # <|quillan_pad|> anchored to turn-stop EOS
+EOS_ID = 200000  # <|quillan_pad|> anchored to turn-stop EOS
 
 
 def get_safe_device() -> str:
@@ -113,7 +122,7 @@ def render_sovereign_chat_prompt(messages: List[Dict[str, str]]) -> str:
 
 
 class ModelEngine:
-    """Manages native v5.4.0-ONI model weights, locked 151,648 tokenizer, and KV generation."""
+    """Manages native v5.4.0-ONI model weights, locked 200,005 tokenizer, and KV generation."""
 
     def __init__(self, model_key: str = "mini", device: Optional[str] = None):
         if model_key not in MODEL_SPECS:
@@ -144,7 +153,13 @@ class ModelEngine:
             k: (v if not v.is_floating_point() else (v.to(torch.float16) if "weight_scale" in k else v.to(dtype)))
             for k, v in state_dict.items()
         }
-        self.model.load_state_dict(load_sd, strict=True)
+        load_state_dict_checked(
+            self.model,
+            load_sd,
+            strict=True,
+            logger=logger,
+            context=f"quillan_server:{self.model_id}",
+        )
         self.model.lm_head.weight = self.model.wte.weight
         self.model.eval()
         self.param_count = sum(p.numel() for p in self.model.parameters())

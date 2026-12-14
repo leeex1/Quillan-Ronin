@@ -82,7 +82,7 @@ PREREG: Dict[str, Any] = {
     "seq_len": 16,
     "n_calibration": 32,
     "n_dev": 16,
-    "donor": {"mini": "qwen", "main": "qwen"},
+    "donor": {"mini": "phi4m", "main": "phi4m"},
     "clean_flags": {
         "compute_aux": False,
         "deliberation": False,
@@ -301,7 +301,7 @@ def protected_digest(model: torch.nn.Module, model_key: str) -> str:
 
 def tokenize(prompts: Tuple[str, ...]) -> List[List[int]]:
     tok = Tokenizer.from_file(
-        str(EXPORTS / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json")
+        str(EXPORTS / "quillan_tokenizer_v55_phi4union" / "tokenizer.json")
     )
     if len(tok.get_vocab()) != OWNER_VOCAB:
         raise RuntimeError("tokenizer vocab mismatch")

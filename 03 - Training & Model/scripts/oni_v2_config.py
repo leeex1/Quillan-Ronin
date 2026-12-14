@@ -2,35 +2,52 @@
 """Quillan ONI v2 config — owner-locked Full-Depth GQA + 2/34/34 spec (2026-12-01).
 
 Locks:
-  - Tokenizer/vocab: 151,648 (151,643 Qwen2.5 base + 5 sovereign specials)
+  - Tokenizer/vocab: 200,005 (200,000 Phi-4/Llama/Falcon union base + 5 sovereign specials)
   - Context: 2,097,152 (2M locked deployment context)
   - Topology: 2x34x34 (Throne + ThroneSwarm + 34 Council clones + 34 Swarms + Tri-Stack GRU)
   - Mini: Full-Depth 24L GQA (896/4864/L24, 14Q/2KV, ~0.58B)
   - Flagship: Full-Depth 16L GQA (2048/8192/L16, 32Q/8KV, ~1.36B)
-  - Synthesis: Closed-form 4-donor WSP (qwen + llama + bitnet + falcon), zero gradient/backprop
+  - Synthesis: Closed-form 4-donor WSP (phi4m + llama + bitnet + falcon), zero gradient/backprop
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from quillan_v5_4_oni import QuillanOniConfig
+_THIS_DIR = Path(__file__).resolve().parent
+_TRAINING_DIR = _THIS_DIR.parent
+for _p in (str(_THIS_DIR), str(_TRAINING_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-OWNER_VOCAB = 151648  # 151643 base + 5 sovereign specials
+from oni_paths import get_donor_cache_dir  # noqa: E402
+from quillan_v5_4_oni import QuillanOniConfig  # noqa: E402
+
+# Canonical ONI v2 LoRA / EGGROLL / Prism rank contract (matches QuillanOniConfig defaults).
+# Saturation path for larger capacity runs: expert_rank in {8, 16, 32}, swarm_rank in {8, 16}
+# (theoretical Samurai spec upper bound: LoRA rank-64 / EGGROLL rank-24).
+CANONICAL_EXPERT_RANK = 4
+CANONICAL_SWARM_RANK = 4
+CANONICAL_PRISM_RANK = 16
+CANONICAL_LORA_ALPHA = 16.0
+
+OWNER_VOCAB = 200005  # 200000 base + 5 sovereign specials
 OWNER_CTX = 2097152  # 2M locked deployment context
-OWNER_EOS_ID = 151643  # <|quillan_pad|> / eos
-OWNER_BOS_ID = 151644  # <|quillan_bos|>
-OWNER_PAD_ID = 151643  # <|quillan_pad|>
+OWNER_EOS_ID = 200000  # <|quillan_pad|> / eos
+OWNER_BOS_ID = 200001  # <|quillan_bos|>
+OWNER_PAD_ID = 200000  # <|quillan_pad|>
 SOVEREIGN_SPECIAL_TOKENS: dict[str, int] = {
-    "<|quillan_pad|>": 151643,
-    "<|quillan_bos|>": 151644,
-    "<|quillan_start|>": 151645,
-    "<|quillan_user|>": 151646,
-    "<|quillan_assistant|>": 151647,
+    "<|quillan_pad|>": 200000,
+    "<|quillan_bos|>": 200001,
+    "<|quillan_start|>": 200002,
+    "<|quillan_user|>": 200003,
+    "<|quillan_assistant|>": 200004,
 }
 
 LEAN_AUX_OVERRIDES: dict[str, Any] = {
@@ -65,6 +82,69 @@ LLAMA3_ROPE_SCALING: dict[str, Any] = {
     "original_max_position_embeddings": 8192,
 }
 
+PHI4_CONFIG = get_donor_cache_dir() / "phi4_mini_reasoning_hf" / "config.json"
+_PHI4_TARGET_ROTARY_DIM = 64
+# Embedded Phi-4-mini-reasoning LongRoPE short_factor (first 32 rotary pairs) and mscale
+# fallback so oni_v2_config stays importable on clean CI runners without donor_cache_v23.
+_PHI4_DEFAULT_SHORT_FACTOR: list[float] = [
+    1,
+    1.118320672,
+    1.250641126,
+    1.398617824,
+    1.564103225,
+    1.74916897,
+    1.956131817,
+    2.187582649,
+    2.446418898,
+    2.735880826,
+    3.059592084,
+    3.421605075,
+    3.826451687,
+    4.279200023,
+    4.785517845,
+    5.351743533,
+    5.984965424,
+    6.693110555,
+    7.485043894,
+    8.370679318,
+    9.36110372,
+    10.4687158,
+    11.70738129,
+    13.09260651,
+    14.64173252,
+    16.37415215,
+    18.31155283,
+    20.47818807,
+    22.90118105,
+    25.61086418,
+    28.64115884,
+    32.03,
+]
+_PHI4_DEFAULT_ORIG_CTX = 4096.0
+_PHI4_DEFAULT_MAX_CTX = 131072.0
+
+
+def _load_phi4_longrope_scaling(config_path: Path = PHI4_CONFIG) -> dict[str, Any]:
+    if config_path.is_file():
+        cfg = json.loads(config_path.read_text(encoding="utf-8"))
+        orig = float(cfg["original_max_position_embeddings"])
+        max_pos = float(cfg["max_position_embeddings"])
+        short_factor = list(cfg["rope_scaling"]["short_factor"][: _PHI4_TARGET_ROTARY_DIM // 2])
+    else:
+        orig = _PHI4_DEFAULT_ORIG_CTX
+        max_pos = _PHI4_DEFAULT_MAX_CTX
+        short_factor = list(_PHI4_DEFAULT_SHORT_FACTOR)
+    mscale = math.sqrt(1.0 + math.log(max_pos / orig) / math.log(orig)) if max_pos > orig else 1.0
+    return {
+        "rope_type": "longrope",
+        "rotary_dim": _PHI4_TARGET_ROTARY_DIM,
+        "short_factor": short_factor,
+        "mscale": mscale,
+    }
+
+
+PHI4_LONGROPE_SCALING: dict[str, Any] = _load_phi4_longrope_scaling()
+
 
 def owner_config(model: str = "main") -> QuillanOniConfig:
     """Build ONI config with owner-locked vocab/context, Full-Depth GQA, and 2/34/34 graph."""
@@ -78,9 +158,9 @@ def owner_config(model: str = "main") -> QuillanOniConfig:
             n_head=14,
             num_key_value_heads=2,
             head_dim=64,
-            rope_base=1000000.0,
+            rope_base=10000.0,
             rope_style="half",
-            rope_scaling=None,
+            rope_scaling=dict(PHI4_LONGROPE_SCALING),
             rms_norm_eps=1e-6,
         )
     elif model == "main":
@@ -109,9 +189,10 @@ def owner_config(model: str = "main") -> QuillanOniConfig:
         max_seq_len=OWNER_CTX,
         num_experts=34,
         router_mode="dense_pull",
-        expert_rank=4,
-        swarm_rank=4,
-        prism_rank=16,
+        expert_rank=CANONICAL_EXPERT_RANK,
+        swarm_rank=CANONICAL_SWARM_RANK,
+        lora_alpha=CANONICAL_LORA_ALPHA,
+        prism_rank=CANONICAL_PRISM_RANK,
         num_dense_blocks=1,
         moe_expert_output_rms_norm=True,
         moe_routed_scaling_factor=0.005,
@@ -234,7 +315,7 @@ def build_canonical_hf_config_dict(model: str = "main", **overrides: Any) -> dic
         "use_cache": True,
         "body_carrier_mode": bool(cfg.body_carrier_mode),
         "donor_transfer_policy": {
-            "law": "qwen + llama + bitnet + falcon = Quillan",
+            "law": "phi4m + llama + bitnet + falcon = Quillan",
             "method": "closed_form_wsp_only",
             "backprop": False,
             "no_donor_runtime": True,

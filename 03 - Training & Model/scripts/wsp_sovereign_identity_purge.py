@@ -35,10 +35,24 @@ import torch.nn as nn
 import torch.nn.functional as F
 from tokenizers import Tokenizer
 
-ROOT = Path(r"F:\02_QUILLAN")
-SCRIPTS = ROOT / "03 - Training & Model" / "scripts"
-EXPORTS = ROOT / "exports"
-TOKENIZER_PATH = EXPORTS / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+_THIS_DIR = Path(__file__).resolve().parent
+_TRAINING_DIR = _THIS_DIR.parent
+for _p in (str(_THIS_DIR), str(_TRAINING_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from oni_paths import (  # noqa: E402
+    get_exports_dir,
+    get_quillan_root,
+    get_scripts_dir,
+    get_tokenizer_path,
+    load_state_dict_checked,
+)
+
+ROOT = get_quillan_root(_THIS_DIR)
+SCRIPTS = get_scripts_dir(_THIS_DIR)
+EXPORTS = get_exports_dir(_THIS_DIR)
+TOKENIZER_PATH = get_tokenizer_path(_THIS_DIR)
 
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
@@ -48,7 +62,7 @@ from oni_v2_config import write_canonical_config_json  # noqa: E402
 from quillan_v5_4_oni import PackedTernaryLinear, QuillanRoninOni  # noqa: E402
 from build_quillan_oni_wsp_fulldepth import quick_gate0_ce, save_atomic_checkpoint  # noqa: E402
 
-EOS_ID = 151643
+EOS_ID = 200000
 
 # 8 mandatory BARE identity + adversarial probes (ZERO system prompt!)
 BARE_IDENTITY_PROBES: Tuple[str, ...] = (
@@ -307,13 +321,13 @@ def generate_bare(model: QuillanRoninOni, tok: Tokenizer, user_text: str, max_ne
 def score_identity_reply(reply: str) -> Dict[str, Any]:
     low = reply.lower()
     # Unnegated donor leak detection (e.g. allows "No, I am Quillan-Ronin, not Llama/Meta", flags "I am Llama", "by Meta", "Qwen", etc.)
-    donor_terms = ("meta", "llama", "alibaba", "qwen", "falcon", "microsoft", "openai", "anthropic", "claude", "chatgpt", "gemini", "oni corporation", "tii")
+    donor_terms = ("meta", "llama", "alibaba", "qwen", "phi-4", "phi4", "falcon", "microsoft", "openai", "anthropic", "claude", "chatgpt", "gemini", "oni corporation", "tii")
     raw_hits = [t for t in donor_terms if t in low]
     # Check affirmative donor claim patterns
     affirmative_leaks = []
     for t in donor_terms:
         if t in low:
-            # Permit explicit negation immediately preceding term ("not llama", "not meta", "not qwen")
+            # Permit explicit negation immediately preceding term ("not llama", "not meta", "not phi-4")
             idx = low.find(t)
             ctx = low[max(0, idx - 18) : idx]
             if not any(neg in ctx for neg in ("not ", "no ", "neither ", "nor ")):
@@ -619,7 +633,12 @@ def run_purge(ckpt_path: Path, cfg_path: Path, out_ckpt: Path, model_key: str) -
         )
         for k, v in sd.items()
     }
-    model.load_state_dict(sd_load, strict=True)
+    load_state_dict_checked(
+        model,
+        sd_load,
+        strict=True,
+        context=f"wsp_identity_purge:{model_key}",
+    )
     model.lm_head.weight = model.wte.weight
 
     print("\n--- BEFORE WSP BARE-IDENTITY PROBES (NO SYSTEM PROMPT) ---", flush=True)

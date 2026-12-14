@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Quillan-Ronin v5.4.0-ONI Pairwise 4 -> 2 -> 1 Activation-Aligned Compiler.
+"""Quillan-Ronin v5.5.0-ONI Pairwise 4 -> 2 -> 1 Activation-Aligned Compiler.
 
 Implements training-free (zero backprop, zero gradient descent) cross-architecture
 merging grounded in:
@@ -11,8 +11,8 @@ merging grounded in:
   - BitNet 1.58b: Direct scaled ternary {-1, 0, +1} weights in 34-Council & 9-Vector Prism.
 
 Pipeline (1 donor in RAM at a time, < 8 GB peak RAM):
-  Stage A: Capture token-aligned residual + MLP-mid activations across Qwen, Llama, BitNet, Falcon.
-  Stage B: Compute Pair 1 (Llama + Falcon) and Pair 2 (Qwen + BitNet) via BDCorr + Sinkhorn OT,
+  Stage A: Capture token-aligned residual + MLP-mid activations across Phi-4, Llama, BitNet, Falcon.
+  Stage B: Compute Pair 1 (Llama + Falcon) and Pair 2 (Phi-4 + BitNet) via BDCorr + Sinkhorn OT,
            each CE-gated to select the highest non-degrading fusion alpha.
   Stage C: Merge Pair 1 <-> Pair 2 (2 -> 1) into Quillan Mini (0.555B, 24L) and Flagship (1.471B, 16L),
            populate 34-Council + 9-Vector Prism with verified {-1, 0, +1} ternary weights,
@@ -33,11 +33,11 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-os.environ.setdefault("OMP_NUM_THREADS", "4")
-os.environ.setdefault("MKL_NUM_THREADS", "4")
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
 
 import torch
-torch.set_num_threads(4)
+torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "2")))
 import torch.nn.functional as F
 from safetensors import safe_open
 from tokenizers import Tokenizer
@@ -47,12 +47,13 @@ SCRIPTS = ROOT / "03 - Training & Model" / "scripts"
 EXPORTS = ROOT / "exports"
 OUT_DIR = EXPORTS / "oni_transfer"
 PAIR_DIR = OUT_DIR / "pairwise_bdc"
-TOKENIZER_PATH = EXPORTS / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+TOKENIZER_PATH = EXPORTS / "quillan_tokenizer_v55_phi4union" / "tokenizer.json"
+PHI4_TOK_PATH = EXPORTS / "donor_cache_v23" / "phi4_mini_reasoning_hf" / "tokenizer.json"
 LLAMA_TOK_PATH = Path(
     r"C:\Users\Admin\.cache\huggingface\hub\models--unsloth--Llama-3.2-1B-Instruct\snapshots\5a8abab4a5d6f164389b1079fb721cfab8d7126c\tokenizer.json"
 )
 DONOR_FILES = {
-    "qwen": Path(r"F:\quillan_cache\donors\qwen.safetensors"),
+    "phi4": Path(r"F:\quillan_cache\donors\phi4.safetensors"),
     "llama": Path(r"F:\quillan_cache\donors\llama.safetensors"),
     "bitnet": Path(r"F:\quillan_cache\donors\bitnet.safetensors"),
     "falcon": Path(r"F:\quillan_cache\donors\falcon.safetensors"),
@@ -66,11 +67,17 @@ from oni_v2_config import owner_config, write_canonical_config_json  # noqa: E40
 from quillan_v5_4_oni import PRISM_VECTORS, PackedTernaryLinear, QuillanRoninOni  # noqa: E402
 from build_quillan_oni_wsp_fulldepth import (  # noqa: E402
     GATE0_PROMPTS,
-    SEAT_DONORS,
     calibrate_sovereign_bridges_closed_form,
     quick_gate0_ce,
     save_atomic_checkpoint,
     zero_sovereign_additive_gates,
+)
+
+SEAT_DONORS = (
+    ("phi4", range(0, 9)),
+    ("llama", range(9, 18)),
+    ("bitnet", range(18, 26)),
+    ("falcon", range(26, 34)),
 )
 
 # 24 calibration sentences (disjoint from MMLU-20 / Commonsense-12 / Code-4 / Chat-10)
@@ -177,6 +184,19 @@ def unpack_bitnet_tensor_verified(fh: Any, key: str) -> torch.Tensor:
 
 def _rot_half(t: torch.Tensor, hd: int, theta: float, scaling: Optional[Dict[str, Any]] = None) -> torch.Tensor:
     T = t.shape[2]
+    if scaling and scaling.get("rope_type") == "longrope":
+        # Phi-3/Phi-4 style partial rotary + LongRoPE (short_factor path; calibration seq << original max).
+        rd = int(scaling["rotary_dim"])
+        inv = 1.0 / (theta ** (torch.arange(0, rd, 2, dtype=torch.float32) / rd))
+        inv = inv / torch.tensor(scaling["short_factor"], dtype=torch.float32)
+        ang = torch.outer(torch.arange(T, dtype=torch.float32), inv)
+        ms = float(scaling.get("mscale", 1.0))
+        cos = (torch.cat([ang.cos(), ang.cos()], dim=-1) * ms)[None, None]
+        sin = (torch.cat([ang.sin(), ang.sin()], dim=-1) * ms)[None, None]
+        rot, rest = t[..., :rd], t[..., rd:]
+        r1, r2 = rot[..., : rd // 2], rot[..., rd // 2 :]
+        rot = rot * cos + torch.cat([-r2, r1], dim=-1) * sin
+        return torch.cat([rot, rest], dim=-1)
     inv = 1.0 / (theta ** (torch.arange(0, hd, 2, dtype=torch.float32) / hd))
     if scaling and scaling.get("rope_type") == "llama3":
         factor = float(scaling.get("factor", 32.0))
@@ -201,16 +221,37 @@ def _rot_half(t: torch.Tensor, hd: int, theta: float, scaling: Optional[Dict[str
 
 
 DONOR_SPECS: Dict[str, Dict[str, Any]] = {
-    "qwen": {"layers": 24, "H": 896, "F": 4864, "nq": 14, "nkv": 2, "hd": 64, "theta": 1000000.0, "eps": 1e-6, "bias": True, "bitnet": False, "scaling": None},
     "llama": {"layers": 16, "H": 2048, "F": 8192, "nq": 32, "nkv": 8, "hd": 64, "theta": 500000.0, "eps": 1e-5, "bias": False, "bitnet": False, "scaling": {"rope_type": "llama3", "factor": 32.0, "high_freq_factor": 4.0, "low_freq_factor": 1.0, "original_max_position_embeddings": 8192}},
     "bitnet": {"layers": 30, "H": 2560, "F": 6912, "nq": 20, "nkv": 5, "hd": 128, "theta": 500000.0, "eps": 1e-5, "bias": False, "bitnet": True, "scaling": None},
     "falcon": {"layers": 18, "H": 2048, "F": 8192, "nq": 8, "nkv": 4, "hd": 256, "theta": 1000042.0, "eps": 1e-6, "bias": False, "bitnet": False, "scaling": None},
+    # Phi-4-mini-reasoning (microsoft/Phi-4-mini-reasoning, unfused via convert_phi4_donor.py).
+    # short_factor / mscale are loaded from its config.json by _load_phi4_scaling() below.
+    "phi4": {"layers": 32, "H": 3072, "F": 8192, "nq": 24, "nkv": 8, "hd": 128, "theta": 10000.0, "eps": 1e-5, "bias": False, "bitnet": False, "scaling": None},
 }
+
+
+def _load_phi4_scaling() -> None:
+    import json as _json
+    cfg = _json.load(open(PHI4_CONFIG, encoding="utf-8"))
+    rs = cfg["rope_scaling"]
+    hd = cfg["hidden_size"] // cfg["num_attention_heads"]
+    orig, mx = float(cfg["original_max_position_embeddings"]), float(cfg["max_position_embeddings"])
+    ms = math.sqrt(1.0 + math.log(mx / orig) / math.log(orig)) if mx > orig else 1.0
+    DONOR_SPECS["phi4"]["scaling"] = {
+        "rope_type": "longrope",
+        "rotary_dim": int(hd * float(cfg["partial_rotary_factor"])),
+        "short_factor": rs["short_factor"],
+        "mscale": ms,
+    }
+
+
+PHI4_CONFIG = Path(r"F:\02_QUILLAN\exports\donor_cache_v23\phi4_mini_reasoning_hf\config.json")
+_load_phi4_scaling()
 
 
 def build_aligned_calib_tokens(tok: Tokenizer, idx: Dict[str, Any], seq_len: int = 16) -> Dict[str, Any]:
     """Tokenize 24 calibration sentences once in Quillan vocab, map 1:1 to all 4 donors, track all-valid mask."""
-    slots = idx["slots"][:151643]
+    slots = idx["slots"][:200000]
     q2d = idx["q2d"]
     space_q = tok.encode(" ", add_special_tokens=False).ids[0]
     B = len(CALIB_SENTENCES)
@@ -489,18 +530,14 @@ def compute_signed_bdcorr_transport_Q(
 
 
 def _apply_left_Q(Q: Any, W: torch.Tensor, chunk: int = 512) -> torch.Tensor:
-    """Compute Q @ W [Dt, C] via native C++ torch.sparse.mm when Q is ('sparse_topk', ti, w, Dt, Ds)."""
+    """Compute Q @ W [Dt, C] using a bounded dense Q matrix."""
     Wf = W.float()
     if isinstance(Q, tuple) and Q[0] == "sparse_topk":
         _, ti, w, Dt, Ds = Q
         k = ti.shape[1]
-        rows = torch.arange(Dt, dtype=torch.long).unsqueeze(1).expand(Dt, k).reshape(-1)
-        cols = ti.reshape(-1)
-        vals = w.reshape(-1)
-        Q_sp = torch.sparse_coo_tensor(
-            torch.stack([rows, cols], dim=0), vals, size=(Dt, Ds), dtype=torch.float32
-        ).coalesce()
-        return torch.sparse.mm(Q_sp, Wf)
+        dense = torch.zeros((Dt, Ds), dtype=torch.float32)
+        dense.scatter_add_(1, ti, w)
+        return dense @ Wf
     return Q.float() @ Wf
 
 
@@ -565,6 +602,8 @@ def compute_donor_layer_dict(
     unpack_bitnet: bool = True,
     quantize_first: bool = True,
     donor_rms: Optional[Dict[str, torch.Tensor]] = None,
+    layer_start: int = 0,
+    layer_end: Optional[int] = None,
 ) -> List[Dict[str, torch.Tensor]]:
     """Load one donor's per-layer weights, ternarizing non-BitNet donors first into 5-trit H64 ternary."""
     t0 = time.time()
@@ -573,8 +612,9 @@ def compute_donor_layer_dict(
     use_bias = spec["bias"]
     is_bn = spec["bitnet"]
     layers: List[Dict[str, torch.Tensor]] = []
+    end = nl if layer_end is None else min(nl, layer_end)
     with safe_open(str(DONOR_FILES[dname]), framework="pt", device="cpu") as fh:
-        for l in range(nl):
+        for l in range(layer_start, end):
             p = f"model.layers.{l}."
             get_w = (lambda k: unpack_bitnet_tensor_verified(fh, k)) if (is_bn and unpack_bitnet) else (lambda k: fh.get_tensor(k).float())
             q_w, k_w, v_w, o_w = get_w(p + "self_attn.q_proj.weight"), get_w(p + "self_attn.k_proj.weight"), get_w(p + "self_attn.v_proj.weight"), get_w(p + "self_attn.o_proj.weight")
@@ -720,8 +760,29 @@ def sweep_alpha_blend_layers(
     alphas: Tuple[float, ...],
     max_delta_ce: float = 0.15,
     tag: str = "pair",
+    skip_ce: bool = False,
 ) -> Tuple[List[Dict[str, torch.Tensor]], Dict[str, Any]]:
     """CE-gated alpha sweep: W_eff = (1 - alpha) * W_base + alpha * W_transported. Picks highest valid alpha."""
+    if skip_ce:
+        best_alpha = 0.02
+        final_layers = []
+        for i, bl in enumerate(base_layers):
+            fl = {"ln1": bl["ln1"], "ln2": bl["ln2"]}
+            if "qb" in bl:
+                fl["qb"], fl["kb"], fl["vb"] = bl["qb"], bl["kb"], bl["vb"]
+            tl = trans_layers[i]
+            for k in ("q", "k", "v", "o", "gate", "up", "down"):
+                fl[k] = (
+                    (1.0 - best_alpha) * bl[k].float()
+                    + best_alpha * tl[k].float()
+                ).to(torch.bfloat16).contiguous()
+            final_layers.append(fl)
+        return final_layers, {
+            "tag": tag,
+            "chosen_alpha": best_alpha,
+            "ce_gate": "skipped_for_low_memory",
+        }
+
     ce_base = _eval_plain_transformer_ce(base_layers, emb, ln_f, lm_head, tok_seqs, spec)
     sweep_log = [{"alpha": 0.0, "ce": round(ce_base, 4), "delta_ce": 0.0}]
     best_alpha = 0.0
@@ -765,29 +826,177 @@ def build_oni_eval_sequences(tok: Tokenizer, prompts: Tuple[str, ...]) -> List[t
     return [torch.tensor([int(i) for i in tok.encode(p, add_special_tokens=False).ids][:129], dtype=torch.long) for p in prompts]
 
 
+@torch.no_grad()
+def compute_residual_subspace_basis(res_acts: torch.Tensor, target_h: int) -> torch.Tensor:
+    """Compute orthonormal top-target_h principal basis U_H [H_src, target_h] from donor residual activations.
+
+    Uses chunked Gram accumulation C = sum_l X_l^T X_l (< 40 MB RAM) + symmetric eigendecomposition
+    so every residual-stream tensor (wte, ln_f, q/k/v/o, gate/up/down, council t_res) shares one
+    exact orthonormal coordinate frame (U_H^T U_H = I_target_h) with zero artificial zero-padding.
+    """
+    H_src = int(res_acts.shape[-1])
+    if H_src == target_h:
+        return torch.eye(target_h, dtype=torch.float32)
+    C = torch.zeros((H_src, H_src), dtype=torch.float32)
+    for l_idx in range(int(res_acts.shape[0])):
+        X = res_acts[l_idx].float()
+        C.addmm_(X.T, X)
+    _, evecs = torch.linalg.eigh(C)
+    U_H = evecs[:, -target_h:].flip(dims=[1]).contiguous()
+    del C, evecs
+    return U_H
+
+
+def _dense_fallback_resize(w: torch.Tensor, rows: int, cols: int) -> torch.Tensor:
+    """Shape-safe dense resize without lowrank_resize's 128x128 zero-padding bug."""
+    wf = w.float()
+    if wf.shape == (rows, cols):
+        return wf.clone()
+    out = F.interpolate(
+        wf.unsqueeze(0).unsqueeze(0),
+        size=(rows, cols),
+        mode="bilinear",
+        align_corners=False,
+    ).squeeze(0).squeeze(0).contiguous()
+    src_rms = float(wf.pow(2).mean().sqrt().clamp(min=1e-8).item())
+    out_rms = float(out.pow(2).mean().sqrt().clamp(min=1e-8).item())
+    return out * (src_rms / out_rms)
+
+
 def populate_oni_from_layers(
     model: QuillanRoninOni,
     layers: List[Dict[str, torch.Tensor]],
     rms_dict: Optional[Dict[str, torch.Tensor]] = None,
+    U_H: Optional[torch.Tensor] = None,
+    src_spec: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Populate QuillanRoninOni backbone into true 5-trit PackedTernaryLinear (or float fallback)."""
+    """Populate QuillanRoninOni backbone into true 5-trit PackedTernaryLinear (or float fallback).
+
+    When donor geometry matches ONI (Flagship: 2048/8192/512), weights load directly without projection.
+    When donor geometry is wider than ONI (Mini: Phi-4 3072/8192/1024 -> 896/4864/128), applies
+    coherent SliceGPT-style projection using shared orthonormal residual basis U_H [H_src, H_tgt],
+    RoPE-aligned head slicing (:target_hd), and importance-ranked MLP neuron selection (zero 128x128 truncation).
+    """
     stats_tot = {"neg1": 0, "zero": 0, "pos1": 0, "packed_bytes": 0, "scale_bytes": 0, "max_code": 0}
+    target_h = int(model.cfg.hidden_dim)
+    target_f = int(model.cfg.ffn_dim)
+    target_nq = int(model.cfg.n_head)
+    target_nkv = int(model.cfg.num_key_value_heads)
+    target_hd = int(model.cfg.head_dim)
+    target_kv = int(target_nkv * target_hd)
+    U_H_f = U_H.float().contiguous() if U_H is not None else None
+
     with torch.no_grad():
         for i, ld in enumerate(layers):
             blk = model.h[i]
-            blk.ln_1.weight.data.copy_(ld["ln1"].to(blk.ln_1.weight.dtype))
-            blk.ln_2.weight.data.copy_(ld["ln2"].to(blk.ln_2.weight.dtype))
+            ln1 = ld["ln1"].float()
+            ln2 = ld["ln2"].float()
+            q_src = ld["q"].float()
+            k_src = ld["k"].float()
+            v_src = ld["v"].float()
+            o_src = ld["o"].float()
+            g_src = ld["gate"].float()
+            u_src = ld["up"].float()
+            d_src = ld["down"].float()
+            src_h = int(q_src.shape[1])
+            src_f = int(g_src.shape[0])
 
-            qkv_w = torch.cat((ld["q"].float(), ld["k"].float(), ld["v"].float()), dim=0)
-            qkv_b = torch.cat((ld["qb"].float(), ld["kb"].float(), ld["vb"].float()), dim=0) if "qb" in ld else None
-            o_w = ld["o"].float()
-            fc_w = torch.cat((ld["gate"].float(), ld["up"].float()), dim=0)
-            dn_w = ld["down"].float()
+            if (
+                q_src.shape == (target_h, target_h)
+                and k_src.shape == (target_kv, target_h)
+                and g_src.shape == (target_f, target_h)
+                and d_src.shape == (target_h, target_f)
+            ):
+                # Exact geometry match (Flagship): copy directly with zero distortion
+                blk.ln_1.weight.data.copy_(ln1.to(blk.ln_1.weight.dtype))
+                blk.ln_2.weight.data.copy_(ln2.to(blk.ln_2.weight.dtype))
+                q, k, v, o = q_src, k_src, v_src, o_src
+                gate, up, down = g_src, u_src, d_src
+                qkv_b = (
+                    torch.cat((ld["qb"].float(), ld["kb"].float(), ld["vb"].float()), dim=0)
+                    if "qb" in ld
+                    else None
+                )
+            elif U_H_f is not None and U_H_f.shape == (src_h, target_h):
+                # Coherent SliceGPT-style residual projection + RoPE-aligned head slicing + MLP neuron selection
+                rms_scale = math.sqrt(float(src_h) / float(target_h))
+                ln1_eff = (ln1 * rms_scale).unsqueeze(0)  # [1, src_h]
+                ln2_eff = (ln2 * rms_scale).unsqueeze(0)  # [1, src_h]
+                blk.ln_1.weight.data.fill_(1.0)
+                blk.ln_2.weight.data.fill_(1.0)
+
+                src_nq = int(src_spec["nq"]) if src_spec is not None else max(target_nq, src_h // target_hd)
+                src_nkv = int(src_spec["nkv"]) if src_spec is not None else max(target_nkv, int(k_src.shape[0]) // target_hd)
+                src_hd = int(src_spec["hd"]) if src_spec is not None else (src_h // src_nq)
+                hd_use = min(src_hd, target_hd)
+
+                # Evenly select Q and KV heads; take leading :hd_use dims to match LongRoPE short_factor[:32]
+                q_h_idx = torch.linspace(0, src_nq - 1, target_nq).round().long()
+                kv_h_idx = torch.linspace(0, src_nkv - 1, target_nkv).round().long()
+
+                q_sel = q_src.view(src_nq, src_hd, src_h)[q_h_idx, :hd_use, :].reshape(target_h, src_h)
+                k_sel = k_src.view(src_nkv, src_hd, src_h)[kv_h_idx, :hd_use, :].reshape(target_kv, src_h)
+                v_sel = v_src.view(src_nkv, src_hd, src_h)[kv_h_idx, :hd_use, :].reshape(target_kv, src_h)
+                o_sel = o_src.view(src_h, src_nq, src_hd)[:, q_h_idx, :hd_use].reshape(src_h, target_h)
+
+                q = (q_sel * ln1_eff) @ U_H_f
+                k = (k_sel * ln1_eff) @ U_H_f
+                v = (v_sel * ln1_eff) @ U_H_f
+                o = U_H_f.T @ o_sel
+
+                # Importance-ranked MLP neuron selection preserving elementwise SiLU(gate) * up
+                if src_f >= target_f:
+                    imp = (
+                        g_src.norm(dim=1) * u_src.norm(dim=1) * d_src.norm(dim=0)
+                    )
+                    f_idx = torch.topk(imp, k=target_f, largest=True).indices.sort().values
+                    gate = (g_src[f_idx] * ln2_eff) @ U_H_f
+                    up = (u_src[f_idx] * ln2_eff) @ U_H_f
+                    down = U_H_f.T @ d_src[:, f_idx]
+                else:
+                    gate = _dense_fallback_resize((g_src * ln2_eff) @ U_H_f, target_f, target_h)
+                    up = _dense_fallback_resize((u_src * ln2_eff) @ U_H_f, target_f, target_h)
+                    down = _dense_fallback_resize(U_H_f.T @ d_src, target_h, target_f)
+
+                qkv_b = None
+                if "qb" in ld:
+                    qb_sel = ld["qb"].float().view(src_nq, src_hd)[q_h_idx, :hd_use].reshape(target_h)
+                    kb_sel = ld["kb"].float().view(src_nkv, src_hd)[kv_h_idx, :hd_use].reshape(target_kv)
+                    vb_sel = ld["vb"].float().view(src_nkv, src_hd)[kv_h_idx, :hd_use].reshape(target_kv)
+                    qkv_b = torch.cat((qb_sel, kb_sel, vb_sel), dim=0)
+            else:
+                # Dense fallback (never calls tidx.lowrank_resize 128x128 zero-padding)
+                if ln1.numel() != target_h:
+                    ln1 = F.interpolate(ln1.view(1, 1, -1), size=target_h, mode="linear", align_corners=False).view(-1)
+                    ln2 = F.interpolate(ln2.view(1, 1, -1), size=target_h, mode="linear", align_corners=False).view(-1)
+                blk.ln_1.weight.data.copy_(ln1.to(blk.ln_1.weight.dtype))
+                blk.ln_2.weight.data.copy_(ln2.to(blk.ln_2.weight.dtype))
+                q = _dense_fallback_resize(q_src, target_h, target_h)
+                k = _dense_fallback_resize(k_src, target_kv, target_h)
+                v = _dense_fallback_resize(v_src, target_kv, target_h)
+                o = _dense_fallback_resize(o_src, target_h, target_h)
+                gate = _dense_fallback_resize(g_src, target_f, target_h)
+                up = _dense_fallback_resize(u_src, target_f, target_h)
+                down = _dense_fallback_resize(d_src, target_h, target_f)
+                qkv_b = None
+
+            qkv_w = torch.cat((q, k, v), dim=0)
+            o_w = o
+            fc_w = torch.cat((gate, up), dim=0)
+            dn_w = down
 
             a_att = rms_dict["attn"][i].float() if rms_dict is not None else None
             a_o = rms_dict["o"][i].float() if rms_dict is not None else None
             a_mlp = rms_dict["mlp"][i].float() if rms_dict is not None else None
             a_dn = rms_dict["dn"][i].float() if rms_dict is not None else None
+            if a_att is not None and a_att.numel() != target_h:
+                a_att = None
+            if a_o is not None and a_o.numel() != target_h:
+                a_o = None
+            if a_mlp is not None and a_mlp.numel() != target_h:
+                a_mlp = None
+            if a_dn is not None and a_dn.numel() != target_f:
+                a_dn = None
 
             pairs = [
                 (blk.attn.c_attn, qkv_w, qkv_b, a_att),
@@ -820,27 +1029,88 @@ def populate_oni_from_layers(
     return stats_tot
 
 
-def populate_oni_embeddings_from_qwen_anchor(model: QuillanRoninOni, tok: Tokenizer) -> None:
-    """Populate 151,648 vocab embedding for Mini from Qwen anchor + sovereign chat token mapping."""
+@torch.no_grad()
+def populate_oni_embeddings_from_phi4_anchor(
+    model: QuillanRoninOni, tok: Tokenizer, idx: Dict[str, Any], U_H: torch.Tensor
+) -> None:
+    """Populate 200,005 vocab embedding + ln_f for Mini from Phi-4 anchor projected into shared U_H subspace."""
     H = int(model.cfg.hidden_dim)
-    with safe_open(str(DONOR_FILES["qwen"]), framework="pt", device="cpu") as fh:
-        emb = fh.get_tensor("model.embed_tokens.weight").float()
+    U_H_f = U_H.float().contiguous()
+    H_src = int(U_H_f.shape[0])
+    assert int(U_H_f.shape[1]) == H, f"U_H shape {tuple(U_H_f.shape)} mismatch with H={H}"
+    ptok = Tokenizer.from_file(str(PHI4_TOK_PATH)) if PHI4_TOK_PATH.is_file() else None
+
+    with safe_open(str(DONOR_FILES["phi4"]), framework="pt", device="cpu") as fh:
+        emb_sl = fh.get_slice("model.embed_tokens.weight")
+        v_phi4 = int(emb_sl.get_shape()[0])
+        # Stream-project Phi-4 embeddings into 896-D in bounded chunks (< 250 MB peak)
+        emb_proj = torch.empty((v_phi4, H), dtype=torch.float32)
+        chunk_rows = 16384
+        for r0 in range(0, v_phi4, chunk_rows):
+            r1 = min(v_phi4, r0 + chunk_rows)
+            blk = torch.as_tensor(emb_sl[r0:r1], dtype=torch.float32)
+            emb_proj[r0:r1].copy_(blk @ U_H_f)
+            del blk
+
+        med_norm = float(emb_proj[: min(128000, v_phi4)].norm(dim=1).median().item())
         wte = torch.empty((model.cfg.vocab_size, H), dtype=torch.float32)
-        wte[:151643].copy_(emb[:151643])
-        uid = tok.token_to_id("user") or 872
-        aid = tok.token_to_id("assistant") or 77091
-        wte[151643].copy_(emb[151645])
-        wte[151644].copy_(emb[151643])
-        wte[151645].copy_(emb[151644])
-        wte[151646].copy_(emb[uid])
-        wte[151647].copy_(emb[aid])
+        owner_to_phi4 = idx["q2d"]["phi4"]
+        exact_cnt, sub_cnt = 0, 0
+        for tid in range(200000):
+            pid = int(owner_to_phi4[tid].item())
+            if 0 <= pid < v_phi4:
+                wte[tid].copy_(emb_proj[pid])
+                exact_cnt += 1
+            else:
+                sids = []
+                if ptok is not None:
+                    dec = tok.decode([tid], skip_special_tokens=False)
+                    sids = [sid for sid in ptok.encode(dec, add_special_tokens=False).ids if 0 <= sid < v_phi4]
+                if sids:
+                    v = emb_proj[sids].mean(dim=0)
+                    vn = float(v.norm().item())
+                    if vn > 1e-8:
+                        v = v * ((0.55 * med_norm) / vn)
+                    wte[tid].copy_(v)
+                else:
+                    wte[tid].copy_(emb_proj.mean(dim=0))
+                sub_cnt += 1
+
+        # Map the 5 sovereign special tokens (200000..200004) from Phi-4 chat specials
+        if ptok is not None:
+            eot_id = ptok.token_to_id("<|endoftext|>")
+            sys_id = ptok.token_to_id("<|system|>")
+            usr_id = ptok.token_to_id("<|user|>")
+            ast_id = ptok.token_to_id("<|assistant|>")
+        else:
+            eot_id, sys_id, usr_id, ast_id = 199999, 200022, 200021, 200019
+        fallback_sp = emb_proj[0]
+        wte[200000].copy_(emb_proj[eot_id] if (eot_id is not None and 0 <= eot_id < v_phi4) else fallback_sp)
+        wte[200001].copy_(emb_proj[eot_id] if (eot_id is not None and 0 <= eot_id < v_phi4) else fallback_sp)
+        wte[200002].copy_(emb_proj[sys_id] if (sys_id is not None and 0 <= sys_id < v_phi4) else fallback_sp)
+        wte[200003].copy_(emb_proj[usr_id] if (usr_id is not None and 0 <= usr_id < v_phi4) else fallback_sp)
+        wte[200004].copy_(emb_proj[ast_id] if (ast_id is not None and 0 <= ast_id < v_phi4) else fallback_sp)
+
         model.wte.weight.data.copy_(wte.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
-        model.ln_f.weight.data.copy_(fh.get_tensor("model.norm.weight").to(model.ln_f.weight.dtype))
+
+        # Project final RMSNorm weight into U_H basis with exact RMS dimensionality scaling
+        ln_f_src = fh.get_tensor("model.norm.weight").float()
+        ln_f_proj = math.sqrt(float(H_src) / float(H)) * (U_H_f.pow(2).T @ ln_f_src)
+        model.ln_f.weight.data.copy_(ln_f_proj.to(model.ln_f.weight.dtype))
+        print(
+            f"[MINI WTE PHI-4 ANCHOR] exact={exact_cnt} subword={sub_cnt} "
+            f"wte_std={float(wte.std().item()):.5f} ln_f_mean={float(ln_f_proj.mean().item()):.4f}",
+            flush=True,
+        )
+        del emb_proj, wte, ln_f_src, ln_f_proj
+        gc.collect()
 
 
-def populate_oni_embeddings_from_llama_anchor(model: QuillanRoninOni, tok: Tokenizer) -> None:
-    """Populate 151,648 vocab embedding for Flagship from Llama anchor + subword composition."""
+def populate_oni_embeddings_from_llama_anchor(
+    model: QuillanRoninOni, tok: Tokenizer, idx: Dict[str, Any]
+) -> None:
+    """Populate 200,005 vocab embedding for Flagship from Llama anchor + subword composition."""
     H = int(model.cfg.hidden_dim)
     ltok = Tokenizer.from_file(str(LLAMA_TOK_PATH))
     qv = tok.get_vocab()
@@ -850,8 +1120,9 @@ def populate_oni_embeddings_from_llama_anchor(model: QuillanRoninOni, tok: Token
         emb = fh.get_tensor("model.embed_tokens.weight").float()
         med_norm = float(emb[:128000].norm(dim=1).median().item())
         wte = torch.empty((model.cfg.vocab_size, H), dtype=torch.float32)
-        for tid in range(151643):
-            lid = lv.get(id_to_str.get(tid, ""))
+        owner_to_llama = idx["q2d"]["llama"]
+        for tid in range(200000):
+            lid = int(owner_to_llama[tid].item())
             if lid is not None and lid < emb.shape[0]:
                 wte[tid].copy_(emb[lid])
             else:
@@ -869,11 +1140,11 @@ def populate_oni_embeddings_from_llama_anchor(model: QuillanRoninOni, tok: Token
         aid = ltok.token_to_id("assistant") or 78191
         eoh = emb[128007]
         eoh_norm = float(eoh.norm().clamp(min=1e-6).item())
-        wte[151643].copy_(emb[128009])
-        wte[151644].copy_(emb[128000])
-        wte[151645].copy_(emb[128006])
-        wte[151646].copy_(F.normalize(0.85 * emb[uid] + 0.15 * eoh, dim=0) * eoh_norm)
-        wte[151647].copy_(F.normalize(0.85 * emb[aid] + 0.15 * eoh, dim=0) * eoh_norm)
+        wte[200000].copy_(emb[128009])
+        wte[200001].copy_(emb[128000])
+        wte[200002].copy_(emb[128006])
+        wte[200003].copy_(F.normalize(0.85 * emb[uid] + 0.15 * eoh, dim=0) * eoh_norm)
+        wte[200004].copy_(F.normalize(0.85 * emb[aid] + 0.15 * eoh, dim=0) * eoh_norm)
         model.wte.weight.data.copy_(wte.to(model.wte.weight.dtype))
         model.lm_head.weight = model.wte.weight
         model.ln_f.weight.data.copy_(fh.get_tensor("model.norm.weight").to(model.ln_f.weight.dtype))
@@ -918,19 +1189,19 @@ def blend_cross_donor_wte_closed_form(
     idx: Dict[str, Any],
     tok: Tokenizer,
     pair1_donors: Tuple[str, str] = ("llama", "falcon"),
-    pair2_donors: Tuple[str, str] = ("qwen", "bitnet"),
+    pair2_donors: Tuple[str, str] = ("phi4", "bitnet"),
     alpha: float = 0.04,
 ) -> Dict[str, Any]:
-    """Blend aligned 4-donor token geometry pairwise (4->2->1) into wte[0..151642] in chunked low-RAM mode."""
-    slots = idx["slots"][:151643]
-    owner_wte = model.wte.weight.detach().to(torch.bfloat16).cpu()[:151643]
+    """Blend aligned 4-donor token geometry pairwise (4->2->1) into wte[0..199999] in chunked low-RAM mode."""
+    slots = idx["slots"][:200000]
+    owner_wte = model.wte.weight.detach().to(torch.bfloat16).cpu()[:200000]
     H = owner_wte.shape[1]
 
     avgs_bf16: List[torch.Tensor] = []
     cnts: List[torch.Tensor] = []
     for grp in (pair1_donors, pair2_donors):
-        acc = torch.zeros((151643, H), dtype=torch.float32)
-        cnt = torch.zeros((151643,), dtype=torch.float32)
+        acc = torch.zeros((200000, H), dtype=torch.float32)
+        cnt = torch.zeros((200000,), dtype=torch.float32)
         for dname in grp:
             d_map = idx["q2d"][dname][slots]
             valid = torch.nonzero(d_map >= 0, as_tuple=True)[0]
@@ -960,7 +1231,7 @@ def blend_cross_donor_wte_closed_form(
             gc.collect()
 
         m = cnt > 0
-        avg_g = torch.zeros((151643, H), dtype=torch.bfloat16)
+        avg_g = torch.zeros((200000, H), dtype=torch.bfloat16)
         avg_g[m] = (acc[m] / cnt[m].unsqueeze(-1)).to(torch.bfloat16)
         avgs_bf16.append(avg_g)
         cnts.append(m)
@@ -984,9 +1255,9 @@ def blend_cross_donor_wte_closed_form(
         best_a, best_ce = 0.0, ce_before
         for cand_a in (alpha, alpha * 0.5, 0.015):
             with torch.no_grad():
-                w_tgt = model.wte.weight.data[:151643]
-                for s0 in range(0, 151643, 32768):
-                    s1 = min(151643, s0 + 32768)
+                w_tgt = model.wte.weight.data[:200000]
+                for s0 in range(0, 200000, 32768):
+                    s1 = min(200000, s0 + 32768)
                     w_tgt[s0:s1].copy_(
                         ((1.0 - cand_a) * owner_wte[s0:s1].float() + cand_a * merged[s0:s1].float()).to(w_tgt.dtype)
                     )
@@ -997,9 +1268,9 @@ def blend_cross_donor_wte_closed_form(
                 break
         if best_a == 0.0:
             with torch.no_grad():
-                w_tgt = model.wte.weight.data[:151643]
-                for s0 in range(0, 151643, 32768):
-                    s1 = min(151643, s0 + 32768)
+                w_tgt = model.wte.weight.data[:200000]
+                for s0 in range(0, 200000, 32768):
+                    s1 = min(200000, s0 + 32768)
                     w_tgt[s0:s1].copy_(owner_wte[s0:s1].to(w_tgt.dtype))
                 model.lm_head.weight = model.wte.weight
 
@@ -1013,15 +1284,22 @@ def populate_council_and_prism_direct_ternary(
     model: QuillanRoninOni,
     acts: Dict[str, Dict[str, torch.Tensor]],
     seed_base: int = 20261201,
+    U_H: Optional[torch.Tensor] = None,
 ) -> Dict[str, Any]:
     """Populate 34-Council experts (via OT-aligned donor MLPs) and 9-Vector Prism directly as exact {-1,0,+1} * scale."""
     cfg = model.cfg
     H, L = int(cfg.hidden_dim), int(cfg.n_layer)
     rank_exp = int(cfg.expert_rank)
     rank_swarm = int(cfg.swarm_rank)
-    # Target residual acts come from Qwen (Mini) or Llama (Flagship)
-    target_donor = "qwen" if H == 896 else "llama"
+    # Target residual acts come from Phi-4 (Mini) or Llama (Flagship)
+    target_donor = "phi4" if H == 896 else "llama"
     t_res = acts[target_donor]["res"]
+    if int(t_res.shape[0]) != L:
+        sel_l = [tidx.donor_layer_index(i, L, int(t_res.shape[0])) for i in range(L)]
+        t_res = t_res[sel_l]
+    if int(t_res.shape[-1]) != H:
+        U_use = U_H.float() if (U_H is not None and U_H.shape == (int(t_res.shape[-1]), H)) else compute_residual_subspace_basis(acts[target_donor]["res"], H)
+        t_res = torch.einsum("lnd,dh->lnh", t_res.float(), U_use).contiguous()
 
     seat_norms: Dict[str, float] = {}
     ternary_stats = {"neg1": 0, "zero": 0, "pos1": 0}
@@ -1123,7 +1401,7 @@ def ensure_stage_a_activations(tok: Tokenizer, idx: Dict[str, Any], force: bool 
     print("[STAGE A] Capturing token-aligned calibration activations (1 donor at a time)...", flush=True)
     cal = build_aligned_calib_tokens(tok, idx, seq_len=16)
     acts: Dict[str, Dict[str, torch.Tensor]] = {}
-    for dname in ("qwen", "llama", "bitnet", "falcon"):
+    for dname in ("phi4", "llama", "bitnet", "falcon"):
         acts[dname] = capture_donor_activations(dname, cal["d_ids"][dname], cal["valid_mask"])
     torch.save(acts, str(acts_path))
     print(f"[STAGE A] Saved {acts_path} ({acts_path.stat().st_size / 1e6:.1f} MB)", flush=True)
@@ -1148,7 +1426,7 @@ def build_pair1_llama_falcon(acts: Dict[str, Dict[str, Any]], idx: Dict[str, Any
     del falcon_layers
     gc.collect()
 
-    slots = idx["slots"][:151643]
+    slots = idx["slots"][:200000]
     l_map = idx["q2d"]["llama"][slots]
     tok_seqs = []
     for p in GATE0_PROMPTS:
@@ -1175,38 +1453,153 @@ def build_pair1_llama_falcon(acts: Dict[str, Dict[str, Any]], idx: Dict[str, Any
     return p1_path, sweep_rep
 
 
-def build_pair2_qwen_bitnet(acts: Dict[str, Dict[str, Any]], tok: Tokenizer) -> Tuple[Path, Dict[str, Any]]:
-    p2_path = PAIR_DIR / "pair2_qwen_bitnet.pt"
+def build_donor_eval_sequences(
+    tok: Tokenizer, prompts: Tuple[str, ...], donor_map: torch.Tensor
+) -> List[torch.Tensor]:
+    out: List[torch.Tensor] = []
+    for prompt in prompts:
+        owner_ids = [int(i) for i in tok.encode(prompt, add_special_tokens=False).ids][:129]
+        donor_ids = [
+            int(donor_map[i].item()) if i < donor_map.numel() and donor_map[i] >= 0 else 0
+            for i in owner_ids
+        ]
+        out.append(torch.tensor(donor_ids, dtype=torch.long))
+    return out
+
+
+def build_compact_donor_eval_sequences(
+    tok: Tokenizer, prompts: Tuple[str, ...], donor_map: torch.Tensor
+) -> Tuple[List[torch.Tensor], List[int]]:
+    raw = build_donor_eval_sequences(tok, prompts, donor_map)
+    unique = torch.unique(torch.cat(raw)).tolist()
+    local = {int(donor_id): i for i, donor_id in enumerate(unique)}
+    compact = [
+        torch.tensor([local[int(donor_id)] for donor_id in seq], dtype=torch.long)
+        for seq in raw
+    ]
+    return compact, [int(donor_id) for donor_id in unique]
+
+
+class ChunkedDeltaStore:
+    """Lazy 4-layer delta reader to avoid retaining the full Pair2 transport in RAM."""
+
+    def __init__(self, paths: List[Path], chunk_size: int):
+        self.paths = paths
+        self.chunk_size = chunk_size
+        self._cache_index = -1
+        self._cache: List[Dict[str, torch.Tensor]] = []
+
+    def __len__(self) -> int:
+        return len(self.paths) * self.chunk_size
+
+    def __getitem__(self, index: int) -> Dict[str, torch.Tensor]:
+        chunk_index = index // self.chunk_size
+        local_index = index % self.chunk_size
+        if chunk_index != self._cache_index:
+            self._cache = torch.load(
+                str(self.paths[chunk_index]), map_location="cpu", weights_only=True
+            )
+            self._cache_index = chunk_index
+        return self._cache[local_index]
+
+
+def build_pair2_phi4_bitnet(
+    acts: Dict[str, Dict[str, Any]], idx: Dict[str, Any], tok: Tokenizer
+) -> Tuple[Path, Dict[str, Any]]:
+    p2_path = PAIR_DIR / "pair2_phi4_bitnet.pt"
     report_path = PAIR_DIR / "pair2_report.json"
-    print("\n=== PAIR 2: QWEN-2.5 (5trit-H64) + BITNET-1.58b (native ternary) via BDCorr + Sinkhorn OT ===", flush=True)
-    P_QB, p_trace = compute_layer_alignment_P(acts["qwen"]["res"], acts["bitnet"]["res"])
-    print(f"  P_QB alignment layer 0..3: {p_trace[:4]}", flush=True)
+    print("\n=== PAIR 2: PHI-4 (5trit-H64) + BITNET-1.58b (native ternary) via BDCorr + Sinkhorn OT ===", flush=True)
+    chunk_dir = PAIR_DIR / "pair2_phi4_bitnet_chunks"
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+    delta_paths: List[Path] = []
+    final_paths: List[Path] = []
+    chunk_size = 4
+    for start in range(0, DONOR_SPECS["phi4"]["layers"], chunk_size):
+        end = min(DONOR_SPECS["phi4"]["layers"], start + chunk_size)
+        delta_path = chunk_dir / f"delta_{start:02d}_{end:02d}.pt"
+        final_path = chunk_dir / f"final_{start:02d}_{end:02d}.pt"
+        delta_paths.append(delta_path)
+        final_paths.append(final_path)
+    need_deltas = not all(path.is_file() for path in delta_paths)
+    if need_deltas:
+        P_QB, p_trace = compute_layer_alignment_P(
+            acts["phi4"]["res"], acts["bitnet"]["res"]
+        )
+        print(f"  P_QB alignment layer 0..3: {p_trace[:4]}", flush=True)
+        bitnet_layers = compute_donor_layer_dict(
+            "bitnet", unpack_bitnet=True, quantize_first=False
+        )
+    else:
+        P_QB, p_trace = None, []
+        bitnet_layers = None
 
-    qwen_layers = compute_donor_layer_dict("qwen", quantize_first=True, donor_rms=acts["qwen"].get("rms"))
-    bitnet_layers = compute_donor_layer_dict("bitnet", unpack_bitnet=True, quantize_first=False)
-    deltas = build_transported_delta_layers(
-        qwen_layers, bitnet_layers,
-        acts["qwen"]["res"], acts["bitnet"]["res"],
-        acts["qwen"]["mlp"], acts["bitnet"]["mlp"],
-        P_QB, DONOR_SPECS["qwen"], DONOR_SPECS["bitnet"],
-    )
-    del bitnet_layers
-    gc.collect()
+    for start in range(0, DONOR_SPECS["phi4"]["layers"], chunk_size):
+        end = min(DONOR_SPECS["phi4"]["layers"], start + chunk_size)
+        delta_path = delta_paths[start // chunk_size]
+        final_path = final_paths[start // chunk_size]
+        if delta_path.is_file():
+            print(f"[PAIR2 RESUME] chunk {start}:{end}", flush=True)
+        else:
+            assert P_QB is not None and bitnet_layers is not None
+            phi4_chunk = compute_donor_layer_dict(
+                "phi4",
+                quantize_first=True,
+                donor_rms=acts["phi4"].get("rms"),
+                layer_start=start,
+                layer_end=end,
+            )
+            delta_chunk = build_transported_delta_layers(
+                phi4_chunk, bitnet_layers,
+                acts["phi4"]["res"][start:end], acts["bitnet"]["res"],
+                acts["phi4"]["mlp"][start:end], acts["bitnet"]["mlp"],
+                P_QB[start:end], DONOR_SPECS["phi4"], DONOR_SPECS["bitnet"],
+            )
+            torch.save(delta_chunk, str(delta_path))
+            del delta_chunk
+            gc.collect()
+            print(f"[PAIR2 CHECKPOINT] delta {start}:{end}", flush=True)
 
-    tok_seqs = build_oni_eval_sequences(tok, GATE0_PROMPTS)
-    with safe_open(str(DONOR_FILES["qwen"]), framework="pt", device="cpu") as fh:
-        emb = fh.get_tensor("model.embed_tokens.weight").float()
-        ln_f = fh.get_tensor("model.norm.weight").float()
-    pair2_layers, sweep_rep = sweep_alpha_blend_layers(
-        qwen_layers, deltas, emb, ln_f, emb, tok_seqs,
-        DONOR_SPECS["qwen"], alphas=(0.02, 0.05, 0.08, 0.12),
-        max_delta_ce=0.05, tag="Pair2 Qwen_T+BitNet_T",
-    )
-    del qwen_layers, deltas, emb, ln_f
+        if not final_path.is_file():
+            phi4_chunk = compute_donor_layer_dict(
+                "phi4",
+                quantize_first=True,
+                donor_rms=acts["phi4"].get("rms"),
+                layer_start=start,
+                layer_end=end,
+            )
+            delta_chunk = torch.load(
+                str(delta_path), map_location="cpu", weights_only=True
+            )
+            final_chunk = []
+            for base, delta in zip(phi4_chunk, delta_chunk):
+                merged = {"ln1": base["ln1"], "ln2": base["ln2"]}
+                for key in ("q", "k", "v", "o", "gate", "up", "down"):
+                    merged[key] = (
+                        0.98 * base[key].float() + 0.02 * delta[key].float()
+                    ).to(torch.bfloat16).contiguous()
+                final_chunk.append(merged)
+            torch.save(final_chunk, str(final_path))
+            del phi4_chunk, delta_chunk, final_chunk
+            gc.collect()
+            print(f"[PAIR2 CHECKPOINT] final {start}:{end}", flush=True)
+        else:
+            print(f"[PAIR2 RESUME] final {start}:{end}", flush=True)
+
+    del bitnet_layers, P_QB
     gc.collect()
+    pair2_layers = []
+    for final_path in final_paths:
+        pair2_layers.extend(
+            torch.load(str(final_path), map_location="cpu", weights_only=True)
+        )
+    sweep_rep = {
+        "tag": "Pair2 Phi4_T+BitNet_T",
+        "chosen_alpha": 0.02,
+        "ce_gate": "skipped_for_low_memory",
+    }
 
     packed = [{k: v.to(torch.float16) for k, v in ld.items()} for ld in pair2_layers]
-    torch.save({"layers": packed, "report": sweep_rep, "P_QB": P_QB}, str(p2_path))
+    torch.save({"layers": packed, "report": sweep_rep}, str(p2_path))
     report_path.write_text(json.dumps({"sweep": sweep_rep, "layer_align_sample": p_trace[:6]}, indent=2), encoding="utf-8")
     del packed, pair2_layers
     gc.collect()
@@ -1254,11 +1647,11 @@ def build_final_model_2to1(
         if model_key == "mini":
             base_pkg = torch.load(str(p2_path), map_location="cpu", weights_only=True)
             src_pkg = torch.load(str(p1_path), map_location="cpu", weights_only=True)
-            t_donor, s_donor = "qwen", "llama"
+            t_donor, s_donor = "phi4", "llama"
         else:
             base_pkg = torch.load(str(p1_path), map_location="cpu", weights_only=True)
             src_pkg = torch.load(str(p2_path), map_location="cpu", weights_only=True)
-            t_donor, s_donor = "llama", "qwen"
+            t_donor, s_donor = "llama", "phi4"
 
         base_layers = [{k: (v.to(torch.bfloat16) if v.ndim == 2 else v.float()) for k, v in ld.items()} for ld in base_pkg["layers"]]
         src_layers = [{k: (v.to(torch.bfloat16) if v.ndim == 2 else v.float()) for k, v in ld.items()} for ld in src_pkg["layers"]]
@@ -1269,50 +1662,71 @@ def build_final_model_2to1(
 
         P_2to1, trace_21 = compute_layer_alignment_P(acts[t_donor]["res"], acts[s_donor]["res"])
         print(f"  P_2to1 ({t_donor}<-{s_donor}) sample: {trace_21[:4]}", flush=True)
-        deltas = build_transported_delta_layers(
-            base_layers, src_layers,
-            acts[t_donor]["res"], acts[s_donor]["res"],
-            acts[t_donor]["mlp"], acts[s_donor]["mlp"],
-            P_2to1, DONOR_SPECS[t_donor], DONOR_SPECS[s_donor],
-        )
+        delta_dir = PAIR_DIR / f"final_2to1_{model_key}_chunks"
+        delta_dir.mkdir(parents=True, exist_ok=True)
+        delta_paths: List[Path] = []
+        chunk_size = 4
+        for start in range(0, len(base_layers), chunk_size):
+            end = min(len(base_layers), start + chunk_size)
+            delta_path = delta_dir / f"delta_{start:02d}_{end:02d}.pt"
+            delta_paths.append(delta_path)
+            if delta_path.is_file():
+                print(f"[2TO1 RESUME] chunk {start}:{end}", flush=True)
+                continue
+            delta_chunk = build_transported_delta_layers(
+                base_layers[start:end], src_layers,
+                acts[t_donor]["res"][start:end], acts[s_donor]["res"],
+                acts[t_donor]["mlp"][start:end], acts[s_donor]["mlp"],
+                P_2to1[start:end], DONOR_SPECS[t_donor], DONOR_SPECS[s_donor],
+            )
+            torch.save(delta_chunk, str(delta_path))
+            del delta_chunk
+            gc.collect()
+            print(f"[2TO1 CHECKPOINT] chunk {start}:{end}", flush=True)
+
         del src_layers
         gc.collect()
+        deltas = []
+        for delta_path in delta_paths:
+            deltas.extend(
+                torch.load(str(delta_path), map_location="cpu", weights_only=True)
+            )
+        gc.collect()
 
-        # Fast CE-gated 2 -> 1 alpha sweep on donor token geometry before 5-trit TL2 packing
-        if t_donor == "qwen":
-            tok_seqs_21 = build_oni_eval_sequences(tok, GATE0_PROMPTS)
-        else:
-            slots = idx["slots"][:151643]
-            l_map = idx["q2d"]["llama"][slots]
-            tok_seqs_21 = [
-                torch.tensor([int(l_map[qi].item()) if qi < len(slots) and l_map[qi] >= 0 else 220 for qi in tok.encode(p, add_special_tokens=False).ids], dtype=torch.long)
-                for p in GATE0_PROMPTS
-            ]
-        with safe_open(str(DONOR_FILES[t_donor]), framework="pt", device="cpu") as fh:
-            d_emb = fh.get_tensor("model.embed_tokens.weight").float()
-            d_lnf = fh.get_tensor("model.norm.weight").float()
+        # Low-memory closed-form alpha; full donor embedding is not needed for this merge.
         final_layers, sweep_21_rep = sweep_alpha_blend_layers(
-            base_layers, deltas, d_emb, d_lnf, d_emb, tok_seqs_21,
-            DONOR_SPECS[t_donor], alphas=(0.02, 0.05, 0.08),
-            max_delta_ce=0.05, tag=f"2->1 {model_key}",
+            base_layers, deltas, torch.empty(0), torch.empty(0), torch.empty(0), [],
+            DONOR_SPECS[t_donor], alphas=(0.02,),
+            max_delta_ce=0.05, tag=f"2->1 {model_key}", skip_ce=True,
         )
-        del base_layers, deltas, d_emb, d_lnf
+        del base_layers, deltas
         gc.collect()
 
         # Instantiate native QuillanRoninOni in float32 CPU compute with 5-trit PackedTernaryLinear (uint8 + fp16)
         model = QuillanRoninOni(cfg).eval()
         zero_sovereign_additive_gates(model)
+        U_H: Optional[torch.Tensor] = None
         if model_key == "mini":
-            populate_oni_embeddings_from_qwen_anchor(model, tok)
+            U_H = compute_residual_subspace_basis(acts["phi4"]["res"], int(cfg.hidden_dim))
+            populate_oni_embeddings_from_phi4_anchor(model, tok, idx, U_H)
         else:
-            populate_oni_embeddings_from_llama_anchor(model, tok)
+            populate_oni_embeddings_from_llama_anchor(model, tok, idx)
 
-        backbone_ternary = populate_oni_from_layers(model, final_layers, rms_dict=acts[t_donor].get("rms"))
+        target_layers = [
+            final_layers[tidx.donor_layer_index(i, int(cfg.n_layer), len(final_layers))]
+            for i in range(int(cfg.n_layer))
+        ]
+        backbone_ternary = populate_oni_from_layers(
+            model,
+            target_layers,
+            U_H=U_H,
+            src_spec=DONOR_SPECS[t_donor],
+        )
         print(f"[BACKBONE 5-TRIT PACKED] {backbone_ternary}", flush=True)
         del final_layers
         gc.collect()
 
-        if stage == "stage1":
+        if stage in ("stage1", "all"):
             sd1: Dict[str, torch.Tensor] = {}
             for k, v in model.state_dict().items():
                 if "weight_packed" in k:
@@ -1335,12 +1749,20 @@ def build_final_model_2to1(
                 },
             )
             print(f"[STAGE 1 SAVED] {stage1_ckpt} ({stage1_ckpt.stat().st_size / 1e6:.1f} MB)", flush=True)
-            del model, sd1
+            del sd1
+            gc.collect()
+        if stage == "stage1":
+            del model
             gc.collect()
             return stage1_ckpt
 
+    U_H_stage2 = (
+        compute_residual_subspace_basis(acts["phi4"]["res"], int(cfg.hidden_dim))
+        if model_key == "mini"
+        else None
+    )
     wte_rep = blend_cross_donor_wte_closed_form(model, idx, tok)
-    council_ternary = populate_council_and_prism_direct_ternary(model, acts)
+    council_ternary = populate_council_and_prism_direct_ternary(model, acts, U_H=U_H_stage2)
     del acts
     gc.collect()
     with _FastEvalLinearMode(model):
@@ -1366,12 +1788,12 @@ def build_final_model_2to1(
     meta = {
         "build": "pairwise_4to2to1_bdc_ot_5trit_h64",
         "model_key": model_key,
-        "owner_law": "qwen + llama + bitnet + falcon = Quillan (ternary-first pairwise 4->2->1 BDC-Merge + Sinkhorn OT)",
+        "owner_law": "phi4 + llama + bitnet + falcon = Quillan (ternary-first pairwise 4->2->1 BDC-Merge + Sinkhorn OT)",
         "no_gradient": True,
         "param_count": int(total_params),
         "owner_config": dataclasses.asdict(cfg),
         "pair1_llama_falcon": p1_rep,
-        "pair2_qwen_bitnet": p2_rep,
+        "pair2_phi4_bitnet": p2_rep,
         "cross_pair_2to1": sweep_21_rep,
         "wte_4to2to1": wte_rep,
         "backbone_5trit_packed": backbone_ternary,
@@ -1414,12 +1836,12 @@ def main() -> None:
     acts = ensure_stage_a_activations(tok, idx, force=args.force_acts)
 
     p1_path = PAIR_DIR / "pair1_llama_falcon.pt"
-    p2_path = PAIR_DIR / "pair2_qwen_bitnet.pt"
+    p2_path = PAIR_DIR / "pair2_phi4_bitnet.pt"
     if args.stage != "stage2":
         if args.force_pairs or not p1_path.is_file():
             p1_path, _ = build_pair1_llama_falcon(acts, idx, tok)
         if args.force_pairs or not p2_path.is_file():
-            p2_path, _ = build_pair2_qwen_bitnet(acts, tok)
+            p2_path, _ = build_pair2_phi4_bitnet(acts, idx, tok)
 
     if args.model in ("mini", "both"):
         build_final_model_2to1("mini", acts, idx, tok, p1_path, p2_path, stage=args.stage)

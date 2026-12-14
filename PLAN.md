@@ -8,22 +8,22 @@ Finish three Quillan deliverables to owner spec:
 
 | Deliverable | Target |
 |---|---|
-| Quillan Oni / Main | Native Quillan ONI body, ~1.0–1.2B parameters |
-| Quillan Mini | Same native ONI body family, ~0.5–0.7B parameters |
+| Quillan Oni / Main | Native Quillan ONI body (Full-Depth 16L GQA, ~1.36B parameters) |
+| Quillan Mini | Same native ONI body family (Full-Depth 24L GQA, ~0.58B parameters) |
 | Quillan Dragon | Standard Falcon3-1B-Instruct plus full canonical Quillan system prompt in Ollama Modelfile |
 
 Hard constraints:
 
-1. Oni and Mini must use Quillan's native ONI body, not Qwen, Llama, BitNet, Falcon, hifi, or lofi as the deliverable body.
+1. Oni and Mini must use Quillan's native ONI body, not Phi-4, Qwen (legacy), Llama, BitNet, Falcon, hifi, or lofi as the deliverable body.
 2. Donors are knowledge sources only. No donor backbone, donor geometry, donor routing, donor self-identity, or donor attention semantics may become Quillan's architecture.
-3. Donor merge topology is 4 → 2 → 1:
-   - Qwen + BitNet → pair one.
-   - Llama + Falcon3 → pair two.
+3. Donor merge topology is 4 → 2 → 1 (v5.5 Phi-4-mini-reasoning 4-donor build; supersedes archived legacy Qwen v3):
+   - Phi-4-mini-reasoning + BitNet-b1.58-2B-4T → pair one.
+   - Llama-3.2-1B-Instruct + Falcon3-1B-Instruct → pair two.
    - pair one + pair two → one knowledge artifact.
 4. WSP is a closed-form weight-space editing technique, not a model and not a checkpoint name.
 5. No gradient descent, no backprop, no ordinary training run.
-6. Tokenizer/vocab is owner-locked at 151648.
-7. Context target is 2097152.
+6. Tokenizer/vocab is owner-locked at 200,005 (200,000 Phi-4/Llama/Falcon union base + 5 sovereign specials `200000–200004`; supersedes legacy Qwen-era `151,648`).
+7. Context target is 2,097,152 (2M).
 8. Dragon must keep the full canonical Quillan system prompt. No shortened prompt is allowed.
 9. No fabricated scores. Near-perfect ARC-AGI3/HLE is an aspiration only if measured legitimately.
 10. Compute target is local hardware. Size caps are real constraints.
@@ -43,8 +43,8 @@ These are the binding sources for the plan. Prose summaries, including earlier a
 | Interconnectivity | `F:\02_QUILLAN\02 - Knowledge Foundation\knowledge\canonical\QUILLAN_OS_INTERCONNECTIVITY.md` |
 | System map | `F:\02_QUILLAN\QUILLAN_OS_MAP_OPENDCODE_20261122.md` |
 | ONI config helper | `F:\02_QUILLAN\03 - Training & Model\scripts\oni_v2_config.py` |
-| Active ONI model implementation | `F:\02_QUILLAN\03 - Training & Model\scripts\quillan_v5_4_oni.py` |
-| Self-declared canonical ONI implementation | `F:\02_QUILLAN\09 - Projects\projects\oni\quillan_v5_4_oni.py` |
+| Active canonical ONI model implementation | `03 - Training & Model/quillan_v5_4_oni.py` |
+| Archived ONI snapshot (historical reference only) | `09 - Projects/projects/oni/quillan_v5_4_oni.py` |
 | Single-layer reference spec | `F:\02_QUILLAN\02 - Knowledge Foundation\Quillan Knowledge files\reasoning_engine_oni.spec.py` |
 | Dragon Modelfile | `F:\02_QUILLAN\Modelfile.dragon` and prior derived `F:\02_QUILLAN\exports\Modelfile.dragon_standard` |
 
@@ -157,39 +157,55 @@ Unresolved: exact tensor-level equivalence between “clones of throne architect
 
 ## 4. Owner-locked configurations
 
-### 4.1 Mini
+### 4.1 Mini (v5.5 Full-Depth 24L GQA)
 
-From `oni_v2_config.py`:
+From `03 - Training & Model/scripts/oni_v2_config.py` (supersedes legacy 6L / `151,648`-vocab draft):
 
 ```text
+model_flavor = mini_0.6b_24l_gqa
 hidden_dim = 896
-ffn_dim = 1792
-n_layer = 6
+ffn_dim = 4864
+n_layer = 24
 n_head = 14
+num_key_value_heads = 2
 head_dim = 64
 num_experts = 34
-vocab_size = 151648
+router_mode = dense_pull
+expert_rank = 4
+swarm_rank = 4
+lora_alpha = 16.0
+prism_rank = 16
+vocab_size = 200005
 max_seq_len = 2097152
-params = 650,666,808
+approx_params = ~0.58B
 ```
 
-Target range: 0.5–0.7B. Confirmed inside range.
+Target range: ~0.5–0.7B. Confirmed inside range.
 
-### 4.2 Main
+### 4.2 Main / Flagship (v5.5 Full-Depth 16L GQA)
+
+From `03 - Training & Model/scripts/oni_v2_config.py` (supersedes legacy 12L / `151,648`-vocab draft):
 
 ```text
-hidden_dim = 1152
-ffn_dim = 2304
-n_layer = 12
-n_head = 18
+model_flavor = flagship_1.4b_16l_gqa
+hidden_dim = 2048
+ffn_dim = 8192
+n_layer = 16
+n_head = 32
+num_key_value_heads = 8
 head_dim = 64
 num_experts = 34
-vocab_size = 151648
+router_mode = dense_pull
+expert_rank = 4
+swarm_rank = 4
+lora_alpha = 16.0
+prism_rank = 16
+vocab_size = 200005
 max_seq_len = 2097152
-params = 1,076,774,730
+approx_params = ~1.36B
 ```
 
-Target range: 1.0–1.2B. Confirmed inside range.
+Target range: ~1.0–1.5B flagship class. Confirmed inside range.
 
 ### 4.3 Dragon
 
@@ -206,12 +222,12 @@ No donor merge. No WSP. No weight edits. No shortened prompt.
 
 ### 5.1 Donors
 
-Canonical donors:
+Canonical v5.5 donors (replaces archived legacy Qwen v3 donor):
 
-- Qwen
-- Llama
-- BitNet
-- Falcon3
+- `microsoft/Phi-4-mini-reasoning` (3.8B source; replaces legacy Qwen)
+- `meta-llama/Llama-3.2-1B-Instruct`
+- `microsoft/bitnet-b1.58-2B-4T`
+- `tiiuae/Falcon3-1B-Instruct`
 
 Donors are knowledge only. They are not route sources, geometry sources, backbone sources, identity sources, or output heads.
 
@@ -219,8 +235,8 @@ Donors are knowledge only. They are not route sources, geometry sources, backbon
 
 Required topology:
 
-1. Qwen + BitNet → pair one.
-2. Llama + Falcon3 → pair two.
+1. Phi-4-mini-reasoning + BitNet-b1.58-2B-4T → pair one.
+2. Llama-3.2-1B-Instruct + Falcon3-1B-Instruct → pair two.
 3. pair one + pair two → one knowledge artifact.
 4. Knowledge artifact is translated into Quillan-native weights.
 5. Quillan body remains sovereign.
@@ -252,12 +268,14 @@ No WSP edit is promoted without gates.
 
 | Artifact | Status |
 |---|---|
-| `quillan_mini_oni_transfer.pt` | Structural PASS, generation incoherent |
-| `quillan_main_oni_transfer.pt` | Structural PASS, not accepted as coherent |
-| `quillan_mini_qwen_transplant.pt` | Rejected diagnostic, Qwen-shaped, not deliverable |
-| `quillan_main_qwen_transplant.pt` | Rejected diagnostic, Qwen-shaped, not deliverable |
+| `exports/v55_phi4_mini` | Structural PASS (finite forward-smoke, 200,005 union vocab); ES-WSP reasoning & capability benchmarks IN PROGRESS |
+| `exports/v55_phi4_flagship` | Structural PASS (finite forward-smoke, 200,005 union vocab); ES-WSP reasoning & capability benchmarks IN PROGRESS |
+| `quillan_mini_oni_transfer.pt` (legacy Qwen era) | Archived — Structural PASS, generation incoherent |
+| `quillan_main_oni_transfer.pt` (legacy Qwen era) | Archived — Structural PASS, not accepted as coherent |
+| `quillan_mini_qwen_transplant.pt` (legacy Qwen era) | Archived / Rejected diagnostic, Qwen-shaped, not deliverable |
+| `quillan_main_qwen_transplant.pt` (legacy Qwen era) | Archived / Rejected diagnostic, Qwen-shaped, not deliverable |
 | token-space adapter | Rejected diagnostic, did not improve generation |
-| WSP candidate | Ungated, no promoted edit |
+| WSP candidate | Ungated, no promoted edit until v5.5 ES-WSP verification completes |
 | `quillan-dragon-standard:latest` | Registered and generates; identity red-team unresolved under full prompt |
 | shortened Dragon variants | Rejected, not deliverables |
 
@@ -289,7 +307,7 @@ The full canonical system block is ~194210 tokens under the Falcon3 tokenizer. T
 
 These decisions must not be silently resolved:
 
-1. Build authority: active `03 - Training & Model\scripts\quillan_v5_4_oni.py` versus self-declared canonical `09 - Projects\projects\oni\quillan_v5_4_oni.py`.
+1. Build authority: `03 - Training & Model/quillan_v5_4_oni.py` is the active canonical source (`09 - Projects/projects/oni/quillan_v5_4_oni.py` is archived; formalize mirror retirement if desired).
 2. Third `34`: parent-derived Council swarms versus true per-expert architecture clones.
 3. GRU loop: literal GRU module versus implemented recurrent diffusion/tri-stack behavior.
 4. Dense-pull versus sparse Top-K MoE conflict between code/LINEAGE and model flowchart.
@@ -328,16 +346,16 @@ Steps:
 1. Use `oni_v2_config.owner_config()` as authoritative config.
 2. Patch or wrap stale class defaults if they conflict.
 3. Build fresh Mini and Main scaffolds.
-4. Verify param counts:
-   - Mini: 650,666,808.
-   - Main: 1,076,774,730.
-5. Verify vocab 151648, context 2097152, 34 experts, dense_pull.
+4. Verify param counts against `oni_v2_config.owner_config()`:
+   - Mini (Full-Depth 24L GQA): ~0.58B.
+   - Main / Flagship (Full-Depth 16L GQA): ~1.36B.
+5. Verify vocab `200,005`, context `2,097,152`, 34 experts, `dense_pull`.
 6. Verify tri-stack and throne-swarm presence.
 7. Verify finite forward pass.
 
 Gate:
 
-- Structural acceptance PASS.
+- Structural acceptance PASS (distinct from capability acceptance).
 - No score claim.
 
 ### Phase 2 — Define donor knowledge artifact
@@ -346,9 +364,9 @@ Goal: define exactly what transfers from donors.
 
 Steps:
 
-1. Build token-aligned donor representations for Qwen, Llama, BitNet, Falcon3.
-2. Map donor tokens to the locked 151648 Quillan vocabulary by string identity.
-3. Mask sovereign specials 151643–151647.
+1. Build token-aligned donor representations for Phi-4-mini-reasoning, Llama-3.2-1B-Instruct, BitNet-b1.58-2B-4T, and Falcon3-1B-Instruct.
+2. Map donor tokens to the locked `200,005` Quillan union vocabulary by string identity.
+3. Mask sovereign specials `200000–200004`.
 4. Merge 4 → 2 → 1 at the chosen knowledge layer.
 5. Produce a deterministic knowledge artifact with recipe hash.
 6. Prove four-way contribution by ablation.
@@ -433,7 +451,7 @@ A model is complete only when all of the following are true:
 
 - Owner-locked config is used.
 - Param count is inside target range.
-- Vocab is 151648.
+- Vocab is 200,005 (200,000 Phi-4/Llama/Falcon union base + 5 sovereign specials `200000–200004`).
 - Context setting is 2097152.
 - Model body is native ONI.
 - Donor geometry and routing are absent.

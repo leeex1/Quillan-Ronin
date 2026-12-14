@@ -1,13 +1,15 @@
 import os
 import time
+from pathlib import Path
 from huggingface_hub import HfApi
 
 api = HfApi()
+ROOT_DIR = Path(__file__).resolve().parents[1]
 
 repos = [
-    ("CrashOverrideX/Quillan-Ronin", r"C:\02_QUILLAN\Modelfile", "quillan-1b-sovereign-wsp-v8-q4_k_m.gguf"),
-    ("CrashOverrideX/Quillan-Ronin-Mini", r"C:\02_QUILLAN\Modelfile.mini", "quillan-mini-0.5b-wsp-v8-q4_k_m.gguf"),
-    ("CrashOverrideX/Quillan-Dragon", r"C:\02_QUILLAN\Modelfile.dragon", "quillan-dragon-1b-wsp-v8-q4_k_m.gguf")
+    ("CrashOverrideX/Quillan-Ronin", ROOT_DIR / "Modelfile", "quillan-1b-sovereign-wsp-v8-q4_k_m.gguf"),
+    ("CrashOverrideX/Quillan-Ronin-Mini", ROOT_DIR / "Modelfile.mini", "quillan-mini-0.5b-wsp-v8-q4_k_m.gguf"),
+    ("CrashOverrideX/Quillan-Dragon", ROOT_DIR / "Modelfile.dragon", "quillan-dragon-1b-wsp-v8-q4_k_m.gguf")
 ]
 
 for repo_id, local_file, gguf_rel_name in repos:
@@ -25,7 +27,7 @@ for repo_id, local_file, gguf_rel_name in repos:
             new_lines.append(line)
     
     hf_modelfile_content = "".join(new_lines)
-    tmp_path = os.path.join(r"C:\02_QUILLAN", f"Modelfile.hf.{repo_id.split('/')[-1]}")
+    tmp_path = ROOT_DIR / f"Modelfile.hf.{repo_id.split('/')[-1]}"
     with open(tmp_path, "w", encoding="utf-8") as f:
         f.write(hf_modelfile_content)
     

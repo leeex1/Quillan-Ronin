@@ -4,17 +4,15 @@
 
 This module is deliberately NOT a state-dict transplant. Donor geometries do
 not match ONI (verified by scripts/adapter_diagnostics/oni_graph_falsification.py):
-  qwen 896/4864, llama 2048/8192, bitnet 2560/6912, falcon 2048/8192
+  phi4 3072/8192, llama 2048/8192, bitnet 2560/6912, falcon 2048/8192
 vs ONI mini 1152/3072 and main 1536/3072. Every donor tensor is therefore
 projected through closed-form least-squares maps into ONI geometry and merged
-by pair (qwen,bitnet) and (llama,falcon), then across the two pairs.
+by pair (phi4,bitnet) and (llama,falcon), then across the two pairs.
 
-Corrected index space (owner correction 2026-11-26):
-  tokenizer id -> token STRING -> canonical union slot via quillan_vocab.json.
-  The old artifact used compiled_embedding[:151648] which is the WRONG rows.
-  Here target rows = compiled_embedding[slot_for_token_id] and donor ids =
-  q2d[name][slot_for_token_id]. The 5 sovereign specials (151643..151647)
-  have no union slot and are never written with donor/noise data.
+Corrected index space (owner correction 2026-12-12):
+  the v55 Phi-4/Llama/Falcon union tokenizer exposes direct owner-token-id ->
+  donor-token-id maps. The 5 sovereign specials (200000..200004) are excluded
+  from donor alignment.
 
 Inference contract for this build (verified falsification): clean path only.
   compute_aux=False, deliberation=False. Recorded in checkpoint metadata.
@@ -63,13 +61,13 @@ from tokenizers import Tokenizer  # noqa: E402
 # constants
 # ---------------------------------------------------------------------------
 
-DONORS: Tuple[str, ...] = ("qwen", "llama", "bitnet", "falcon")
-PAIRS: Tuple[Tuple[str, str], ...] = (("qwen", "bitnet"), ("llama", "falcon"))
+DONORS: Tuple[str, ...] = ("phi4", "llama", "bitnet", "falcon")
+PAIRS: Tuple[Tuple[str, str], ...] = (("phi4", "bitnet"), ("llama", "falcon"))
 DONOR_FILES = {n: DONOR_DIR / f"{n}.safetensors" for n in DONORS}
 EMB_KEY = "model.embed_tokens.weight"
 
-OWNER_VOCAB = 151648
-N_REACHABLE = 151643  # owner ids 0..151642 have union slots
+OWNER_VOCAB = 200005
+N_REACHABLE = 200000  # owner ids 0..199999 have direct donor maps
 SPECIAL_IDS = tuple(range(N_REACHABLE, OWNER_VOCAB))
 FIT_N = 30000
 EVAL_N = 30000
@@ -110,38 +108,32 @@ def log(msg: str) -> None:
 
 
 def load_index() -> Dict[str, object]:
-    log("building tokenizer-id -> union-slot index")
-    tok_path = EXPORTS / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+    log("building tokenizer-id -> direct Phi-4/Llama/BitNet/Falcon donor-id index")
+    tok_path = EXPORTS / "quillan_tokenizer_v55_phi4union" / "tokenizer.json"
     tok = Tokenizer.from_file(str(tok_path))
     vocab = tok.get_vocab()  # string -> id
     if len(vocab) != OWNER_VOCAB:
         raise RuntimeError(f"tokenizer vocab {len(vocab)} != {OWNER_VOCAB}")
-    id2str = {i: s for s, i in vocab.items()}
-
-    with open(EXPORTS / "quillan_vocab.json", encoding="utf-8") as fh:
-        text2slot = json.load(fh)
-    q2d = torch.load(
-        EXPORTS / "quillan_token_maps_q2d.pt",
+    maps = torch.load(
+        EXPORTS / "quillan_token_maps_v55.pt",
         map_location="cpu",
         weights_only=True,
     )
-
-    slots = torch.full((OWNER_VOCAB,), -1, dtype=torch.int64)
-    missing = []
-    for i in range(N_REACHABLE):
-        s = id2str[i]
-        if s not in text2slot:
-            missing.append(i)
-            continue
-        slots[i] = int(text2slot[s])
-    if missing:
-        raise RuntimeError(
-            f"{len(missing)} reachable tokens lack union slots: {missing[:8]}"
-        )
-    if int(slots[:N_REACHABLE].min()) < 0 or int(slots[:N_REACHABLE].max()) > 237565:
-        raise RuntimeError("union slot out of range")
-
-    cov = {n: int((q2d[n][slots[:N_REACHABLE]] >= 0).sum().item()) for n in DONORS}
+    required = {"phi4", "llama", "bitnet", "falcon"}
+    missing_maps = required.difference(maps)
+    if missing_maps:
+        raise RuntimeError(f"v55 donor maps missing: {sorted(missing_maps)}")
+    q2d = {
+        "phi4": maps["phi4"],
+        "llama": maps["llama"],
+        "bitnet": maps["bitnet"],
+        "falcon": maps["falcon"],
+    }
+    slots = torch.arange(OWNER_VOCAB, dtype=torch.int64)
+    for name, mapping in q2d.items():
+        if tuple(mapping.shape) != (OWNER_VOCAB,) or mapping.dtype != torch.long:
+            raise RuntimeError(f"invalid v55 map shape/dtype for {name}: {mapping.shape}/{mapping.dtype}")
+    cov = {n: int((q2d[n][:N_REACHABLE] >= 0).sum().item()) for n in DONORS}
     log(
         f"index ready: reachable={N_REACHABLE} specials={list(SPECIAL_IDS)} coverage={cov}"
     )

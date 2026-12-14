@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file. Format follows Keep a Changelog. **One canonical counter: v5.4.x-oni** (since 2026-08-26). Legacy v8/v9/v10 names are retired to _archive.
 
-## Unreleased - v5.4.0-oni (status re-verified 2026-11-26)
+## Unreleased - v5.5 Phi-4-mini-reasoning 4-Donor Migration (IN PROGRESS — 2026-12-14)
+> **Status: IN PROGRESS (Structural acceptance only; capability benchmarks pending).** No fabricated or extrapolated v5.5 benchmark scores are claimed here.
+
+### 4-Donor Swap & 200,005-Token Union Tokenizer
+- **Donor replacement:** Replaced legacy Qwen donor with `microsoft/Phi-4-mini-reasoning` (3.8B source) in the closed-form 4-donor WSP build (`Phi-4-mini-reasoning + Llama-3.2-1B-Instruct + BitNet-b1.58-2B-4T + Falcon3-1B-Instruct`, zero gradient/backprop). Legacy Qwen v3 entries below are retained strictly as archived/historical records.
+- **Tokenizer locked at `200,005`:** Built the v5.5 Phi-4/Llama/Falcon union tokenizer (`200,000` union base + `5` sovereign specials `200000–200004`: `<|quillan_pad|>`, `<|quillan_bos|>`, `<|quillan_start|>`, `<|quillan_user|>`, `<|quillan_assistant|>`), superseding the archived legacy Qwen-era `151,648` vocab.
+- **Canonical source & config alignment:** Clarified `03 - Training & Model/quillan_v5_4_oni.py` as the active canonical ONI model source (`09 - Projects/projects/oni/quillan_v5_4_oni.py` is an archived snapshot) and aligned `03 - Training & Model/scripts/oni_v2_config.py` Full-Depth GQA specs (`Mini` 24L GQA ~0.58B, `Flagship` 16L GQA ~1.36B, `2,097,152` context, `dense_pull` 34-Council, locked ranks `expert_rank=4`, `swarm_rank=4` / `eggroll_rank=4`, `lora_alpha=16.0`, `prism_rank=16`; saturation path `expert_rank=8/16/32`, `swarm_rank=8/16`).
+- **Pending verification:** Pairwise v5.5 Mini and Flagship checkpoints pass structural forward-smoke tests with finite logits; zero-backprop ES-WSP `<think>` reasoning tuning, single-pass Ternary v3 / QLON export, and empirical capability benchmarks are **IN PROGRESS**.
+
+---
+
+## Historical / Archived — v5.4.0-oni (legacy Qwen-donor era, status re-verified 2026-11-26)
 > **Model work is IN PROGRESS. No completion claim.** Locked judge J1-J5 smoke tests passed for mini and flagship after RCI-5 (board #1269), but C18 #1271 limits this to build+gate smoke testing - not validated coherence, reasoning, or production readiness. Target sizes: mini ~0.7B, flagship ~1B, Falcon/Dragon ~1B+ (owner 2026-11-26). Four-donor no-training fusion was falsified (board #1384-1386); no fused artifact verified. Tokenizer remains unlocked.
 
 ### Inception Labs Discrete Diffusion (dLLM) Integration
@@ -36,12 +47,12 @@ All notable changes to this project will be documented in this file. Format foll
 
 ---
 
-## [v5.4.0-oni] — 2026-08-26 — ONI Sovereign Quantum — Canonical Unified Build
-**Super-merge of 140 arXiv papers — **Retires v8.1 / v5.3.1. Single source: `09 - Projects/projects/oni/quillan_v5_4_oni.py` (203KB, 3671 lines)**
+## [v5.4.0-oni] — 2026-08-26 — ONI Sovereign Quantum — Canonical Unified Build (Historical Baseline)
+**Super-merge of 140 arXiv papers — Retires v8.1 / v5.3.1. Historical snapshot: `09 - Projects/projects/oni/quillan_v5_4_oni.py` (203KB, 3671 lines; active canonical source is now `03 - Training & Model/quillan_v5_4_oni.py`).**
 
 ### Architecture — Original, Research-Inspired, From-Scratch
 - **Built from scratch,** synthesizing published research — not a fine-tune. Transplant was cold-start init only; substantive training is full pretraining (59.4M) + SFT (78k) = from-scratch in compute.
-- **Donors (weights): BitNet + Llama + Qwen — no Mistral weights.** Transplant used only `Qwen/Qwen3.5-0.8B` (C8–C21 zero-padded) + `1bitLLM/bitnet_b1_58-3B` (C22–C33 sliced) on top of Llama-derived skeleton. **Mistral/Mixtral MoE is conceptual lineage only** — the originator of sparse MoE routing (Fedus et al., Mistral), so any MoE inherits that research lineage, but no Mistral checkpoint was ever merged.
+- **Historical donors (archived Qwen-era weights): BitNet + Llama + Qwen — no Mistral weights.** (Superseded in v5.5 by `Phi-4-mini-reasoning + Llama-3.2-1B-Instruct + BitNet-b1.58-2B-4T + Falcon3-1B-Instruct`.) Historical transplant used only `Qwen/Qwen3.5-0.8B` (C8–C21 zero-padded) + `1bitLLM/bitnet_b1_58-3B` (C22–C33 sliced) on top of Llama-derived skeleton. **Mistral/Mixtral MoE is conceptual lineage only** — the originator of sparse MoE routing (Fedus et al., Mistral), so any MoE inherits that research lineage, but no Mistral checkpoint was ever merged.
 - Throne + C1–C34 dense deliberation, RoPE, Couil hybrid, Recirculation, DistillationHead, ThermoDiffusion, LeeMach6, E_ICE, 10 Quantum Formulas
 
 ### Formal Papers 100 percent Wiring (2026-08-29 → 09-04)

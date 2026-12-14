@@ -15,6 +15,7 @@ import sys
 import json
 import torch
 from pathlib import Path
+from tokenizers import Tokenizer
 
 if sys.platform == "win32":
     try:
@@ -38,8 +39,13 @@ except ImportError:
     GGUF_AVAILABLE = False
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 ONI_DIR = Path(__file__).resolve().parent
+if str(ONI_DIR) not in sys.path:
+    sys.path.insert(0, str(ONI_DIR))
+
+from oni_paths import get_exports_dir, get_quillan_root, get_tokenizer_path  # noqa: E402
+
+REPO_ROOT = get_quillan_root(ONI_DIR)
 DEFAULT_CHECKPOINT = (
     REPO_ROOT
     / "09 - Projects"
@@ -49,7 +55,7 @@ DEFAULT_CHECKPOINT = (
     / "checkpoints_oni"
     / "quillan_oni_latest.pt"
 )
-DEFAULT_EXPORT_DIR = REPO_ROOT / "exports" / "v5_4_oni"
+DEFAULT_EXPORT_DIR = get_exports_dir(ONI_DIR) / "v5_4_oni"
 
 # These files are copied into the Hub package so trust_remote_code has a
 # complete, repository-relative import surface.  The checkpoint remains a
@@ -57,6 +63,7 @@ DEFAULT_EXPORT_DIR = REPO_ROOT / "exports" / "v5_4_oni"
 HF_RUNTIME_FILES = (
     "configuration_quillan_oni.py",
     "modeling_quillan_oni.py",
+    "oni_paths.py",
     "oni_v2_config.py",
     "quillan_tristack_loop.py",
     "quillan_v5_4_oni.py",
@@ -100,7 +107,7 @@ def _cfg_as_dict(cfg):
     }
 
 
-OWNER_TOKENIZER_JSON = REPO_ROOT / "exports" / "quillan_tokenizer_v54_fourdonor" / "tokenizer.json"
+OWNER_TOKENIZER_JSON = get_tokenizer_path(ONI_DIR)
 
 QUILLAN_CHAT_TEMPLATE = (
     "{%- if add_bos_token is not defined or add_bos_token -%}"
@@ -196,7 +203,7 @@ def write_chat_template_files(out_dir: Path, max_seq_len: int = 2097152) -> None
 
 
 def _write_hf_package(out_dir: Path, cfg: dict) -> None:
-    """Write custom-code, locked 151,648 tokenizer, and Jinja chat template for HF loading."""
+    """Write custom-code, locked 200,005 union tokenizer, and Jinja chat template for HF loading."""
     runtime_files = set(HF_RUNTIME_FILES)
     runtime_files.update(path.name for path in ONI_DIR.glob("paper_*.py"))
     runtime_files.discard("tokenizer.json")
@@ -278,8 +285,12 @@ def export_to_gguf(checkpoint_path: str, output_file: str):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     
     ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-    state_dict = ckpt.get("model", ckpt.get("model_state_dict", ckpt))
-    cfg = _cfg_as_dict(ckpt.get("cfg", {}))
+    state_dict = ckpt.get(
+        "state_dict",
+        ckpt.get("model", ckpt.get("model_state_dict", ckpt)),
+    )
+    raw_meta = ckpt.get("metadata", {}) if isinstance(ckpt, dict) else {}
+    cfg = _cfg_as_dict(raw_meta.get("owner_config", ckpt.get("cfg", {})))
     
     # NOTE: arch must be "llama" for Ollama/llama.cpp compatibility.
     # llama-quantize validates against a known-arch allowlist; "quillan" causes exit 1.
@@ -291,9 +302,44 @@ def export_to_gguf(checkpoint_path: str, output_file: str):
     writer.add_string("general.source_arch", "quillan_ronin_v540_oni")
     writer.add_context_length(cfg.get("max_seq_len", 2048))
     writer.add_embedding_length(cfg.get("hidden_dim", 1024))
+    writer.add_feed_forward_length(cfg.get("ffn_dim", 4096))
     writer.add_block_count(cfg.get("n_layer", 12))
     writer.add_head_count(cfg.get("n_head", 16))
+    writer.add_head_count_kv(cfg.get("num_key_value_heads", cfg.get("n_head", 16)))
+    writer.add_key_length(cfg.get("head_dim", 64))
+    writer.add_value_length(cfg.get("head_dim", 64))
+    writer.add_vocab_size(cfg.get("vocab_size", 200005))
+    writer.add_layer_norm_rms_eps(cfg.get("rms_norm_eps", 1e-5))
+    writer.add_rope_freq_base(cfg.get("rope_base", 10000.0))
+    writer.add_rope_dimension_count(cfg.get("head_dim", 64))
+    writer.add_causal_attention(True)
+    writer.add_bos_token_id(cfg.get("bos_token_id", 200001))
+    writer.add_eos_token_id(cfg.get("eos_token_id", 200000))
+    writer.add_pad_token_id(cfg.get("pad_token_id", 200000))
     writer.add_expert_count(cfg.get("num_experts", 34))
+    writer.add_expert_used_count(cfg.get("num_experts", 34))
+    writer.add_expert_feed_forward_length(cfg.get("ffn_dim", 4096))
+
+    tok = Tokenizer.from_file(str(OWNER_TOKENIZER_JSON))
+    vocab = tok.get_vocab()
+    tokens = [None] * len(vocab)
+    for token, token_id in vocab.items():
+        tokens[int(token_id)] = token
+    if any(token is None for token in tokens):
+        raise RuntimeError("GGUF tokenizer vocabulary is not contiguous")
+    token_bytes = [token.encode("utf-8") for token in tokens]
+    token_types = [gguf.TokenType.NORMAL.value] * len(tokens)
+    for token_id in range(256):
+        token_types[token_id] = gguf.TokenType.BYTE.value
+    writer.add_tokenizer_model("gpt2")
+    writer.add_tokenizer_pre("phi-2")
+    writer.add_token_list(token_bytes)
+    writer.add_token_scores([0.0] * len(tokens))
+    tokenizer_json = json.loads(OWNER_TOKENIZER_JSON.read_text(encoding="utf-8"))
+    writer.add_token_merges(
+        [merge.encode("utf-8") for merge in tokenizer_json["model"]["merges"]]
+    )
+    writer.add_chat_template(QUILLAN_CHAT_TEMPLATE)
     
     tensor_count = 0
     for name, tensor in state_dict.items():
