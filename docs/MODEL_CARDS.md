@@ -13,7 +13,7 @@
 This document records the **resolved identity** of the Quillan model fleet and the **honest status** of its newest member. It deliberately separates verified fact from open gap. Where a claim has no measurement behind it, this document says so.
 
 > [!IMPORTANT]
-> **Fleet scale convention (canonical Dec 17, 2026; owner clarification 2026-11-24 superseded):** Dragon **≈1B**, Mini **0.6B** (the 599,064,677-parameter canonical build; historical verified checkpoint was 815,396,270), Flagship **≈1B**. Donor names and GGUF filenames such as `Qwen3-0.6B` or `quillan-mini-0.5b-*` are upstream identifiers, not current scale claims.
+> **Fleet scale convention (canonical Dec 17, 2026; owner clarification 2026-11-24 superseded):** Dragon **native numbers unverified**, Mini **0.6B** (599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, CE 5.5117 / PPL 247.6; historical verified checkpoint was 815,396,270), Flagship **1.47B** (CE 3.66983 / PPL 39.2453, target 3B main; not converged, target PPL ≤7). Donor names and GGUF filenames such as `Qwen3-0.6B` or `quillan-mini-0.5b-*` are upstream identifiers, not current scale claims.
 > **Do not confuse this card with the README benchmark table.** The root README's large 95–100% "Comprehensive Benchmark Table" is **Track A** — the Quillan Cognitive Harness driving third-party frontier models. It is not a result from Quillan-Ronin, Quillan-Dragon, or Quillan-Ronin-Mini. Every figure in this fleet card is scoped to a named checkpoint and an identified measurement.
 
 
