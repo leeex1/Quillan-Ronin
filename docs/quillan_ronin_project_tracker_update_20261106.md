@@ -1,4 +1,5 @@
 # Quillan-Ronin Project Tracker Update
+
 **Timestamp:** 2026-11-06T18:00:00-05:00  
 **Host Machine:** Local Windows 10/11 Development PC (`C:\`, `E:\ Ronin SSD`)  
 **Auditor / Agent:** Quillan Core Sovereign Audit  
@@ -47,6 +48,8 @@ Three distinct model architectures have been tuned, calibrated, and benchmarked:
 
 ### Current WSP Version & Evolution Timeline
 - **v1.1 – v4.0 (Sept–Oct 2026):** Initial weight transplantation from Qwen and BitNet into Oni proof-of-concept architectures.
+
+> Historical document (2026-11-06), superseded Dec 17, 2026. Canonical v5.5: Mini 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, CE 5.5117 / PPL 247.6; Flagship 1.47B CE 3.66983 / PPL 39.2453, not converged target PPL ≤7; Dragon larger variant native numbers unverified; C0 QUILLAN + C1-C34 dense-pull, no sparse top-k; swarm 35 × 272M = 9.52B. Figures below (1.2B/0.5B/1B etc.) are superseded history, not current architecture.
 - **v5.0 (2026-11-04):** Triple TRM + AQCS low-rank projection pass (`wsp_v50_trm_aqcs_manifest.json`). Evaluated on frozen held-out benchmark: regressed on Model A (58.8% vs 70.6% clean base) and Model C (64.7% vs 70.6%); degraded Model B perplexity (10.82 vs 8.99). Safely rolled back.
 - **Grad SFT+DPO v6 (2026-11-05):** Gradient distillation + preference alignment on Model A (`quillan-1b-sovereign-grad-v6-q4_k_m.gguf`). Scored **76.5% accuracy** (+29.4% over released baseline), improved perplexity to **8.0891**, speed 52.7 tok/s. Promoted to production winner.
 - **WSP v7.0 (2026-11-06 Morning):** Closed-form MEMIT solver ($C^{-1} K^T$). Unconstrained Frobenius norm caused covariance explosion on Model A (PPL 496, 0% accuracy). Safely reverted.
