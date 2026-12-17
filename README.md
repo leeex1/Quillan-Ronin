@@ -384,7 +384,7 @@ curl http://localhost:8080/v1/computer-use \
 
 ---
 
-## ⚡ Hardware Kernel Ablation: 100 tok/s on Consumer Pascal GPU
+## ⚡ Hardware Kernel Ablation: 100 tok/s on Consumer Pascal GPU (historical/unverified; current target ~100 tok/s CPU not yet measured)
 
 > **Ablation Invariant:** Same Physical Hardware. Same Untrained Base Checkpoint. Same Matrix Multiplications. Pure Kernel Efficiency.
 
@@ -525,7 +525,7 @@ is exactly what Oni now implements in weights.</i>
 
 **Quillan-Ronin v5.4.0 “ONI”** was deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
 
-### 👑 1. Quillan-Ronin Flagship 1.2B (Primary Cognitive Engine)
+### 👑 1. Quillan-Ronin Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B) (Primary Cognitive Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 16 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 32 Attention Heads (8 KV heads, GQA), 146 Tensors.
 - **Tuning Method:** Hybrid Weight-Space Programming (WSP) + Rank-16 Gradient Distillation & DPO Alignment (`grad-v6`).
@@ -537,7 +537,7 @@ is exactly what Oni now implements in weights.</i>
 - **Context Window:** 32,768 tokens (32k).
 - **Primary Role:** Executive reasoning, 34-persona Council deliberation, full-stack software engineering, Anthropic Computer Use execution.
 
-### ⚡ 2. Quillan-Ronin Mini 0.5B (Edge & Real-Time Swarm Engine)
+### ⚡ 2. Quillan-Ronin Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params) (Edge & Real-Time Swarm Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 24 Transformer Layers, Hidden Dimension $d_{\text{model}}=896$, Intermediate Dimension $=4864$, 14 Attention Heads (2 KV heads, GQA), 290 Tensors.
 - **Tuning Method:** Weight-Space Programming (WSP) Clean Base Compilation with dev-margin verification.
@@ -549,7 +549,7 @@ is exactly what Oni now implements in weights.</i>
 - **Context Window:** 32,768 tokens (32k).
 - **Primary Role:** Embedded IoT, micro-agent swarm worker sub-routines, sub-millisecond classification, real-time command line routing.
 
-### 🐉 3. Quillan-Dragon 1B (High-Precision Mathematical & Logic Specialist)
+### 🐉 3. Quillan-Dragon 1B (historical; Dragon native numbers unverified) (High-Precision Mathematical & Logic Specialist)
 - **Donor construction:** Falcon3 + Ollama system message running Quillan system prompt (not group-fused)
 - **Architecture:** 18 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 16 Attention Heads (8 KV heads, GQA), 165 Tensors.
 - **Tuning Method:** Weight-Space Programming (WSP) Clean Base Verification.
