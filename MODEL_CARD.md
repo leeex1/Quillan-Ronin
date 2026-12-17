@@ -32,10 +32,10 @@ base_model_relation: merge
 | | |
 | :--- | :--- |
 | **This repo** | Component repository in the Quillan-Ronin ecosystem. |
-| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`~1.36B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`~0.58B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
+| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.47B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`0.6B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
 | **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Phi-4-mini-reasoning + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper; supersedes archived legacy Qwen v3). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
 | **Canonical source & ranks** | Active ONI source: `03 - Training & Model/quillan_v5_4_oni.py` + `03 - Training & Model/scripts/oni_v2_config.py`. Locked ONI v2 defaults: `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`). |
-| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. **v5.5 Phi-4 native Track B benchmarks are IN PROGRESS / pending.** The `2026-12-01` table below is clearly preserved as the archived legacy Qwen-donor baseline. |
+| **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. **v5.5 native Track B measured 2026-12-16: Mini held-out CE 5.5117 / PPL 247.6 / lm-eval 0.128 (limit=100); Flagship CE 3.66983 / PPL 39.2453 / lm-eval 0.148 (limit=100). Both pipeline-done, NOT converged; generation repetitive; target PPL ≤7 not yet reached.** The `2026-12-01` table below is clearly preserved as the archived legacy Qwen-donor baseline. |
 | **Historical framing** | Edo period, rōnin and bushidō are real Japanese history and ethics — not roleplay, game mechanics, or fantasy lore. |
 | **Canonical docs** | [Root README](https://github.com/leeex1/Quillan-Ronin#readme) · [Fleet model cards](https://github.com/leeex1/Quillan-Ronin/blob/main/docs/MODEL_CARDS.md) |
 
@@ -46,7 +46,7 @@ base_model_relation: merge
 | **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism prompt-and-orchestration layer driving third-party frontier models. **Never a measurement of native Quillan weights.** | Separate harness track |
 | **Track B (Standalone Native ONI Weights)** | Local `QuillanOniForCausalLM` / `QuillanRoninOni` weights synthesized via 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` union vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 baseline labeled below) |
 | **Structural Acceptance** | Model loads cleanly, `200,005`-token union vocab resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship v5.5 pairwise checkpoints forward-smoke verified) |
-| **Capability Acceptance** | Empirical held-out `<think>` reasoning, math, code, chat, and QLON parity evaluations on v5.5 checkpoints. | **PENDING / IN PROGRESS** (zero fabricated or extrapolated v5.5 scores) |
+| **Capability Acceptance** | Empirical held-out `<think>` reasoning, math, code, chat, and QLON parity evaluations on v5.5 checkpoints. | **MEASURED 2026-12-16, not converged** — Mini CE 5.5117/PPL 247.6/lm-eval 0.128; Flagship CE 3.66983/PPL 39.2453/lm-eval 0.148; PPL ≤7 target not reached; backbone-scope training in progress |
 
 
 # Quillan-Ronin v5.4.0-oni — Canonical Unified Sovereign

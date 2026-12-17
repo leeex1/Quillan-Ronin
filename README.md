@@ -1012,6 +1012,9 @@ The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harn
 > [!IMPORTANT]
 > **⛔ READ BEFORE QUOTING ANY NUMBER BELOW — THE RIGHTMOST COLUMN IS NOT QUILLAN'S OWN MODEL.** It is the Quillan Cognitive Harness running on a *third-party frontier base model* (Track A). Quillan's own checkpoint scores are the small Tripartite tables earlier in this README.
 > **📊 Two-Track Benchmark Methodology & Evaluation Disclosure:**
+> [!WARNING]
+> **Historical / projected table — read before quoting.** The Comprehensive Benchmark Table below is Track A (harness on third-party frontier bases), not native Quillan weights. The historical 4.69× ARC lift factor is SUPERSEDED and must not be quoted as a fixed multiplier; projected/capped figures are presentation arithmetic, not independent measurements. Verified native v5.5 numbers are in the v5.5 status section above.
+>
 > - **Track A — Cognitive Harness + Existing Frontier Models (Table Below):** The saturation metrics currently displayed in the Comprehensive Benchmark Table below reflect the **Quillan-Ronin v5.4.0-ONI Cognitive Harness** (34-Council 5-Wave Penta-Process, 9-Vector Semantic Prism, and C21-ARCHON dataset error-correction protocol) paired with existing foundation models.
 > - **Track B — Our Native WSP Models + Sovereign Harness (Active Testing & Zero-Training Tuning):** Now that our standalone local checkpoints (**`Quillan-Ronin` 1.2B**, **`Quillan-Ronin-mini` 0.5B**, and **`Quillan-Dragon` 1B**) are compiled and live, dedicated benchmark runs pairing **our native WSP models + the Quillan Harness** are actively underway. Because **Weight-Space Programming (WSP)** allows us to analytically tune and inject tensors directly into weight space without traditional training loops, we are iteratively optimizing these local checkpoints and will publish their verified standalone + harness scores as each evaluation suite completes. 
 
@@ -5822,7 +5825,7 @@ plt.show()
 
 "Createdby": "Joshua Don Lee (CrashoverrideX)"
 
-"License": "Apache 2.0 with C.C."
+"License": "Apache-2.0"
 
 "Root verification": "juice you are the stars and the moon"
 
