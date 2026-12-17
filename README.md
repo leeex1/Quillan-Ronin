@@ -296,9 +296,9 @@ Open your web browser to `http://localhost:8080` for the interactive Web Command
 
 | Model Tier | Donor construction (see four-donor section) | Winner Checkpoint / GGUF | Size (Q4_K_M) | Accuracy (Held-Out) | Perplexity | Mean Speed (GTX 1050) | Target Role & Capabilities |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **👑 Flagship 1.2B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
-| **⚡ Mini 0.5B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
-| **🐉 Dragon 1B** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
+| **👑 Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
+| **⚡ Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
+| **🐉 Dragon 1B (historical; Dragon native numbers unverified)** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
 ### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes) — historical, pre-v5.5
 
@@ -653,7 +653,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 | **Thermodynamics / Landauer’s Principle**      | `E_ICE & δ_q Damping`           | Enforces energy constraints on computation, limiting recursive depth and preventing runaway inference loops.                             |
 | **Quantum Cognition / Superposition**          | `AQCS & Web of Thought`         | Maintains multiple simultaneous reasoning hypotheses (≥20 paths) before probabilistic collapse into final output.                        |
 | **Open Quantum Systems (Lindblad Dynamics)**   | `JQLD Engine`                   | Introduces controlled stochasticity (noise) to explore alternative reasoning trajectories over time.                                     |
-| **Emergentism**                                | `9B Micro-Agent Swarms`       | Intelligence emerges from decentralized interactions of quantized agents rather than top-down control.                                   |
+| **Emergentism**                                | `9.52B virtual-agent swarms (35 × 272M)`       | Intelligence emerges from decentralized interactions of quantized agents rather than top-down control.                                   |
 | **Nonlinear Dynamics (Kuramoto Model)**        | `DQSO Synchronization Layer`    | Phase-aligns distributed agent outputs to reach consensus across the swarm.                                                              |
 | **Control Theory (PID / LQR)**                 | `Lee-Mach-6 Governor & QPS`     | Dynamically balances reasoning depth vs. speed; optimizes multi-step inference trajectories.                                             |
 | **Integrated Information Theory (IIT)**        | `QICS / Φ Tracking`             | Measures and maximizes integrated information across reasoning pathways to ensure coherent synthesis.                                    |
@@ -1219,7 +1219,7 @@ uv run main.py --agent=random --game=ls20
 
 ### Standalone Substrate Integration:
 
-Quillan-Ronin v5.4.0-ONI is **not a wrapper**. It is a fully realized 1.47B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
+Quillan-Ronin v5.5 (historical v5.4.0-ONI text) is **not a wrapper**. It is a fully realized 1.47B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
 
 ### Depth of Deliberation (H-NMoE):
 
@@ -1239,7 +1239,7 @@ Standard models output tokens sequentially. Every token passes through the full 
 
 Quillan-Ronin has evolved from a cognitive orchestration layer into a proprietary, standalone intelligence substrate. By fusing a **Unified Dense-Pull Multi-Modal Architecture** with **1.58-bit quantization** and a **dense-pull MoE council core** (all 34 experts, every token), it directly addresses the main shortcomings of standard transformer-based systems—computational bloat, black-box reasoning, and shallow ethical safeguards.
 
-For developers and researchers seeking a model that delivers transparent, verifiable, and highly efficient multi-domain reasoning, Quillan-Ronin v5.4.0-ONI stands out as a revolutionary alternative to both traditional closed-source giants and conventional open-weights transformers. It is not merely predicting tokens; it is running a continuous-time differential optimization and quantum-state modeling protocol to synthesize truth.
+For developers and researchers seeking a model that delivers transparent, verifiable, and highly efficient multi-domain reasoning, Quillan-Ronin v5.5 (historical v5.4.0-ONI text) stands out as a revolutionary alternative to both traditional closed-source giants and conventional open-weights transformers. It is not merely predicting tokens; it is running a continuous-time differential optimization and quantum-state modeling protocol to synthesize truth.
 
 ---
 
@@ -1257,7 +1257,7 @@ This is the DEFINITIVE manifest. 100% Saturated. Zero Simplification.
 Universal BitNet: 1.58-bit Ternary Weights + 8-bit Activation Quantization (STE).
 Restored: Gumbel-Softmax Z-Loss Routing, Continuous RoPE, Split-SDPA Flash Bridges,
 Modality Registry, Geometric Decoders, and AMP Checkpointing.
-Saturated: 9-Vector Prism, Top-1 Finalizer, 9B EGGROLL Swarm (Quantized as a whole).
+Saturated: 9-Vector Prism, Top-1 Finalizer, 9.52B virtual-agent swarm (35 × 272M; historical 9B EGGROLL label) (Quantized as a whole).
 
 Author: CrashOverrideX ("Quillan Research Team" is a brand banner, not a staffed organization)
 Version: v5.4.0-ONI Quantum - Absolute Manifest SEALED
