@@ -32,8 +32,8 @@ base_model_relation: merge
 | | |
 | :--- | :--- |
 | **This repo** | Component repository in the Quillan-Ronin ecosystem. |
-| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.47B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`0.6B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (`1.8 GB` Ollama Falcon3-derived release)**. |
-| **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Phi-4-mini-reasoning + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper; supersedes archived legacy Qwen v3). Dragon: Falcon3 with an Ollama system message running Quillan's system prompt. |
+| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.47B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`0.6B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (larger variant, native numbers unverified, historical artifact)**. |
+| **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Phi-4-mini-reasoning + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper; supersedes archived legacy Qwen v3). Dragon: larger variant, native numbers unverified; historical Falcon3/Ollama artifact. |
 | **Canonical source & ranks** | Active ONI source: `03 - Training & Model/quillan_v5_4_oni.py` + `03 - Training & Model/scripts/oni_v2_config.py`. Locked ONI v2 defaults: `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`). |
 | **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. **v5.5 native Track B measured 2026-12-16: Mini held-out CE 5.5117 / PPL 247.6 / lm-eval 0.128 (limit=100); Flagship CE 3.66983 / PPL 39.2453 / lm-eval 0.148 (limit=100). Both pipeline-done, NOT converged; generation repetitive; target PPL ≤7 not yet reached.** The `2026-12-01` table below is clearly preserved as the archived legacy Qwen-donor baseline. |
 | **Historical framing** | Edo period, rōnin and bushidō are real Japanese history and ethics — not roleplay, game mechanics, or fantasy lore. |
@@ -249,14 +249,14 @@ Measured directly on archived legacy Qwen-donor standalone HF SafeTensors packag
 
 ## Versioning
 
-`v5.4.0-oni` is canonical. `v8.1`/`v5.3.1` deprecated.
+`v5.5` is canonical (Dec 17, 2026). `v5.4.0-oni`/`v8.1`/`v5.3.1` deprecated/historical.
 
 ## Citation
 
 ```bibtex
 @software{QuillanRonin2026,
   author = {CrashOverrideX},
-  title = {Quillan-Ronin v5.4.0-oni: Unified Sovereign Intelligence},
+  title = {Quillan-Ronin v5.5: Unified Sovereign Intelligence},
   year = {2026},
   url = {https://github.com/leeex1/Quillan-Ronin},
   publisher = {Hugging Face},
@@ -281,7 +281,7 @@ Owner-supplied canonical destinations: [site](https://leeex1.github.io/Quillan-R
 | Topic | Honest reading |
 | :--- | :--- |
 | Benchmark tables | See Track A / B / B′ in the root README's **READ FIRST** section. Track A numbers do not describe any Quillan model. Native Track B metrics above come exclusively from `exports/diagnostics/quillan_*_20261201.json`. |
-| Fleet scale (authoritative) | **Quillan Mini (`0.6B`, `24L GQA`)**, **Quillan Flagship (`1.47B`, `16L GQA`)**, **Quillan Dragon (`1.8 GB` Ollama Falcon3-derived release)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`599,064,677` / `1.47B`). |
+| Fleet scale (authoritative) | **Quillan Mini (`0.6B`, `24L GQA`)**, **Quillan Flagship (`1.47B`, `16L GQA`)**, **Quillan Dragon (larger variant, native numbers unverified, historical artifact)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`599,064,677` / `1.47B`). |
 | Historical size figures | `4.57B saturated / ~480M active (Top-4) / hidden 2560` and `50257 BPE` describe superseded historical research builds (`v5.3.1` / Top-4 ablations) and do not apply to the canonical `2026-12-01` Full-Depth GQA checkpoints. |
 | License | `apache-2.0`, matching the root `LICENSE`. Older "MIT / Modified MIT" labels were stale and have been corrected. |
 | Known native limits | Zero-gradient WSP preserves strong base intelligence and 4-donor composition (`85%` Mini MMLU-LL, `100%` Flagship Code Exec), while leaving Flagship stricter on safety-adjacent prompts (refused Task 10 C buffer-overflow question despite `alpha=0.10` abliteration) and sensitive to multi-turn chat-role anchoring. |
