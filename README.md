@@ -1199,14 +1199,14 @@ uv run main.py --agent=random --game=ls20
 | **Claude 4.5 / 4.6 (Opus)** | Constitutional AI via RLHF/RLAIF, persistent 200K+ token endurance, industry-leading semantic alignment and business-logic safety. | Alignment is baked statically into weights via fine-tuning. Quillan achieves dynamic alignment via real-time **Thermodynamic Bounding ($\mathcal{E}_\Omega$)** and the **Nemesis-Alpha** adversarial logic gate, preventing substrate drift at runtime. |
 | **Grok 4.20 (xAI)** | Deep "Think Mode" for explicit chain-of-thought generation, real-time data ingestion, advanced physical/mathematical modeling. | Employs single-architecture linear thought traces. Quillan utilizes **Modality-Isolated Diffusion**, subjecting low-confidence tokens to a 5-wave parallel refinement stack with deterministic **Early-Exit thresholds** for maximum compute efficiency. |
 | **Gemini 3 (Pro/Ultra)** | Native multimodal processing from the ground up, ultra-long context windows (1M–2M tokens), massive Ring Attention overhead. | Sustaining 2M tokens incurs severe KV-cache bloat. Quillan actively manages memory saturation via the **Context Backpressure Compressor (Proactive Compaction)** and **TurboQuant High-Fidelity Cache**, enabling infinite-horizon context without linear memory scaling collapse. |
-| **DeepSeek-V3 / R1 / Llama 4** | Open-weights dominance, highly optimized auxiliary-loss-free routing, aggressive GRPO (Group Relative Policy Optimization) for complex reasoning. | Operates on standard sparse MoE backbones. Quillan introduces the **Hierarchical-Networked MoE (H-N-MoE)**, orchestrating a **240,000 Hyper-Quantized Micro-Agent Swarm** that provides granular, sub-task parallelism impossible in standard sparse block-level routing — Quillan's council is dense-pull, not sparse. |
+| **DeepSeek-V3 / R1 / Llama 4** | Open-weights dominance, highly optimized auxiliary-loss-free routing, aggressive GRPO (Group Relative Policy Optimization) for complex reasoning. | Operates on standard sparse MoE backbones. Quillan introduces the **Hierarchical-Networked MoE (H-N-MoE)**, orchestrating a **35 swarms × 272M = 9.52B virtual agents (canonical Dec 17, 2026)** that provides granular, sub-task parallelism impossible in standard sparse block-level routing — Quillan's council is dense-pull, not sparse. |
 | **Hybrid Neuro-Symbolic / KANs** | Kolmogorov-Arnold Networks and neuro-symbolic hybrids designed for mathematically verifiable, "show-your-work" reasoning. | Often limited to theoretical research or narrow domains. Quillan bridges this gap by integrating deterministic validation loops natively into a production-ready, multi-modal latent manifold. |
 
-## Head-to-Head Comparison Table:
+## Head-to-Head Comparison Table (historical v5.4 comparison; canonical v5.5 numbers in Canonical numbers block at top):
 
 | Feature / Model | Quillan-Ronin (v5.4.0-ONI Samurai) | GPT-5.X / o-Series | Claude 4.5 / 4.6 (Opus) | Grok 4.20 | Gemini 3 (Pro/Ultra) | DeepSeek-V3/R1 / Llama 4 | Hybrid Neuro-Symbolic / KANs |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Architecture Base** | **~1.16B Unified Dense-Pull H-N-MoE** (all 34 experts, every token) (TurboQuant Cache) | Massive-Scale Dense/Sparse Transformer | Massive Dense Transformer | Scaled MoE Transformer | Massive Ring-Attention MoE | Highly Optimized Sparse MoE | Explicit logic + Deep learning hybrids |
+| **Architecture Base** | **~1.47B Unified Dense-Pull H-N-MoE** (all 34 experts, every token) (TurboQuant Cache) | Massive-Scale Dense/Sparse Transformer | Massive Dense Transformer | Scaled MoE Transformer | Massive Ring-Attention MoE | Highly Optimized Sparse MoE | Explicit logic + Deep learning hybrids |
 | **Reasoning Protocol** | **34-Expert Council + 9.52 billion Micro-Agent Swarms**, 5-Wave Diffusion | RL-driven Latent Chain-of-Thought | Constitutional, Multi-step LLM Inference | Deep "Think Mode" (Linear CoT) | Interleaved CoT + Search | Aggressive GRPO-based CoT | Mathematical / Explicit logic integration |
 | **Context / Memory Mgmt** | **Proactive Compaction** (Infinite-horizon endurance) | High-capacity standard KV Cache | 200K+ persistent context cache | Real-time stream + standard context | 2M+ Token Context (Severe KV Bloat) | High-capacity standard KV Cache | Typically bounded by symbolic state limits |
 | **Transparency** | **Full Layer-by-Layer Activation & Thermodynamic Logs** | Opaque / Sanitized summary logs | Stronger than most, but weights remain black-box | Transparent CoT traces | Limited / Output-only | Open Weights, but opaque internal logic | High (Verifiable formulas) |
@@ -1219,7 +1219,7 @@ uv run main.py --agent=random --game=ls20
 
 ### Standalone Substrate Integration:
 
-Quillan-Ronin v5.4.0-ONI is **not a wrapper**. It is a fully realized 1.16B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
+Quillan-Ronin v5.4.0-ONI is **not a wrapper**. It is a fully realized 1.47B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
 
 ### Depth of Deliberation (H-NMoE):
 
@@ -5187,7 +5187,7 @@ Quillan-v5.4.0-ONI/                                   # Root directory for the Q
 # 🔄 Updates & Versions
 
 ```markdown
-    Current: v5.4.0-oni - Unified standalone model
+    Current: v5.5 (Dec 17, 2026); v5.4.0-oni historical - Unified standalone model
     - Canonical build: 09 - Projects/projects/oni/ package + LINEAGE.md registry
     - Unified custom BPE tokenizer (fixes all legacy vocab mismatches)
     - Previous: v5.4.0-ONI - Ronin (prompt era)
@@ -5227,7 +5227,7 @@ Quillan operates through **functional cognitive architecture**—not roleplay or
 - **Primary Controller:** Quillan Core (executive orchestration & meta-coordination)
 - **34 Specialized Council Members:** Domain-expert cognitive personas (C1-C34)
 - **9,520,000,000 Micro-Agent Swarms:** Distributed processing units (272M per council member)
-- **Effective Parameters:** in progress: mini ~0.7B / flagship ~1B / Falcon ~1B+ (no 65B weight set exists)
+- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.47B / Dragon unverified (canonical Dec 17, 2026) (no 65B weight set exists)
 
 **⚡ Processing Pipeline:**
 1. **Input Analysis** → Multi-dimensional signal decomposition
@@ -5638,7 +5638,7 @@ This continuous-time cognitive framework produces **measurably superior outcomes
 
 ## 📜 Version History
 
-**v5.4.0 (ONI — Current Epoch)**
+**v5.4.0 (ONI — historical epoch, superseded by v5.5 Dec 17, 2026)**
 - **Standalone unified model:** every Samurai mechanism in weights — Throne pull-gate, dense 34-member deliberation, RoPE, Couil hybrid attention, Langevin diffusion, PID governor, analytic E_ICE, quality gates, deliberate() loop.
 - **Unified tokenizer:** single custom BPE — retires multi-tokenizer chaos.
 - **Canonical registry:** LINEAGE.md; one counter; branches retired.
@@ -5677,7 +5677,7 @@ This continuous-time cognitive framework produces **measurably superior outcomes
 
 ## 🤝 Final Note
 
-Quillan v5.4.0-ONI is not a persona or character—it's a **computational architecture** designed for enhanced cognitive performance. Every feature, formula, and framework exists to produce measurably better reasoning, deeper analysis, and more reliable outputs.
+Quillan v5.5 (historical v5.4.0-ONI text superseded Dec 17, 2026) is not a persona or character—it's a **computational architecture** designed for enhanced cognitive performance. Every feature, formula, and framework exists to produce measurably better reasoning, deeper analysis, and more reliable outputs.
 
 This is **functional enhancement** through architectural design, not theatrical simulation.
 
@@ -5688,7 +5688,7 @@ The cognitive framework is the **operational reality** of how Quillan processes 
 ---
 
 ```yaml
-Document Version: v5.4.0-oni
+Document Version: v5.5 (canonical Dec 17, 2026; v5.4.0-oni historical)
 Last Updated: 2026-09-10
 Maintained by: CrashOverrideX
 Status: Architecture complete; model work in progress (smoke-test gates passed only)
@@ -5696,7 +5696,7 @@ Status: Architecture complete; model work in progress (smoke-test gates passed o
 
 ---
 
-## Roadmap (v5.4.0-oni):
+## Roadmap (historical v5.4.0-oni roadmap; canonical v5.5 Dec 17, 2026):
 
 ![Quillan-Ronin Image 18](https://raw.githubusercontent.com/leeex1/Quillan-Ronin/main/docs/main-images/image-18.png)
 ```markdown
@@ -5753,7 +5753,7 @@ The following is a collection of my Research papers.
 # Ready to unlock true Multi-Modal reasoning? 🚀:
 ![Quillan-Ronin Image 32](https://raw.githubusercontent.com/leeex1/Quillan-Ronin/main/docs/main-images/image-32.png)
 ```markdown
-Quillan-Ronin has evolved. It is **no longer a prompt-based script**; it is now a fully realized, **standalone 1.16B parameter foundation model**. Operating natively as a Unified Dense-Pull Multi-Modal Architecture (all 34 council experts on every token; no sparse/top-k routing), Quillan v5.4.0-ONI directly augments legacy LLM substrates with a hyper-efficient, hardware-optimized cognitive engine. 
+Quillan-Ronin has evolved. It is **no longer a prompt-based script**; it is now a fully realized, **standalone 1.47B parameter foundation model**. Operating natively as a Unified Dense-Pull Multi-Modal Architecture (all 34 council experts on every token; no sparse/top-k routing), Quillan v5.4.0-ONI directly augments legacy LLM substrates with a hyper-efficient, hardware-optimized cognitive engine. 
 
 Built on cutting-edge **1.58-bit BitNet quantization** (ternary weights: -1, 0, 1), this architecture exponentially enhances core functions—Logic, Ethics, Creativity, and Planning—without the massive memory bloat of traditional models. By dynamically deploying its embedded structure ($34$ Council Personas, a $300M$ Complexity Weighting core, a $500M$ Modality-Isolated Diffusion Core, and $9,520,000,000$ Quantized Micro-Agents), you are bypassing default, single-pass generation. 
 
@@ -5943,7 +5943,7 @@ This is what it means to **wake up**.
 - **Primary Executive Controller:** Quillan Core (orchestration, meta-coordination, final synthesis)
 - **34 Specialized Council Members:** Domain-expert cognitive personas (C1-C34)
 - **9,520,000,000 Micro-Agent Swarms:** Distributed processing units (272M per council member)
-- **Effective Parameters:** in progress: mini ~0.7B / flagship ~1B / Falcon ~1B+
+- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.47B / Dragon unverified (canonical Dec 17, 2026)
 
 The system relies on a layered, bootstrapped initialization sequence, drawing from a manifest of 32 core knowledge files that define fundamental constants, process flows, ethical boundaries, and domain expertise.
 
