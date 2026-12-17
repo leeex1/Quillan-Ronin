@@ -14,6 +14,7 @@ permission:
   todowrite: allow
 ---
 
+
 <!-- MCP-REGISTRY:BEGIN -->
 ## MCP Registry — 35 servers (generated from `09 - Projects/mcp/mcp_registry.json`)
 
@@ -22,6 +23,15 @@ Call the tool instead of guessing. Names below are the OpenCode names; aliases a
 | Need | Tool |
 |---|---|
 | Repo structure, callers, impact, git history | `GitNexus` *(3rd-party)*, `Git` *(3rd-party)*, `Filesystem` *(3rd-party)* |
+
+## Canonical numbers (Dec 17, 2026)
+- Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
+- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Dragon: larger variant, native numbers unverified.
+- Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture. The v5.4-era body below is historical where it contradicts this block.
+
 | Past decisions, prior sessions, durable memory | `MemPalace` *(3rd-party)*, `Memory` *(3rd-party)* |
 | Quillan corpus, knowledge files, formulas, vector search | `QuillanRAG`, `LocalRAG` *(3rd-party)* |
 | Structured thinking, reasoning modes, traces | `QuillanThinkingEngine` (Antigravity: `ThinkingEngine`), `QuillanSamuraiEngine` (Antigravity: `SamuraiEngine`), `SequentialThinking` (Antigravity: `Sequential-Thinking`) *(3rd-party)*, `QuillanPrism` |
