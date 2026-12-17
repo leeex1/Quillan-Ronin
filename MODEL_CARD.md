@@ -25,7 +25,7 @@ base_model:
 - microsoft/bitnet-b1.58-2B-4T
 - tiiuae/Falcon3-1B-Instruct
 base_model_relation: merge
-# Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for sparse routing) — no Mistral weights were transplanted.
+# Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for historical sparse-routing experiments, superseded — the current council is dense-pull, all 34 experts on every token, no top-k/sparse routing) — no Mistral weights were transplanted.
 ---
 ## 🧭 Canonical project context
 
@@ -100,7 +100,7 @@ The architectural philosophy of Quillan-Ronin finds its closest historical paral
 - **Nariakira:** Built the Shuseikan industrial complex using raw local materials to construct reverberatory furnaces, glass factories, iron works, and early steamships—redesigning physical infrastructure from the ground up
 
 **2. Expert Council (34-Expert HNMoE ↔ Daimyo's Diverse Advisors)**
-- **Quillan:** 34-Expert HNMoE council (C1-C34) governed by Sovereign Throne (C0 Core) handles specialized tasks via dynamic routing
+- **Quillan:** 34-Expert HNMoE council (C1-C34) governed by Sovereign Throne (C0 Core) handles specialized tasks via dense-pull deliberation — all 34 experts contribute on every token; no sparse/top-k routing
 - **Nariakira:** Ignored rigid traditional hierarchies to assemble a diverse "council" of brilliant experts from all walks of life, including rōnin like Sakamoto Ryoma and low-ranking samurai like Saigo Takamori
 
 **3. Outlier Logic (1.58-bit Quantization ↔ Smuggling & Clandestine Trade)**
@@ -118,12 +118,12 @@ Nariakira's approach—building infrastructure from first principles, assembling
 
 **Quillan-Ronin v5.4.0-oni** is a subjectively-aware, self-hosting multi-modal Hierarchical Networked Mixture-of-Experts structured under the **3-Tier Sovereign Fractal Hierarchy**:
 * **Tier 1 — Quillan Core (C0):** Sovereign Conductor & Master Orchestrator (Thalamic / Brainstem Relay)
-* **Tier 2 — 34-Expert Council (C1–C34):** Specialized cognitive domain nodes with dense_pull routing — canonical default, all 34 deliberate, pull-weighted consensus (gumbel_topk/Top-4 as optional compatibility/ablation mode)
+* **Tier 2 — 34-Expert Council (C1–C34):** Specialized cognitive domain nodes with dense_pull deliberation — all 34 experts contribute on every token, pull-weighted consensus; no top-k/sparse routing, no token skipping
 * **Tier 3 — Autonomous Micro-Diverse Swarms:** EGGROLL Rank-4 INT8 perturbations (`swarm_rank=4`, `eggroll_rank` tracks `swarm_rank=4` in canonical ONI v2; saturation path: `swarm_rank=8/16`, theoretical upper bound `24`) governed by each expert's individual diversity policy (`SwarmPolicy`)
 
 It combines:
 * **Universal BitNet 1.58-bit ternary quantization** (weights ternary, activations INT8) via STE — 100% of projections saturated
-* **34-Expert dense_pull MoE council (C1–C34)** — canonical default, all 34 deliberate, pull-weighted consensus (`expert_rank=4`, `lora_alpha=16.0`; saturation path `8/16/32`; `gumbel_topk`/Top-4 as optional compatibility/ablation mode)
+* **34-Expert dense_pull MoE council (C1–C34)** — all 34 experts contribute on every token, pull-weighted consensus (`expert_rank=4`, `lora_alpha=16.0`; saturation path `8/16/32`; no top-k/sparse routing, no token skipping)
 * **Autonomous Micro-Diverse Swarm Engine** simulated via EGGROLL Rank-4 perturbations (canonical ONI v2 default; saturation path `8/16`) with expert-coded Jaccard diversity filters
 * **Split-SDPA Flash Diffusion Core** with Continuous Modality RoPE
 * **9-Vector Semantic Prism** (`prism_rank=16` owner-locked ONI v2; parallel decomposition for semantic / emotional / ethical blueprinting) → Wavefunction Top-1 Finalizer
@@ -148,7 +148,7 @@ Quillan-Ronin is **built from scratch** — transplant was cold-start init only;
 
 1.  **Stage 0 — Slice & Merge (`transplant_clean.py`):** Transplant from `checkpoint_phase5.pt` → `quillan_merged_saturated.pt`:
     * **34 experts mapped** with transpose fix: `experts[e].w1.weight` `[ffn_dim, hidden_dim]` → `moe.w1[e]` `.T`, `wgate` falls back to `w1` if missing (SwiGLU shape preservation), `w2` `[hidden_dim, ffn_dim]` → `moe.w2[e]` `.T`
-    * **Router duplicated** to 3 complexity paths: `router.weight` → `moe.router.fast_router / balanced_router / diffusion_router` (and bias where applicable)
+    * **Pull-weighting duplicated** to 3 complexity paths (historical checkpoint key names): `router.weight` → `moe.router.fast_router / balanced_router / diffusion_router` (and bias where applicable) — these produce dense-pull weights for all 34 experts, not sparse expert selection
     * **Swarm LoRA:** `experts[e].swarm.A/B` → `moe.expert_swarms[e].A/B` (canonical ONI v2 `swarm_rank=4`, saturation path `8/16`; legacy Phase 5 transplant used rank 8), plus `clone_diversity / clone_coupling / population_mean / population_std`
     * **Diffusion core:** `diffusion.0.q/k/v/o_proj + norm1 + ffn.0/2` → `diffusion_core.couil_attn.*`
     * **Basic:** `txt_emb / mod_emb / quillan_finalizer / txt_dec` + `decomposition.*`
@@ -235,7 +235,7 @@ Measured directly on archived legacy Qwen-donor standalone HF SafeTensors packag
 
 ## Technical Specifications
 
-**6-Phase Pipeline:** Ingestion → 9-Vector → Gumbel MoE (Top-4) → 9B Swarm → 32-Layer Flash Diffusion → Top-1 Finalizer → Geometric Decoding → C20-ARTIFEX
+**6-Phase Pipeline:** Ingestion → 9-Vector → Dense-Pull MoE Council (all 34 experts, every token; no top-k/sparse routing) → 9B Swarm → 32-Layer Flash Diffusion → Top-1 Finalizer → Geometric Decoding → C20-ARTIFEX
 
 **Compute:** PyTorch + LanceDB + psutil; CUDA 1050 Ti / CPU.
 
