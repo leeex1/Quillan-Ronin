@@ -239,7 +239,7 @@ Measured directly on archived legacy Qwen-donor standalone HF SafeTensors packag
 | **Commonsense-12** | `7 / 12` (**58.3%**) | `10 / 12` (**83.3%**) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
 | **Python Code Exec (`pass@1`, 4 tasks)** | `2 / 4` (**50.0%**) | `4 / 4` (**100.0%**, 4/4 EOS stop) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
 | **Interactive Chat (10 tasks) / EOS Stop** | `5 / 10` (EOS `7 / 10`) | `6 / 10` audited (`7 / 10` heuristic, EOS `9 / 10`) | `exports/diagnostics/quillan_chat_readiness_20261201.json` |
-| **CPU Throughput (`bfloat16`)** | `2.22 tok/s` | `1.38 tok/s` | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
+| **CPU Throughput (`bfloat16`)** (historical measured benchmark; current target ~100 tok/s CPU not yet measured) | `2.22 tok/s` | `1.38 tok/s` | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
 
 ## Technical Specifications
 
