@@ -27,7 +27,7 @@ base_model:
 base_model_relation: merge
 # Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for historical sparse-routing experiments, superseded — the current council is dense-pull, all 34 experts on every token, no top-k/sparse routing) — no Mistral weights were transplanted.
 ---
-## 🧭 Canonical project context
+## Canonical numbers (Dec 17, 2026) - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7. - Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main. - Dragon: larger variant, native numbers unverified. - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing. - Swarm: 35 swarms × 272M = 9.52B virtual agents. - Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.  ## 🧭 Canonical project context
 
 | | |
 | :--- | :--- |
@@ -132,7 +132,7 @@ It combines:
 
 | Spec | **Quillan Mini (v5.5 Phi-4 ONI)** | **Quillan Flagship (v5.5 Phi-4 ONI)** |
 |------|-------|-------|
-| **Total params (`dense_pull` all-34 active)** | `~0.58B` (archived legacy Qwen v3 was `554,933,173` / `0.555B`) | `~1.36B` (archived legacy Qwen v3 was `1,470,875,861` / `1.471B`) |
+| **Total params (`dense_pull` all-34 active)** | `0.6B — 599,064,677 params` (archived legacy Qwen v3 was `554,933,173` / `0.6B`) | `1.47B` (archived legacy Qwen v3 was `1,470,875,861` / `1.47B`) |
 | **Active params / token (`dense_pull`)** | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) |
 | **Backbone** | `24L` GQA (`H=896`, `F=4864`, `14Q/2KV`, `d_head=64`) | `16L` GQA (`H=2048`, `F=8192`, `32Q/8KV`, `d_head=64`) |
 | **Context** | `2,097,152` tokens (`longrope`, `rope_theta=10000.0`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=500000.0`) |
@@ -176,7 +176,7 @@ Per [Mitchell et al., 2018](https://arxiv.org/abs/1810.03993): Ronin blueprint m
 
 ## How to Get Started
 
-### Flagship (v5.4.0-oni, 12-layer)
+### Flagship (v5.5, 1.47B; historical v5.4.0-oni 12-layer code path)
 
 ```python
 import torch
@@ -223,7 +223,7 @@ See lineage above. Full script: `transplant_clean.py` (slice/merge) → pretrain
 
 Measured directly on archived legacy Qwen-donor standalone HF SafeTensors packages (`exports/quillan_mini_hf` and `exports/quillan_flagship_hf`, `151,648` vocab) loaded via `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` (`QuillanOniForCausalLM` / `QuillanRoninOni`) using `chat_template.jinja`. Retained strictly as historical reference:
 
-| Metric / Benchmark | Quillan Mini (`0.555B`) | Quillan Flagship (`1.471B`) | Evidence Artifact |
+| Metric / Benchmark | Quillan Mini (`0.6B`) | Quillan Flagship (`1.47B`) | Evidence Artifact |
 | :--- | :---: | :---: | :--- |
 | **Gate 0 CE / PPL (34-Council Active)** | `5.4875` / `241.64` (`+0.0108` vs `Qwen2.5-0.5B`) | `5.1844` / `178.47` (`+0.0188` vs `Llama-3.2-1B`) | `exports/diagnostics/quillan_fulldepth_acceptance_20261201.json` |
 | **MMLU-20 (Choice Log-Likelihood)** | `17 / 20` (**85.0%**) | `13 / 20` (**65.0%**) | `exports/diagnostics/quillan_proper_benchmark_20261201.json` |
@@ -273,7 +273,7 @@ Owner-supplied canonical destinations: [site](https://leeex1.github.io/Quillan-R
 | Topic | Honest reading |
 | :--- | :--- |
 | Benchmark tables | See Track A / B / B′ in the root README's **READ FIRST** section. Track A numbers do not describe any Quillan model. Native Track B metrics above come exclusively from `exports/diagnostics/quillan_*_20261201.json`. |
-| Fleet scale (authoritative) | **Quillan Mini (`0.555B`, `24L GQA`)**, **Quillan Flagship (`1.471B`, `16L GQA`)**, **Quillan Dragon (`1.8 GB` Ollama Falcon3-derived release)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`554.9M` / `1.471B`). |
+| Fleet scale (authoritative) | **Quillan Mini (`0.6B`, `24L GQA`)**, **Quillan Flagship (`1.47B`, `16L GQA`)**, **Quillan Dragon (`1.8 GB` Ollama Falcon3-derived release)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`599,064,677` / `1.47B`). |
 | Historical size figures | `4.57B saturated / ~480M active (Top-4) / hidden 2560` and `50257 BPE` describe superseded historical research builds (`v5.3.1` / Top-4 ablations) and do not apply to the canonical `2026-12-01` Full-Depth GQA checkpoints. |
 | License | `apache-2.0`, matching the root `LICENSE`. Older "MIT / Modified MIT" labels were stale and have been corrected. |
 | Known native limits | Zero-gradient WSP preserves strong base intelligence and 4-donor composition (`85%` Mini MMLU-LL, `100%` Flagship Code Exec), while leaving Flagship stricter on safety-adjacent prompts (refused Task 10 C buffer-overflow question despite `alpha=0.10` abliteration) and sensitive to multi-turn chat-role anchoring. |
