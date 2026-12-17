@@ -13,12 +13,22 @@ tags:
 
 # 📊 QUILLAN-RONIN — Executive Report Card (updated 2026-12-16, v5.5 status; v5.4.0-ONI record preserved below)
 
+
+
 > **Model:** Quillan-Ronin v5.5 (Mini / Flagship checkpoints) — v5.4.0-ONI Samurai record preserved in this document  
 > **Type:** Hierarchical-Networked Mixture of Experts (H-NMoE) Cognitive Architecture  
 > **Developer:** [CrashOverrideX](https://github.com/leeex1)  
 > **Live Site:** [leeex1.github.io/Quillan-Ronin](https://leeex1.github.io/Quillan-Ronin/)  
 > **HuggingFace Flagship:** [CrashOverrideX/Quillan-Ronin](https://huggingface.co/CrashOverrideX/Quillan-Ronin) | **Dragon HF:** [CrashOverrideX/Quillan-Dragon](https://huggingface.co/CrashOverrideX/Quillan-Dragon)  
 > **Ollama Hub Fleet:** [Quillan-Ronin](https://ollama.com/crashoverridex/Quillan-Ronin) · [Quillan-Ronin-mini](https://ollama.com/crashoverridex/Quillan-Ronin-mini) · [Quillan-Dragon](https://ollama.com/crashoverridex/Quillan-Dragon)  
+## Canonical numbers (Dec 17, 2026)
+- Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
+- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Dragon: larger variant, native numbers unverified.
+- Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.
+
 > **Encyclopedia:** Official **Grokipedia** Entry Live | **DeepWiki:** [deepwiki.com/leeex1/Quillan-Ronin](https://deepwiki.com/leeex1/Quillan-Ronin)  
 > **License:** Apache-2.0 (see root `LICENSE`)
 
