@@ -27,7 +27,7 @@ base_model:
 base_model_relation: merge
 # Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for historical sparse-routing experiments, superseded — the current council is dense-pull, all 34 experts on every token, no top-k/sparse routing) — no Mistral weights were transplanted.
 ---
-## Canonical numbers (Dec 17, 2026) - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7. - Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main. - Dragon: larger variant, native numbers unverified. - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing. - Swarm: 35 swarms × 272M = 9.52B virtual agents. - Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.  ## 🧭 Canonical project context
+
 
 | | |
 | :--- | :--- |
@@ -43,15 +43,23 @@ base_model_relation: merge
 
 | Dimension | Definition | Current v5.5 Phi-4 Status |
 | :--- | :--- | :--- |
+
+## Canonical numbers (Dec 17, 2026)
+- Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
+- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Dragon: larger variant, native numbers unverified.
+- Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.
 | **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism prompt-and-orchestration layer driving third-party frontier models. **Never a measurement of native Quillan weights.** | Separate harness track |
 | **Track B (Standalone Native ONI Weights)** | Local `QuillanOniForCausalLM` / `QuillanRoninOni` weights synthesized via 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` union vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 baseline labeled below) |
 | **Structural Acceptance** | Model loads cleanly, `200,005`-token union vocab resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship v5.5 pairwise checkpoints forward-smoke verified) |
 | **Capability Acceptance** | Empirical held-out `<think>` reasoning, math, code, chat, and QLON parity evaluations on v5.5 checkpoints. | **MEASURED 2026-12-16, not converged** — Mini CE 5.5117/PPL 247.6/lm-eval 0.128; Flagship CE 3.66983/PPL 39.2453/lm-eval 0.148; PPL ≤7 target not reached; backbone-scope training in progress |
 
 
-# Quillan-Ronin v5.4.0-oni — Canonical Unified Sovereign
+# Quillan-Ronin v5.5 — Canonical Unified Sovereign (historical v5.4.0-oni body superseded Dec 17, 2026)
 
-**Retires v8.1 / v5.3.1** — Single version counter `v5.4.0-oni` is canonical (see `LINEAGE.md`). This is the correct, unified build.
+**Retires v8.1 / v5.3.1** — Canonical version `v5.5` (Dec 17, 2026); `v5.4.0-oni` historical (see `LINEAGE.md`). This is the correct, unified build.
 
 > [!IMPORTANT]
 > **Scope — read this before quoting any number in this card or the root README.** The shipped canonical package is the **three-model fleet** (Flagship, Mini, Dragon). This card describes the **native ONI architecture / from-scratch lineage** implementation, which is not itself a shipped product. The large 95–100% "Comprehensive Benchmark Table" in the root README is **Track A**: the Quillan Cognitive Harness driving third-party frontier base models. It is **not** a measurement of these weights, and not a measurement of any Quillan-owned checkpoint. Our own measured checkpoints are the WSP fleet in `docs/MODEL_CARDS.md`. Never present a Track A figure as a native-model score.
