@@ -10,3 +10,6 @@
 [submodule "09 - Projects/projects/metamon-game"]
 	path = 09 - Projects/projects/metamon-game
 	url = https://github.com/leeex1/metamon-game
+[submodule "09 - Projects/projects/muse-open-kernal-research-"]
+	path = 09 - Projects/projects/muse-open-kernal-research-
+	url = https://github.com/leeex1/muse-open-kernal-research-
