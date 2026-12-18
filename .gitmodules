@@ -13,3 +13,6 @@
 [submodule "09 - Projects/projects/muse-open-kernal-research-"]
 	path = 09 - Projects/projects/muse-open-kernal-research-
 	url = https://github.com/leeex1/muse-open-kernal-research-
+[submodule "09 - Projects/quillancode"]
+	path = 09 - Projects/quillancode
+	url = https://github.com/leeex1/Quillan-ide
