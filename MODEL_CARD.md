@@ -32,7 +32,7 @@ base_model_relation: merge
 | | |
 | :--- | :--- |
 | **This repo** | Component repository in the Quillan-Ronin ecosystem. |
-| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.47B` native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`0.6B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (larger variant, native numbers unverified, historical artifact)**. |
+| **Canonical package** | Three deployed/exported models: **Quillan-Ronin Flagship (`1.574B` — `1,574,105,845` params, hidden 2048, FFN 8192, header-verified Dec 19, 2026; native `QuillanRoninOni` 16L GQA, `200,005` union vocab)**, **Quillan-Ronin Mini (`0.6B` native `QuillanRoninOni` 24L GQA, `200,005` union vocab)**, and **Quillan-Dragon (larger variant, native numbers unverified, historical artifact)**. |
 | **Donor design** | Flagship and Mini: **4-donor closed-form WSP** (`Phi-4-mini-reasoning + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B = Quillan`, zero gradient/backprop, zero donor runtime wrapper; supersedes archived legacy Qwen v3). Dragon: larger variant, native numbers unverified; historical Falcon3/Ollama artifact. |
 | **Canonical source & ranks** | Active ONI source: `03 - Training & Model/quillan_v5_4_oni.py` + `03 - Training & Model/scripts/oni_v2_config.py`. Locked ONI v2 defaults: `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`). |
 | **Reading the scores** | The 95–100% table in the root README is **Track A** — the Quillan harness on a third-party frontier base, not a Quillan checkpoint. **v5.5 native Track B measured 2026-12-16: Mini held-out CE 5.5117 / PPL 247.6 / lm-eval 0.128 (limit=100); Flagship CE 3.66983 / PPL 39.2453 / lm-eval 0.148 (limit=100). Both pipeline-done, NOT converged; generation repetitive; target PPL ≤7 not yet reached.** The `2026-12-01` table below is clearly preserved as the archived legacy Qwen-donor baseline. |
@@ -46,7 +46,7 @@ base_model_relation: merge
 
 ## Canonical numbers (Dec 17, 2026)
 - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
-- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Flagship (main): 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026), current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
 - Dragon: larger variant, native numbers unverified.
 - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
 - Swarm: 35 swarms × 272M = 9.52B virtual agents.
@@ -140,7 +140,7 @@ It combines:
 
 | Spec | **Quillan Mini (v5.5 Phi-4 ONI)** | **Quillan Flagship (v5.5 Phi-4 ONI)** |
 |------|-------|-------|
-| **Total params (`dense_pull` all-34 active)** | `0.6B — 599,064,677 params` (archived legacy Qwen v3 was `554,933,173` / `0.6B`) | `1.47B` (archived legacy Qwen v3 was `1,470,875,861` / `1.47B`) |
+| **Total params (`dense_pull` all-34 active)** | `0.6B — 599,064,677 params` (archived legacy Qwen v3 was `554,933,173` / `0.6B`) | `1.574B — 1,574,105,845 params` (16L, hidden 2048, FFN 8192, vocab 200,005; header-verified Dec 19, 2026; archived legacy Qwen v3 was `1,470,875,861` / `1.47B`) |
 | **Active params / token (`dense_pull`)** | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) |
 | **Backbone** | `24L` GQA (`H=896`, `F=4864`, `14Q/2KV`, `d_head=64`) | `16L` GQA (`H=2048`, `F=8192`, `32Q/8KV`, `d_head=64`) |
 | **Context** | `2,097,152` tokens (`longrope`, `rope_theta=10000.0`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=500000.0`) |
@@ -184,7 +184,7 @@ Per [Mitchell et al., 2018](https://arxiv.org/abs/1810.03993): Ronin blueprint m
 
 ## How to Get Started
 
-### Flagship (v5.5, 1.47B; historical v5.4.0-oni 12-layer code path)
+### Flagship (v5.5, 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005, header-verified Dec 19, 2026; historical v5.4.0-oni 12-layer code path)
 
 ```python
 import torch
@@ -281,7 +281,7 @@ Owner-supplied canonical destinations: [site](https://leeex1.github.io/Quillan-R
 | Topic | Honest reading |
 | :--- | :--- |
 | Benchmark tables | See Track A / B / B′ in the root README's **READ FIRST** section. Track A numbers do not describe any Quillan model. Native Track B metrics above come exclusively from `exports/diagnostics/quillan_*_20261201.json`. |
-| Fleet scale (authoritative) | **Quillan Mini (`0.6B`, `24L GQA`)**, **Quillan Flagship (`1.47B`, `16L GQA`)**, **Quillan Dragon (larger variant, native numbers unverified, historical artifact)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`599,064,677` / `1.47B`). |
+| Fleet scale (authoritative) | **Quillan Mini (`0.6B`, `24L GQA`)**, **Quillan Flagship (`1.574B` — `1,574,105,845` params, `16L GQA`, hidden 2048, FFN 8192, vocab 200,005, header-verified Dec 19, 2026)**, **Quillan Dragon (larger variant, native numbers unverified, historical artifact)**. In canonical `dense_pull` mode, **all 34 Council experts execute every forward pass**, so active parameters equal total model parameters (`599,064,677` / `1.574B`). |
 | Historical size figures | `4.57B saturated / ~480M active (Top-4) / hidden 2560` and `50257 BPE` describe superseded historical research builds (`v5.3.1` / Top-4 ablations) and do not apply to the canonical `2026-12-01` Full-Depth GQA checkpoints. |
 | License | `apache-2.0`, matching the root `LICENSE`. Older "MIT / Modified MIT" labels were stale and have been corrected. |
 | Known native limits | Zero-gradient WSP preserves strong base intelligence and 4-donor composition (`85%` Mini MMLU-LL, `100%` Flagship Code Exec), while leaving Flagship stricter on safety-adjacent prompts (refused Task 10 C buffer-overflow question despite `alpha=0.10` abliteration) and sensitive to multi-turn chat-role anchoring. |
