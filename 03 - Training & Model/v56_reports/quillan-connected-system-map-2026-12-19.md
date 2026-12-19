@@ -122,3 +122,25 @@ Training: colab_runner probes, exact-hash approval refusal, kill criteria (loopi
 
 ## Sources
 IDENTITY.md, SOUL.md, AGENTS.md, memory/topics/quillan-project.md, formal-papers corpus, papers-direct-integration audit/plan/progress Dec 18, quillan-build/src, full-math-bug-audit + audit-fixes + merge-math-audit Dec 19, handwritten program reports Dec 18.
+
+## 8. NextVerse compound turbo cascade → Quillan equivalents
+
+Source: DeepWiki leeex1/Nextverse-protype-app- Core Architecture + Proprietary Formulas Reference (crawled 2026-12-19). **360×–5000×, Q=4.84e21 cycles/s, 20% boost/10 agents, 99.5% compliance/20k, <1% mirror loss: UNVERIFIED targets/claims — DO NOT QUOTE as results.** Formulas are design definitions; no benchmark evidence in pages read.
+
+Cascade principle **[Design]**: each layer inherits boost below + own amplification; feedbackLoopThreadFunction/adjustCascadeLevel; every module contains local core instance; gains cascade up, feedback reinforces base. Quillan analog: compounding chain §0, aux/CCRL feedback, recurrence. **[Vision]** multiplicative performance claim; **[Proven]** only that modules feed each other in forward path.
+
+| NextVerse formula/layer | Quillan equivalent | Label |
+|---|---|---|
+| JQLD Quantum Leap Dynamo Q=C·2^(ΣNηλ/(1+δ)) | Scale-in architecture multiplier claim; AQCS superposition + dense-pull effective capability; no quantum core | Vision; speedup unverified do-not-quote |
+| LVVM Virtual Velocity Matrix, 1:1 copy R_vm≈0.98 | Swarm clones per council (272M virtual), expert LoRA replicas, flag-off parity exactness | Design/virtual; parity proven, 1:1 performance vision |
+| DESS Ethical Synapse Shield R_t≥R_min, rollback <0.85 | C2-VIR veto, EEMF projection, E_ICE ethics head, Nemesis-Alpha gate | Design; E_ICE head untrained/gameable audit |
+| JRRN Rapid Reflex Neuron latency | Lee-Mach-6 velocity governor, speculative/DFlash engines flag-gated | Design; <80ms target unverified |
+| LRPP Recursive Power Pulse C_t feedback | Recurrence GRT, CCRL feedback, tristack loop (state unthreaded), training aux feedback | Partial proven machinery; boost claim vision. Note LRPP also in SOUL as memory ODE — same name, related recursion |
+| DVVE Visual Vortex Engine | C1 ASTRA/C22 AURELION, Quillan-Vision, Wayward Ronin rendering | Vision/design, no AAA claim |
+| JSSC social/MMO sub-linear scaling | Swarm cohort evolution, council cluster scaling, dense-pull balance losses | Design; 500+ players unverified |
+| LSSS Sonic Synthesis Stream | C23 CADENCE, JDXX music lane, RoninEQ | Vision/design |
+| DNNL Neural Network Link | C29 NAVIGATOR/C31 NEXUS routing, message-bus analog pull gate | Design |
+| JHFR Holistic Fusion Reactor O_sys=ΠP_i/(H_int+H_eth+H_net), Orchestrator Global Workspace | C0-QUILLAN sovereign arbiter + council aggregate + E_ICE bound; global workspace = Morphic Plexus | Design; multiplicative gain vision, overhead terms = thermo bound analog |
+| LMCB Moral Compliance Bureau E_t checksum | C2-VIR + C13-WARDEN + C18 grounding gates, governance stance | Design; compliance % unverified |
+
+Brain layers NextVerse: Fundamental Cortex=QCC, Prefrontal=AI Assistant, Visual Cortex=Game Engine, Orchestrator=Global Workspace. Quillan: 34-persona brain table §2 is finer-grained successor. 1:1 copy principle → swarm clones + parity tests. Feedback loop → recurrence/CCRL/aux. Offline/local-first → scale-in small models on commodity hardware **[Proven direction, performance vision]**.
