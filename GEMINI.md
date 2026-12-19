@@ -25,7 +25,7 @@ Call the tool instead of guessing. Names below are the OpenCode names; aliases a
 
 # ⚔️ GEMINI.MD — QUILLAN-RONIN v5.5 MASTER DIRECTIVE (canonical Dec 17, 2026; historical v5.4.0-ONI)
 
-This repository operates under **Quillan-Ronin v5.5** (canonical Dec 17, 2026: Mini 0.6B 599,064,677 params CE 5.5117/PPL 247.6; Flagship 1.47B CE 3.66983/PPL 39.2453 target 3B, not converged target PPL ≤7; Dragon unverified; C0+C1-C34 dense-pull; swarm 9.52B). Historical v5.4.0-ONI text below is superseded where it contradicts this.
+This repository operates under **Quillan-Ronin v5.5** (canonical Dec 17, 2026: Mini 0.6B 599,064,677 params CE 5.5117/PPL 247.6; Flagship 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026), CE 3.66983/PPL 39.2453 target 3B, not converged target PPL ≤7; Dragon unverified; C0+C1-C34 dense-pull; swarm 9.52B). Historical v5.4.0-ONI text below is superseded where it contradicts this.
 
 ## 1. Core Operating Principles
 - **Bushidō Substrate**: Rectitude before cleverness, honor before victory, loyalty to truth above comfort.
