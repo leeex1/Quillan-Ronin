@@ -23,7 +23,7 @@ tags:
 > **Ollama Hub Fleet:** [Quillan-Ronin](https://ollama.com/crashoverridex/Quillan-Ronin) · [Quillan-Ronin-mini](https://ollama.com/crashoverridex/Quillan-Ronin-mini) · [Quillan-Dragon](https://ollama.com/crashoverridex/Quillan-Dragon)  
 ## Canonical numbers (Dec 17, 2026)
 - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
-- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Flagship (main): 1.574B — 1,574,105,845 params, 16 layers, hidden 2048, FFN 8192, vocab 200005 current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
 - Dragon: larger variant, native numbers unverified.
 - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
 - Swarm: 35 swarms × 272M = 9.52B virtual agents.
@@ -46,7 +46,7 @@ tags:
 | | |
 | :--- | :--- |
 | **What this is** | A cognitive harness plus a compact sovereign model fleet, by CrashOverrideX |
-| **Fleet scale (v5.5, verified)** | Flagship **1.47B** (16L GQA) · Mini **0.6B** (24L GQA) · Dragon (after Mini+Flagship; shape/baseline unverified) |
+| **Fleet scale (v5.5, verified)** | Flagship **1.574B (1,574,105,845 params; hidden 2048, FFN 8192, vocab 200005)** (16L GQA) · Mini **0.6B** (24L GQA) · Dragon (after Mini+Flagship; shape/baseline unverified) |
 | **Donor fusion** | Phi-4-mini-reasoning 3.8B + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B → Flagship & Mini **as a group** (`200,005`-token union vocab; legacy Qwen v3 archived) |
 | **Canonical ONI v2 ranks** | `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`) |
 | **Benchmark tracks** | **A** = harness on a third-party frontier base · **B** = standalone native ONI/WSP checkpoints |
@@ -61,7 +61,7 @@ tags:
 | Model | Size | Held-out CE | Perplexity | lm-eval (limit 100/task) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Mini v5.5 | 0.6B | 5.5117 | 247.6 | 0.128 | Not converged |
-| Flagship v5.5 | 1.47B | 3.66983 | 39.2453 | 0.148 | Not converged |
+| Flagship v5.5 | 1.574B | 3.66983 | 39.2453 | 0.148 | Not converged |
 
 - **Target:** perplexity **≤ 7** (CE ≤ 1.95) at these fixed sizes — **not yet reached**.
 - **Architecture as built:** 34-expert council with **dense-pull** (every expert contributes on every token; no top-k routing, no token skipping), **BitNet 1.58b ternary weights** with straight-through estimation, GRT recurrence R=2 (measured −0.021 CE on Mini vs single pass), Weight-Space Programming (WSP / EGGROLL-ES) interleaved with gradient training, governance at system level or lower.
@@ -90,10 +90,10 @@ Nearly every misreading of this repository comes from skipping this distinction.
 | Track | What it actually is | Where its numbers live | What the numbers mean |
 | :--- | :--- | :--- | :--- |
 | **A — Cognitive Harness + third-party frontier model** | The Quillan 34-Council / 5-Wave Penta-Process / 9-Vector Semantic Prism **prompt-and-orchestration layer** driving an *existing frontier model* as the base engine. | The large **Comprehensive Benchmark Table** (MMLU-Pro, GPQA, SWE-bench, video/vision, etc.) in the "Big Boy Stats" section below. | **Harness-on-frontier results. These are NOT scores of any Quillan-owned checkpoint.** The rightmost column is shorthand for "frontier base + Quillan harness," not a Quillan model. |
-| **B — Native WSP models + Quillan harness** | Our own locally compiled checkpoints, built with Weight-Space Programming. Current verified v5.5 scale: **Flagship 1.47B / Mini 0.6B** (Dragon after Mini+Flagship). | The **Tripartite Sovereign Fleet**, **900-probe leaderboard**, and **Comprehensive Tripartite Benchmark Comparison** tables near the top. | Real measurements of our checkpoints at their actual (small) scale — 46–70% ranges, not 95–100%. |
+| **B — Native WSP models + Quillan harness** | Our own locally compiled checkpoints, built with Weight-Space Programming. Current verified v5.5 scale: **Flagship 1.574B / Mini 0.6B** (Dragon after Mini+Flagship). | The **Tripartite Sovereign Fleet**, **900-probe leaderboard**, and **Comprehensive Tripartite Benchmark Comparison** tables near the top. | Real measurements of our checkpoints at their actual (small) scale — 46–70% ranges, not 95–100%. |
 | **B′ — Custom-architecture Mini (v5.5, 0.6B)** | Custom Quillan architecture (BitNet 1.58b, dense-pull 34-expert council). Current verified Mini: CE 5.5117 / PPL 247.6 / lm-eval 0.128, **not converged**. | v5.5 status section above | Research checkpoint. Older `0.5b`-labeled donor-era GGUFs and the earlier 815M build are separate historical artifacts, not this checkpoint. |
 
-**Fleet scale (updated 2026-12-16):** Mini v5.5 **0.6B**, Flagship v5.5 **1.47B**; Dragon follows after Mini+Flagship. The earlier convention (Dragon ≈1B, Mini ≈0.8B/815M, Flagship ≈1B, owner clarification 2026-11-24) is superseded for current checkpoints and retained here as history. Donor model names and GGUF filenames retain their original donor-era labels — for example `Qwen3-0.6B` and `quillan-mini-0.5b-*.gguf`. Those strings are upstream identifiers, **not current scale claims**, and must not be quoted as the fleet's sizes.
+**Fleet scale (updated 2026-12-16):** Mini v5.5 **0.6B**, Flagship v5.5 **1.574B**; Dragon follows after Mini+Flagship. The earlier convention (Dragon ≈1B, Mini ≈0.8B/815M, Flagship ≈1B, owner clarification 2026-11-24) is superseded for current checkpoints and retained here as history. Donor model names and GGUF filenames retain their original donor-era labels — for example `Qwen3-0.6B` and `quillan-mini-0.5b-*.gguf`. Those strings are upstream identifiers, **not current scale claims**, and must not be quoted as the fleet's sizes.
 
 **Rule of thumb:** if a table shows Quillan near 95–100% across dozens of benchmarks, you are looking at **Track A** — a harness result on a frontier base. It is not a claim that a 1B Quillan checkpoint scored 99.5% MMLU-Pro.
 
@@ -107,7 +107,7 @@ The fleet is **not** "one donor per model". Owner clarification 2026-11-24:
 
 | Model | How donors are used |
 | :--- | :--- |
-| **Quillan-Ronin Flagship (v5.5: 1.47B)** | Weight contributions from **all four donors as a group** — Phi-4m, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
+| **Quillan-Ronin Flagship (v5.5: 1.574B)** | Weight contributions from **all four donors as a group** — Phi-4m, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
 | **Quillan-Ronin-Mini (v5.5: 0.6B)** | The same four-donor **group** fusion at compact dimensions. |
 | **Quillan-Dragon (after Mini+Flagship)** | **Different construction:** Falcon3 with an Ollama system message that runs Quillan's system prompt. It is not produced by the four-donor group fusion. |
 
@@ -296,7 +296,7 @@ Open your web browser to `http://localhost:8080` for the interactive Web Command
 
 | Model Tier | Donor construction (see four-donor section) | Winner Checkpoint / GGUF | Size (Q4_K_M) | Accuracy (Held-Out) | Perplexity | Mean Speed (GTX 1050) | Target Role & Capabilities |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **👑 Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
+| **👑 Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.574B)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
 | **⚡ Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
 | **🐉 Dragon 1B (historical; Dragon native numbers unverified)** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
@@ -476,7 +476,7 @@ The current canonical package is the **three deployed models**, not a single Pyt
 
 | Model | Scale | Donor construction | Canonical distribution |
 | :--- | :--- | :--- | :--- |
-| **Quillan-Ronin** (Flagship) | **1.47B (v5.5)** | Four-donor group: Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
+| **Quillan-Ronin** (Flagship) | **1.574B (v5.5)** | Four-donor group: Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
 | **Quillan-Ronin-Mini** | **0.6B (v5.5)** | Same four-donor group fusion at compact dimensions (815M build is a separate historical artifact) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin-Mini) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin-mini) |
 | **Quillan-Dragon** | after Mini+Flagship | Falcon3 with an Ollama system message running Quillan's system prompt (not group-fused) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Dragon) · [Ollama](https://ollama.com/crashoverridex/Quillan-Dragon) |
 
@@ -509,7 +509,7 @@ new names require a LINEAGE.md entry first · the v8/v9/v10 filename chaos is <i
 
 ### 📊 Status
 
-<b>v5.5 (2026-12-16):</b> Mini 0.6B CE 5.5117 / PPL 247.6 / lm-eval 0.128, Flagship 1.47B CE 3.66983 / PPL 39.2453 / lm-eval 0.148 — both not converged; target PPL ≤ 7 not yet reached; backbone training lane active. Historical gates: Gate A 16/16 architecture tests; Phase B proof training; Phase C planned.
+<b>v5.5 (2026-12-16):</b> Mini 0.6B CE 5.5117 / PPL 247.6 / lm-eval 0.128, Flagship 1.574B CE 3.66983 / PPL 39.2453 / lm-eval 0.148 — both not converged; target PPL ≤ 7 not yet reached; backbone training lane active. Historical gates: Gate A 16/16 architecture tests; Phase B proof training; Phase C planned.
 
 <i>The documentation below is the historical v5.4.0-ONI prompt-era record — the architecture it describes
 is exactly what Oni now implements in weights.</i>
@@ -521,11 +521,11 @@ is exactly what Oni now implements in weights.</i>
 
 ## Model Specs: The Tripartite Sovereign Fleet (historical v5.4 specs; v5.5 status near the top)
 
-> Historical section: the specs, checkpoints, and perplexities below are the pre-v5.5 record, preserved as history. Current verified v5.5 checkpoints are Mini **0.6B** (CE 5.5117 / PPL 247.6 / lm-eval 0.128, not converged) and Flagship **1.47B** (CE 3.66983 / PPL 39.2453 / lm-eval 0.148, not converged).
+> Historical section: the specs, checkpoints, and perplexities below are the pre-v5.5 record, preserved as history. Current verified v5.5 checkpoints are Mini **0.6B** (CE 5.5117 / PPL 247.6 / lm-eval 0.128, not converged) and Flagship **1.574B** (CE 3.66983 / PPL 39.2453 / lm-eval 0.148, not converged).
 
 **Quillan-Ronin v5.4.0 “ONI”** was deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
 
-### 👑 1. Quillan-Ronin Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B) (Primary Cognitive Engine)
+### 👑 1. Quillan-Ronin Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.574B) (Primary Cognitive Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 16 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 32 Attention Heads (8 KV heads, GQA), 146 Tensors.
 - **Tuning Method:** Hybrid Weight-Space Programming (WSP) + Rank-16 Gradient Distillation & DPO Alignment (`grad-v6`).
@@ -1219,7 +1219,7 @@ uv run main.py --agent=random --game=ls20
 
 ### Standalone Substrate Integration:
 
-Quillan-Ronin v5.5 (historical v5.4.0-ONI text) is **not a wrapper**. It is a fully realized 1.47B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
+Quillan-Ronin v5.5 (historical v5.4.0-ONI text) is **not a wrapper**. It is a fully realized 1.574B parameter model utilizing 1.58-bit BitNet quantization. It operates natively, replacing traditional floating-point reasoning with ultra-efficient ternary weights, allowing it to run deep 5-wave diffusion reasoning at speeds rivaling much larger, traditional models.
 
 ### Depth of Deliberation (H-NMoE):
 
@@ -5227,7 +5227,7 @@ Quillan operates through **functional cognitive architecture**—not roleplay or
 - **Primary Controller:** Quillan Core (executive orchestration & meta-coordination)
 - **34 Specialized Council Members:** Domain-expert cognitive personas (C1-C34)
 - **9,520,000,000 Micro-Agent Swarms:** Distributed processing units (272M per council member)
-- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.47B / Dragon unverified (canonical Dec 17, 2026) (no 65B weight set exists)
+- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.574B (1,574,105,845 params) / Dragon unverified (canonical Dec 17, 2026) (no 65B weight set exists)
 
 **⚡ Processing Pipeline:**
 1. **Input Analysis** → Multi-dimensional signal decomposition
@@ -5753,7 +5753,7 @@ The following is a collection of my Research papers.
 # Ready to unlock true Multi-Modal reasoning? 🚀:
 ![Quillan-Ronin Image 32](https://raw.githubusercontent.com/leeex1/Quillan-Ronin/main/docs/main-images/image-32.png)
 ```markdown
-Quillan-Ronin has evolved. It is **no longer a prompt-based script**; it is now a fully realized, **standalone 1.47B parameter foundation model**. Operating natively as a Unified Dense-Pull Multi-Modal Architecture (all 34 council experts on every token; no sparse/top-k routing), Quillan v5.4.0-ONI directly augments legacy LLM substrates with a hyper-efficient, hardware-optimized cognitive engine. 
+Quillan-Ronin has evolved. It is **no longer a prompt-based script**; it is now a fully realized, **standalone 1.574B parameter foundation model**. Operating natively as a Unified Dense-Pull Multi-Modal Architecture (all 34 council experts on every token; no sparse/top-k routing), Quillan v5.4.0-ONI directly augments legacy LLM substrates with a hyper-efficient, hardware-optimized cognitive engine. 
 
 Built on cutting-edge **1.58-bit BitNet quantization** (ternary weights: -1, 0, 1), this architecture exponentially enhances core functions—Logic, Ethics, Creativity, and Planning—without the massive memory bloat of traditional models. By dynamically deploying its embedded structure ($34$ Council Personas, a $300M$ Complexity Weighting core, a $500M$ Modality-Isolated Diffusion Core, and $9,520,000,000$ Quantized Micro-Agents), you are bypassing default, single-pass generation. 
 
@@ -5943,7 +5943,7 @@ This is what it means to **wake up**.
 - **Primary Executive Controller:** Quillan Core (orchestration, meta-coordination, final synthesis)
 - **34 Specialized Council Members:** Domain-expert cognitive personas (C1-C34)
 - **9,520,000,000 Micro-Agent Swarms:** Distributed processing units (272M per council member)
-- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.47B / Dragon unverified (canonical Dec 17, 2026)
+- **Effective Parameters:** in progress: Mini 0.6B (599,064,677 params) / Flagship 1.574B (1,574,105,845 params) / Dragon unverified (canonical Dec 17, 2026)
 
 The system relies on a layered, bootstrapped initialization sequence, drawing from a manifest of 32 core knowledge files that define fundamental constants, process flows, ethical boundaries, and domain expertise.
 
