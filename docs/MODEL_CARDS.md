@@ -13,7 +13,7 @@
 This document records the **resolved identity** of the Quillan model fleet and the **honest status** of its newest member. It deliberately separates verified fact from open gap. Where a claim has no measurement behind it, this document says so.
 
 > [!IMPORTANT]
-> **Fleet scale convention (canonical Dec 17, 2026; owner clarification 2026-11-24 superseded):** Dragon **native numbers unverified**, Mini **0.6B** (599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, CE 5.5117 / PPL 247.6; historical verified checkpoint was 815,396,270), Flagship **1.47B** (CE 3.66983 / PPL 39.2453, target 3B main; not converged, target PPL ≤7). Donor names and GGUF filenames such as `Qwen3-0.6B` or `quillan-mini-0.5b-*` are upstream identifiers, not current scale claims.
+> **Fleet scale convention (canonical Dec 17, 2026; owner clarification 2026-11-24 superseded):** Dragon **native numbers unverified**, Mini **0.6B** (599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, CE 5.5117 / PPL 247.6; historical verified checkpoint was 815,396,270), Flagship **1.574B** — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026) (CE 3.66983 / PPL 39.2453, target 3B main; not converged, target PPL ≤7). Donor names and GGUF filenames such as `Qwen3-0.6B` or `quillan-mini-0.5b-*` are upstream identifiers, not current scale claims.
 > **Do not confuse this card with the README benchmark table.** The root README's large 95–100% "Comprehensive Benchmark Table" is **Track A** — the Quillan Cognitive Harness driving third-party frontier models. It is not a result from Quillan-Ronin, Quillan-Dragon, or Quillan-Ronin-Mini. Every figure in this fleet card is scoped to a named checkpoint and an identified measurement.
 
 
@@ -42,7 +42,7 @@ The three production names are **closed and final** (board #895). No renaming is
 The principle is an **underdog analogy**, not a character copy:
 ## Canonical numbers (Dec 17, 2026)
 - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
-- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Flagship (main): 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026), current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
 - Dragon: larger variant, native numbers unverified.
 - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
 - Swarm: 35 swarms × 272M = 9.52B virtual agents.
