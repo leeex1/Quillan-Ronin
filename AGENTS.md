@@ -35,7 +35,7 @@ for final arbitration by the root agent.
 
 <!-- CANONICAL-COUNCIL-ROSTER:BEGIN -->
 
-> **Canonical numbers (Dec 17, 2026):** Mini 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, CE 5.5117 / PPL 247.6; Flagship 1.47B CE 3.66983 / PPL 39.2453, target 3B main, not converged target PPL ≤7; Dragon larger variant native numbers unverified; C0 QUILLAN + C1-C34 dense-pull, no sparse top-k/Gumbel routing; swarm 35 × 272M = 9.52B. Historical figures below (1.2B/0.5B/1B, Gumbel/top-k, tok/s) are superseded where they contradict this.
+> **Canonical numbers (Dec 17, 2026):** Mini 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, CE 5.5117 / PPL 247.6; Flagship 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026), CE 3.66983 / PPL 39.2453, target 3B main, not converged target PPL ≤7; Dragon larger variant native numbers unverified; C0 QUILLAN + C1-C34 dense-pull, no sparse top-k/Gumbel routing; swarm 35 × 272M = 9.52B. Historical figures below (1.2B/0.5B/1B, Gumbel/top-k, tok/s) are superseded where they contradict this.
 ## 👑 The Sovereign Cognitive Hierarchy — Complete Agent & Swarm Roster
 
 Quillan-Ronin v5.5 (canonical Dec 17, 2026; historical v5.4.0-ONI) operates as a 3-tier fractal cognitive architecture:
