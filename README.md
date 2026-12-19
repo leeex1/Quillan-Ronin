@@ -21,13 +21,25 @@ tags:
 > **Live Site:** [leeex1.github.io/Quillan-Ronin](https://leeex1.github.io/Quillan-Ronin/)  
 > **HuggingFace Flagship:** [CrashOverrideX/Quillan-Ronin](https://huggingface.co/CrashOverrideX/Quillan-Ronin) | **Dragon HF:** [CrashOverrideX/Quillan-Dragon](https://huggingface.co/CrashOverrideX/Quillan-Dragon)  
 > **Ollama Hub Fleet:** [Quillan-Ronin](https://ollama.com/crashoverridex/Quillan-Ronin) · [Quillan-Ronin-mini](https://ollama.com/crashoverridex/Quillan-Ronin-mini) · [Quillan-Dragon](https://ollama.com/crashoverridex/Quillan-Dragon)  
-## Canonical numbers (Dec 17, 2026)
+## Canonical numbers (Dec 19, 2026 audit-corrected)
 - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
 - Flagship (main): 1.574B — 1,574,105,845 params, 16 layers, hidden 2048, FFN 8192, vocab 200005 current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
 - Dragon: larger variant, native numbers unverified.
 - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
-- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents (design/virtual budget; executed per-expert adapter 516,216 params, sampled population 30).
 - Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.
+
+> **Audit corrections (Dec 19, 2026) — canonical honesty block.** Where older sections below conflict with this block, this block wins; older text is historical/design unless labeled measured.
+> - **KV cache (corrected):** Mini GQA 14Q/2KV, 24L = **12 KiB/token** (48 MiB@4k, 1.5 GiB@128k, 24 GiB@2M). Flagship 32Q/8KV, 16L = **32 KiB/token** (64 GiB@2M). Earlier 84/168 GiB and 72/144 GiB figures used wrong geometry — superseded.
+> - **Swarm:** 35×272M=9.52B is the **design/virtual budget**, not executed parameters. Executed per-expert adapter params: 516,216 total (172,032 trainable); sampled ES population 30. Claims below stating 9.52B as deployed/executed are design language.
+> - **Context:** enforced cap **4096**, trained/eval 1024, 128k finish definition, **2M aspiration** (no RoPE scaling in checkpoint). 2,097,152 / 1M+ / infinite figures below are spec/aspiration, not current capability.
+> - **Ternary scope:** prism + recurrence-gate ternary in forward; **backbone BF16** (357.8M ternary-constrained values stored BF16, no packed storage in shipped checkpoint). "Ternary everywhere" below is overstated.
+> - **Council gate:** shipped checkpoint moe_gate is exactly 0 — council contributes 0 by default until hand-written gate enabled (flag OFF default in shipped code; fix in progress Dec 19). Expert train/eval mismatch is a known default bug under fix.
+> - **Benchmarks:** Big Boy Track-A cells are **presentation arithmetic / pending re-test — do not quote** (incl. ARC-AGI-3 "99s", unverified, no artifact). 900-probe leaderboard/HLE cells: **unverified, no provenance artifact**. Dragon PPL 4.4029 / 73% / 59% / tok/s: **historical quick-run, unverified**; Dragon native numbers unverified.
+> - **Tokenizer:** embed 200,005 rows; tokenizer added-token ids reach 200,028 (out-of-embedding) — known bug, specials table being canonicalized. Do not emit ids ≥200,005.
+> - **Flagship size:** 1,574,105,845 from PC header Dec 19; residual 191,417,077 not yet header-verified on VM — treat exact total as PC-header-sourced. 1.36B/1.4B labels superseded.
+> - **License:** Apache-2.0 claimed in docs; GitHub detection NOASSERTION — root LICENSE governs, detection mismatch known.
+> - Rank-8 / tok/s / stale-date figures below are historical unless in canonical block. Mini live unique params 596,237,755 (599,064,677 incl. dead tensors).
 
 > **Encyclopedia:** Official **Grokipedia** Entry Live | **DeepWiki:** [deepwiki.com/leeex1/Quillan-Ronin](https://deepwiki.com/leeex1/Quillan-Ronin)  
 > **License:** Apache-2.0 (see root `LICENSE`)
@@ -298,7 +310,7 @@ Open your web browser to `http://localhost:8080` for the interactive Web Command
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **👑 Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.574B)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
 | **⚡ Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
-| **🐉 Dragon 1B (historical; Dragon native numbers unverified)** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
+| **🐉 Dragon 1B (historical; Dragon native numbers unverified)** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | 73.0% Science / 59% MMLU (historical quick-run, unverified) | 4.4029 (unverified) | 46.2 tok/s (historical) | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
 ### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes) — historical, pre-v5.5
 
@@ -556,7 +568,7 @@ is exactly what Oni now implements in weights.</i>
 - **Production Checkpoint:** `quillan-dragon-1b-wsp-v3-q4_k_m.gguf` (SHA-256: `176b0b64f82e7e3352794eb84e5ec468249826317bc2dffbebb48fb3c1cbaf8b`).
 - **Disk Footprint:** 1008.07 MB (`1,057,043,008 bytes`) in `Q4_K_M` | 1.78 GB in `Q8_0`.
 - **Accuracy (Held-Out 17-Item Gate):** **70.6% (12/17)** (+17.7% absolute gain over the 52.9% released baseline).
-- **Perplexity (Held-Out Corpus):** **4.4029 PPL** (down from 4.8200).
+- **Perplexity (historical quick-run, unverified Dec 19 audit):** 4.4029 PPL (down from 4.8200) — do not quote as Dragon native.
 - **Inference Speed (Local GTX 1050 4GB):** **46.2 tok/s mean**, **51.5 tok/s peak** (Prompt processing: **195.8 tok/s**).
 - **Context Window:** 8,192 / 32,768 tokens.
 - **Primary Role:** Mathematical formula validation, BitNet STE kernel verification, formal reasoning, deep abductive logic.
@@ -1035,7 +1047,7 @@ The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harn
 ## Comprehensive Benchmark Table — Track A: Harness + Third-Party Frontier Base (historical, pre-v5.5; not native checkpoint scores)
 
 > [!WARNING]
-> **Provisional scores — do not quote.** An earlier pass inflated several Track A results on HLE, HLE-Verified, HLE w/ tool, GPQA Diamond, SuperGPQA, HMMT Feb/Nov 2025, IMOAnswerBench, AIME26 and ZEROBench. Those cells are now marked **pending re-test** until the harness is re-run. The rest of the table is unchanged, and the **ARC-AGI-3 public harness result (in the 99s)** is a separate result from the still-pending private evaluation. The average uplift multiplier is also pending a new measurement.
+> **Provisional scores — do not quote.** An earlier pass inflated several Track A results on HLE, HLE-Verified, HLE w/ tool, GPQA Diamond, SuperGPQA, HMMT Feb/Nov 2025, IMOAnswerBench, AIME26 and ZEROBench. Those cells are now marked **pending re-test** until the harness is re-run. **ALL Track-A numeric cells in this table are pending re-test / presentation arithmetic — do not quote any cell.** The ARC-AGI-3 "99s" claim is unverified (no artifact) and withdrawn pending private evaluation. The average uplift multiplier is also pending a new measurement.
 
 
 > **Column label correction:** the final column was previously labeled `Quillan-Ronin v5.4.0-ONI`, which readers repeatedly mistook for our standalone model. It is relabeled below to state what it actually measures.
@@ -1186,7 +1198,7 @@ uv run main.py --agent=random --game=ls20
 - **MMLU / HLE** → Knowledge breadth & frontier reasoning (Council C6-OMNIS, C7-LOGOS, C25-PROMETHEUS)
 - **ARC-AGI-1/2** → Abstraction & program-synthesis fluid intelligence (34-expert H-NMoE dense-pull deliberation — all 34 experts, every token)
 - **ARC-AGI-3** → Interactive agentic generalization (C31-NEXUS orchestration, C32-AEON world-model simulation)
-- **ARC-AGI-3 status:** public harness evals are in the **99s**; the **private ARC Prize evaluation is pending**. Do not present the private score as known or mix the two.
+- **ARC-AGI-3 status:** "99s" public-harness claim **unverified/withdrawn Dec 19, 2026** (no artifact); **private ARC Prize evaluation pending**. Do not present the private score as known or mix the two.
 - **Native multi-modal spatio-temporal evals** → Vision/audio/video grounding via the Modality-Isolated Diffusion core and shared 1024D latent space
 
 > ⚠️ Note: The previous local zip mirrors (`Quillan-v5.4.0-ONI/testing/ARC-AGI-master.zip` and `ARC-AGI-2-main.zip`) have been moved/deleted and return 404. Use the canonical upstream links above instead. The Hugging Face model repo (`CrashOverrideX/Quillan-Ronin`) currently hosts only Codeium/Obsidian cache and mismatched `.pt` weights — it is **not** a clean model artifact source. Use GitHub (`leeex1/Quillan-Ronin`) as the canonical repo.

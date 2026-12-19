@@ -44,13 +44,25 @@ base_model_relation: merge
 | Dimension | Definition | Current v5.5 Phi-4 Status |
 | :--- | :--- | :--- |
 
-## Canonical numbers (Dec 17, 2026)
+## Canonical numbers (Dec 19, 2026 audit-corrected)
 - Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
 - Flagship (main): 1.574B — 1,574,105,845 params, 16L, hidden 2048, FFN 8192, vocab 200,005 (header-verified Dec 19, 2026), current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
 - Dragon: larger variant, native numbers unverified.
 - Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
-- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents (design/virtual budget; executed per-expert adapter 516,216 params, sampled population 30).
 - Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.
+
+> **Audit corrections (Dec 19, 2026) — canonical honesty block.** Where older sections below conflict with this block, this block wins; older text is historical/design unless labeled measured.
+> - **KV cache (corrected):** Mini GQA 14Q/2KV, 24L = **12 KiB/token** (48 MiB@4k, 1.5 GiB@128k, 24 GiB@2M). Flagship 32Q/8KV, 16L = **32 KiB/token** (64 GiB@2M). Earlier 84/168 GiB and 72/144 GiB figures used wrong geometry — superseded.
+> - **Swarm:** 35×272M=9.52B is the **design/virtual budget**, not executed parameters. Executed per-expert adapter params: 516,216 total (172,032 trainable); sampled ES population 30. Claims below stating 9.52B as deployed/executed are design language.
+> - **Context:** enforced cap **4096**, trained/eval 1024, 128k finish definition, **2M aspiration** (no RoPE scaling in checkpoint). 2,097,152 / 1M+ / infinite figures below are spec/aspiration, not current capability.
+> - **Ternary scope:** prism + recurrence-gate ternary in forward; **backbone BF16** (357.8M ternary-constrained values stored BF16, no packed storage in shipped checkpoint). "Ternary everywhere" below is overstated.
+> - **Council gate:** shipped checkpoint moe_gate is exactly 0 — council contributes 0 by default until hand-written gate enabled (flag OFF default in shipped code; fix in progress Dec 19). Expert train/eval mismatch is a known default bug under fix.
+> - **Benchmarks:** Big Boy Track-A cells are **presentation arithmetic / pending re-test — do not quote** (incl. ARC-AGI-3 "99s", unverified, no artifact). 900-probe leaderboard/HLE cells: **unverified, no provenance artifact**. Dragon PPL 4.4029 / 73% / 59% / tok/s: **historical quick-run, unverified**; Dragon native numbers unverified.
+> - **Tokenizer:** embed 200,005 rows; tokenizer added-token ids reach 200,028 (out-of-embedding) — known bug, specials table being canonicalized. Do not emit ids ≥200,005.
+> - **Flagship size:** 1,574,105,845 from PC header Dec 19; residual 191,417,077 not yet header-verified on VM — treat exact total as PC-header-sourced. 1.36B/1.4B labels superseded.
+> - **License:** Apache-2.0 claimed in docs; GitHub detection NOASSERTION — root LICENSE governs, detection mismatch known.
+> - Rank-8 / tok/s / stale-date figures below are historical unless in canonical block. Mini live unique params 596,237,755 (599,064,677 incl. dead tensors).
 | **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism prompt-and-orchestration layer driving third-party frontier models. **Never a measurement of native Quillan weights.** | Separate harness track |
 | **Track B (Standalone Native ONI Weights)** | Local `QuillanOniForCausalLM` / `QuillanRoninOni` weights synthesized via 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` union vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 baseline labeled below) |
 | **Structural Acceptance** | Model loads cleanly, `200,005`-token union vocab resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship v5.5 pairwise checkpoints forward-smoke verified) |
@@ -143,7 +155,7 @@ It combines:
 | **Total params (`dense_pull` all-34 active)** | `0.6B — 599,064,677 params` (archived legacy Qwen v3 was `554,933,173` / `0.6B`) | `1.574B — 1,574,105,845 params` (16L, hidden 2048, FFN 8192, vocab 200,005; header-verified Dec 19, 2026; archived legacy Qwen v3 was `1,470,875,861` / `1.47B`) |
 | **Active params / token (`dense_pull`)** | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) | All 34 Council experts active (`expert_rank=4`, `swarm_rank=4`) |
 | **Backbone** | `24L` GQA (`H=896`, `F=4864`, `14Q/2KV`, `d_head=64`) | `16L` GQA (`H=2048`, `F=8192`, `32Q/8KV`, `d_head=64`) |
-| **Context** | `2,097,152` tokens (`longrope`, `rope_theta=10000.0`) | `2,097,152` tokens (`llama3` RoPE scaling, `rope_theta=500000.0`) |
+| **Context** | cap `4096` current (trained/eval 1024); 128k finish def; 2M aspiration | cap `4096` current; 128k finish def; 2M aspiration |
 | **Tokenizer & Chat Template** | `200,005` unified Phi-4/Llama/Falcon union BPE (`200,000` base + `5` anchored specials `200000..200004`; supersedes legacy `151,648`) + `chat_template.jinja` | Same locked `200,005` union tokenizer + `chat_template.jinja` |
 | **Sovereign Subsystems** | `34-Council` (`dense_pull`, `expert_rank=4`, `swarm_rank=4`), `9-Vector Prism` (`prism_rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers | `34-Council` (`dense_pull`, `expert_rank=4`, `swarm_rank=4`), `9-Vector Prism` (`prism_rank=16`), `ThroneSwarm`, `Tri-Stack GRU`, Dual Finalizers |
 | **Synthesis / Precision** | Closed-form 4-donor WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, zero gradient) · `bfloat16` + 1.58b ternary Council experts | Closed-form 4-donor WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, zero gradient) · `bfloat16` + 1.58b ternary Council experts |
