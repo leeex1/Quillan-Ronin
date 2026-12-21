@@ -358,3 +358,10 @@ docs/**/ai_me_and_kid.jpg
 docs/**/how_quillan_see_me.jpg
 docs/**/self_protrait_of_me.jpg
 docs/**/mr 2019.jpg
+
+# Build-copy sync exclusions: large arrays & daemon runtime state (2026-12-21)
+*.gguf
+*.npy
+*.npz
+daemons/*.log*
+07 - Memory & LanceDB/*.pid
