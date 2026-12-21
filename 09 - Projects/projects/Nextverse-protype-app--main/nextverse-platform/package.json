@@ -23,20 +23,10 @@
     "nodemon": "^3.0.0"
   },
   "overrides": {
-    "@tootallnate/once": "^2.0.1",
     "cross-spawn": "^7.1.2",
     "nodemon": {
       "minimatch": "^11.0.20"
-    },
-    "picomatch": "^2.3.2",
-    "postcss": "^8.5.35",
-    "resolve-url-loader": "^5.0.0",
-    "serialize-javascript": "^7.1.5",
-    "sucrase": "^3.35.1",
-    "underscore": "^1.13.8",
-    "uuid": "^11.1.1",
-    "webpack-dev-middleware": "^7.4.6",
-    "websocket-driver": "^0.8.3"
+    }
   },
   "workspaces": [
     "quantum-core",

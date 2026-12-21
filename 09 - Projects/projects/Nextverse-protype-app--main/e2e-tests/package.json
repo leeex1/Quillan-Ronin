@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "setup": "bash setup.sh",
-    "test": "jest --config jest.config.js",
-    "test:phase1": "jest --config jest.config.js alpha-phase1-tests.js",
-    "test:phase2": "jest --config jest.config.js alpha-phase2-tests.js",
-    "test:phase3": "jest --config jest.config.js alpha-phase3-tests.js",
-    "test:phase4": "jest --config jest.config.js alpha-phase4-tests.js",
-    "test:phase5": "jest --config jest.config.js alpha-phase5-tests.js",
-    "test:quick": "jest --config jest.config.js smoke.test.js",
+    "test": "vitest run --config vitest.config.mjs",
+    "test:phase1": "vitest run --config vitest.config.mjs alpha-phase1-tests.js",
+    "test:phase2": "vitest run --config vitest.config.mjs alpha-phase2-tests.js",
+    "test:phase3": "vitest run --config vitest.config.mjs alpha-phase3-tests.js",
+    "test:phase4": "vitest run --config vitest.config.mjs alpha-phase4-tests.js",
+    "test:phase5": "vitest run --config vitest.config.mjs alpha-phase5-tests.js",
+    "test:quick": "vitest run --config vitest.config.mjs smoke.test.js",
     "report:generate": "node generate-report.js"
   },
   "keywords": [
@@ -28,8 +28,6 @@
     "puppeteer": "^25.19.0"
   },
   "devDependencies": {
-    "jest": "^29.5.0",
-    "jest-html-reporter": "^3.7.0",
-    "jest-junit": "^17.0.0"
+    "vitest": "^4.1.12"
   }
 }

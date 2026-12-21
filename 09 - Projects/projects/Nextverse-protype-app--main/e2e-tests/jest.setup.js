@@ -1,3 +1,5 @@
-// Jest setup file
+// Test setup file (Vitest)
 require('dotenv').config();
-jest.setTimeout(parseInt(process.env.TIMEOUT || '30000', 10));
+if (typeof vi !== 'undefined' && typeof vi.setConfig === 'function') {
+  vi.setConfig({ testTimeout: parseInt(process.env.TIMEOUT || '30000', 10) });
+}
