@@ -1,0 +1,241 @@
+10:13:02 calibration tokens 1024 hash db2e6eddfe2d3af40edb65ce03400b6c6de49ee2f61d9c3bd15bebe78e88bb54 disjoint True
+10:13:06 GATE G0_inputs PASS {'config_sha256': '5b3c36a55c18d3639affb32476bae59b7d0e2ce553c79897efb1eef18aef1bd6', 'src_artifact_sha256': 'a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66', 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'unread': [], 'calibration_sha256': 'db2e6eddfe2d3af40edb65ce03400b6c6de49ee2f61d9c3bd15bebe78e88bb54', 'calibration_disjoint': True}
+10:13:10 forward phi4 layer 0
+10:13:12 forward phi4 layer 1
+10:13:14 forward phi4 layer 2
+10:13:17 forward phi4 layer 3
+10:13:20 forward phi4 layer 4
+10:13:23 forward phi4 layer 5
+10:13:26 forward phi4 layer 6
+10:13:29 forward phi4 layer 7
+10:13:33 forward phi4 layer 8
+10:13:36 forward phi4 layer 9
+10:13:40 forward phi4 layer 10
+10:13:43 forward phi4 layer 11
+10:13:47 forward phi4 layer 12
+10:13:50 forward phi4 layer 13
+10:13:53 forward phi4 layer 14
+10:13:56 forward phi4 layer 15
+10:13:59 forward phi4 layer 16
+10:14:02 forward phi4 layer 17
+10:14:05 forward phi4 layer 18
+10:14:09 forward phi4 layer 19
+10:14:12 forward phi4 layer 20
+10:14:15 forward phi4 layer 21
+10:14:18 forward phi4 layer 22
+10:14:21 forward phi4 layer 23
+10:14:25 forward phi4 layer 24
+10:14:28 forward phi4 layer 25
+10:14:31 forward phi4 layer 26
+10:14:34 forward phi4 layer 27
+10:14:37 forward phi4 layer 28
+10:14:40 forward phi4 layer 29
+10:14:43 forward phi4 layer 30
+10:14:46 forward phi4 layer 31
+10:15:05 donor sanity phi4 natural CE 5.905529731459704 tokens 191
+10:15:10 forward phi4 layer 0
+10:15:16 forward phi4 layer 1
+10:15:21 forward phi4 layer 2
+10:15:26 forward phi4 layer 3
+10:15:31 forward phi4 layer 4
+10:15:36 forward phi4 layer 5
+10:15:41 forward phi4 layer 6
+10:15:46 forward phi4 layer 7
+10:15:51 forward phi4 layer 8
+10:15:56 forward phi4 layer 9
+10:16:01 forward phi4 layer 10
+10:16:06 forward phi4 layer 11
+10:16:10 forward phi4 layer 12
+10:16:15 forward phi4 layer 13
+10:16:20 forward phi4 layer 14
+10:16:25 forward phi4 layer 15
+10:16:30 forward phi4 layer 16
+10:16:35 forward phi4 layer 17
+10:16:40 forward phi4 layer 18
+10:16:45 forward phi4 layer 19
+10:16:50 forward phi4 layer 20
+10:16:55 forward phi4 layer 21
+10:17:00 forward phi4 layer 22
+10:17:04 forward phi4 layer 23
+10:17:09 forward phi4 layer 24
+10:17:14 forward phi4 layer 25
+10:17:18 forward phi4 layer 26
+10:17:23 forward phi4 layer 27
+10:17:27 forward phi4 layer 28
+10:17:32 forward phi4 layer 29
+10:17:37 forward phi4 layer 30
+10:17:41 forward phi4 layer 31
+10:18:32 donor captures phi4 shared CE 6.216574390290142 {0: {'res': [1024, 3072], 'q': [1024, 3072], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}, 11: {'res': [1024, 3072], 'q': [1024, 3072], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}, 23: {'res': [1024, 3072], 'q': [1024, 3072], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}}
+10:18:42 forward llama layer 0
+10:18:43 forward llama layer 1
+10:18:45 forward llama layer 2
+10:18:46 forward llama layer 3
+10:18:48 forward llama layer 4
+10:18:49 forward llama layer 5
+10:18:50 forward llama layer 6
+10:18:52 forward llama layer 7
+10:18:54 forward llama layer 8
+10:18:56 forward llama layer 9
+10:18:58 forward llama layer 10
+10:18:59 forward llama layer 11
+10:19:01 forward llama layer 12
+10:19:03 forward llama layer 13
+10:19:05 forward llama layer 14
+10:19:07 forward llama layer 15
+10:19:13 donor sanity llama natural CE 3.346198706952626 tokens 191
+10:19:16 forward llama layer 0
+10:19:19 forward llama layer 1
+10:19:21 forward llama layer 2
+10:19:24 forward llama layer 3
+10:19:26 forward llama layer 4
+10:19:29 forward llama layer 5
+10:19:32 forward llama layer 6
+10:19:34 forward llama layer 7
+10:19:36 forward llama layer 8
+10:19:39 forward llama layer 9
+10:19:41 forward llama layer 10
+10:19:44 forward llama layer 11
+10:19:47 forward llama layer 12
+10:19:50 forward llama layer 13
+10:19:53 forward llama layer 14
+10:19:55 forward llama layer 15
+10:20:10 donor captures llama shared CE 3.8654804155697153 {0: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 512], 'v': [1024, 512], 'neuron': [1024, 8192]}, 11: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 512], 'v': [1024, 512], 'neuron': [1024, 8192]}, 23: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 512], 'v': [1024, 512], 'neuron': [1024, 8192]}}
+10:20:16 forward falcon layer 0
+10:20:18 forward falcon layer 1
+10:20:19 forward falcon layer 2
+10:20:20 forward falcon layer 3
+10:20:21 forward falcon layer 4
+10:20:23 forward falcon layer 5
+10:20:25 forward falcon layer 6
+10:20:27 forward falcon layer 7
+10:20:29 forward falcon layer 8
+10:20:31 forward falcon layer 9
+10:20:33 forward falcon layer 10
+10:20:34 forward falcon layer 11
+10:20:36 forward falcon layer 12
+10:20:38 forward falcon layer 13
+10:20:40 forward falcon layer 14
+10:20:42 forward falcon layer 15
+10:20:44 forward falcon layer 16
+10:20:46 forward falcon layer 17
+10:20:54 donor sanity falcon natural CE 3.2212506997735457 tokens 191
+10:20:58 forward falcon layer 0
+10:21:01 forward falcon layer 1
+10:21:04 forward falcon layer 2
+10:21:06 forward falcon layer 3
+10:21:09 forward falcon layer 4
+10:21:10 forward falcon layer 5
+10:21:12 forward falcon layer 6
+10:21:14 forward falcon layer 7
+10:21:17 forward falcon layer 8
+10:21:19 forward falcon layer 9
+10:21:20 forward falcon layer 10
+10:21:22 forward falcon layer 11
+10:21:24 forward falcon layer 12
+10:21:27 forward falcon layer 13
+10:21:29 forward falcon layer 14
+10:21:31 forward falcon layer 15
+10:21:33 forward falcon layer 16
+10:21:36 forward falcon layer 17
+10:21:54 donor captures falcon shared CE 3.7489971911025046 {0: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}, 11: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}, 23: {'res': [1024, 2048], 'q': [1024, 2048], 'k': [1024, 1024], 'v': [1024, 1024], 'neuron': [1024, 8192]}}
+10:22:02 forward bitnet layer 0
+10:22:03 forward bitnet layer 1
+10:22:04 forward bitnet layer 2
+10:22:05 forward bitnet layer 3
+10:22:06 forward bitnet layer 4
+10:22:08 forward bitnet layer 5
+10:22:09 forward bitnet layer 6
+10:22:10 forward bitnet layer 7
+10:22:11 forward bitnet layer 8
+10:22:12 forward bitnet layer 9
+10:22:13 forward bitnet layer 10
+10:22:14 forward bitnet layer 11
+10:22:15 forward bitnet layer 12
+10:22:16 forward bitnet layer 13
+10:22:17 forward bitnet layer 14
+10:22:18 forward bitnet layer 15
+10:22:19 forward bitnet layer 16
+10:22:20 forward bitnet layer 17
+10:22:21 forward bitnet layer 18
+10:22:22 forward bitnet layer 19
+10:22:22 forward bitnet layer 20
+10:22:23 forward bitnet layer 21
+10:22:25 forward bitnet layer 22
+10:22:26 forward bitnet layer 23
+10:22:27 forward bitnet layer 24
+10:22:27 forward bitnet layer 25
+10:22:28 forward bitnet layer 26
+10:22:29 forward bitnet layer 27
+10:22:31 forward bitnet layer 28
+10:22:32 forward bitnet layer 29
+10:22:38 donor sanity bitnet natural CE 2.969928264692673 tokens 191
+10:22:41 forward bitnet layer 0
+10:22:44 forward bitnet layer 1
+10:22:48 forward bitnet layer 2
+10:22:50 forward bitnet layer 3
+10:22:53 forward bitnet layer 4
+10:22:57 forward bitnet layer 5
+10:22:59 forward bitnet layer 6
+10:23:02 forward bitnet layer 7
+10:23:06 forward bitnet layer 8
+10:23:09 forward bitnet layer 9
+10:23:12 forward bitnet layer 10
+10:23:15 forward bitnet layer 11
+10:23:17 forward bitnet layer 12
+10:23:20 forward bitnet layer 13
+10:23:23 forward bitnet layer 14
+10:23:26 forward bitnet layer 15
+10:23:28 forward bitnet layer 16
+10:23:31 forward bitnet layer 17
+10:23:34 forward bitnet layer 18
+10:23:37 forward bitnet layer 19
+10:23:40 forward bitnet layer 20
+10:23:42 forward bitnet layer 21
+10:23:46 forward bitnet layer 22
+10:23:48 forward bitnet layer 23
+10:23:51 forward bitnet layer 24
+10:23:54 forward bitnet layer 25
+10:23:57 forward bitnet layer 26
+10:24:00 forward bitnet layer 27
+10:24:03 forward bitnet layer 28
+10:24:05 forward bitnet layer 29
+10:24:27 donor captures bitnet shared CE 3.5665791831973404 {0: {'res': [1024, 2560], 'q': [1024, 2560], 'k': [1024, 640], 'v': [1024, 640], 'neuron': [1024, 6912]}, 11: {'res': [1024, 2560], 'q': [1024, 2560], 'k': [1024, 640], 'v': [1024, 640], 'neuron': [1024, 6912]}, 23: {'res': [1024, 2560], 'q': [1024, 2560], 'k': [1024, 640], 'v': [1024, 640], 'neuron': [1024, 6912]}}
+/home/hatch/workspace/quillan-v56-work/full_ternary_merge_alignment_pilot_5b3c36a5_run.py:311: RuntimeWarning: overflow encountered in cast
+  **{f'dl{dl}_{kk}': vv.astype(np.float16) for dl in PILOT for kk, vv in caps[dl].items()})
+10:25:25 heldout embed cos phi4 0.3536798552482058
+10:25:42 heldout embed cos llama 0.4166060987999376
+10:26:00 heldout embed cos falcon 0.40568599305893566
+10:26:24 heldout embed cos bitnet 0.5624292618789485
+10:26:28 basis phi4 dest 0 src 0 proj cos in-sample 0.9113593244600049
+10:26:30 basis phi4 dest 11 src 15 proj cos in-sample 0.39123642592727653
+10:26:33 basis phi4 dest 23 src 31 proj cos in-sample 0.6620188892773213
+10:26:34 basis llama dest 0 src 0 proj cos in-sample 0.9107922126458784
+10:26:36 basis llama dest 11 src 7 proj cos in-sample 0.44915477352497873
+10:26:38 basis llama dest 23 src 15 proj cos in-sample 0.6360896610649971
+10:26:40 basis falcon dest 0 src 0 proj cos in-sample 0.8819572225310566
+10:26:42 basis falcon dest 11 src 8 proj cos in-sample 0.6919968122750985
+10:26:43 basis falcon dest 23 src 17 proj cos in-sample 0.6784322494469359
+10:26:46 basis bitnet dest 0 src 0 proj cos in-sample 0.9601603708817084
+10:26:48 basis bitnet dest 11 src 14 proj cos in-sample 0.665573292163118
+10:26:51 basis bitnet dest 23 src 29 proj cos in-sample 0.6798268472194946
+10:27:17 matches dest 0 done
+10:27:42 matches dest 11 done
+10:28:08 matches dest 23 done
+10:28:21 contrib phi4 dest 0
+10:28:27 contrib llama dest 0
+10:28:33 contrib falcon dest 0
+10:28:36 contrib bitnet dest 0
+10:28:49 contrib phi4 dest 11
+10:28:55 contrib llama dest 11
+10:29:01 contrib falcon dest 11
+10:29:06 contrib bitnet dest 11
+10:29:18 contrib phi4 dest 23
+10:29:24 contrib llama dest 23
+10:29:31 contrib falcon dest 23
+10:29:35 contrib bitnet dest 23
+10:29:47 LOO cos_post mean {'phi4': 0.0008728995207083186, 'llama': 0.0005445434759467717, 'falcon': 0.0004282733458344723, 'bitnet': 0.0003408239868963515}
+10:29:47 control embed-basis cos mean {'phi4': 0.0005227244837961766, 'llama': 0.0011454895721099156, 'falcon': 0.0009800278002320645, 'bitnet': 0.0012411722883000653}
+10:29:47 Gram offdiag mean {'phi4': 0.014829229041721423, 'llama': 0.014013953719306596, 'falcon': 0.012217654685535635, 'bitnet': 0.021080703038280597}
+10:29:47 heldout embed {'phi4': 0.3536798552482058, 'llama': 0.4166060987999376, 'falcon': 0.40568599305893566, 'bitnet': 0.5624292618789485} mean 0.4346003022465069
+10:29:47 GATE GP_pilot_alignment FAIL {'loo_cos_post_mean': {'phi4': 0.0008728995207083186, 'llama': 0.0005445434759467717, 'falcon': 0.0004282733458344723, 'bitnet': 0.0003408239868963515}, 'gram_offdiag_mean': {'phi4': 0.014829229041721423, 'llama': 0.014013953719306596, 'falcon': 0.012217654685535635, 'bitnet': 0.021080703038280597}, 'heldout_embed_cos': {'phi4': 0.3536798552482058, 'llama': 0.4166060987999376, 'falcon': 0.40568599305893566, 'bitnet': 0.5624292618789485}, 'heldout_embed_cos_mean': 0.4346003022465069, 'control_embed_basis_cos_mean': {'phi4': 0.0005227244837961766, 'llama': 0.0011454895721099156, 'falcon': 0.0009800278002320645, 'bitnet': 0.0012411722883000653}, 'sanity_ce': {'phi4': {'natural_ce': 5.905529731459704, 'tokens': 191, 'shared_ce': 6.216574390290142, 'shared_tokens': 1016}, 'llama': {'natural_ce': 3.346198706952626, 'tokens': 191, 'shared_ce': 3.8654804155697153, 'shared_tokens': 1016}, 'falcon
+10:29:47 PILOT DONE FAIL

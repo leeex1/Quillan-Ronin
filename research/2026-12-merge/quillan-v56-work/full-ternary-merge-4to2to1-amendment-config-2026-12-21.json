@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-21",
+  "destination": {
+    "ffn": 4864,
+    "hidden": 896,
+    "layers": 24,
+    "mini_params_max": 700000000,
+    "mini_params_target": 665048805,
+    "vocab": 273648
+  },
+  "donors": [
+    "phi4_reasoning",
+    "llama_3_2_1b_instruct",
+    "falcon3_1b",
+    "bitnet_b158_2b4t"
+  ],
+  "forbidden": [
+    "training_around_failed_merge",
+    "slice_garnish_called_merge",
+    "alpha_garnish",
+    "hash_random_scaffold",
+    "rms_to_1_normalization",
+    "4way_simultaneous_vote_as_final_method",
+    "adoption_push_publish_upload_without_jd_approval",
+    "remote_only_artifact"
+  ],
+  "gates": {
+    "ablation_each_donor_delta_ce_min": 0.02,
+    "ce_finite_required": true,
+    "embed_missing_rows": 0,
+    "hidden_rms_max_x_embed": 10,
+    "ledger_reconcile_pct": 100,
+    "looping_9of9_fail": true,
+    "native_shock_max_nat": 1.0,
+    "pack_unpack_trit_exact": true,
+    "pilot_output_rms_ratio_vs_native": [
+      0.5,
+      2.0
+    ],
+    "procrustes_residual_bound": 1.0,
+    "retention_each_donor_min_pct_ternary_native": 90,
+    "ternary_audit_pct_claimed_scope": 100,
+    "unread_tensor": "kill"
+  },
+  "honest_limit": "Ternary quantization of FP weights is lossy; lossless applies to trit packing (I2_S/TQ2_0 pack-unpack exact) plus residual trit plane(s) bounding reconstruction error. No claim FP->ternary lossless. Shock/retention gates measure loss.",
+  "jd_direction": [
+    "Quillan speaks all four",
+    "ternary before merge",
+    "lossless ternary compress each donor with bitnet.cpp or llama.cpp whichever needed",
+    "merge 4->2->1",
+    "copy unique tensors, map matching properly, absorb all"
+  ],
+  "kill": "any gate fail = stop, report verbatim numbers, no push-through, next lever new exact hash",
+  "launch": "JD exact-hash approval required; prep only, nothing launched under this amendment yet",
+  "name": "full-ternary-merge-mini-4to2to1-amendment",
+  "order": [
+    "handcode_wsp_programs",
+    "stage1_each_donor_to_quillan_native_ternary: per-row gamma ternary + LittleBit residual trit plane, pack bitnet.cpp I2_S or llama.cpp TQ2_0 whichever donor needs, pack-unpack exact trit equality verify, donor shock measured",
+    "stage2_pair_merge_4to2: A=phi4_reasoning+llama_3_2_1b_instruct, B=falcon3_1b+bitnet_b158_2b4t; Procrustes shared-token align, pairing-preserving surgical map matching tensors, copy unique tensors exact (single-coverage embed rows, unique norms routed not averaged away), trit vote, requantize+residual, per-pair ledger+retention probe",
+    "stage3_final_merge_2to1: A+B into single ternary-only Quillan cold start dest 665048805 params <=700M, same map/copy/vote, scaffold donor-seeded SVD, no hash-random",
+    "ledger_retention_ablation_gates",
+    "core_bind_after_merge_proof",
+    "testing_last"
+  ],
+  "speed": {
+    "blas": "OpenBLAS numpy wheel /tmp/npblas (matmul 8192x3072x896: 17.98s reference -> 0.93s, 19x)",
+    "cache": "basis/shared-proj/embed/pilot reused, proven gates not redone",
+    "checkpoint": "acc checkpoint every 4 donor-layers + donor end, resume exact",
+    "observed": "phi4 ~10-11s/layer (was ~90s), llama ~6-7s/layer (was ~60-140s)",
+    "phi4_fused_cache": "qkv/gate_up read+quantize once per layer not 3x/2x"
+  },
+  "supersedes": "fdef11c7 (stopped at llama layer15, done47/95 donor-layers, checkpoint preserved, no artifact)",
+  "venue": {
+    "construction": "local VM numpy OpenBLAS streaming, shard per stage/layer, SHA256 manifest, checkpoint/resume, artifact local before eval",
+    "gpu": "only donor shock + retention/ablation forwards, separate exact-hash stage"
+  }
+}

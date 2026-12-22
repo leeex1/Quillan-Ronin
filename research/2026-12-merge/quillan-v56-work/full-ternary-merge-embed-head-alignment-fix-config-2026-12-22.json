@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "diagnosis": "full-ternary-merge-retention-ablation-diagnosis-2026-12-22.md",
+  "fixes": {
+    "ablation_ruler": "LODO = zero donor contribution, ALL scales/alphas/embed/head/target_rms held exact, NO survivor renormalization, NO stage3 unit-RMS renormalize; deltaCE pooled union primary, per-split verbatim",
+    "alignment": "per donor/layer/kind cosine of aligned contribution to consensus reported; sign-flip if cos<0; vote weight proportional max(cos,0) normalized within pair/stage; Hungarian neuron/head matching replaces norm-sort contiguous fold avg where shapes allow, pairing gate/up/down and q/k/v/o preserved, RoPE pairs intact; shared-embed Procrustes cosine reported per donor, kill if mean<0.60",
+    "alpha": "recalibrate per-layer alpha on fixed embed, increment/xin<=0.20, floor 0.15, full-24 trace max hidden RMS<=1.852; alpha baked o/down, forward must not reapply",
+    "embed_head": "per-donor embed rows row-norm normalized to common target row norm sqrt(896)*0.02 before vote (donor RMS spread phi4 0.1714/llama 0.02138/falcon 0.05124/bitnet 0.9017 must not enter wte); coverage-weighted mean over covering donors, NO pair halving (emb=(A+B)/2 zero-row bug killed); single-coverage rows exact donor direction at common norm; falcon lm_head ledgered separate, not averaged into embed; tied wte head retained; wte row-norm p95/p5 ratio gate <=3.0",
+    "ln_f": "quantile pool phi4/llama/falcon then RMS-normalize to 1.0 (was 1.404)",
+    "retention_ruler": "quantization retention (donor vs ternary_deq) labeled as such; dest-space contribution cosine/sign reported; neither relabeled as merge retention proof alone"
+  },
+  "forbidden": [
+    "training_around_failed_merge",
+    "core_bind_before_pass",
+    "adoption_push_publish_upload_without_jd_approval",
+    "silent_gate_relaxation",
+    "renormalized_ablation",
+    "pair_halving_embed",
+    "donor_scale_in_wte"
+  ],
+  "gates": {
+    "G0_inputs": "config canonical hash + src artifact sha cef96eed + ledger 1047 unread [] + 7481 tensors/665048805 params <=700M",
+    "G1_embed_scale": "wte row-norm p95/p5<=3.0, coverage-class row-norm means within 1.5x, logit std mean<=2.0 and logit max mean<=20 on union eval",
+    "G2_trace": "full-24 max hidden RMS<=1.852 finite, alpha floor>=0.15",
+    "G3_ternary_audit": "5594 matrices bad 0 finite",
+    "G4_ce": "pooled union CE<=12.0 (uniform ln273648=12.520), all splits finite verbatim",
+    "G5_retention_ablation": "quantization retention>=90% each donor AND corrected LODO deltaCE>=0.02 each donor, no averaging",
+    "G6_looping": "looping <9/9, OOD-50 verbatim",
+    "claim_rule": "proper-merge claim ONLY if G0-G6 all pass; any fail = claim withheld, core bind blocked, stop verbatim, next lever new exact hash"
+  },
+  "kill": "any gate fail = stop, report verbatim numbers, no push-through",
+  "launch": "JD exact-hash approval required; prep only, nothing launched under this config yet",
+  "name": "full-ternary-merge-mini-embed-head-alignment-fix-cef96eed",
+  "outputs": [
+    "full-ternary-merge-embed-head-fix/gates.json",
+    "merge_summary.json",
+    "alpha_ledger.json",
+    "ledger.jsonl",
+    "retention_ablation.json",
+    "summary.md verbatim"
+  ],
+  "recipe": "phi4_reasoning+llama_3_2+bitnet_2b4t+falcon3 = Quillan-Ronin Mini starter, reasoning default, ternary-native first, copy unique exact direction, map matching, 4->2->1 (A phi4+llama, B falcon+bitnet), 100% each donor accounted in ledger",
+  "src_artifact": {
+    "params": 665048805,
+    "path": "full-ternary-merge-c95480f5/quillan_mini_full_ternary_merge_c95480f5.safetensors",
+    "sha256": "cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1",
+    "tensors": 7481
+  },
+  "stage": "merge_fix_before_core_bind (binding order: merge proof step 5; core bind blocked until pass; testing last)",
+  "venue": {
+    "gpu": "only on logged infeasibility proof + separate exact-hash approval; this config authorizes no Colab spend",
+    "local_first": "local VM numpy OpenBLAS (/tmp/npblas wheel), streaming/chunked, checkpoint/resume, artifact+SHA local before report",
+    "no_training": true
+  }
+}

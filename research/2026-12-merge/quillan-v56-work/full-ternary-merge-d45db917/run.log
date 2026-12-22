@@ -1,0 +1,581 @@
+01:29:23 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:29:24 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:29:24 ledger rows 1047
+01:29:30 stage1 phi4 layer 0
+01:30:10 stage1 phi4 layer 8
+01:30:54 stage1 phi4 layer 16
+01:31:38 stage1 phi4 layer 24
+01:32:16 stage1 done phi4 {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}
+01:32:18 stage1 llama layer 0
+01:32:41 stage1 llama layer 8
+01:32:59 stage1 done llama {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}
+01:33:02 stage1 falcon layer 0
+01:33:26 stage1 falcon layer 8
+01:33:50 stage1 falcon layer 16
+01:33:53 stage1 done falcon {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}
+01:33:56 stage1 bitnet layer 0
+01:34:18 stage1 bitnet layer 8
+01:34:39 stage1 bitnet layer 16
+01:35:00 stage1 bitnet layer 24
+01:35:15 stage1 done bitnet {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}
+01:35:15 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:35:15 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:35:15 shared tokens 58896
+01:35:16 basis cached phi4
+01:35:16 basis cached llama
+01:35:16 basis cached falcon
+01:35:16 basis cached bitnet
+01:35:26 shared proj cached
+01:35:33 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:36:39 embed pair A phi4 covered 200029
+01:37:11 embed pair A llama covered 225040
+01:37:34 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:37:34 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:37:34 ledger rows 1047
+01:37:40 stage1 phi4 layer 0
+01:38:18 stage1 phi4 layer 8
+01:39:00 stage1 phi4 layer 16
+01:39:44 stage1 phi4 layer 24
+01:40:20 stage1 done phi4 {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}
+01:40:23 stage1 llama layer 0
+01:40:46 stage1 llama layer 8
+01:41:05 stage1 done llama {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}
+01:41:08 stage1 falcon layer 0
+01:41:30 stage1 falcon layer 8
+01:41:53 stage1 falcon layer 16
+01:41:56 stage1 done falcon {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}
+01:41:58 stage1 bitnet layer 0
+01:42:19 stage1 bitnet layer 8
+01:42:39 stage1 bitnet layer 16
+01:42:59 stage1 bitnet layer 24
+01:43:14 stage1 done bitnet {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}
+01:43:14 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:43:14 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:43:14 shared tokens 58896
+01:43:15 basis cached phi4
+01:43:15 basis cached llama
+01:43:15 basis cached falcon
+01:43:15 basis cached bitnet
+01:43:25 shared proj cached
+01:43:32 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:44:51 embed pair A phi4 covered 200029
+01:45:52 embed pair A llama covered 225040
+01:46:22 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:46:22 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:46:22 ledger rows 1047
+01:46:22 stage1 cached PASS
+01:46:22 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:46:22 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:46:23 shared tokens 58896
+01:46:23 basis cached phi4
+01:46:23 basis cached llama
+01:46:23 basis cached falcon
+01:46:23 basis cached bitnet
+01:46:34 shared proj cached
+01:46:39 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:48:16 embed pair A phi4 covered 200029
+01:48:46 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:48:46 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:48:46 ledger rows 1047
+01:48:46 stage1 cached PASS
+01:48:46 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:48:46 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:48:47 shared tokens 58896
+01:48:47 basis cached phi4
+01:48:47 basis cached llama
+01:48:47 basis cached falcon
+01:48:47 basis cached bitnet
+01:48:49 shared proj cached
+01:48:55 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:50:01 embed pair A phi4 covered 200029
+01:50:35 embed pair A llama covered 225040
+01:51:39 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:51:39 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:51:39 ledger rows 1047
+01:51:39 stage1 cached PASS
+01:51:39 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:51:39 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:51:40 shared tokens 58896
+01:51:40 basis cached phi4
+01:51:40 basis cached llama
+01:51:40 basis cached falcon
+01:51:40 basis cached bitnet
+01:51:51 shared proj cached
+01:51:55 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:52:44 embed pair A phi4 covered 200029
+01:53:05 embed pair A llama covered 225040
+01:53:51 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:53:52 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:53:52 ledger rows 1047
+01:53:52 stage1 cached PASS
+01:53:52 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:53:52 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:53:53 shared tokens 58896
+01:53:53 basis cached phi4
+01:53:53 basis cached llama
+01:53:53 basis cached falcon
+01:53:53 basis cached bitnet
+01:54:18 shared proj phi4 (58896, 896)
+01:54:31 shared proj llama (58896, 896)
+01:54:45 shared proj falcon (58896, 896)
+01:55:01 shared proj bitnet (58896, 896)
+01:55:06 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:55:51 embed pair A phi4 covered 200029
+01:56:09 embed pair A llama covered 225040
+01:56:54 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:56:54 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:56:54 ledger rows 1047
+01:56:54 stage1 cached PASS
+01:56:54 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:56:54 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:56:55 shared tokens 58896
+01:56:55 basis cached phi4
+01:56:55 basis cached llama
+01:56:55 basis cached falcon
+01:56:55 basis cached bitnet
+01:56:56 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+01:57:44 embed pair A phi4 covered 200029
+01:58:04 embed pair A llama covered 225040
+01:58:47 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+01:58:47 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+01:58:47 ledger rows 1047
+01:58:47 stage1 cached PASS
+01:58:47 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+01:58:47 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+01:58:48 shared tokens 58896
+01:58:48 basis cached phi4
+01:58:48 basis cached llama
+01:58:48 basis cached falcon
+01:58:48 basis cached bitnet
+01:58:49 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:00:01 embed pair A phi4 covered 200029
+02:00:38 embed pair A llama covered 225040
+02:01:25 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:01:25 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:01:25 ledger rows 1047
+02:01:25 stage1 cached PASS
+02:01:25 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:01:25 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:01:26 shared tokens 58896
+02:01:26 basis cached phi4
+02:01:26 basis cached llama
+02:01:26 basis cached falcon
+02:01:26 basis cached bitnet
+02:01:27 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:01:54 embed pair block A 0
+02:02:18 embed pair block A 32768
+02:02:42 embed pair block A 65536
+02:03:06 embed pair block A 98304
+02:03:29 embed pair block A 131072
+02:03:54 embed pair block A 163840
+02:04:12 embed pair block A 196608
+02:04:14 embed pair block A 229376
+02:04:14 embed pair block A 262144
+02:04:15 embed pair done A covered 225040
+02:04:56 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:04:56 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:04:56 ledger rows 1047
+02:04:56 stage1 cached PASS
+02:04:56 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:04:56 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:04:57 shared tokens 58896
+02:04:57 basis cached phi4
+02:04:57 basis cached llama
+02:04:57 basis cached falcon
+02:04:57 basis cached bitnet
+02:04:58 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:04:59 embed pair cached A covered 225040
+Traceback (most recent call last):
+  File "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py", line 805, in <module>
+    main()
+  File "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py", line 404, in main
+    head=np.memmap(OUT/'falcon_head_proj.dat',dtype=np.float32,mode='r',shape=(dshape(name,'lm_head.weight')[0],H)) if name=='falcon' else None
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/npblas/numpy/core/memmap.py", line 229, in __new__
+    f_ctx = open(os_fspath(filename), ('r' if mode == 'c' else mode)+'b')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/quillan-v56-work/full-ternary-merge-d45db917/falcon_head_proj.dat'
+02:05:25 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:05:25 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:05:25 ledger rows 1047
+02:05:25 stage1 cached PASS
+02:05:25 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:05:25 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:05:26 shared tokens 58896
+02:05:26 basis cached phi4
+02:05:26 basis cached llama
+02:05:26 basis cached falcon
+02:05:26 basis cached bitnet
+02:05:26 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:05:27 embed pair cached A covered 225040
+02:06:10 embed pair block B 0
+02:06:43 embed pair block B 32768
+02:07:19 embed pair block B 65536
+02:07:52 embed pair block B 98304
+02:08:24 embed pair block B 131072
+02:08:58 embed pair block B 163840
+02:09:33 embed pair block B 196608
+02:09:48 embed pair block B 229376
+02:09:52 embed pair block B 262144
+02:09:52 embed pair done B covered 195953
+02:09:52 GATE embed_missing PASS {'missing_rows': 0, 'coverage': {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}}
+02:11:51 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:11:51 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:11:51 ledger rows 1047
+02:11:51 stage1 cached PASS
+02:11:51 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:11:51 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:11:52 shared tokens 58896
+02:11:52 basis cached phi4
+02:11:52 basis cached llama
+02:11:52 basis cached falcon
+02:11:52 basis cached bitnet
+02:11:53 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:11:54 embed pair cached A covered 225040
+02:11:55 embed pair cached B covered 195953
+02:11:55 GATE embed_missing PASS {'missing_rows': 0, 'coverage': {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}}
+02:14:08 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:14:08 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:14:08 ledger rows 1047
+02:14:08 stage1 cached PASS
+02:14:08 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:14:08 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:14:09 shared tokens 58896
+02:14:09 basis cached phi4
+02:14:09 basis cached llama
+02:14:09 basis cached falcon
+02:14:09 basis cached bitnet
+02:14:09 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:14:11 embed pair cached A covered 225040
+02:14:11 embed pair cached B covered 195953
+02:14:11 GATE embed_missing PASS {'missing_rows': 0, 'coverage': {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}}
+02:14:17 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:14:17 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:14:17 ledger rows 1047
+02:14:17 stage1 cached PASS
+02:14:17 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:14:17 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:14:17 shared tokens 58896
+02:14:17 basis cached phi4
+02:14:17 basis cached llama
+02:14:17 basis cached falcon
+02:14:18 basis cached bitnet
+02:14:18 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:14:19 embed pair cached A covered 225040
+02:14:20 embed pair cached B covered 195953
+02:14:20 GATE embed_missing PASS {'missing_rows': 0, 'coverage': {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}}
+02:16:14 GATE embed_unique_exact PASS {'single_coverage_rows': 126303}
+02:16:46 embed rms 0.18524858922799498
+02:16:46 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:16:55 aligned phi4 layer 0 done 1
+02:17:05 aligned phi4 layer 1 done 2
+02:17:15 aligned phi4 layer 2 done 3
+02:17:36 aligned phi4 layer 3 done 4
+02:17:50 aligned phi4 layer 4 done 5
+02:18:00 aligned phi4 layer 5 done 6
+02:18:13 aligned phi4 layer 6 done 7
+02:18:46 aligned phi4 layer 7 done 8
+02:19:01 aligned phi4 layer 8 done 9
+02:19:13 aligned phi4 layer 9 done 10
+02:19:23 aligned phi4 layer 10 done 11
+02:20:00 aligned phi4 layer 11 done 12
+02:20:14 aligned phi4 layer 12 done 13
+02:20:25 aligned phi4 layer 13 done 14
+02:20:36 aligned phi4 layer 14 done 15
+02:21:22 aligned phi4 layer 15 done 16
+02:21:36 aligned phi4 layer 16 done 17
+02:21:47 aligned phi4 layer 17 done 18
+02:21:58 aligned phi4 layer 18 done 19
+02:22:45 aligned phi4 layer 19 done 20
+02:23:00 aligned phi4 layer 20 done 21
+02:23:13 aligned phi4 layer 21 done 22
+02:23:26 aligned phi4 layer 22 done 23
+02:24:18 aligned phi4 layer 23 done 24
+02:24:34 aligned phi4 layer 24 done 25
+02:24:48 aligned phi4 layer 25 done 26
+02:25:03 aligned phi4 layer 26 done 27
+02:26:02 aligned phi4 layer 27 done 28
+02:26:19 aligned phi4 layer 28 done 29
+02:26:33 aligned phi4 layer 29 done 30
+02:26:45 aligned phi4 layer 30 done 31
+02:27:47 aligned phi4 layer 31 done 32
+02:27:58 aligned llama layer 0 done 33
+02:28:04 aligned llama layer 1 done 34
+02:28:12 aligned llama layer 2 done 35
+02:29:05 aligned llama layer 3 done 36
+02:29:14 aligned llama layer 4 done 37
+02:29:20 aligned llama layer 5 done 38
+02:29:26 aligned llama layer 6 done 39
+02:30:15 aligned llama layer 7 done 40
+02:30:25 aligned llama layer 8 done 41
+02:30:32 aligned llama layer 9 done 42
+02:30:38 aligned llama layer 10 done 43
+02:31:32 aligned llama layer 11 done 44
+02:31:42 aligned llama layer 12 done 45
+02:31:48 aligned llama layer 13 done 46
+02:31:53 aligned llama layer 14 done 47
+02:32:46 aligned llama layer 15 done 48
+02:33:03 pair done A
+02:33:03 GATE stage2_pair_A PASS {'donors': ['phi4', 'llama'], 'layers': 24}
+02:33:09 aligned falcon layer 0 done 1
+02:33:14 aligned falcon layer 1 done 2
+02:33:19 aligned falcon layer 2 done 3
+02:33:37 aligned falcon layer 3 done 4
+02:33:49 aligned falcon layer 4 done 5
+02:33:57 aligned falcon layer 5 done 6
+02:34:03 aligned falcon layer 6 done 7
+02:34:44 aligned falcon layer 7 done 8
+02:34:57 aligned falcon layer 8 done 9
+02:35:06 aligned falcon layer 9 done 10
+02:35:15 aligned falcon layer 10 done 11
+02:36:03 aligned falcon layer 11 done 12
+02:36:13 aligned falcon layer 12 done 13
+02:36:22 aligned falcon layer 13 done 14
+02:36:32 aligned falcon layer 14 done 15
+02:37:11 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:37:12 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:37:12 ledger rows 1047
+02:37:12 stage1 cached PASS
+02:37:12 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:37:12 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:37:13 shared tokens 58896
+02:37:13 basis cached phi4
+02:37:13 basis cached llama
+02:37:13 basis cached falcon
+02:37:13 basis cached bitnet
+02:37:14 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:37:30 embed cached
+02:37:35 embed rms 0.18524858922799498
+02:37:35 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:37:44 pair cached A
+02:37:44 GATE stage2_pair_A PASS {'donors': ['phi4', 'llama'], 'layers': 24}
+02:37:59 ckpt resumed pairB_ckpt done donor-layers 12
+02:38:11 aligned falcon layer 12 done 13
+02:38:25 aligned falcon layer 13 done 14
+02:38:36 aligned falcon layer 14 done 15
+02:39:34 aligned falcon layer 15 done 16
+02:39:46 aligned falcon layer 16 done 17
+Traceback (most recent call last):
+Exception ignored in: <function ZipFile.__del__ at 0x7d562af50c20>
+Exception ignored in sys.unraisablehook: <built-in function unraisablehook>
+02:40:30 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:40:31 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:40:31 ledger rows 1047
+02:40:31 stage1 cached PASS
+02:40:31 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:40:31 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:40:32 shared tokens 58896
+02:40:32 basis cached phi4
+02:40:32 basis cached llama
+02:40:32 basis cached falcon
+02:40:32 basis cached bitnet
+02:40:32 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:40:47 embed cached
+02:40:52 embed rms 0.18524858922799498
+02:40:52 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:41:00 pair cached A
+02:41:00 GATE stage2_pair_A PASS {'donors': ['phi4', 'llama'], 'layers': 24}
+02:41:19 ckpt resumed pairB_ckpt done donor-layers 16
+02:41:29 aligned falcon layer 16 done 17
+02:41:40 aligned falcon layer 17 done 18
+02:41:44 aligned bitnet layer 0 done 19
+02:41:48 aligned bitnet layer 1 done 20
+02:41:53 aligned bitnet layer 2 done 21
+02:41:58 aligned bitnet layer 3 done 22
+02:42:02 aligned bitnet layer 4 done 23
+02:42:06 aligned bitnet layer 5 done 24
+02:42:09 aligned bitnet layer 6 done 25
+02:42:13 aligned bitnet layer 7 done 26
+02:42:20 aligned bitnet layer 8 done 27
+02:42:23 aligned bitnet layer 9 done 28
+02:42:27 aligned bitnet layer 10 done 29
+02:42:31 aligned bitnet layer 11 done 30
+02:42:35 aligned bitnet layer 12 done 31
+02:42:39 aligned bitnet layer 13 done 32
+02:42:43 aligned bitnet layer 14 done 33
+02:42:48 aligned bitnet layer 15 done 34
+02:42:52 aligned bitnet layer 16 done 35
+02:42:55 aligned bitnet layer 17 done 36
+02:43:00 aligned bitnet layer 18 done 37
+02:43:04 aligned bitnet layer 19 done 38
+02:43:08 aligned bitnet layer 20 done 39
+02:43:11 aligned bitnet layer 21 done 40
+02:43:15 aligned bitnet layer 22 done 41
+02:43:19 aligned bitnet layer 23 done 42
+02:43:23 aligned bitnet layer 24 done 43
+02:43:27 aligned bitnet layer 25 done 44
+02:43:31 aligned bitnet layer 26 done 45
+02:43:34 aligned bitnet layer 27 done 46
+02:43:38 aligned bitnet layer 28 done 47
+02:43:44 aligned bitnet layer 29 done 48
+02:44:01 pair done B
+02:44:01 GATE stage2_pair_B PASS {'donors': ['falcon', 'bitnet'], 'layers': 24}
+02:44:02 stage3 layer 0
+02:44:02 stage3 layer 1
+02:44:02 stage3 layer 2
+02:44:03 stage3 layer 3
+02:44:04 stage3 layer 4
+02:44:05 stage3 layer 5
+02:44:05 stage3 layer 6
+02:44:06 stage3 layer 7
+02:44:07 stage3 layer 8
+02:44:08 stage3 layer 9
+02:44:09 stage3 layer 10
+02:44:15 stage3 layer 11
+02:44:16 stage3 layer 12
+02:44:17 stage3 layer 13
+02:44:19 stage3 layer 14
+02:44:20 stage3 layer 15
+02:44:22 stage3 layer 16
+02:44:23 stage3 layer 17
+02:44:24 stage3 layer 18
+02:44:27 stage3 layer 19
+02:44:28 stage3 layer 20
+02:44:29 stage3 layer 21
+02:44:30 stage3 layer 22
+02:44:33 stage3 layer 23
+02:44:33 GATE stage3_2to1 PASS {'layers': 24}
+02:44:34 GATE G5_pilot PASS {'probe': {'0': {'q': 0.998116764081623, 'gate': 0.9989510780073839, 'up': 1.0000501790558718, 'down_act_rms': 0.014198943638351827, 'down_out_rms': 0.039016546685864614, 'finite': True}, '12': {'q': 1.0011507808889328, 'gate': 1.0022681715112731, 'up': 0.999834495375261, 'down_act_rms': 0.014025634151512676, 'down_out_rms': 0.038460278426990985, 'finite': True}, '23': {'q': 1.0017156736941644, 'gate': 0.9982529917298206, 'up': 0.9988793596791073, 'down_act_rms': 0.014911605093474965, 'down_out_rms': 0.04188170367725842, 'finite': True}}, 'target_rms': {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}}
+02:45:05 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:45:05 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:45:05 ledger rows 1047
+02:45:05 stage1 cached PASS
+02:45:05 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:45:05 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:45:06 shared tokens 58896
+02:45:06 basis cached phi4
+02:45:06 basis cached llama
+02:45:06 basis cached falcon
+02:45:06 basis cached bitnet
+02:45:06 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:45:21 embed cached
+02:45:25 embed rms 0.18524858922799498
+02:45:25 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:45:26 GATE stage3_2to1 PASS {'layers': 24}
+02:45:27 GATE G5_pilot PASS {'probe': {'0': {'q': 0.998116764081623, 'gate': 0.9989510780073839, 'up': 1.0000501790558718, 'down_act_rms': 0.014198943638351827, 'down_out_rms': 0.039016546685864614, 'finite': True}, '12': {'q': 1.0011507808889328, 'gate': 1.0022681715112731, 'up': 0.999834495375261, 'down_act_rms': 0.014025634151512676, 'down_out_rms': 0.038460278426990985, 'finite': True}, '23': {'q': 1.0017156736941644, 'gate': 0.9982529917298206, 'up': 0.9988793596791073, 'down_act_rms': 0.014911605093474965, 'down_out_rms': 0.04188170367725842, 'finite': True}}, 'target_rms': {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}}
+02:45:42 GATE G7_shards PASS {'shards': 25}
+02:45:57 GATE G1_ledger_truth PASS {'ledger_rows': 1047, 'read': 1047, 'unread': [], 'true_params': {'phi4': 3836021760, 'llama': 1235814400, 'falcon': 1669408768, 'bitnet': 3397826770}}
+02:46:17 assemble layer 0
+02:46:18 assemble layer 1
+02:46:20 assemble layer 2
+02:46:21 assemble layer 3
+02:46:23 assemble layer 4
+02:46:24 assemble layer 5
+02:46:26 assemble layer 6
+02:46:28 assemble layer 7
+02:46:29 assemble layer 8
+02:46:31 assemble layer 9
+02:46:33 assemble layer 10
+02:46:35 assemble layer 11
+02:46:37 assemble layer 12
+02:46:40 assemble layer 13
+02:46:42 assemble layer 14
+02:46:44 assemble layer 15
+02:46:46 assemble layer 16
+02:46:48 assemble layer 17
+02:46:50 assemble layer 18
+02:46:52 assemble layer 19
+02:46:54 assemble layer 20
+02:46:56 assemble layer 21
+02:46:58 assemble layer 22
+02:46:59 assemble layer 23
+Traceback (most recent call last):
+  File "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py", line 817, in <module>
+    main()
+  File "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py", line 714, in main
+    put(k,derive(shp,hashlib.sha256(k.encode()).digest()[0]))
+  File "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py", line 646, in put
+    assert X.shape==dest[k],(k,X.shape,dest[k])
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('model.tristack.grt_core.0.weight', (1537, 896), (1792, 896))
+02:47:08 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:47:08 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:47:08 ledger rows 1047
+02:47:08 stage1 cached PASS
+02:47:08 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:47:08 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:47:09 shared tokens 58896
+02:47:09 basis cached phi4
+02:47:09 basis cached llama
+02:47:09 basis cached falcon
+02:47:09 basis cached bitnet
+02:47:09 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:47:24 embed cached
+02:47:28 embed rms 0.18524858922799498
+02:47:28 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:47:29 GATE stage3_2to1 PASS {'layers': 24}
+02:47:29 GATE G5_pilot PASS {'probe': {'0': {'q': 0.998116764081623, 'gate': 0.9989510780073839, 'up': 1.0000501790558718, 'down_act_rms': 0.014198943638351827, 'down_out_rms': 0.039016546685864614, 'finite': True}, '12': {'q': 1.0011507808889328, 'gate': 1.0022681715112731, 'up': 0.999834495375261, 'down_act_rms': 0.014025634151512676, 'down_out_rms': 0.038460278426990985, 'finite': True}, '23': {'q': 1.0017156736941644, 'gate': 0.9982529917298206, 'up': 0.9988793596791073, 'down_act_rms': 0.014911605093474965, 'down_out_rms': 0.04188170367725842, 'finite': True}}, 'target_rms': {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}}
+02:47:45 GATE G7_shards PASS {'shards': 25}
+02:47:58 GATE G1_ledger_truth PASS {'ledger_rows': 1047, 'read': 1047, 'unread': [], 'true_params': {'phi4': 3836021760, 'llama': 1235814400, 'falcon': 1669408768, 'bitnet': 3397826770}}
+02:48:18 assemble layer 0
+02:48:20 assemble layer 1
+02:48:22 assemble layer 2
+02:48:23 assemble layer 3
+02:48:25 assemble layer 4
+02:48:27 assemble layer 5
+02:48:28 assemble layer 6
+02:48:31 assemble layer 7
+02:48:33 assemble layer 8
+02:48:35 assemble layer 9
+02:48:37 assemble layer 10
+02:48:40 assemble layer 11
+02:48:42 assemble layer 12
+02:48:44 assemble layer 13
+02:48:45 assemble layer 14
+02:48:48 assemble layer 15
+02:48:50 assemble layer 16
+02:48:52 assemble layer 17
+02:48:54 assemble layer 18
+02:48:56 assemble layer 19
+02:48:58 assemble layer 20
+02:49:00 assemble layer 21
+02:49:02 assemble layer 22
+02:49:04 assemble layer 23
+02:49:06 GATE G6_scaffold PASS {'hash_random': False, 'off_zero_vectors': 60, 'note': 'experts/swarm/prism/routers SVD of donor-vote backbone; aux singular-vector derived; biases OFF-zero'}
+02:49:06 GATE params PASS {'params': 665048805, 'tensors': 7481}
+02:49:25 GATE config_hash PASS {'sha256': 'd45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96'}
+02:49:25 GATE G0_keys PASS {'dest_tensors': 7481, 'params': 665048805, 'note': 'dest==union header exact; eval-model key set separate GPU stage'}
+02:49:26 ledger rows 1047
+02:49:26 stage1 cached PASS
+02:49:26 GATE stage1_ternary_pack PASS {'donors': {'phi4': {'params': 3221225472, 'packed_bytes': 1610612736, 'rel_rms_plane1': 0.44854222460949117, 'rel_rms_residual': 0.24081180008001063, 'pack_unpack_exact': True}, 'llama': {'params': 973078528, 'packed_bytes': 486539264, 'rel_rms_plane1': 0.4570187592479185, 'rel_rms_residual': 0.2535667649914528, 'pack_unpack_exact': True}, 'falcon': {'params': 1132462080, 'packed_bytes': 566231040, 'rel_rms_plane1': 0.3940880116210155, 'rel_rms_residual': 0.1745913400114375, 'pack_unpack_exact': True}, 'bitnet': {'params': 2084044800, 'packed_bytes': 1042022400, 'rel_rms_plane1': 0.20936932965792232, 'rel_rms_residual': 0.06793257105013242, 'pack_unpack_exact': True}}}
+02:49:26 GATE G2_bitnet_unpack PASS {'max_abs_diff': 0.0, 'q_packed': [640, 2560], 'q_true': [2560, 2560]}
+02:49:27 shared tokens 58896
+02:49:27 basis cached phi4
+02:49:27 basis cached llama
+02:49:27 basis cached falcon
+02:49:27 basis cached bitnet
+02:49:27 GATE G3_procrustes PASS {'residuals': {'phi4': 0.8531352281570435, 'llama': 0.8682919144630432, 'falcon': 0.8764994740486145, 'bitnet': 0.8032969236373901}, 'bound': 1.0, 'shared_tokens': 58896}
+02:49:42 embed cached
+02:49:46 embed rms 0.18524858922799498
+02:49:46 GATE G4_pairing_bands PASS {'note': 'single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered', 'src_layers': {'phi4': 32, 'llama': 16, 'falcon': 18, 'bitnet': 30}}
+02:49:47 GATE stage3_2to1 PASS {'layers': 24}
+02:49:48 GATE G5_pilot PASS {'probe': {'0': {'q': 0.998116764081623, 'gate': 0.9989510780073839, 'up': 1.0000501790558718, 'down_act_rms': 0.014198943638351827, 'down_out_rms': 0.039016546685864614, 'finite': True}, '12': {'q': 1.0011507808889328, 'gate': 1.0022681715112731, 'up': 0.999834495375261, 'down_act_rms': 0.014025634151512676, 'down_out_rms': 0.038460278426990985, 'finite': True}, '23': {'q': 1.0017156736941644, 'gate': 0.9982529917298206, 'up': 0.9988793596791073, 'down_act_rms': 0.014911605093474965, 'down_out_rms': 0.04188170367725842, 'finite': True}}, 'target_rms': {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}}
+02:50:03 GATE G7_shards PASS {'shards': 25}
+02:50:18 GATE G1_ledger_truth PASS {'ledger_rows': 1047, 'read': 1047, 'unread': [], 'true_params': {'phi4': 3836021760, 'llama': 1235814400, 'falcon': 1669408768, 'bitnet': 3397826770}}
+02:50:39 assemble layer 0
+02:50:40 assemble layer 1
+02:50:43 assemble layer 2
+02:50:45 assemble layer 3
+02:50:47 assemble layer 4
+02:50:49 assemble layer 5
+02:50:51 assemble layer 6
+02:50:53 assemble layer 7
+02:50:55 assemble layer 8
+02:50:58 assemble layer 9
+02:50:59 assemble layer 10
+02:51:01 assemble layer 11
+02:51:03 assemble layer 12
+02:51:05 assemble layer 13
+02:51:07 assemble layer 14
+02:51:10 assemble layer 15
+02:51:12 assemble layer 16
+02:51:14 assemble layer 17
+02:51:15 assemble layer 18
+02:51:17 assemble layer 19
+02:51:20 assemble layer 20
+02:51:22 assemble layer 21
+02:51:24 assemble layer 22
+02:51:26 assemble layer 23
+02:51:28 GATE G6_scaffold PASS {'hash_random': False, 'off_zero_vectors': 60, 'note': 'experts/swarm/prism/routers SVD of donor-vote backbone; aux singular-vector derived; biases OFF-zero'}
+02:51:28 GATE params PASS {'params': 665048805, 'tensors': 7481}
+02:52:03 artifact /home/hatch/workspace/quillan-v56-work/full-ternary-merge-d45db917/quillan_mini_full_ternary_merge_d45db917.safetensors 1330964597 38e41295bcde8ceeefac8e115a2ea69c84b0f3afa6d65b88cc74110d5da99ce2

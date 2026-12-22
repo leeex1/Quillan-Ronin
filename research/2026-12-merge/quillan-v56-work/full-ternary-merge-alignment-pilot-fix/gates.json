@@ -1,0 +1,67 @@
+{
+  "G0_inputs": {
+    "ok": true,
+    "config_sha256": "5b3c36a55c18d3639affb32476bae59b7d0e2ce553c79897efb1eef18aef1bd6",
+    "src_artifact_sha256": "a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66",
+    "tensors": 7481,
+    "params": 665048805,
+    "ledger_rows": 1047,
+    "unread": [],
+    "calibration_sha256": "db2e6eddfe2d3af40edb65ce03400b6c6de49ee2f61d9c3bd15bebe78e88bb54",
+    "calibration_disjoint": true
+  },
+  "GP_pilot_alignment": {
+    "ok": false,
+    "loo_cos_post_mean": {
+      "phi4": 0.0008728995207083186,
+      "llama": 0.0005445434759467717,
+      "falcon": 0.0004282733458344723,
+      "bitnet": 0.0003408239868963515
+    },
+    "gram_offdiag_mean": {
+      "phi4": 0.014829229041721423,
+      "llama": 0.014013953719306596,
+      "falcon": 0.012217654685535635,
+      "bitnet": 0.021080703038280597
+    },
+    "heldout_embed_cos": {
+      "phi4": 0.3536798552482058,
+      "llama": 0.4166060987999376,
+      "falcon": 0.40568599305893566,
+      "bitnet": 0.5624292618789485
+    },
+    "heldout_embed_cos_mean": 0.4346003022465069,
+    "control_embed_basis_cos_mean": {
+      "phi4": 0.0005227244837961766,
+      "llama": 0.0011454895721099156,
+      "falcon": 0.0009800278002320645,
+      "bitnet": 0.0012411722883000653
+    },
+    "sanity_ce": {
+      "phi4": {
+        "natural_ce": 5.905529731459704,
+        "tokens": 191,
+        "shared_ce": 6.216574390290142,
+        "shared_tokens": 1016
+      },
+      "llama": {
+        "natural_ce": 3.346198706952626,
+        "tokens": 191,
+        "shared_ce": 3.8654804155697153,
+        "shared_tokens": 1016
+      },
+      "falcon": {
+        "natural_ce": 3.2212506997735457,
+        "tokens": 191,
+        "shared_ce": 3.7489971911025046,
+        "shared_tokens": 1016
+      },
+      "bitnet": {
+        "natural_ce": 2.969928264692673,
+        "tokens": 191,
+        "shared_ce": 3.5665791831973404,
+        "shared_tokens": 1016
+      }
+    }
+  }
+}

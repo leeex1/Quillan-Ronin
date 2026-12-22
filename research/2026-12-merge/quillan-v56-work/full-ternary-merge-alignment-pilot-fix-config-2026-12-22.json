@@ -1,0 +1,87 @@
+{
+  "binding_method": [
+    "hand_code_WSP_weights_first_no_training_no_optimizer",
+    "donors_ternary_native_first_gamma_plus_littlebit_residual_lossless_pack_unpack_exact",
+    "surgical_map_copy_unique_exact_map_matching_no_extraction_no_slice_garnish",
+    "merge_4to2to1_A_phi4_llama_B_falcon_bitnet",
+    "single_ternary_cold_start_params_le_700000000",
+    "ledger_retention_ablation_proof_before_any_claim",
+    "core_bind_only_after_merge_proof_testing_last"
+  ],
+  "date": "2026-12-22",
+  "diagnosis": "full-ternary-merge-alignment-diagnosis-2026-12-22.md",
+  "fixes_vs_8055bb17": {
+    "alignment": "per-layer activation-based residual alignment: forward-only calibration (no gradients, no training) of each donor on fixed shared calibration prompts disjoint from CE eval records, prompt set hashed in run log; orthogonal Procrustes per dest layer/kind-band from donor residual activations to dest embed-consensus coords; embed PCA-896 basis retained ONLY for embed/head and as pilot control arm; backbone basis per layer, never one embed basis all layers",
+    "alpha": "branch scale baked into o/down gamma solved on calibration prompts: increment_rms/xin <=0.20 every layer at alpha>=0.15, full-24 max hidden RMS <=1.852; alpha floor-clamp on ANY layer = KILL (8055bb17 clamped 24/24 and continued); alpha ledger published; forward must not reapply alpha",
+    "embed_head": "per-donor row-norm normalize to common target sqrt(896)*0.02 before vote; coverage-weighted mean, no pair halving; voted direction renormalized to common target norm for EVERY coverage class; single-coverage rows exact donor direction at common norm; falcon lm_head ledgered separate, never averaged into embed; tied wte retained",
+    "head_dim": "split donor heads to 64-dim subheads (hd128->2x64, falcon hd256->4x64), NO (i,i+64)/sqrt2 RoPE-half averaging; subhead order ledgered",
+    "ln_f": "quantile pool phi4/llama/falcon RMS-normalized to 1.0; bitnet sub_norms aux ledger only, never ln pool",
+    "matching": "global Hungarian neuron/head matching on activation-correlation features (gate/up/down pairing preserved, q/o and k/v joint, RoPE pairs intact); windowed norm-rank Hungarian forbidden; unmatched neurons/heads to LittleBit residual seats, ledgered, zero silently dropped",
+    "pilot_first": "STAGE P pilot layers 0/11/23 alignment only, BEFORE any full build; pilot gate fail = STOP verbatim, no assembly, no silent fallback, next design new exact hash",
+    "rulers": "alignment ruler = LOO donor-vs-consensus cos_pre/cos_post + permutation-invariant Gram off-diag cos; dest_cos/dest_sign reported labeled self-inclusion artifact, never gated, never quoted as retention; quantization retention labeled donor-vs-ternary_deq only; corrected LODO ablation zero donor contribution, all scales/alphas/embed/head/denominators held exact, no survivor renormalization",
+    "ternary_pack": "final assembly gamma + LittleBit residual two-level pack for every matrix incl wte; single-level quant_put discarding residual forbidden; pack/unpack exact proof per matrix",
+    "vote": "equal donor weights within pair/stage by default; cosine weighting and sign flips FORBIDDEN unless LOO cos_post >=0.05 AND >=5x null_sd(1/sqrt(N)) for that kind; no renormalize-to-target_rms until pilot alignment gate passes; vote scale from branch budget, not native-RMS restoration of noise"
+  },
+  "forbidden": [
+    "training_around_failed_merge",
+    "core_bind_before_pass",
+    "adoption_push_publish_upload_without_jd_approval",
+    "silent_gate_relaxation",
+    "renormalized_ablation",
+    "pair_halving_embed",
+    "donor_scale_in_wte",
+    "embed_basis_as_backbone_basis_all_layers",
+    "windowed_norm_rank_hungarian",
+    "rope_half_averaging",
+    "cosine_weight_or_sign_flip_below_signal_threshold",
+    "renormalize_noise_to_target_rms",
+    "single_level_ternary_discarding_littlebit_residual",
+    "alpha_floor_clamp_and_continue",
+    "dest_cos_as_retention_proof",
+    "slice_garnish",
+    "colab_without_separate_exact_hash"
+  ],
+  "gates": {
+    "G0_inputs": "config canonical hash + src artifact sha a7f13570 + ledger 1047 rows unread [] + 7481 tensors/665048805 params <=700M + calibration prompt set hash logged and disjoint from CE eval records",
+    "G1_embed_scale": "wte row-norm p95/p5 <=3.0 AND coverage-class row-norm means ratio <=1.5 AND logit std mean <=2.0 and logit max mean <=20 on union eval",
+    "G2_trace": "full-24 max hidden RMS <=1.852 finite AND increment/xin <=0.20 every layer AND alpha floor-clamped layers == 0",
+    "G3_ternary_audit": "5594 matrices bad 0 finite, gamma+LittleBit pack/unpack exact",
+    "G4_ce": "pooled union CE <=12.0 (uniform ln273648=12.5196), all splits finite verbatim, like splits reported vs ln200005=12.206; early kill: pooled >12.30 after assembly = stop before ablation/looping spend, claim withheld, verbatim report",
+    "G5_retention_ablation": "quantization retention >=90% each donor AND corrected LODO deltaCE >=0.02 each donor AND full-build LOO cos_post mean >=0.10 each donor, no averaging across donors",
+    "G6_looping": "looping <9/9, OOD-50 verbatim",
+    "GP_pilot_alignment_KILL_BEFORE_FULL_BUILD": "layers 0/11/23, all kinds: LOO cos_post mean >=0.10 per donor AND Gram off-diag cos mean >=0.05 per donor AND held-out shared-token embed per-row cos mean >=0.25 (Procrustes fit on half of 58896 shared tokens, tested on other half); control arm embed-basis cos_post reported verbatim (8055bb17 value 0.004); any fail = STOP, report verbatim, no full build",
+    "claim_rule": "proper-merge claim ONLY if GP+G0-G6 all pass; any fail = claim withheld, core bind blocked, stop verbatim, next lever new exact hash"
+  },
+  "honest_limits": [
+    "weight-space-only alignment may be fundamentally insufficient; activation calibration is the unproven lever and GP exists to fail cheap before full build",
+    "calibration requires correct forward passes for all 4 donors incl bitnet sub-norms/relu2 and falcon hd256; implementation risk declared, donor forward sanity CE reported in pilot log before alignment numbers are trusted",
+    "if GP fails, seat-partition copy (dest neurons/heads partitioned among donors, within-donor pairing exact, no averaging uncorrelated matrices) is the candidate next design under a NEW exact hash, not a silent fallback in this config",
+    "even aligned, 665M ternary cold start retaining 4 donors is unproven; G4/G5/G6 decide, claim withheld until all pass"
+  ],
+  "kill": "any gate fail = stop, report verbatim numbers, no push-through, no silent gate relaxation, no silent fallback design",
+  "launch": "JD exact-hash approval required; prep only, nothing launched under this config yet",
+  "name": "full-ternary-merge-mini-alignment-pilot-fix-8055bb17",
+  "outputs": [
+    "full-ternary-merge-alignment-pilot-fix/pilot_alignment.json",
+    "gates.json",
+    "merge_summary.json",
+    "alpha_ledger.json",
+    "ledger.jsonl",
+    "retention_ablation.json",
+    "summary.md verbatim"
+  ],
+  "recipe": "phi4_reasoning+llama_3_2+bitnet_2b4t+falcon3 = Quillan-Ronin Mini starter, reasoning default, ternary-native first (gamma + LittleBit residual, lossless pack), copy unique exact direction, map matching, merge 4->2->1 (A phi4+llama, B falcon+bitnet), single ternary cold start <=700M, 100% each donor accounted in ledger",
+  "src_artifact": {
+    "params": 665048805,
+    "path": "full-ternary-merge-embed-head-fix/quillan_mini_full_ternary_merge_embed_head_fix_8055bb17.safetensors",
+    "sha256": "a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66",
+    "tensors": 7481
+  },
+  "stage": "merge_fix_before_core_bind (binding order: hand-code WSP weights first; merge proof; core bind only after merge proof; testing last)",
+  "venue": {
+    "calibration_forward_only": true,
+    "gpu": "only on logged infeasibility proof + separate exact-hash approval; this config authorizes no Colab spend",
+    "local_first": "local VM numpy, streaming/chunked, checkpoint/resume, artifact+SHA local before report",
+    "no_training": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "config_sha256": "d4b7a952086e40753ec3b3b87ca06baf5ef74e3b940190720429516889126b15",
+  "verdict": "FAIL alpha_floor kill, no artifact assembled, no adoption/push/publish/training",
+  "strict_run": {
+    "calibration": "audit prompt+gen sequences 3x32, increment/xin<=0.20, alpha floor 0.2",
+    "fail_layer": 11,
+    "ratio_at_alpha_0.2": 0.21621069353420122,
+    "target": 0.2
+  },
+  "gates_pass": {
+    "config_hash": true,
+    "src_artifact_sha256": "38e41295bcde8ceeefac8e115a2ea69c84b0f3afa6d65b88cc74110d5da99ce2",
+    "tensors": 7481,
+    "params": 665048805,
+    "native_rms_counts": "phi32 llama16 falcon18 bitnet30 all kinds",
+    "norm_pool_max_ln_rms": 0.47562597618301256,
+    "ln_f_rms": 1.404268856031472,
+    "ledger_rows": 1047,
+    "ledger_unread": []
+  },
+  "diagnostic_alpha_unrestricted_floor_0.10": {
+    "alphas": [
+      0.50869140625,
+      0.4111328125,
+      0.357080078125,
+      0.2634765625,
+      0.22568359375,
+      0.204150390625,
+      0.205908203125,
+      0.21689453125,
+      0.212060546875,
+      0.201953125,
+      0.205908203125,
+      0.184814453125,
+      0.18701171875,
+      0.19580078125,
+      0.192724609375,
+      0.186572265625,
+      0.193603515625,
+      0.190966796875,
+      0.19931640625,
+      0.181298828125,
+      0.176025390625,
+      0.174267578125,
+      0.208984375,
+      0.216015625
+    ],
+    "min_alpha": 0.174267578125,
+    "min_layer": 21,
+    "layers_below_0.2": 11,
+    "calib_final_rms": 0.8083515942396112,
+    "max_hidden_rms_trace": 1.0194761389416596,
+    "hidden_limit": 1.852,
+    "wte_rms": 0.16462198320207944,
+    "ten_x_wte": 1.6462198320207944
+  },
+  "amendment_prep": {
+    "config": "full-ternary-merge-residual-fix-alpha015-config-2026-12-21.json",
+    "canonical_sha256": "c95480f5f27eae74b7584e7843ca29e0a9ee52da073f503e50cedfff418f4650",
+    "change": "alpha floor 0.2 -> 0.15 only; increment cap 0.20 and hidden limit unchanged",
+    "approval_phrase": "Approve full ternary merge c95480f5"
+  },
+  "proper_merge_claim": false,
+  "retention_ablation": "not run, separate GPU exact-hash stage"
+}

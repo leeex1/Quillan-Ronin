@@ -1,0 +1,147 @@
+{
+  "config_hash": {
+    "ok": true,
+    "sha256": "d45db917df13467c5191dca13f46a0aee833814e8c73cec14d5a5ae748b24b96"
+  },
+  "G0_keys": {
+    "ok": true,
+    "dest_tensors": 7481,
+    "params": 665048805,
+    "note": "dest==union header exact; eval-model key set separate GPU stage"
+  },
+  "stage1_ternary_pack": {
+    "ok": true,
+    "donors": {
+      "phi4": {
+        "params": 3221225472,
+        "packed_bytes": 1610612736,
+        "rel_rms_plane1": 0.44854222460949117,
+        "rel_rms_residual": 0.24081180008001063,
+        "pack_unpack_exact": true
+      },
+      "llama": {
+        "params": 973078528,
+        "packed_bytes": 486539264,
+        "rel_rms_plane1": 0.4570187592479185,
+        "rel_rms_residual": 0.2535667649914528,
+        "pack_unpack_exact": true
+      },
+      "falcon": {
+        "params": 1132462080,
+        "packed_bytes": 566231040,
+        "rel_rms_plane1": 0.3940880116210155,
+        "rel_rms_residual": 0.1745913400114375,
+        "pack_unpack_exact": true
+      },
+      "bitnet": {
+        "params": 2084044800,
+        "packed_bytes": 1042022400,
+        "rel_rms_plane1": 0.20936932965792232,
+        "rel_rms_residual": 0.06793257105013242,
+        "pack_unpack_exact": true
+      }
+    }
+  },
+  "G2_bitnet_unpack": {
+    "ok": true,
+    "max_abs_diff": 0.0,
+    "q_packed": [
+      640,
+      2560
+    ],
+    "q_true": [
+      2560,
+      2560
+    ]
+  },
+  "G3_procrustes": {
+    "ok": true,
+    "residuals": {
+      "phi4": 0.8531352281570435,
+      "llama": 0.8682919144630432,
+      "falcon": 0.8764994740486145,
+      "bitnet": 0.8032969236373901
+    },
+    "bound": 1.0,
+    "shared_tokens": 58896
+  },
+  "G4_pairing_bands": {
+    "ok": true,
+    "note": "single neuron perm gate/up/down; single head perm q/k/v/o RoPE pairs intact; banded primary+-1; all src layers covered",
+    "src_layers": {
+      "phi4": 32,
+      "llama": 16,
+      "falcon": 18,
+      "bitnet": 30
+    }
+  },
+  "stage3_2to1": {
+    "ok": true,
+    "layers": 24
+  },
+  "G5_pilot": {
+    "ok": true,
+    "probe": {
+      "0": {
+        "q": 0.998116764081623,
+        "gate": 0.9989510780073839,
+        "up": 1.0000501790558718,
+        "down_act_rms": 0.014198943638351827,
+        "down_out_rms": 0.039016546685864614,
+        "finite": true
+      },
+      "12": {
+        "q": 1.0011507808889328,
+        "gate": 1.0022681715112731,
+        "up": 0.999834495375261,
+        "down_act_rms": 0.014025634151512676,
+        "down_out_rms": 0.038460278426990985,
+        "finite": true
+      },
+      "23": {
+        "q": 1.0017156736941644,
+        "gate": 0.9982529917298206,
+        "up": 0.9988793596791073,
+        "down_act_rms": 0.014911605093474965,
+        "down_out_rms": 0.04188170367725842,
+        "finite": true
+      }
+    },
+    "target_rms": {
+      "q": 0.05947117302363741,
+      "k": 0.0672766412007188,
+      "v": 0.05515366267808364,
+      "o": 0.053667051309313575,
+      "gate": 0.056453289618894564,
+      "up": 0.05418231820761493,
+      "down": 0.04034553805168412
+    }
+  },
+  "G7_shards": {
+    "ok": true,
+    "shards": 25
+  },
+  "G1_ledger_truth": {
+    "ok": true,
+    "ledger_rows": 1047,
+    "read": 1047,
+    "unread": [],
+    "true_params": {
+      "phi4": 3836021760,
+      "llama": 1235814400,
+      "falcon": 1669408768,
+      "bitnet": 3397826770
+    }
+  },
+  "G6_scaffold": {
+    "ok": true,
+    "hash_random": false,
+    "off_zero_vectors": 60,
+    "note": "experts/swarm/prism/routers SVD of donor-vote backbone; aux singular-vector derived; biases OFF-zero"
+  },
+  "params": {
+    "ok": true,
+    "params": 665048805,
+    "tensors": 7481
+  }
+}

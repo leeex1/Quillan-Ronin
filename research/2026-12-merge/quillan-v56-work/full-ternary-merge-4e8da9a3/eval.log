@@ -1,0 +1,10 @@
+ternary per-row audit mats 5594 bad 24 ['model.h.0.moe.c_proj.weight', 'model.h.1.moe.c_proj.weight', 'model.h.10.moe.c_proj.weight', 'model.h.11.moe.c_proj.weight', 'model.h.12.moe.c_proj.weight', 'model.h.13.moe.c_proj.weight', 'model.h.14.moe.c_proj.weight', 'model.h.15.moe.c_proj.weight', 'model.h.16.moe.c_proj.weight', 'model.h.17.moe.c_proj.weight']
+missing 5 unexpected 22
+CE like_held nan like_anchor nan union_held nan union_anchor nan
+GEN The council decides ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+GEN The capital of France is ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+GEN def fibonacci(n): ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+GEN def factorial(n): ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+GEN def quicksort(arr): ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+GEN class Stack: ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', True)
+OOD ood-01 True False !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
