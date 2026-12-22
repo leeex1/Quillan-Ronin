@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-structural-gate-ramp100", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "5a6f80db8c81818c31700f76cb192854a934da69486f65742af398a7c1ed3334", "expires_unix": 0}

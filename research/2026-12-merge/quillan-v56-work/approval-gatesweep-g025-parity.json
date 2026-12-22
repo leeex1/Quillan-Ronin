@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-gatesweep-g025-parity", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "3ebdd2b4eb3357f3205552c61df87f65d513d56c281bbc7266a35ce5b17738c0", "expires_unix": 0}

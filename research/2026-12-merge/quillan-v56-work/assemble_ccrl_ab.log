@@ -1,0 +1,12 @@
+/content/ccrl_tail.bin 875878400 parts 209
+part-ah 26214400 rest 849664000
+chunks25 count 18
+mini_ckpt.tar 1321523200
+/content/samurai_clean_reasoning_v2.jsonl 102239707 parts 25
+v2 sha256 6f11e83cd90af13012854b91aa123b6d875cf61f3b8912b41068a7217c1156d6 rows 25393
+/content/mini_ckpt 1 ['samurai_clean_reasoning_v1.jsonl']
+/content/mini_ckpt/mini_ckpt 57 ['nitro_pocket.py', 'swarm_real.py', 'reasoning_engine_oni.py', 'oni_paths.py', 'config.json']
+src True training True
+probe-every in runner: True
+torch 2.14.1+cu130 NVIDIA L4
+ASSEMBLE_OK

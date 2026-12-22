@@ -1,0 +1,300 @@
+total_flags 148
+TRY 1 use_phase_profiler
+OK 1 use_phase_profiler params 0
+TRY 2 use_hypothesis_ledger
+OK 2 use_hypothesis_ledger params 0
+TRY 4 use_memo_recompute
+OK 4 use_memo_recompute params 0
+TRY 7 use_population_chunk_allocator
+OK 7 use_population_chunk_allocator params 0
+TRY 9 use_decode_batch_scheduler
+OK 9 use_decode_batch_scheduler params 0
+TRY 11 use_apex_scheduler
+OK 11 use_apex_scheduler params 0
+TRY 12 use_nvfp4_rht_sr
+OK 12 use_nvfp4_rht_sr params 1
+TRY 13 use_xmem_launch_gate
+OK 13 use_xmem_launch_gate params 0
+TRY 15 use_mla_latent_attention
+OK 15 use_mla_latent_attention params 3210369
+TRY 17 use_opd_distillation
+OK 17 use_opd_distillation params 1
+TRY 18 use_steering_harness
+OK 18 use_steering_harness params 0
+TRY 19 use_continual_skill_bench
+OK 19 use_continual_skill_bench params 0
+TRY 20 use_evo_harness_bpe
+OK 20 use_evo_harness_bpe params 0
+TRY 21 use_hybrid_retriever
+OK 21 use_hybrid_retriever params 0
+TRY 22 use_paper22_reflection
+OK 22 use_paper22_reflection params 0
+TRY 23 use_paper23_coordination
+OK 23 use_paper23_coordination params 0
+TRY 24 use_paper24_asi_bench
+OK 24 use_paper24_asi_bench params 0
+TRY 25 use_paper25_abra
+OK 25 use_paper25_abra params 0
+TRY 26 use_paper26_dynamic_compression
+OK 26 use_paper26_dynamic_compression params 17
+TRY 28 use_paper28_ecdysis
+OK 28 use_paper28_ecdysis params 0
+TRY 30 use_paper30_sol_pi
+OK 30 use_paper30_sol_pi params 0
+TRY 32 use_paper32_poem
+OK 32 use_paper32_poem params 27322570
+TRY 35 use_paper35_kv_bridge
+OK 35 use_paper35_kv_bridge params 129
+TRY 36 use_paper36_platonic_jepa
+OK 36 use_paper36_platonic_jepa params 256
+TRY 39 use_paper39_ternary_program
+FAIL 39 use_paper39_ternary_program NotImplementedError Cannot copy out of meta tensor; no data!
+TRY 40 use_paper40_compounding_kernel
+OK 40 use_paper40_compounding_kernel params 0
+TRY 41 use_paper41_wsp_compile
+OK 41 use_paper41_wsp_compile params 0
+TRY 42 use_paper42_fact_table
+OK 42 use_paper42_fact_table params 1
+TRY 43 use_paper43_circular_pc
+OK 43 use_paper43_circular_pc params 1605633
+TRY 44 use_paper44_actgra
+OK 44 use_paper44_actgra params 1
+TRY 56 use_56_ax_prover
+OK 56 use_56_ax_prover params 0
+TRY 57 use_57_fisher_inputs
+OK 57 use_57_fisher_inputs params 0
+TRY 60 use_60_int4_sites
+OK 60 use_60_int4_sites params 0
+TRY 63 use_63_bitnet_cpp_gemm
+OK 63 use_63_bitnet_cpp_gemm params 0
+TRY 70 use_70_dali_offload
+OK 70 use_70_dali_offload params 0
+TRY 73 use_73_dos_adam
+OK 73 use_73_dos_adam params 0
+TRY 76 use_76_dflash_verify
+OK 76 use_76_dflash_verify params 0
+TRY 78 use_78_dream_diffusion_aux
+OK 78 use_78_dream_diffusion_aux params 179204480
+TRY 85 use_85_evo_moe_spawn
+OK 85 use_85_evo_moe_spawn params 152354
+TRY 92 use_92_gumbel_pull
+OK 92 use_92_gumbel_pull params 0
+TRY 93 use_93_council_harness
+OK 93 use_93_council_harness params 0
+TRY 95 use_95_mamba_s6_channel
+OK 95 use_95_mamba_s6_channel params 3258785
+TRY 97 use_97_gqa_swa
+FAIL 97 use_97_gqa_swa ValueError n_q_heads must be a multiple of n_kv_heads
+TRY 99 use_99_depth_demand
+OK 99 use_99_depth_demand params 897
+TRY 102 use_102_cpu_gpu_expert_cache
+OK 102 use_102_cpu_gpu_expert_cache params 0
+TRY 103 use_103_noisy_pull_cv2
+OK 103 use_103_noisy_pull_cv2 params 30464
+TRY 104 use_104_cluster_pull
+OK 104 use_104_cluster_pull params 32256
+TRY 106 use_106_aux_local_ce
+OK 106 use_106_aux_local_ce params 1
+TRY 107 use_107_od_moe_prefetch
+OK 107 use_107_od_moe_prefetch params 0
+TRY 109 use_109_benchmark_harness
+OK 109 use_109_benchmark_harness params 0
+TRY 110 use_110_dfa_credit
+OK 110 use_110_dfa_credit params 1
+TRY 116 use_116_prompt_ware
+OK 116 use_116_prompt_ware params 0
+TRY 117 use_117_prophet_margin
+OK 117 use_117_prophet_margin params 0
+TRY 118 use_118_protrain_grid
+OK 118 use_118_protrain_grid params 0
+TRY 124 use_124_structured_deliberation
+OK 124 use_124_structured_deliberation params 0
+TRY 144 use_144_collective_ladder
+OK 144 use_144_collective_ladder params 0
+TRY 150 use_150_token_budget_gate
+OK 150 use_150_token_budget_gate params 0
+TRY 159 use_159_wikiskill_loop
+OK 159 use_159_wikiskill_loop params 0
+TRY 160 use_160_zero_offload
+OK 160 use_160_zero_offload params 0
+TRY 161 use_161_seed_vl
+OK 161 use_161_seed_vl params 1
+TRY 162 use_162_seed_thinking
+OK 162 use_162_seed_thinking params 1
+TRY 133 use_133_custom_formulas
+OK 133 use_133_custom_formulas params 0
+TRY 46 use_46_manifest_index_audit
+OK 46 use_46_manifest_index_audit params 0
+TRY 53 use_53_dense_gumbel_pull
+OK 53 use_53_dense_gumbel_pull params 0
+TRY 58 use_58_dyad_telemetry
+OK 58 use_58_dyad_telemetry params 0
+TRY 66 use_66_chess_claim_audit
+OK 66 use_66_chess_claim_audit params 0
+TRY 69 use_69_canon_config
+OK 69 use_69_canon_config params 0
+TRY 72 use_72_danger_pull_penalty
+OK 72 use_72_danger_pull_penalty params 1
+TRY 79 use_79_cvv_worksheet
+OK 79 use_79_cvv_worksheet params 0
+TRY 90 use_90_pwe_gates
+OK 90 use_90_pwe_gates params 0
+TRY 94 use_94_lhp_runbook
+OK 94 use_94_lhp_runbook params 0
+TRY 100 use_100_salvaged_bitlinear_moe
+OK 100 use_100_salvaged_bitlinear_moe params 8660770
+TRY 111 use_111_danger_rotation
+OK 111 use_111_danger_rotation params 1
+TRY 120 use_120_wave_ccrl_isolation
+OK 120 use_120_wave_ccrl_isolation params 0
+TRY 122 use_122_prism_swarm_formulas
+OK 122 use_122_prism_swarm_formulas params 7470337
+TRY 123 use_123_wave_modulation_ffn
+OK 123 use_123_wave_modulation_ffn params 234880
+TRY 126 use_126_wave_modulation_jaccard
+OK 126 use_126_wave_modulation_jaccard params 2688
+TRY 128 use_128_truth_calibration
+OK 128 use_128_truth_calibration params 1
+TRY 129 use_129_samurai_loop_params
+OK 129 use_129_samurai_loop_params params 0
+TRY 131 use_131_belnap_moral_parliament
+OK 131 use_131_belnap_moral_parliament params 34
+TRY 132 use_132_persona_flaw_priors
+OK 132 use_132_persona_flaw_priors params 34
+TRY 134 use_134_vigil_isolation_gate
+OK 134 use_134_vigil_isolation_gate params 0
+TRY 135 use_135_paraconsistent_quarantine
+OK 135 use_135_paraconsistent_quarantine params 0
+TRY 136 use_136_eice_lee_mach6_governor
+OK 136 use_136_eice_lee_mach6_governor params 0
+TRY 137 use_137_dense_consensus_gate
+OK 137 use_137_dense_consensus_gate params 0
+TRY 139 use_139_extrapolation_memory_isolation
+OK 139 use_139_extrapolation_memory_isolation params 0
+TRY 140 use_140_reactive_loop
+OK 140 use_140_reactive_loop params 0
+TRY 141 use_141_stability_emergence_metrics
+OK 141 use_141_stability_emergence_metrics params 0
+TRY 142 use_142_kl_humility_belief_mdp
+OK 142 use_142_kl_humility_belief_mdp params 1
+TRY 143 use_143_eval_sheet_audit
+OK 143 use_143_eval_sheet_audit params 0
+TRY 145 use_145_kuramoto_affinity_dvve
+OK 145 use_145_kuramoto_affinity_dvve params 70
+TRY 47 use_47_prompt_registry
+OK 47 use_47_prompt_registry params 0
+TRY 51 use_51_tco_breakeven
+OK 51 use_51_tco_breakeven params 0
+TRY 54 use_54_source_audit
+OK 54 use_54_source_audit params 0
+TRY 55 use_55_ap_free_checker
+OK 55 use_55_ap_free_checker params 0
+TRY 67 use_67_unitary_dense_mix
+OK 67 use_67_unitary_dense_mix params 1156
+TRY 68 use_68_bootstrap_raster
+OK 68 use_68_bootstrap_raster params 0
+TRY 86 use_86_formula_aux
+OK 86 use_86_formula_aux params 1
+TRY 119 use_119_subspace_projection
+OK 119 use_119_subspace_projection params 802816
+TRY 138 use_138_quarantine_promotion
+OK 138 use_138_quarantine_promotion params 0
+TRY 155 use_155_eeg_sonification
+OK 155 use_155_eeg_sonification params 0
+TRY 156 use_156_global_gain
+OK 156 use_156_global_gain params 1
+TRY 158 use_158_unit_distance_counter
+OK 158 use_158_unit_distance_counter params 0
+TRY use_57_remaining_quant_allocation use_57_remaining_quant_allocation
+OK use_57_remaining_quant_allocation use_57_remaining_quant_allocation params 0
+TRY use_109_fidelity_claim_gate use_109_fidelity_claim_gate
+OK use_109_fidelity_claim_gate use_109_fidelity_claim_gate params 0
+TRY use_124_deliberation_fsm_remaining use_124_deliberation_fsm_remaining
+OK use_124_deliberation_fsm_remaining use_124_deliberation_fsm_remaining params 0
+TRY use_150_phantom_spill_remaining use_150_phantom_spill_remaining
+OK use_150_phantom_spill_remaining use_150_phantom_spill_remaining params 0
+TRY ck-core-8formulas use_ck_core_8formulas
+OK ck-core-8formulas use_ck_core_8formulas params 1
+TRY ck-core-covenant use_ck_core_covenant_capacity
+OK ck-core-covenant use_ck_core_covenant_capacity params 0
+TRY ck-core-daemon use_ck_core_daemon_registry
+OK ck-core-daemon use_ck_core_daemon_registry params 0
+TRY ck-core-heartbeat use_ck_core_heartbeat
+OK ck-core-heartbeat use_ck_core_heartbeat params 0
+TRY ck-core-intent use_ck_core_intent_gate
+OK ck-core-intent use_ck_core_intent_gate params 0
+TRY ck-core-walkthrough use_ck_core_walkthrough_population
+OK ck-core-walkthrough use_ck_core_walkthrough_population params 0
+TRY ck-k13-loader-manifest use_ck_k13_loader_manifest
+OK ck-k13-loader-manifest use_ck_k13_loader_manifest params 0
+TRY ck-k15-flowchart use_ck_k15_flowchart_dag
+OK ck-k15-flowchart use_ck_k15_flowchart_dag params 0
+TRY ck-k17-drift use_ck_k17_drift_metrics
+OK ck-k17-drift use_ck_k17_drift_metrics params 0
+TRY ck-k19-truth-calibration use_ck_k19_truth_calibration
+OK ck-k19-truth-calibration use_ck_k19_truth_calibration params 0
+TRY ck-k20-ethical-arbitration use_ck_k20_ethical_arbitration
+OK ck-k20-ethical-arbitration use_ck_k20_ethical_arbitration params 0
+TRY ck-k24-novelty-explorer use_ck_k24_novelty_explorer
+OK ck-k24-novelty-explorer use_ck_k24_novelty_explorer params 0
+TRY ck-k27-flowchart-module use_ck_k27_flowchart_module
+OK ck-k27-flowchart-module use_ck_k27_flowchart_module params 0
+TRY ck-k37-operational-manager use_ck_k37_operational_manager
+OK ck-k37-operational-manager use_ck_k37_operational_manager params 0
+TRY ck-k51-brain-mapping use_ck_k51_brain_mapping
+OK ck-k51-brain-mapping use_ck_k51_brain_mapping params 0
+TRY ck-k53-computeruse use_ck_k53_computeruse_geometry
+OK ck-k53-computeruse use_ck_k53_computeruse_geometry params 0
+TRY ck-k55-eice use_ck_k55_eice
+OK ck-k55-eice use_ck_k55_eice params 0
+TRY ck-k58-llm-ears use_ck_k58_llm_ears_synesthesia
+OK ck-k58-llm-ears use_ck_k58_llm_ears_synesthesia params 0
+TRY ck-k61-mini-compiler use_ck_k61_mini_compiler_scan
+OK ck-k61-mini-compiler use_ck_k61_mini_compiler_scan params 0
+TRY ck-k64-cognitive-executor use_ck_k64_cognitive_executor
+OK ck-k64-cognitive-executor use_ck_k64_cognitive_executor params 0
+TRY ck-k65-consciousness-manager use_ck_k65_consciousness_manager
+OK ck-k65-consciousness-manager use_ck_k65_consciousness_manager params 0
+TRY ck-k67-creative-engine use_ck_k67_creative_engine
+OK ck-k67-creative-engine use_ck_k67_creative_engine params 0
+TRY ck-k68-multimodal-fusion use_ck_k68_multimodal_fusion
+OK ck-k68-multimodal-fusion use_ck_k68_multimodal_fusion params 1
+TRY ck-k71-stakes use_ck_k71_stakes
+OK ck-k71-stakes use_ck_k71_stakes params 0
+TRY ck-k73-ronin-flow-state use_ck_k73_ronin_flow_state
+OK ck-k73-ronin-flow-state use_ck_k73_ronin_flow_state params 0
+TRY ck-k77-dataset-sota use_ck_k77_dataset_dedup
+OK ck-k77-dataset-sota use_ck_k77_dataset_dedup params 0
+TRY ck-k91-drift use_ck_k91_drift_tracker
+OK ck-k91-drift use_ck_k91_drift_tracker params 0
+TRY ck-k95-anthropic-modeling use_ck_k95_user_posterior
+OK ck-k95-anthropic-modeling use_ck_k95_user_posterior params 0
+TRY ck-k96-emergent-goal use_ck_k96_emergent_goal_img
+OK ck-k96-emergent-goal use_ck_k96_emergent_goal_img params 0
+TRY ck-k98-novelty-explorer use_ck_k98_novelty_pull
+OK ck-k98-novelty-explorer use_ck_k98_novelty_pull params 0
+TRY ck-k100-deep-research use_ck_k100_deep_research
+OK ck-k100-deep-research use_ck_k100_deep_research params 0
+TRY ck-k101-emotional-intelligence use_ck_k101_valence_arousal
+OK ck-k101-emotional-intelligence use_ck_k101_valence_arousal params 0
+TRY ck-k102-creativity use_ck_k102_divergent_metrics
+OK ck-k102-creativity use_ck_k102_divergent_metrics params 0
+TRY ck-k103-explainability use_ck_k103_integrated_gradients
+OK ck-k103-explainability use_ck_k103_integrated_gradients params 0
+TRY ck-k108-introspection use_ck_k108_introspection_aux
+OK ck-k108-introspection use_ck_k108_introspection_aux params 0
+TRY ck-k110-convergence use_ck_k110_convergence_cusum
+OK ck-k110-convergence use_ck_k110_convergence_cusum params 0
+TRY ck-k117-8formulas use_ck_k117_8formulas
+OK ck-k117-8formulas use_ck_k117_8formulas params 1637252
+TRY ck-k121-eice use_ck_k121_eice
+OK ck-k121-eice use_ck_k121_eice params 0
+TRY ck-k122-formula-proofs use_ck_k122_formula_proofs
+OK ck-k122-formula-proofs use_ck_k122_formula_proofs params 0
+TRY ck-k123-formula-registry use_ck_k123_formula_registry
+OK ck-k123-formula-registry use_ck_k123_formula_registry params 0
+TRY ck-k127-must-know-formulas use_ck_k127_must_know_formulas
+OK ck-k127-must-know-formulas use_ck_k127_must_know_formulas params 0
+SUMMARY ok 146 fail 2 total_added_params 233628263
+FAILED ('39', 'use_paper39_ternary_program', 'NotImplementedError: Cannot copy out of meta tensor; no data!')
+FAILED ('97', 'use_97_gqa_swa', 'ValueError: n_q_heads must be a multiple of n_kv_heads')

@@ -1,0 +1,365 @@
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connectionpool.py:540 in _make_request                                  │
+│                                                                              │
+│    537 │   │                                                                 │
+│    538 │   │   # Receive the response from the server                        │
+│    539 │   │   try:                                                          │
+│ ❱  540 │   │   │   response = conn.getresponse()                             │
+│    541 │   │   except (BaseSSLError, OSError) as e:                          │
+│    542 │   │   │   self._raise_timeout(err=e, url=url,                       │
+│        timeout_value=read_timeout)                                           │
+│    543 │   │   │   raise                                                     │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connection.py:664 in getresponse                                        │
+│                                                                              │
+│    661 │   │   _shutdown = getattr(self.sock, "shutdown", None)              │
+│    662 │   │                                                                 │
+│    663 │   │   # Get the response from http.client.HTTPConnection            │
+│ ❱  664 │   │   httplib_response = super().getresponse()                      │
+│    665 │   │                                                                 │
+│    666 │   │   try:                                                          │
+│    667 │   │   │   assert_header_parsing(httplib_response.msg)               │
+│                                                                              │
+│ /usr/lib/python3.12/http/client.py:1457 in getresponse                       │
+│                                                                              │
+│   1454 │   │                                                                 │
+│   1455 │   │   try:                                                          │
+│   1456 │   │   │   try:                                                      │
+│ ❱ 1457 │   │   │   │   response.begin()                                      │
+│   1458 │   │   │   except ConnectionError:                                   │
+│   1459 │   │   │   │   self.close()                                          │
+│   1460 │   │   │   │   raise                                                 │
+│                                                                              │
+│ /usr/lib/python3.12/http/client.py:336 in begin                              │
+│                                                                              │
+│    333 │   │                                                                 │
+│    334 │   │   # read until we get a non-100 response                        │
+│    335 │   │   while True:                                                   │
+│ ❱  336 │   │   │   version, status, reason = self._read_status()             │
+│    337 │   │   │   if status != CONTINUE:                                    │
+│    338 │   │   │   │   break                                                 │
+│    339 │   │   │   # skip the header from the 100 response                   │
+│                                                                              │
+│ /usr/lib/python3.12/http/client.py:297 in _read_status                       │
+│                                                                              │
+│    294 │   │   self.will_close = _UNKNOWN      # conn will close at end of   │
+│        response                                                              │
+│    295 │                                                                     │
+│    296 │   def _read_status(self):                                           │
+│ ❱  297 │   │   line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")      │
+│    298 │   │   if len(line) > _MAXLINE:                                      │
+│    299 │   │   │   raise LineTooLong("status line")                          │
+│    300 │   │   if self.debuglevel > 0:                                       │
+│                                                                              │
+│ /usr/lib/python3.12/socket.py:707 in readinto                                │
+│                                                                              │
+│   704 │   │   │   raise OSError("cannot read from timed out object")         │
+│   705 │   │   while True:                                                    │
+│   706 │   │   │   try:                                                       │
+│ ❱ 707 │   │   │   │   return self._sock.recv_into(b)                         │
+│   708 │   │   │   except timeout:                                            │
+│   709 │   │   │   │   self._timeout_occurred = True                          │
+│   710 │   │   │   │   raise                                                  │
+│                                                                              │
+│ /usr/lib/python3.12/ssl.py:1252 in recv_into                                 │
+│                                                                              │
+│   1249 │   │   │   │   raise ValueError(                                     │
+│   1250 │   │   │   │     "non-zero flags not allowed in calls to recv_into() │
+│        on %s" %                                                              │
+│   1251 │   │   │   │     self.__class__)                                     │
+│ ❱ 1252 │   │   │   return self.read(nbytes, buffer)                          │
+│   1253 │   │   else:                                                         │
+│   1254 │   │   │   return super().recv_into(buffer, nbytes, flags)           │
+│   1255                                                                       │
+│                                                                              │
+│ /usr/lib/python3.12/ssl.py:1104 in read                                      │
+│                                                                              │
+│   1101 │   │   │   raise ValueError("Read on closed or unwrapped SSL         │
+│        socket.")                                                             │
+│   1102 │   │   try:                                                          │
+│   1103 │   │   │   if buffer is not None:                                    │
+│ ❱ 1104 │   │   │   │   return self._sslobj.read(len, buffer)                 │
+│   1105 │   │   │   else:                                                     │
+│   1106 │   │   │   │   return self._sslobj.read(len)                         │
+│   1107 │   │   except SSLError as x:                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/adapters.py:696 in send                                                │
+│                                                                              │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,           │
+│       read=timeout)                                                          │
+│   694 │   │                                                                  │
+│   695 │   │   try:                                                           │
+│ ❱ 696 │   │   │   resp = conn.urlopen(                                       │
+│   697 │   │   │   │   method=request.method,                                 │
+│   698 │   │   │   │   url=url,                                               │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #        │
+│       urllib3 stubs don't accept Iterable[bytes | str]                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connectionpool.py:837 in urlopen                                        │
+│                                                                              │
+│    834 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):         │
+│    835 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)   │
+│    836 │   │   │                                                             │
+│ ❱  837 │   │   │   retries = retries.increment(                              │
+│    838 │   │   │   │   method, url, error=new_e, _pool=self,                 │
+│        _stacktrace=sys.exc_info()[2]                                         │
+│    839 │   │   │   )                                                         │
+│    840 │   │   │   retries.sleep()                                           │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/util/retry.py:519 in increment                                          │
+│                                                                              │
+│   516 │   │   elif error and self._is_read_error(error):                     │
+│   517 │   │   │   # Read retry?                                              │
+│   518 │   │   │   if read is False or method is None or not                  │
+│       self._is_method_retryable(method):                                     │
+│ ❱ 519 │   │   │   │   raise reraise(type(error), error, _stacktrace)         │
+│   520 │   │   │   elif read is not None:                                     │
+│   521 │   │   │   │   read -= 1                                              │
+│   522                                                                        │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/util/util.py:39 in reraise                                              │
+│                                                                              │
+│   36 │   try:                                                                │
+│   37 │   │   if value.__traceback__ is not tb:                               │
+│   38 │   │   │   raise value.with_traceback(tb)                              │
+│ ❱ 39 │   │   raise value                                                     │
+│   40 │   finally:                                                            │
+│   41 │   │   value = None  # type: ignore[assignment]                        │
+│   42 │   │   tb = None                                                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connectionpool.py:783 in urlopen                                        │
+│                                                                              │
+│    780 │   │   │   │   outgoing_headers.update(self.proxy_headers)           │
+│    781 │   │   │                                                             │
+│    782 │   │   │   # Make the request on the HTTPConnection object           │
+│ ❱  783 │   │   │   response = self._make_request(                            │
+│    784 │   │   │   │   conn,                                                 │
+│    785 │   │   │   │   method,                                               │
+│    786 │   │   │   │   url,                                                  │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connectionpool.py:542 in _make_request                                  │
+│                                                                              │
+│    539 │   │   try:                                                          │
+│    540 │   │   │   response = conn.getresponse()                             │
+│    541 │   │   except (BaseSSLError, OSError) as e:                          │
+│ ❱  542 │   │   │   self._raise_timeout(err=e, url=url,                       │
+│        timeout_value=read_timeout)                                           │
+│    543 │   │   │   raise                                                     │
+│    544 │   │                                                                 │
+│    545 │   │   # Set properties that are used by the pooling layer.          │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/url │
+│ lib3/connectionpool.py:373 in _raise_timeout                                 │
+│                                                                              │
+│    370 │   │   """Is the error actually a timeout? Will raise a ReadTimeout  │
+│        or pass"""                                                            │
+│    371 │   │                                                                 │
+│    372 │   │   if isinstance(err, SocketTimeout):                            │
+│ ❱  373 │   │   │   raise ReadTimeoutError(                                   │
+│    374 │   │   │   │   self, url, f"Read timed out. (read                    │
+│        timeout={timeout_value})"                                             │
+│    375 │   │   │   ) from err                                                │
+│    376                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ReadTimeoutError: 
+HTTPSConnectionPool(host='8080-gpu-l4-s-ut-ass1b0-20tk112tzbdls-b.asia-southeast
+1.prod.r.colab.dev', port=443): Read timed out. (read timeout=10)
+
+During handling of the above exception, another exception occurred:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/commands/execution.py:305 in exec_command                             │
+│                                                                              │
+│   302 │   │   │   )                                                          │
+│   303 │   │   │   state.prune_session(name)                                  │
+│   304 │   │   │   raise typer.Exit(1)                                        │
+│ ❱ 305 │   │   raise e                                                        │
+│   306 │                                                                      │
+│   307 │   try:                                                               │
+│   308 │   │   is_nb = file and file.endswith(".ipynb")                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/commands/execution.py:293 in exec_command                             │
+│                                                                              │
+│   290 │   │   on_session_started=on_sess_started,                            │
+│   291 │   )                                                                  │
+│   292 │   try:                                                               │
+│ ❱ 293 │   │   runtime.execute_code(                                          │
+│   294 │   │   │   "import os, warnings; "                                    │
+│   295 │   │   │   "warnings.filterwarnings('ignore', message='To exit:       │
+│       use'); "                                                               │
+│   296 │   │   │   "os.makedirs('/content', exist_ok=True);                   │
+│       os.chdir('/content')"                                                  │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:259 in execute_code                                        │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:298 in _execute_streaming                                  │
+│                                                                              │
+│   295 │   │   """                                                            │
+│   296 │   │   if timeout is not None and timeout <= 0:                       │
+│   297 │   │   │   timeout = None                                             │
+│ ❱ 298 │   │   client = self.kernel_client._manager.client                    │
+│   299 │   │   msg_id = client.execute(code, allow_stdin=False)               │
+│   300 │   │                                                                  │
+│   301 │   │   def next_message(get_msg, waiting_for):                        │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:175 in kernel_client                                       │
+│                                                                              │
+│   172 │   │   │   │   │   │   )                                              │
+│   173 │   │   │   │   │   │   time.sleep(sleep_time)                         │
+│   174 │   │   │   │   │   else:                                              │
+│ ❱ 175 │   │   │   │   │   │   raise last_err                                 │
+│   176 │   │   │   │   except Exception as e:                                 │
+│   177 │   │   │   │   │   raise e                                            │
+│   178                                                                        │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:129 in kernel_client                                       │
+│                                                                              │
+│   126 │   │   │   │   │   else:                                              │
+│   127 │   │   │   │   │   │   _ClientCls =                                   │
+│       jupyter_kernel_client.JupyterKernelClient                              │
+│   128 │   │   │   │   │   │   _token_kw = "token"                            │
+│ ❱ 129 │   │   │   │   │   self._kernel_client = _ClientCls(                  │
+│   130 │   │   │   │   │   │   server_url=self.url,                           │
+│   131 │   │   │   │   │   │   **{_token_kw: self.token},                     │
+│   132 │   │   │   │   │   │   kernel_id=self.kernel_id,                      │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/jup │
+│ yter_kernel_client/client.py:166 in __init__                                 │
+│                                                                              │
+│   163 │   │   self, kernel_id: str | None = None, log: logging.Logger | None │
+│       = None, **kwargs                                                       │
+│   164 │   ) -> None:                                                         │
+│   165 │   │   super().__init__(log=log or get_logger())                      │
+│ ❱ 166 │   │   self._manager = self.kernel_manager_class(parent=self,         │
+│       kernel_id=kernel_id, **kwargs)                                         │
+│   167 │   │   # Set it after the manager as if a kernel_id is provided,      │
+│   168 │   │   # we will try to connect to it.                                │
+│   169 │   │   self._own_kernel = self._manager.kernel is None                │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/jup │
+│ yter_kernel_client/manager.py:101 in __init__                                │
+│                                                                              │
+│    98 │   │   │   │   "execution_state": "unknown",                          │
+│    99 │   │   │   │   "last_activity": datetime.datetime.strftime(utcnow(),  │
+│       "%Y-%m-%dT%H:%M:%S.%fZ"),                                              │
+│   100 │   │   │   }                                                          │
+│ ❱ 101 │   │   │   self.refresh_model()                                       │
+│   102 │                                                                      │
+│   103 │   @property                                                          │
+│   104 │   def has_kernel(self):                                              │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/jup │
+│ yter_kernel_client/manager.py:176 in refresh_model                           │
+│                                                                              │
+│   173 │   │                                                                  │
+│   174 │   │   self.log.debug("Request kernel at: %s", self.kernel_url)       │
+│   175 │   │   try:                                                           │
+│ ❱ 176 │   │   │   response = fetch(self.kernel_url, token=self.token,        │
+│       method="GET", timeout=timeout, headers=self.__extra_headers)           │
+│   177 │   │   except HTTPError as error:                                     │
+│   178 │   │   │   if error.response.status_code == 404:                      │
+│   179 │   │   │   │   self.log.warning("Kernel not found at: %s",            │
+│       self.kernel_url)                                                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/jup │
+│ yter_kernel_client/manager.py:44 in fetch                                    │
+│                                                                              │
+│    41 │   │   headers["Authorization"] = f"Bearer {token}"                   │
+│    42 │   if "timeout" not in kwargs:                                        │
+│    43 │   │   kwargs["timeout"] = REQUEST_TIMEOUT                            │
+│ ❱  44 │   response = f(request, headers=headers, **kwargs)                   │
+│    45 │   response.raise_for_status()                                        │
+│    46 │   return response                                                    │
+│    47                                                                        │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/api.py:87 in get                                                       │
+│                                                                              │
+│    84 │   :rtype: requests.Response                                          │
+│    85 │   """                                                                │
+│    86 │                                                                      │
+│ ❱  87 │   return request("get", url, params=params, **kwargs)                │
+│    88                                                                        │
+│    89                                                                        │
+│    90 def options(url: _t.UriType, **kwargs: Unpack[_t.RequestKwargs]) ->    │
+│       Response:                                                              │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/api.py:71 in request                                                   │
+│                                                                              │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning   │
+│       in some                                                                │
+│    69 │   # cases, and look like a memory leak in others.                    │
+│    70 │   with sessions.Session() as session:                                │
+│ ❱  71 │   │   return session.request(method=method, url=url, **kwargs)       │
+│    72                                                                        │
+│    73                                                                        │
+│    74 def get(                                                               │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/sessions.py:651 in request                                             │
+│                                                                              │
+│   648 │   │   │   "allow_redirects": allow_redirects,                        │
+│   649 │   │   }                                                              │
+│   650 │   │   send_kwargs.update(settings)                                   │
+│ ❱ 651 │   │   resp = self.send(prep, **send_kwargs)                          │
+│   652 │   │                                                                  │
+│   653 │   │   return resp                                                    │
+│   654                                                                        │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/sessions.py:784 in send                                                │
+│                                                                              │
+│   781 │   │   start = preferred_clock()                                      │
+│   782 │   │                                                                  │
+│   783 │   │   # Send the request                                             │
+│ ❱ 784 │   │   r = adapter.send(request, **kwargs)                            │
+│   785 │   │                                                                  │
+│   786 │   │   # Total elapsed time of the request (approximately)            │
+│   787 │   │   elapsed = preferred_clock() - start                            │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/req │
+│ uests/adapters.py:742 in send                                                │
+│                                                                              │
+│   739 │   │   │   │   # This branch is for urllib3 versions earlier than     │
+│       v1.22                                                                  │
+│   740 │   │   │   │   raise SSLError(e, request=request)                     │
+│   741 │   │   │   elif isinstance(e, ReadTimeoutError):                      │
+│ ❱ 742 │   │   │   │   raise ReadTimeout(e, request=request)                  │
+│   743 │   │   │   elif isinstance(e, _InvalidHeader):                        │
+│   744 │   │   │   │   raise InvalidHeader(e, request=request)                │
+│   745 │   │   │   else:                                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ReadTimeout: 
+HTTPSConnectionPool(host='8080-gpu-l4-s-ut-ass1b0-20tk112tzbdls-b.asia-southeast
+1.prod.r.colab.dev', port=443): Read timed out. (read timeout=10)

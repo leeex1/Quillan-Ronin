@@ -1,0 +1,18 @@
+attempt 1 gpu=A100 15:33:00UTC
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[colab] Session 'quillan-mini-probe' not found.
+attempt 2 gpu=L4 15:36:54UTC
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Session READY.
+[quillan-mini-probe] gpu-l4-s-ass1a1-2msms89s6ppm0 | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+ALLOCATED gpu=L4 attempts=2
+attempt 1 gpu=A100 16:04:44UTC
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[colab] Session 'quillan-mini-probe' not found.
+attempt 2 gpu=L4 16:08:34UTC
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Session READY.
+[quillan-mini-probe] gpu-l4-s-ut-asso1c0-1yy7rs3tfqmdg | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+ALLOCATED gpu=L4 attempts=2

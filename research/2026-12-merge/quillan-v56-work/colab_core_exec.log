@@ -1,0 +1,31 @@
+cat /content/chunks_core2/part-* > /content/corebundle.tar.zst && ls -lh /content/corebundle.tar.zst
+-rw-r--r-- 1 root root 1.2G Dec 20 20:41 /content/corebundle.tar.zst
+
+
+bundle sha 3f9c94bc1d54e49f0bdf63cd77f721c2d49e43b5595de5e80b9e6d4ee128d489
+mkdir -p /content/home/workspace && tar --zstd -xf /content/corebundle.tar.zst -C /content/home/workspace && ls /content/home/workspace/quillan-v56-work | head
+
+tar (child): zstd: Cannot exec: No such file or directory
+tar (child): Error is not recoverable: exiting now
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+
+[0;31m---------------------------------------------------------------------------[0m[0;31mFileNotFoundError[0m                         Traceback (most recent call last)[0;32m/tmp/ipykernel_1750/2007250895.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m      6[0m [0msh[0m[0;34m([0m[0;34m"mkdir -p /content/home/workspace && tar --zstd -xf /content/corebundle.tar.zst -C /content/home/workspace && ls /content/home/workspace/quillan-v56-work | head"[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m      7[0m [0mcfg[0m[0;34m=[0m[0mpathlib[0m[0;34m.[0m[0mPath[0m[0;34m([0m[0;34m'/content/home/workspace/quillan-v56-work/union-core-complete-unfreeze-config-2026-12-20.json'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m----> 8[0;31m [0mprint[0m[0;34m([0m[0;34m"config sha"[0m[0;34m,[0m[0mhashlib[0m[0;34m.[0m[0msha256[0m[0;34m([0m[0mcfg[0m[0;34m.[0m[0mread_bytes[0m[0;34m([0m[0;34m)[0m[0;34m)[0m[0;34m.[0m[0mhexdigest[0m[0;34m([0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m      9[0m [0msh[0m[0;34m([0m[0;34m"pip install -q safetensors tokenizers 2>&1 | tail -2"[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     10[0m [0menv[0m[0;34m=[0m[0mdict[0m[0;34m([0m[0mos[0m[0;34m.[0m[0menviron[0m[0;34m)[0m[0;34m;[0m[0menv[0m[0;34m[[0m[0;34m'HOME'[0m[0;34m][0m[0;34m=[0m[0;34m'/content/home'[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/usr/lib/python3.13/pathlib/_abc.py[0m in [0;36mread_bytes[0;34m(self)[0m
+[1;32m    623[0m         [0mOpen[0m [0mthe[0m [0mfile[0m [0;32min[0m [0mbytes[0m [0mmode[0m[0;34m,[0m [0mread[0m [0mit[0m[0;34m,[0m [0;32mand[0m [0mclose[0m [0mthe[0m [0mfile[0m[0;34m.[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    624[0m         """
+[0;32m--> 625[0;31m         [0;32mwith[0m [0mself[0m[0;34m.[0m[0mopen[0m[0;34m([0m[0mmode[0m[0;34m=[0m[0;34m'rb'[0m[0;34m)[0m [0;32mas[0m [0mf[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    626[0m             [0;32mreturn[0m [0mf[0m[0;34m.[0m[0mread[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    627[0m [0;34m[0m[0m
+[0;32m/usr/lib/python3.13/pathlib/_local.py[0m in [0;36mopen[0;34m(self, mode, buffering, encoding, errors, newline)[0m
+[1;32m    535[0m         [0;32mif[0m [0;34m"b"[0m [0;32mnot[0m [0;32min[0m [0mmode[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    536[0m             [0mencoding[0m [0;34m=[0m [0mio[0m[0;34m.[0m[0mtext_encoding[0m[0;34m([0m[0mencoding[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 537[0;31m         [0;32mreturn[0m [0mio[0m[0;34m.[0m[0mopen[0m[0;34m([0m[0mself[0m[0;34m,[0m [0mmode[0m[0;34m,[0m [0mbuffering[0m[0;34m,[0m [0mencoding[0m[0;34m,[0m [0merrors[0m[0;34m,[0m [0mnewline[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    538[0m [0;34m[0m[0m
+[1;32m    539[0m     [0;32mdef[0m [0mread_text[0m[0;34m([0m[0mself[0m[0;34m,[0m [0mencoding[0m[0;34m=[0m[0;32mNone[0m[0;34m,[0m [0merrors[0m[0;34m=[0m[0;32mNone[0m[0;34m,[0m [0mnewline[0m[0;34m=[0m[0;32mNone[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;31mFileNotFoundError[0m: [Errno 2] No such file or directory: '/content/home/workspace/quillan-v56-work/union-core-complete-unfreeze-config-2026-12-20.json'

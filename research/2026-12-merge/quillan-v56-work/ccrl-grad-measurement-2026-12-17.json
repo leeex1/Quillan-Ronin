@@ -1,0 +1,676 @@
+{
+  "config_hash": "78c12b4c526d010e13d129b05650e7cc1d4191ed14cd0a6f71cdfe29348e50a3",
+  "approved_hash_match": true,
+  "paper_flags_total": 148,
+  "paper_flags_enabled": 0,
+  "hooks_enabled": [],
+  "n_params": 775442235,
+  "missing_keys": [
+    "model.lm_head.weight",
+    "model.recurrence.iter_embed",
+    "model.recurrence.gate_in.weight",
+    "model.recurrence.gate_out.weight",
+    "model.recurrence.gate_out.bias"
+  ],
+  "unexpected_keys": [
+    "model.covenant.validator.0.bias",
+    "model.covenant.validator.0.weight",
+    "model.covenant.validator.2.bias",
+    "model.covenant.validator.2.weight",
+    "model.gumbel_router.router.weight",
+    "model.humility_head.bias",
+    "model.humility_head.weight",
+    "model.mind_humility_gate.confidence_head.bias",
+    "model.mind_humility_gate.confidence_head.weight",
+    "model.mind_humility_gate.paradox_head.bias",
+    "model.mind_humility_gate.paradox_head.weight",
+    "model.mistral_gqa.k_proj.weight",
+    "model.mistral_gqa.o_proj.weight",
+    "model.mistral_gqa.q_proj.weight",
+    "model.mistral_gqa.v_proj.weight",
+    "model.paradox_head.bias",
+    "model.paradox_head.weight",
+    "model.prompt_ware.intent_gate.bias",
+    "model.prompt_ware.intent_gate.weight",
+    "model.prompt_ware.plan_head.bias",
+    "model.prompt_ware.plan_head.weight"
+  ],
+  "unknown_missing": [],
+  "shape": {
+    "hidden_dim": 896,
+    "n_layer": 24,
+    "vocab": 200005
+  },
+  "grad_scope_n_params": 417033275,
+  "seq_len_measured": 256,
+  "micro_batch": 1,
+  "batches": 8,
+  "device": "cpu",
+  "autocast": "bf16",
+  "aggregates": {
+    "ce": {
+      "mean": 6.822916746139526,
+      "std": 0.883423357748078,
+      "min": 5.969577789306641,
+      "max": 9.04355239868164
+    },
+    "ccrl_raw": {
+      "mean": 1.0244140625,
+      "std": 0.13331061805509142,
+      "min": 0.8203125,
+      "max": 1.28125
+    },
+    "total_aux": {
+      "mean": 0.04056563135236502,
+      "std": 0.008464728848723544,
+      "min": 0.03139365091919899,
+      "max": 0.05809200555086136
+    },
+    "grad_ce": {
+      "mean": 180.93551620787434,
+      "std": 218.31221901883066,
+      "min": 72.1692513430636,
+      "max": 754.8714737086744
+    },
+    "grad_ccrl_raw": {
+      "mean": 0.9407492428289285,
+      "std": 0.38687847627129224,
+      "min": 0.470736512684483,
+      "max": 1.7116958031178544
+    },
+    "grad_ccrl_weighted_001": {
+      "mean": 0.009407492428289286,
+      "std": 0.003868784762712922,
+      "min": 0.0047073651268448305,
+      "max": 0.017116958031178544
+    },
+    "grad_combined_hypothetical": {
+      "mean": 180.93427800068812,
+      "std": 218.3118800351635,
+      "min": 72.16550010185445,
+      "max": 754.8691894303232
+    },
+    "ratio_weighted": {
+      "mean": 8.28374305339038e-05,
+      "std": 4.449302837699482e-05,
+      "min": 2.2675327691326228e-05,
+      "max": 0.0001742776125251005
+    },
+    "ratio_effective_double_count": {
+      "mean": 0.0001656748610678076,
+      "std": 8.898605675398964e-05,
+      "min": 4.5350655382652456e-05,
+      "max": 0.000348555225050201
+    },
+    "cosine": {
+      "mean": -0.11004007880982458,
+      "std": 0.10411478388598784,
+      "min": -0.2983298932662712,
+      "max": 0.023684494442793365
+    }
+  },
+  "rows": [
+    {
+      "batch": 0,
+      "width": 2,
+      "valid_tokens": 1,
+      "ce": 9.04355239868164,
+      "ccrl_raw": 1.28125,
+      "total_aux": 0.05809200555086136,
+      "model_loss_train_mode": 9.04355239868164,
+      "last_ccrl": {
+        "loss": 1.2820278406143188,
+        "value_omega": -1.2820278406143188,
+        "entropy": 3.04721736907959,
+        "c_vir": 0.65625,
+        "e_ice": 0.65625,
+        "beta_entropy": 0.030472172424197197
+      },
+      "grad_ce": 754.8714737086744,
+      "grad_ccrl_raw": 1.7116958031178544,
+      "grad_ccrl_weighted_001": 0.017116958031178544,
+      "grad_combined_hypothetical": 754.8691894303232,
+      "grad_ce_plus_total_aux_ccrl_part": 754.8669055331944,
+      "ratio_weighted": 2.2675327691326228e-05,
+      "ratio_effective_double_count": 4.5350655382652456e-05,
+      "cosine": -0.1334623218258926,
+      "groups": {
+        "other": {
+          "ce": 374.0021557381268,
+          "ccrl_raw": 0.7311906940733757,
+          "ratio_weighted": 1.9550440628618977e-05
+        },
+        "norms": {
+          "ce": 5.34414033847945,
+          "ccrl_raw": 0.01055319956840563,
+          "ratio_weighted": 1.9747235102378127e-05
+        },
+        "attention": {
+          "ce": 627.3976793202663,
+          "ccrl_raw": 1.5158000986593723,
+          "ratio_weighted": 2.416011644004831e-05
+        },
+        "routers": {
+          "ce": 190.5175096150662,
+          "ccrl_raw": 0.31225211319521573,
+          "ratio_weighted": 1.638968060343167e-05
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 18.9
+    },
+    {
+      "batch": 1,
+      "width": 256,
+      "valid_tokens": 255,
+      "ce": 6.284153938293457,
+      "ccrl_raw": 0.8203125,
+      "total_aux": 0.03139365091919899,
+      "model_loss_train_mode": 6.284153938293457,
+      "last_ccrl": {
+        "loss": 0.8204399943351746,
+        "value_omega": -0.8204399943351746,
+        "entropy": 3.1122522354125977,
+        "c_vir": 0.42578125,
+        "e_ice": 0.42578125,
+        "beta_entropy": 0.031122522428631783
+      },
+      "grad_ce": 84.2695022884331,
+      "grad_ccrl_raw": 0.5896935460999461,
+      "grad_ccrl_weighted_001": 0.005896935460999461,
+      "grad_combined_hypothetical": 84.26952374573361,
+      "grad_ce_plus_total_aux_ccrl_part": 84.26954561567888,
+      "ratio_weighted": 6.997710085928534e-05,
+      "ratio_effective_double_count": 0.0001399542017185707,
+      "cosine": 0.003603732506538139,
+      "groups": {
+        "other": {
+          "ce": 44.20641504120136,
+          "ccrl_raw": 0.2772844569869328,
+          "ratio_weighted": 6.27249363533545e-05
+        },
+        "norms": {
+          "ce": 0.6669724397874127,
+          "ccrl_raw": 0.004783729783918168,
+          "ratio_weighted": 7.172305028739882e-05
+        },
+        "attention": {
+          "ce": 70.63127188038227,
+          "ccrl_raw": 0.46782335629755123,
+          "ratio_weighted": 6.62345932393564e-05
+        },
+        "routers": {
+          "ce": 12.566640977976586,
+          "ccrl_raw": 0.2279698038276997,
+          "ratio_weighted": 0.00018140870279275393
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 62.7
+    },
+    {
+      "batch": 2,
+      "width": 256,
+      "valid_tokens": 255,
+      "ce": 6.319209575653076,
+      "ccrl_raw": 1.0,
+      "total_aux": 0.03354108706116676,
+      "model_loss_train_mode": 6.319209575653076,
+      "last_ccrl": {
+        "loss": 0.9999877214431763,
+        "value_omega": -0.9999877214431763,
+        "entropy": 3.1262285709381104,
+        "c_vir": 0.515625,
+        "e_ice": 0.515625,
+        "beta_entropy": 0.03126228600740433
+      },
+      "grad_ce": 152.72310643660188,
+      "grad_ccrl_raw": 0.470736512684483,
+      "grad_ccrl_weighted_001": 0.0047073651268448305,
+      "grad_combined_hypothetical": 152.7229939481955,
+      "grad_ce_plus_total_aux_ccrl_part": 152.722881604801,
+      "ratio_weighted": 3.082287439457593e-05,
+      "ratio_effective_double_count": 6.164574878915186e-05,
+      "cosine": -0.023911659535132083,
+      "groups": {
+        "other": {
+          "ce": 65.66523143507642,
+          "ccrl_raw": 0.2381689976976371,
+          "ratio_weighted": 3.627018324501241e-05
+        },
+        "norms": {
+          "ce": 1.0181658990646028,
+          "ccrl_raw": 0.0038644640049649887,
+          "ratio_weighted": 3.795515061460321e-05
+        },
+        "attention": {
+          "ce": 134.14659993512996,
+          "ccrl_raw": 0.35768211349241497,
+          "ratio_weighted": 2.6663524358081483e-05
+        },
+        "routers": {
+          "ce": 31.8759734638748,
+          "ccrl_raw": 0.192137878919293,
+          "ratio_weighted": 6.027670939588521e-05
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 58.4
+    },
+    {
+      "batch": 3,
+      "width": 256,
+      "valid_tokens": 255,
+      "ce": 6.809409141540527,
+      "ccrl_raw": 1.1640625,
+      "total_aux": 0.04970940202474594,
+      "model_loss_train_mode": 6.809409141540527,
+      "last_ccrl": {
+        "loss": 1.167228102684021,
+        "value_omega": -1.167228102684021,
+        "entropy": 2.8084375858306885,
+        "c_vir": 0.59765625,
+        "e_ice": 0.59765625,
+        "beta_entropy": 0.028084374964237213
+      },
+      "grad_ce": 72.1692513430636,
+      "grad_ccrl_raw": 1.2577484821793028,
+      "grad_ccrl_weighted_001": 0.012577484821793028,
+      "grad_combined_hypothetical": 72.16550010185445,
+      "grad_ce_plus_total_aux_ccrl_part": 72.16175085784344,
+      "ratio_weighted": 0.0001742776125251005,
+      "ratio_effective_double_count": 0.000348555225050201,
+      "cosine": -0.2983298932662712,
+      "groups": {
+        "other": {
+          "ce": 32.540280617198206,
+          "ccrl_raw": 0.5817035290451601,
+          "ratio_weighted": 0.00017876414032450534
+        },
+        "norms": {
+          "ce": 0.5066025544943198,
+          "ccrl_raw": 0.010570212130589923,
+          "ratio_weighted": 0.00020864900969835991
+        },
+        "attention": {
+          "ce": 63.12140520077261,
+          "ccrl_raw": 0.9811441964797928,
+          "ratio_weighted": 0.000155437635356664
+        },
+        "routers": {
+          "ce": 12.843774215702322,
+          "ccrl_raw": 0.5299024297455924,
+          "ratio_weighted": 0.00041257532314586585
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 57.1
+    },
+    {
+      "batch": 4,
+      "width": 97,
+      "valid_tokens": 96,
+      "ce": 5.969577789306641,
+      "ccrl_raw": 0.96875,
+      "total_aux": 0.03998314216732979,
+      "model_loss_train_mode": 5.969577789306641,
+      "last_ccrl": {
+        "loss": 0.96883624792099,
+        "value_omega": -0.96883624792099,
+        "entropy": 3.1163763999938965,
+        "c_vir": 0.5,
+        "e_ice": 0.5,
+        "beta_entropy": 0.031163763254880905
+      },
+      "grad_ce": 88.3031469910171,
+      "grad_ccrl_raw": 0.6137221869071487,
+      "grad_ccrl_weighted_001": 0.0061372218690714875,
+      "grad_combined_hypothetical": 88.3024836650754,
+      "grad_ce_plus_total_aux_ccrl_part": 88.30182076070474,
+      "ratio_weighted": 6.950173440246489e-05,
+      "ratio_effective_double_count": 0.00013900346880492978,
+      "cosine": -0.10811678935788871,
+      "groups": {
+        "other": {
+          "ce": 46.76327412440208,
+          "ccrl_raw": 0.2884080065806874,
+          "ratio_weighted": 6.167404057582656e-05
+        },
+        "norms": {
+          "ce": 0.6772720894065059,
+          "ccrl_raw": 0.004997226078244398,
+          "ratio_weighted": 7.378461561325335e-05
+        },
+        "attention": {
+          "ce": 72.26267440249775,
+          "ccrl_raw": 0.4812746818578562,
+          "ratio_weighted": 6.660072933049666e-05
+        },
+        "routers": {
+          "ce": 19.705053981116254,
+          "ccrl_raw": 0.24864724566419294,
+          "ratio_weighted": 0.00012618450368239364
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 32.5
+    },
+    {
+      "batch": 5,
+      "width": 256,
+      "valid_tokens": 255,
+      "ce": 6.672686576843262,
+      "ccrl_raw": 0.94140625,
+      "total_aux": 0.034167539328336716,
+      "model_loss_train_mode": 6.672686576843262,
+      "last_ccrl": {
+        "loss": 0.9426316618919373,
+        "value_omega": -0.9426316618919373,
+        "entropy": 3.00246000289917,
+        "c_vir": 0.486328125,
+        "e_ice": 0.486328125,
+        "beta_entropy": 0.03002459928393364
+      },
+      "grad_ce": 74.2548522845875,
+      "grad_ccrl_raw": 0.7821539249689545,
+      "grad_ccrl_weighted_001": 0.007821539249689546,
+      "grad_combined_hypothetical": 74.25389324620798,
+      "grad_ce_plus_total_aux_ccrl_part": 74.25293501933473,
+      "ratio_weighted": 0.00010533371233051394,
+      "ratio_effective_double_count": 0.00021066742466102788,
+      "cosine": -0.12266691907385785,
+      "groups": {
+        "other": {
+          "ce": 37.51207850470694,
+          "ccrl_raw": 0.362136652119593,
+          "ratio_weighted": 9.653867942139031e-05
+        },
+        "norms": {
+          "ce": 0.5841784297848429,
+          "ccrl_raw": 0.006286013056506039,
+          "ratio_weighted": 0.00010760433347087501
+        },
+        "attention": {
+          "ce": 62.25087387084682,
+          "ccrl_raw": 0.5943311490212151,
+          "ratio_weighted": 9.547354311110336e-05
+        },
+        "routers": {
+          "ce": 15.202450195304335,
+          "ccrl_raw": 0.35686521107965885,
+          "ratio_weighted": 0.00023474190442662052
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 58.7
+    },
+    {
+      "batch": 6,
+      "width": 84,
+      "valid_tokens": 83,
+      "ce": 6.789126396179199,
+      "ccrl_raw": 0.96484375,
+      "total_aux": 0.03792867437005043,
+      "model_loss_train_mode": 6.789126396179199,
+      "last_ccrl": {
+        "loss": 0.9666225910186768,
+        "value_omega": -0.9666225910186768,
+        "entropy": 2.9471187591552734,
+        "c_vir": 0.498046875,
+        "e_ice": 0.498046875,
+        "beta_entropy": 0.02947118692100048
+      },
+      "grad_ce": 108.20961277426163,
+      "grad_ccrl_raw": 1.015650015388204,
+      "grad_ccrl_weighted_001": 0.01015650015388204,
+      "grad_combined_hypothetical": 108.20985380220667,
+      "grad_ce_plus_total_aux_ccrl_part": 108.2100957828946,
+      "ratio_weighted": 9.385950003415805e-05,
+      "ratio_effective_double_count": 0.0001877190000683161,
+      "cosine": 0.023684494442793365,
+      "groups": {
+        "other": {
+          "ce": 54.82909028759953,
+          "ccrl_raw": 0.5014696069426388,
+          "ratio_weighted": 9.146050104282947e-05
+        },
+        "norms": {
+          "ce": 0.8270164032367543,
+          "ccrl_raw": 0.0085637094865739,
+          "ratio_weighted": 0.0001035494514142342
+        },
+        "attention": {
+          "ce": 91.31466887536406,
+          "ccrl_raw": 0.7668078703978921,
+          "ratio_weighted": 8.397422668689876e-05
+        },
+        "routers": {
+          "ce": 19.079791587994283,
+          "ccrl_raw": 0.4381843674146006,
+          "ratio_weighted": 0.00022965888562971652
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 29.4
+    },
+    {
+      "batch": 7,
+      "width": 256,
+      "valid_tokens": 255,
+      "ce": 6.695618152618408,
+      "ccrl_raw": 1.0546875,
+      "total_aux": 0.03970954939723015,
+      "model_loss_train_mode": 6.695618152618408,
+      "last_ccrl": {
+        "loss": 1.0569113492965698,
+        "value_omega": -1.0569113492965698,
+        "entropy": 2.9026169776916504,
+        "c_vir": 0.54296875,
+        "e_ice": 0.54296875,
+        "beta_entropy": 0.029026169329881668
+      },
+      "grad_ce": 112.68318383635541,
+      "grad_ccrl_raw": 1.0845934712855345,
+      "grad_ccrl_weighted_001": 0.010845934712855346,
+      "grad_combined_hypothetical": 112.68078606590825,
+      "grad_ce_plus_total_aux_ccrl_part": 112.67838928841988,
+      "ratio_weighted": 9.625158203380547e-05,
+      "ratio_effective_double_count": 0.00019250316406761093,
+      "cosine": -0.22112127436888576,
+      "groups": {
+        "other": {
+          "ce": 46.57762684757213,
+          "ccrl_raw": 0.5077916916161282,
+          "ratio_weighted": 0.0001090205160683486
+        },
+        "norms": {
+          "ce": 0.719517685359666,
+          "ccrl_raw": 0.008719385471915496,
+          "ratio_weighted": 0.00012118375474755606
+        },
+        "attention": {
+          "ce": 95.6704896344478,
+          "ccrl_raw": 0.8448978851939641,
+          "ratio_weighted": 8.831332299252122e-05
+        },
+        "routers": {
+          "ce": 37.07646563727003,
+          "ccrl_raw": 0.4522854538812802,
+          "ratio_weighted": 0.00012198720835640641
+        },
+        "experts": {
+          "ce": 0.0,
+          "ccrl_raw": 0.0,
+          "ratio_weighted": null
+        }
+      },
+      "aux_keys": [
+        "agentic_loss",
+        "ccrl_value",
+        "complexity_loss",
+        "coordination",
+        "eemf",
+        "eemf_purity",
+        "entropy",
+        "ethics",
+        "ingest_entropy",
+        "load_balance",
+        "long_horizon",
+        "qhis",
+        "qics",
+        "spectral_gap",
+        "z_loss"
+      ],
+      "seconds": 60.9
+    }
+  ],
+  "n_params_note": "775,442,235 counts tied lm_head separately after assign-load; runner loader measured 596,237,755 unique params vs canonical 599,064,677 (diff 2,826,922; 5 missing keys incl recurrence gate/iter_embed, lm_head tied by design)",
+  "actual_probe_ccrl_gradient": "ZERO: runner setattr(model.cfg) no-ops (wrapper has no cfg, core ccrl_reward_weight stayed 0.0) and train-mode forward returns pure CE (return_aux=True default), aux never added to training loss"
+}

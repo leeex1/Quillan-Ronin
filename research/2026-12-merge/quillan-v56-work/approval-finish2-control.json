@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-finish2-control", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "6c1cf525d21a5b90d3fc378d3714f641932516fa0cbd5dbcf358b4ac00f5e54d", "expires_unix": 0}

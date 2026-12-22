@@ -1,0 +1,15 @@
+attempt 1 15:15:17
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[colab] Session 'quillan-mini-probe' not found.
+attempt 2 15:19:21
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[colab] Session 'quillan-mini-probe' not found.
+attempt 3 15:23:27
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[colab] Session 'quillan-mini-probe' not found.
+attempt 4 15:27:35
+[colab] Creating session 'quillan-mini-probe'...
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.

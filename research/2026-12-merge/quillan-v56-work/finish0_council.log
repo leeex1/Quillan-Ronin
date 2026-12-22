@@ -1,0 +1,4 @@
+ckpt_sha256 26e0866bc0f59cf257814c2b092528279c2147138eb1b0f427bf3b5d423a8943
+splits {'train': 24656, 'heldout': 505, 'anchor': 232}
+{"gate": true, "format": true, "council": true, "heldout_ce": 6.08560176744853, "heldout_ppl": 439.4842004010866, "heldout_tokens": 146, "anchor_ce": 5.807947337627411, "anchor_ppl": 332.935020607087, "anchor_tokens": 120, "gen": {"prompt": "The council decides", "generated_ids": [316, 290, 2684, 1890, 13, 623, 10958, 382, 625, 261, 1899, 11, 326, 290, 10958, 382], "generated_text": " to the same case. The reader is not a good, and the reader is", "looping": false}, "missing_keys": 5, "unexpected_keys": 22, "seconds": 172.0}
+DONE

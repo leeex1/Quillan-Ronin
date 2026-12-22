@@ -1,0 +1,9 @@
+/content/mini_ckpt.tar 1321523200 parts 316
+mini_ckpt.tar sha256 a9bafd4fff178114836b8cf85303e7a73bf6c11af8b394ceda43e09451cf5158
+/content/samurai_clean_reasoning_v2.jsonl 102239707 parts 25
+v2 sha256 6f11e83cd90af13012854b91aa123b6d875cf61f3b8912b41068a7217c1156d6 rows 25393
+mini_ckpt entries ['mini_ckpt', 'samurai_clean_reasoning_v1.jsonl']
+src True training True
+handwritten gate present True format present True
+torch 2.14.1+cu130 NVIDIA L4
+ASSEMBLE_OK

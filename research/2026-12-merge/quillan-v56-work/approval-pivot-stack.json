@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-pivot-experts-stack-lr2e6", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "experts_only", "gradient_max_epochs": 1.0, "approved_config_hash": "c9c0da2d8204abb06b49c991752350eeed37110ddb32ece2f0f9830e7df46831", "expires_unix": 0}

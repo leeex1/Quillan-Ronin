@@ -1,0 +1,68 @@
+RUN v56-mini-ccrl-ab-a-off ['ledger.jsonl', 'segment_report.json', 'step-000005']
+  /content/work/runs/v56-mini-ccrl-ab-a-off/ledger.jsonl 1094
+  /content/work/runs/v56-mini-ccrl-ab-a-off/segment_report.json 692
+  /content/work/runs/v56-mini-ccrl-ab-a-off/step-000005/model.safetensors 3102571484
+  /content/work/runs/v56-mini-ccrl-ab-a-off/step-000005/optimizer.pt 3315776449
+  /content/work/runs/v56-mini-ccrl-ab-a-off/step-000005/runner_state.json 263
+---v56-mini-ccrl-ab-a-off/ledger.jsonl---
+{"run_id": "v56-mini-ccrl-ab-a-off", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797584262.0002408, "event": "segment_start", "step": 0, "max_steps": 20, "token_budget": 11652277, "dataset_train_tokens": 11652277, "anchor_baseline_ce": 5.619837244189956, "heldout_baseline_ce": 5.511710781618435, "config_hash": "adefb05d579f8dc92c7409b1f25f82b202d1049724f1b920a51f5bfd001c93df"}
+{"run_id": "v56-mini-ccrl-ab-a-off", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797584643.8935213, "event": "probe", "step": 5, "train_loss": 6.024001985788345, "heldout_ce": 6.060898888111114, "heldout_ppl": 428.76067156208114, "anchor_ce": 6.149778381512848, "tokens_seen": 163840, "gen_looping": true, "gen_text": "..**1.1.1.1.1.1.1.1.1.1.1.1.1", "action": "kill", "reason": "gen_check looping/degenerate"}
+{"run_id": "v56-mini-ccrl-ab-a-off", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797584670.4101715, "event": "segment_end", "final_step": 5, "tokens_seen": 163840, "end_reason": "gen_check looping/degenerate"}
+
+---v56-mini-ccrl-ab-a-off/segment_report.json---
+{
+  "run_id": "v56-mini-ccrl-ab-a-off",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 5,
+  "final_step": 5,
+  "tokens_seen": 163840,
+  "token_budget": 11652277,
+  "end_reason": "gen_check looping/degenerate",
+  "verdict": {
+    "action": "kill",
+    "reason": "gen_check looping/degenerate"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-ccrl-ab-a-off/step-000005",
+    "weights_sha256": "e95ce4bccecc79abe3e65b807428d8d2abea3d0b43b0aaa9d6c23acce4c5f97d"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-ccrl-ab-a-off/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-ccrl-ab-a-off/step-000005"
+}
+CKPT_SHA256 /content/work/runs/v56-mini-ccrl-ab-a-off/step-000005/model.safetensors e95ce4bccecc79abe3e65b807428d8d2abea3d0b43b0aaa9d6c23acce4c5f97d
+RUN v56-mini-ccrl-ab-b-on ['ledger.jsonl', 'segment_report.json', 'step-000005']
+  /content/work/runs/v56-mini-ccrl-ab-b-on/ledger.jsonl 1087
+  /content/work/runs/v56-mini-ccrl-ab-b-on/segment_report.json 688
+  /content/work/runs/v56-mini-ccrl-ab-b-on/step-000005/model.safetensors 3102571484
+  /content/work/runs/v56-mini-ccrl-ab-b-on/step-000005/optimizer.pt 3315776449
+  /content/work/runs/v56-mini-ccrl-ab-b-on/step-000005/runner_state.json 262
+---v56-mini-ccrl-ab-b-on/ledger.jsonl---
+{"run_id": "v56-mini-ccrl-ab-b-on", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797584782.4307978, "event": "segment_start", "step": 0, "max_steps": 20, "token_budget": 11652277, "dataset_train_tokens": 11652277, "anchor_baseline_ce": 5.619837244189956, "heldout_baseline_ce": 5.511710781618435, "config_hash": "cd1fedc48c9990a4972b6efabb9fdbe4c817a22d67c907347364603c16027f0b"}
+{"run_id": "v56-mini-ccrl-ab-b-on", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797585161.8375688, "event": "probe", "step": 5, "train_loss": 6.055742919445038, "heldout_ce": 6.086911085454, "heldout_ppl": 440.0600018491344, "anchor_ce": 6.175448370085364, "tokens_seen": 163840, "gen_looping": true, "gen_text": "..**1.1.1.1.1.1.1.1.1.1.1.1.1", "action": "kill", "reason": "gen_check looping/degenerate"}
+{"run_id": "v56-mini-ccrl-ab-b-on", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797585190.3172188, "event": "segment_end", "final_step": 5, "tokens_seen": 163840, "end_reason": "gen_check looping/degenerate"}
+
+---v56-mini-ccrl-ab-b-on/segment_report.json---
+{
+  "run_id": "v56-mini-ccrl-ab-b-on",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 5,
+  "final_step": 5,
+  "tokens_seen": 163840,
+  "token_budget": 11652277,
+  "end_reason": "gen_check looping/degenerate",
+  "verdict": {
+    "action": "kill",
+    "reason": "gen_check looping/degenerate"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-ccrl-ab-b-on/step-000005",
+    "weights_sha256": "c0a65dd6dd7247ca4cf1761ef4b3510cc414bbbd7e9f8f8d7b7d27ab9acc3165"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-ccrl-ab-b-on/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-ccrl-ab-b-on/step-000005"
+}
+CKPT_SHA256 /content/work/runs/v56-mini-ccrl-ab-b-on/step-000005/model.safetensors c0a65dd6dd7247ca4cf1761ef4b3510cc414bbbd7e9f8f8d7b7d27ab9acc3165

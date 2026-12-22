@@ -1,0 +1,28 @@
+{
+  "approval": "JD exact-hash approval required before any merge/training launch",
+  "arm": "arc_library",
+  "baseline_solved": "21/400 training tasks (5.25%) 2026-12-19",
+  "dataset": "ARC-AGI-1 public training visible only; evaluation set untouched",
+  "date": "2026-12-19",
+  "gains": {
+    "alpha": 0.1,
+    "beta": 0.1,
+    "budget": 0.5,
+    "delta_amp": 0.05,
+    "delta_rate": 0.01,
+    "gamma": 0.05,
+    "theta": 0.1
+  },
+  "integration": "quillan_handwritten_arc solve_task train-fit selection; no model forward change",
+  "kill_criteria": [
+    "held-out pure CE delta > +0.05 vs re-baseline 5.5782",
+    "anchor delta > +0.10 vs 5.4497",
+    "generation looping",
+    "pull entropy < 2.82",
+    "max mean pull > 0.25",
+    "param count != 599064677",
+    "specials 200000-200004 changed",
+    "E_ICE gain sum > budget 0.50"
+  ],
+  "launched": false
+}

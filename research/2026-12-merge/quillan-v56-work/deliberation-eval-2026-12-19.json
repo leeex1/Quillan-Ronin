@@ -1,0 +1,250 @@
+[
+  {
+    "label": "baseline_deliberation_off",
+    "ce": 5.5264716148376465,
+    "pull_entropy_mean": 3.1354000568389893,
+    "pull_entropy_min_layer": 2.0566048622131348,
+    "effective_experts": 22.997835159301758,
+    "max_pull_share_mean": 0.16741661727428436,
+    "max_mean_pull": 0.06578662246465683,
+    "pull_min": 0.0004850291006732732,
+    "frac_pull_below_floor": 0.008910334669053555,
+    "cluster_shares_pooled": [
+      0.203,
+      0.287,
+      0.2406,
+      0.2694
+    ],
+    "cluster_shares_layer0": [
+      0.0762,
+      0.6452,
+      0.1729,
+      0.1057
+    ],
+    "cluster_shares_layer_last": [
+      0.1945,
+      0.1481,
+      0.1802,
+      0.4772
+    ],
+    "logits_abs_mean": 2.6376760005950928,
+    "seconds": 55.8
+  },
+  {
+    "label": "use_deliberation_buckets_on",
+    "ce": 5.524843215942383,
+    "pull_entropy_mean": 3.025256395339966,
+    "pull_entropy_min_layer": 1.5903874635696411,
+    "effective_experts": 20.599285125732422,
+    "max_pull_share_mean": 0.19774824380874634,
+    "max_mean_pull": 0.07551118731498718,
+    "pull_min": 7.138460932765156e-05,
+    "frac_pull_below_floor": 0.0290798619389534,
+    "cluster_shares_pooled": [
+      0.1917,
+      0.3063,
+      0.2459,
+      0.2561
+    ],
+    "cluster_shares_layer0": [
+      0.0384,
+      0.7602,
+      0.1619,
+      0.0395
+    ],
+    "cluster_shares_layer_last": [
+      0.1606,
+      0.1096,
+      0.1789,
+      0.5509
+    ],
+    "logits_abs_mean": 2.6385245323181152,
+    "seconds": 57.4
+  },
+  {
+    "label": "use_deliberation_waves_on",
+    "ce": 5.530266761779785,
+    "pull_entropy_mean": 3.0214810371398926,
+    "pull_entropy_min_layer": 1.6077505350112915,
+    "effective_experts": 20.52166175842285,
+    "max_pull_share_mean": 0.19927695393562317,
+    "max_mean_pull": 0.0758018046617508,
+    "pull_min": 0.00010982464300468564,
+    "frac_pull_below_floor": 0.027496935799717903,
+    "cluster_shares_pooled": [
+      0.1912,
+      0.3067,
+      0.246,
+      0.2561
+    ],
+    "cluster_shares_layer0": [
+      0.0395,
+      0.7581,
+      0.1599,
+      0.0425
+    ],
+    "cluster_shares_layer_last": [
+      0.1602,
+      0.1092,
+      0.1783,
+      0.5522
+    ],
+    "logits_abs_mean": 2.6357712745666504,
+    "seconds": 52.4
+  },
+  {
+    "label": "use_deliberation_wot_on",
+    "ce": 5.525278091430664,
+    "pull_entropy_mean": 2.956127643585205,
+    "pull_entropy_min_layer": 1.5736910104751587,
+    "effective_experts": 19.223386764526367,
+    "max_pull_share_mean": 0.2170918583869934,
+    "max_mean_pull": 0.07730737328529358,
+    "pull_min": 0.0001866766542661935,
+    "frac_pull_below_floor": 0.035896651446819305,
+    "cluster_shares_pooled": [
+      0.196,
+      0.3011,
+      0.2395,
+      0.2634
+    ],
+    "cluster_shares_layer0": [
+      0.0503,
+      0.7409,
+      0.1389,
+      0.0699
+    ],
+    "cluster_shares_layer_last": [
+      0.1793,
+      0.1258,
+      0.1577,
+      0.5371
+    ],
+    "logits_abs_mean": 2.6355559825897217,
+    "seconds": 52.1
+  },
+  {
+    "label": "use_deliberation_gates_on",
+    "ce": 5.5264716148376465,
+    "pull_entropy_mean": 3.1354000568389893,
+    "pull_entropy_min_layer": 2.0566048622131348,
+    "effective_experts": 22.997835159301758,
+    "max_pull_share_mean": 0.16741663217544556,
+    "max_mean_pull": 0.06578662246465683,
+    "pull_min": 0.0004850290424656123,
+    "frac_pull_below_floor": 0.008910334669053555,
+    "cluster_shares_pooled": [
+      0.203,
+      0.287,
+      0.2406,
+      0.2694
+    ],
+    "cluster_shares_layer0": [
+      0.0762,
+      0.6452,
+      0.1729,
+      0.1057
+    ],
+    "cluster_shares_layer_last": [
+      0.1945,
+      0.1481,
+      0.1802,
+      0.4772
+    ],
+    "logits_abs_mean": 2.6376760005950928,
+    "seconds": 23.5
+  },
+  {
+    "label": "use_deliberation_peer_xval_on",
+    "ce": 5.525046348571777,
+    "pull_entropy_mean": 3.057723045349121,
+    "pull_entropy_min_layer": 1.7893930673599243,
+    "effective_experts": 21.279050827026367,
+    "max_pull_share_mean": 0.19451071321964264,
+    "max_mean_pull": 0.07219687849283218,
+    "pull_min": 0.00036941541475243866,
+    "frac_pull_below_floor": 0.014629289507865906,
+    "cluster_shares_pooled": [
+      0.2005,
+      0.2938,
+      0.2388,
+      0.2668
+    ],
+    "cluster_shares_layer0": [
+      0.0629,
+      0.7052,
+      0.1443,
+      0.0876
+    ],
+    "cluster_shares_layer_last": [
+      0.1842,
+      0.1376,
+      0.1652,
+      0.513
+    ],
+    "logits_abs_mean": 2.6366820335388184,
+    "seconds": 5.9
+  },
+  {
+    "label": "all_deliberation_on",
+    "ce": 5.5240159034729,
+    "pull_entropy_mean": 2.5009570121765137,
+    "pull_entropy_min_layer": 0.7651789784431458,
+    "effective_experts": 12.194158554077148,
+    "max_pull_share_mean": 0.3364543616771698,
+    "max_mean_pull": 0.10013508796691895,
+    "pull_min": 3.6300584724813234e-06,
+    "frac_pull_below_floor": 0.16416461765766144,
+    "cluster_shares_pooled": [
+      0.1716,
+      0.3418,
+      0.247,
+      0.2396
+    ],
+    "cluster_shares_layer0": [
+      0.0069,
+      0.9092,
+      0.0792,
+      0.0047
+    ],
+    "cluster_shares_layer_last": [
+      0.1271,
+      0.0562,
+      0.1266,
+      0.69
+    ],
+    "logits_abs_mean": 2.630897045135498,
+    "seconds": 11.8
+  },
+  {
+    "label": "parity_off_again",
+    "ce": 5.5264716148376465,
+    "pull_entropy_mean": 3.1354000568389893,
+    "pull_entropy_min_layer": 2.0566048622131348,
+    "effective_experts": 22.997835159301758,
+    "max_pull_share_mean": 0.16741661727428436,
+    "max_mean_pull": 0.06578662246465683,
+    "pull_min": 0.0004850291006732732,
+    "frac_pull_below_floor": 0.008910334669053555,
+    "cluster_shares_pooled": [
+      0.203,
+      0.287,
+      0.2406,
+      0.2694
+    ],
+    "cluster_shares_layer0": [
+      0.0762,
+      0.6452,
+      0.1729,
+      0.1057
+    ],
+    "cluster_shares_layer_last": [
+      0.1945,
+      0.1481,
+      0.1802,
+      0.4772
+    ],
+    "logits_abs_mean": 2.6376760005950928,
+    "seconds": 11.9
+  }
+]

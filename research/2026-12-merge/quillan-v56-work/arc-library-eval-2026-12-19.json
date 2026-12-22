@@ -1,0 +1,78 @@
+{
+  "dataset": "ARC-AGI-1 public training (visible), 400 tasks",
+  "n_tasks": 400,
+  "n_base_programs": 25,
+  "counts": {
+    "no_fit": 377,
+    "solved": 21,
+    "false_fit": 2
+  },
+  "solved_pct": 5.25,
+  "solved_by_program": {
+    "identity+colormap": 4,
+    "largest_object": 2,
+    "rot180": 2,
+    "transpose": 2,
+    "crop_nonzero": 1,
+    "gravity_down": 1,
+    "smallest_object": 1,
+    "gravity_up": 1,
+    "sym_horizontal": 1,
+    "flip_h": 1,
+    "flip_v": 1,
+    "upscale3": 1,
+    "upscale2": 1,
+    "rot270": 1,
+    "sym_horizontal_rev": 1
+  },
+  "examples": [
+    [
+      "0d3d703e",
+      "identity+colormap"
+    ],
+    [
+      "1cf80156",
+      "crop_nonzero"
+    ],
+    [
+      "1e0a9b12",
+      "gravity_down"
+    ],
+    [
+      "1f85a75f",
+      "largest_object"
+    ],
+    [
+      "23b5c85d",
+      "smallest_object"
+    ],
+    [
+      "3906de3d",
+      "gravity_up"
+    ],
+    [
+      "3c9b0459",
+      "rot180"
+    ],
+    [
+      "496994bd",
+      "sym_horizontal"
+    ],
+    [
+      "6150a2bd",
+      "rot180"
+    ],
+    [
+      "67a3c6ac",
+      "flip_h"
+    ],
+    [
+      "aabf363d",
+      "false_fit:identity+colormap"
+    ],
+    [
+      "d9fac9be",
+      "false_fit:smallest_object"
+    ]
+  ]
+}

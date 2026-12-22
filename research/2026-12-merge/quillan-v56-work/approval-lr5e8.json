@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-finish-g010-parity-lr5e8", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "726fc7e2c99d36f8282c8e9ccdcdf023320cad823cbbebca616c1e279e9558d3", "expires_unix": 0}

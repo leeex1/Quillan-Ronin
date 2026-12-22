@@ -1,0 +1,10 @@
+{
+  "status": "PENDING JD APPROVAL - NOT LAUNCHED",
+  "run_id": "v56-mini-ccrl-ab-b2-on",
+  "config_hash": "c5dd58a5c54192f41b0e146c264050e5d100ce71e923c3b49fa803331f5e048b",
+  "changes_vs_arm_b": {"ccrl_reward_weight": [0.03, 0.3], "ccrl_beta": [0.01, 0.1], "run_id": ["v56-mini-ccrl-ab-b-on", "v56-mini-ccrl-ab-b2-on"]},
+  "code_fix": "build copy only: per-expert CCRL costs detached + centered across experts (quillan_p1_losses.ccrl_loss_from_expert_costs center_costs=True; quillan_v5_4_oni call site detach). Fresh tarball required before any run; remote session still has pre-fix code.",
+  "predicted_gradient_ratio_w_over_ce": 0.0234,
+  "approval_template": {"run_id": "v56-mini-ccrl-ab-b2-on", "model": "mini", "lane": "gradient", "jd_approved": false, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "c5dd58a5c54192f41b0e146c264050e5d100ce71e923c3b49fa803331f5e048b", "expires_unix": 0},
+  "cli": "--train-segment --model mini --lane gradient --run-id v56-mini-ccrl-ab-b2-on --gradient-scope backbone_no_wte --gradient-lr-peak 2e-6 --micro-batch 2 --grad-accum 16 --gpu-class L4 --ccrl-weight 0.3 --ccrl-beta 0.1 --ccrl-lambda-vir 1.0 --ccrl-lambda-ice 1.0 --checkpoint-every-steps 20 --probe-every-steps 5 --max-steps 20 --data-path /content/samurai_clean_reasoning_v2.jsonl --skip-probe (no --push)"
+}

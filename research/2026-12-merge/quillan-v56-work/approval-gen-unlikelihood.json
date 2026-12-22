@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-structural-gen-unlikelihood", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "725ef4a63b17ca8a657eea1fae72327e063d7dcc295d064feabe35c988d7f20d", "expires_unix": 0}

@@ -1,0 +1,11 @@
+owner params 599064677
+phi4 coverage 200000 cos 0.9993 47s
+bitnet coverage 103245 cos 0.6957 112s
+llama coverage 103245 cos 0.6853 149s
+falcon coverage 77988 cos 0.7585 185s
+embedding done 217s
+projected phi4 374s
+projected bitnet 493s
+projected llama 592s
+projected falcon 751s
+saved /home/hatch/workspace/quillan-v56-work/donors/quillan_mini_donor_substrate_a1.safetensors 1198931130 params 599064677 sha256 afbc3b1b1e62d1f7bdd3ec6f40639f219cf9b6a5adc71d2e75d7d3ce9b979a3f 844s

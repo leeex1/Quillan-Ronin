@@ -1,0 +1,10 @@
+[Event "Quillan vs Grok — Round 1 (legal reconstruction)"]
+[Site "Mirror Fields (logged match)"]
+[White "Quillan (running on Gemini)"]
+[Black "Grok"]
+[Result "*"]
+[Annotator "Separated from Chess_MAtch_log.md; opponent labels in source say Qwen QVQ-Max because the setup was originally Qwen vs Quillan before JD switched the test to Grok."]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be7
+8. f3 O-O 9. Qd2 Nbd7 10. O-O-O b5 11. g4 b4 12. Nce2 Bb7 13. Ng3 Rc8
+14. g5 Ne8 15. h4 Nc5 16. h5 Nxb3+ 17. axb3 a5 18. g6 a4 {Legal reconstruction stops here. The next logged White response repeats 18.g6; the following fxg6/hxg6/Qh2 sequence cannot be appended without inventing a missing White move or choosing between merged branches. Later logged ...Nh5 is illegal because the knight is on e8. The logged 33.Rh5# mate is therefore unverifiable from this source.} *

@@ -1,0 +1,52 @@
+{
+  "run_id": "v56-mini-structural-experts-only",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 30,
+  "final_step": 30,
+  "tokens_seen": 983040,
+  "token_budget": 22573910,
+  "end_reason": "plateau above PPL target over 5 probes (min delta 0.01 CE): stop, report, JD decides next lever",
+  "weight_decay_final": 0.01,
+  "wd_log_entries": 31,
+  "memory_gate": {
+    "total_params": 596237755,
+    "trainable_params": 5849088,
+    "trainable_assumed_upper_bound": false,
+    "es_params": 0,
+    "es_params_unknown_config_stage": false,
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2384951020,
+      "grads_fp32": 23396352,
+      "adamw_moments_fp32x2": 46792704,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 773137380,
+    "estimated_peak_bytes": 8504511184,
+    "estimated_peak_gb": 8.505,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM",
+    "budget_bytes": 21766419251,
+    "budget_gb": 21.766,
+    "verdict": "fits_budget"
+  },
+  "verdict": {
+    "action": "kill",
+    "reason": "plateau above PPL target over 5 probes (min delta 0.01 CE): stop, report, JD decides next lever"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-structural-experts-only/step-000030",
+    "weights_sha256": "0714f5cc2a143a764fad72ba6ad3f51a057e24034fe1feba181e46620b8f4ed0"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-structural-experts-only/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-structural-experts-only/step-000030"
+}

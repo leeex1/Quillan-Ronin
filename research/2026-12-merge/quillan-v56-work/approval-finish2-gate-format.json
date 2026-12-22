@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-finish2-gate-format", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "backbone_no_wte", "gradient_max_epochs": 1.0, "approved_config_hash": "b61f05216003f2cd2fcfc02a6f3fb58ca9c58ed42d81209ec55e4b2f180ab768", "expires_unix": 0}

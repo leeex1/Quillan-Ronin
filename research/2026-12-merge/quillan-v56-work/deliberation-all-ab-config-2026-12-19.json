@@ -1,0 +1,29 @@
+{
+  "approval": "JD exact-hash approval required before any training launch",
+  "arm": "deliberation-all",
+  "date": "2026-12-19",
+  "defaults": {
+    "bucket_rounds": 2,
+    "bucket_strength": 0.5,
+    "gate_damp": 0.5,
+    "gate_threshold": 0.35,
+    "peer_strength": 0.5,
+    "wave_max_rounds": 4
+  },
+  "flags": {
+    "use_deliberation_buckets": true,
+    "use_deliberation_gates": true,
+    "use_deliberation_peer_xval": true,
+    "use_deliberation_waves": true,
+    "use_deliberation_wot": true
+  },
+  "kill_criteria": [
+    "held-out pure CE delta > +0.05 vs re-baseline 5.5782",
+    "anchor delta > +0.10 vs 5.4497",
+    "generation looping",
+    "pull entropy < 2.82",
+    "max mean pull > 0.25",
+    "param count != 599064677"
+  ],
+  "launched": false
+}

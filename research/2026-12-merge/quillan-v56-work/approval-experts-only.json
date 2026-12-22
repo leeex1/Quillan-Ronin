@@ -1,0 +1,1 @@
+{"run_id": "v56-mini-structural-experts-only", "model": "mini", "lane": "gradient", "jd_approved": true, "gradient_scope": "experts_only", "gradient_max_epochs": 1.0, "approved_config_hash": "4d4d904fffd93275806ad57b650da12dff9ab82c0cd82225dac7f8b3e76e5b4d", "expires_unix": 0}

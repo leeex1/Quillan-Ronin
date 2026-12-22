@@ -1,0 +1,10 @@
+ckpt tar 1321523200 a9bafd4fff178114836b8cf85303e7a73bf6c11af8b394ceda43e09451cf5158
+data 102239707 6f11e83cd90af13012854b91aa123b6d875cf61f3b8912b41068a7217c1156d6
+/tmp/ipykernel_488/488543292.py:15: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  with tarfile.open('/content/mini_ckpt.tar') as t: t.extractall('/content/mini_ckpt')
+/tmp/ipykernel_488/488543292.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  with tarfile.open('/content/quillan-build.tgz') as t: t.extractall('/content')
+ckpt dir True ['samurai_clean_reasoning_v1.jsonl', 'mini_ckpt']
+src True training True
+torch 2.14.1+cu130 NVIDIA L4
+ASSEMBLE_OK

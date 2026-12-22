@@ -1,0 +1,79 @@
+{
+  "allow_missing_llama": false,
+  "alpha_note": "frozen from original script; cap+alpha => max embedding move 0.175x owner row norm",
+  "donors": {
+    "bitnet": {
+      "license": "mit",
+      "repo": "microsoft/bitnet-b1.58-2B-4T",
+      "revision": "04c3b9ad9361b824064a1f25ea60a8be9599b127",
+      "weights_bytes": 1178623988
+    },
+    "falcon": {
+      "license": "other (Falcon LLM License)",
+      "repo": "tiiuae/Falcon3-1B-Base",
+      "revision": "cb37ef3559b157b5c9d9226296ba01a5162da1f7",
+      "variant_note": "Base chosen: no Instruct record in JD files; Dragon is Falcon3 base. JD confirm.",
+      "weights_bytes": 3338836632
+    },
+    "llama": {
+      "gated": "manual",
+      "license": "llama3.2",
+      "repo": "meta-llama/Llama-3.2-1B",
+      "revision": "4e20de362430cd3b72f300e6b0f18e50e7166e08",
+      "status": "BLOCKED gated, no HF token in VM",
+      "weights_bytes": 2471645608
+    },
+    "phi4": {
+      "license": "mit",
+      "repo": "microsoft/Phi-4-mini-reasoning",
+      "revision": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+      "weights_bytes": 7672066216
+    }
+  },
+  "embed_alpha": 0.5,
+  "embed_cap_ratio": 0.35,
+  "fit_n": 30000,
+  "geometry": {
+    "expected_params": 599064677,
+    "ffn": 4864,
+    "head_dim": 64,
+    "heads": 14,
+    "hidden": 896,
+    "kv_heads": 2,
+    "layers": 24,
+    "vocab": 200005
+  },
+  "kill_criteria": [
+    "merged CE > best donor +0.05 on audit",
+    "non-finite logits",
+    "specials changed",
+    "param count != 599064677"
+  ],
+  "launched": false,
+  "layer_map": "round(i*(n_donor-1)/23)",
+  "method": "4->2->1 closed-form projection, fixed geometry (donor_projection_fixed.py)",
+  "no_push": true,
+  "no_training": true,
+  "output": "donors/quillan_mini_donor421.safetensors",
+  "pairs": [
+    [
+      "phi4",
+      "bitnet"
+    ],
+    [
+      "llama",
+      "falcon"
+    ]
+  ],
+  "projection": {
+    "alignment_target": "canonical Mini wte (script: sliced compiled embedding)",
+    "gate_up_down": "shared SwiGLU neuron selection top-4864",
+    "k_v": "kv-head selection (SVD fallback falcon head_dim256)",
+    "norms_biases": "mapped (script dropped)",
+    "q_o": "P^T W Q^T exact",
+    "specials_200000_200004": "preserved exact from Mini, excluded from donor writes"
+  },
+  "ridge_note": "CHANGED from script 1e-2*mean|X| (dimensionally negligible) to 1e-3*trace(XTX)/D, centered",
+  "ridge_rel": 0.001,
+  "run_id": "v56-mini-donor-build-421-2026-12-19"
+}

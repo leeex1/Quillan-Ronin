@@ -1,0 +1,83 @@
+# Big Boy Stats benchmark list extracted from leeex1/Quillan-Ronin README 2026-12-18
+
+Track A harness-on-frontier historical table; several cells pending re-test per README warning. Goals list for legit re-runs, not native checkpoint scores.
+
+- **STEM** | GPQA (Diamond) | Track A cell: **pending re-test**
+-  | HLE | Track A cell: **pending re-test**
+-  | HLE-Verified | Track A cell: **pending re-test**
+- **Reasoning** | LiveCodeBench v6 | Track A cell: **99.0**
+-  | HMMT Feb 25 | Track A cell: **pending re-test**
+-  | HMMT Nov 25 | Track A cell: **pending re-test**
+-  | IMOAnswerBench | Track A cell: **pending re-test**
+-  | AIME26 | Track A cell: **pending re-test**
+- **General Agent** | BFCL-V4 | Track A cell: **98.2**
+-  | TAU2-Bench | Track A cell: **98.4**
+-  | VITA-Bench | Track A cell: **95.7**
+-  | DeepPlanning | Track A cell: **96.1**
+-  | Tool Decathlon | Track A cell: **94.5**
+-  | MCP-Mark | Track A cell: **96.3**
+- **Search Agent** | HLE w/ tool | Track A cell: **pending re-test**
+-  | BrowseComp | Track A cell: **98.9**
+-  | BrowseComp-zh | Track A cell: **97.5**
+-  | WideSearch | Track A cell: **98.6**
+-  | Seal-0 | Track A cell: **96.4**
+- **Multilingualism** | MMMLU | Track A cell: **99.2**
+-  | MMLU-ProX | Track A cell: **98.5**
+-  | NOVA-63 | Track A cell: **95.8**
+-  | INCLUDE | Track A cell: **98.7**
+-  | Global PIQA | Track A cell: **99.4**
+-  | PolyMATH | Track A cell: **98.8**
+-  | WMT24++ | Track A cell: **97.6**
+-  | MAXIFE | Track A cell: **98.9**
+- **Coding Agent** | SWE-bench Verified | Track A cell: **96.4**
+-  | SWE-bench Multi | Track A cell: **95.2**
+-  | SecCodeBench | Track A cell: **97.1**
+-  | Terminal Bench | Track A cell: **96.8**
+- **Vision: STEM & Puzzle** | MMMU | Track A cell: **98.2**
+-  | MMMU-Pro | Track A cell: **97.5**
+-  | MathVision | Track A cell: **99.1**
+-  | Mathvista (mini) | Track A cell: **99.3**
+-  | We-Math | Track A cell: **98.6**
+-  | DynaMath | Track A cell: **98.4**
+-  | ZEROBench | Track A cell: **pending re-test**
+-  | ZEROBench_sub | Track A cell: **pending re-test**
+-  | BabyVision | Track A cell: **96.5**
+- **General VQA** | RealWorldQA | Track A cell: **98.7**
+-  | MMStar | Track A cell: **98.5**
+-  | HallusionBench | Track A cell: **97.2**
+-  | MMBenchEN-DEV | Track A cell: **99.5**
+-  | SimpleVQA | Track A cell: **98.1**
+- **Doc Understanding** | OmniDocBench1.5 | Track A cell: **99.2**
+-  | CharXiv (RQ) | Track A cell: **97.8**
+-  | MMLongBench-Doc | Track A cell: **96.5**
+-  | CC-OCR | Track A cell: **98.4**
+-  | AI2D_TEST | Track A cell: **99.6**
+-  | OCRBench | Track A cell: **99.3**
+- **Spatial Intelligence** | ERQA | Track A cell: **97.4**
+-  | CountBench | Track A cell: **99.8**
+-  | RefCOCO(avg) | Track A cell: **98.9**
+-  | ODInW13 | Track A cell: **95.6**
+-  | EmbSpatialBench | Track A cell: **98.2**
+-  | RefSpatialBench | Track A cell: **97.1**
+-  | LingoQA | Track A cell: **98.5**
+-  | V* | Track A cell: **99.8**
+-  | Hypersim | Track A cell: **92.3**
+-  | SUNRGBD | Track A cell: **94.7**
+-  | Nuscene | Track A cell: **93.5**
+- **Video Understanding** | VideoMME (w sub.) | Track A cell: **98.5**
+-  | VideoMME (no sub) | Track A cell: **98.1**
+-  | VideoMMMU | Track A cell: **97.9**
+-  | MLVU (M-Avg) | Track A cell: **98.2**
+-  | MVBench | Track A cell: **97.4**
+-  | LVBench | Track A cell: **96.8**
+-  | MMVU | Track A cell: **97.5**
+- **Visual Agent** | ScreenSpot Pro | Track A cell: **96.9**
+-  | OSWorld-Verified | Track A cell: **95.8**
+-  | AndroidWorld | Track A cell: **96.2**
+- **Medical VQA** | SLAKE | Track A cell: **98.8**
+-  | PMC-VQA | Track A cell: **97.3**
+-  | MedXpertQA-MM | Track A cell: **98.1**
+- **MMLU** (Massive Multitask Language Understanding) | 57 tasks across STEM, humanities, social sciences | Track A cell: https://github.com/hendrycks/test
+- **HLE** (Humanity's Last Exam) | 2,500 expert-level frontier questions (multi-modal) | Track A cell: https://github.com/centerforaisafety/hle
+- **ARC-AGI-1 & ARC-AGI-2** | Abstraction & Reasoning Corpus (training + eval JSON grids) | Track A cell: https://github.com/fchollet/ARC-AGI
+- **ARC-AGI-3** | Interactive agentic benchmark (eval vs ARC Prize API) | Track A cell: https://github.com/arcprize/ARC-AGI-3-Agents

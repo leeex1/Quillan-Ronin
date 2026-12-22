@@ -1,0 +1,57 @@
+parts 30
+bundle sha c6e80558352c7a9e113e99c7193cfc89a8e4c5cb8c83b78edab6b22837dcc3a0 1218169959
+tar bytes 2275973120
+/tmp/ipykernel_4915/2638413234.py:13: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(raw)).extractall('/content/home/workspace')
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/commands/execution.py:336 in exec_command                             │
+│                                                                              │
+│   333 │   │   │   )                                                          │
+│   334 │   │   │   state.store.add(s)                                         │
+│   335 │   │   │                                                              │
+│ ❱ 336 │   │   │   outputs = runtime.execute_code(                            │
+│   337 │   │   │   │   code,                                                  │
+│   338 │   │   │   │   output_hook=_make_script_output_hook(output_image),    │
+│   339 │   │   │   │   timeout=timeout,                                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:259 in execute_code                                        │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:329 in _execute_streaming                                  │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:310 in next_message                                        │
+│                                                                              │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+│   309 │   │   │   │   │   if left <= 0:                                      │
+│ ❱ 310 │   │   │   │   │   │   raise TimeoutError(                            │
+│   311 │   │   │   │   │   │   │   f"Timeout waiting for {waiting_for}: no    │
+│       message from "                                                         │
+│   312 │   │   │   │   │   │   │   f"the kernel for {timeout:g}s. Use         │
+│       --timeout to allow "                                                   │
+│   313 │   │   │   │   │   │   │   "longer silences."                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: Timeout waiting for output: no message from the kernel for 30s. 
+Use --timeout to allow longer silences.
