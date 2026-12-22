@@ -1,0 +1,63 @@
+ARM lr5e8 v56-mini-finish-g010-parity-lr5e8 baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+o_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "726fc7e2c99d36f8282c8e9ccdcdf023320cad823cbbebca616c1e279e9558d3",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-finish-g010-parity-lr5e8",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "726fc7e2c99d36f8282c8e9ccdcdf023320cad823cbbebca616c1e279e9558d3",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 726fc7e2c99d36f8282c8e9ccdcdf023320cad823cbbebca616c1e279e9558d3
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-finish-g010-parity-lr5e8 --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 5e-8 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.01 --expert-train-eval-parity --max-steps 200 --approval /content/approval-lr5e8.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[handwritten-gate] applied 24 layers target_g 0.0050->0.0100
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797644649.1827624, "event": "segment_start", "step": 0, "max_steps": 200, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_con
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.042101800441742, "eff_experts_per_token": 20.94922809206274, "max_mean_pull": 0.1706925, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797644918.0898678, "event": "probe", "step": 5, "train_loss": 6.258061453700066, "lr": 2.5e-08, "grad_norm_pre_clip": 65.65225982666016, "heldout_ce": 5.548560451031541, "heldout_ppl": 256.8675162565222, "anchor_ce": 5.423722271986698, "tokens_seen": 163840, "weight_decay": 0.
+PULL_CAPTURE {"entropy_per_token": 3.04345965385437, "eff_experts_per_token": 20.977693394399818, "max_mean_pull": 0.1700275, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797645179.685079, "event": "probe", "step": 10, "train_loss": 6.5515144765377045, "lr": 5e-08, "grad_norm_pre_clip": 76.23235321044922, "heldout_ce": 5.5444510648134235, "heldout_ppl": 255.81411432542876, "anchor_ce": 5.420144600648068, "tokens_seen": 327680, "weight_decay": 0
+PULL_CAPTURE {"entropy_per_token": 3.04443895816803, "eff_experts_per_token": 20.998247002507487, "max_mean_pull": 0.169475, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797645448.326428, "event": "probe", "step": 15, "train_loss": 6.390969157218933, "lr": 4.995080661242242e-08, "grad_norm_pre_clip": 54.6260986328125, "heldout_ce": 5.539954527456455, "heldout_ppl": 254.66641886543587, "anchor_ce": 5.41612808507762, "tokens_seen": 491520, "weig
+PULL_CAPTURE {"entropy_per_token": 3.045691132545471, "eff_experts_per_token": 21.024556938251216, "max_mean_pull": 0.168835, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797645714.6990147, "event": "probe", "step": 20, "train_loss": 6.558146446943283, "lr": 4.975132708853304e-08, "grad_norm_pre_clip": 57.079769134521484, "heldout_ce": 5.537005577599085, "heldout_ppl": 253.91652660662135, "anchor_ce": 5.413681342692766, "tokens_seen": 655360, "
+[ledger] {"run_id": "v56-mini-finish-g010-parity-lr5e8", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797645743.000997, "event": "checkpoint", "step": 20, "weights": "model.safetensors", "dir": "/content/work/runs/v56-mini-finish-g010-parity-lr5e8/step-000020", "weights_sha256": "d63b79564d94857c85e9487e14c5ea64882b3cf31327aa7cedd030cf6accab38"}

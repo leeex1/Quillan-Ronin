@@ -1,0 +1,266 @@
+{
+  "G0_inputs": {
+    "ok": true,
+    "config_sha256": "0f561fe684de6c160a28d925b16b168cae09655e6f1dce8cc6bd023201957326",
+    "artifact_sha256": "cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1",
+    "artifact_bytes": 1330964597,
+    "tensors": 7481,
+    "params": 665048805,
+    "ledger_rows": 1047,
+    "ledger_sha256": "04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106",
+    "ledger_by_donor": {
+      "phi4": 194,
+      "llama": 146,
+      "falcon": 165,
+      "bitnet": 542
+    },
+    "unread": [],
+    "pinned": {
+      "c954_runner": {
+        "path": "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_c95480f5_run.py",
+        "sha256": "2a90d1da12ebf59c356c9390388424534f236d12f31d7e0bed814ff77d86b72c",
+        "expected": "2a90d1da12ebf59c356c9390388424534f236d12f31d7e0bed814ff77d86b72c",
+        "ok": true
+      },
+      "colab_runner_make_batch": {
+        "path": "/home/hatch/workspace/quillan-build/training/colab_runner.py",
+        "sha256": "3c3eeb484a4444f5e09c51150c81cbc9e19df4294666c57f9c84aa93b6539995",
+        "expected": "3c3eeb484a4444f5e09c51150c81cbc9e19df4294666c57f9c84aa93b6539995",
+        "ok": true
+      },
+      "d45_runner": {
+        "path": "/home/hatch/workspace/quillan-v56-work/full_ternary_merge_d45db917_run.py",
+        "sha256": "748fd38dfd66bd3ae6ad623ca81c2cedf7e2c6dc0a814f90946aec2c7aad3d2a",
+        "expected": "748fd38dfd66bd3ae6ad623ca81c2cedf7e2c6dc0a814f90946aec2c7aad3d2a",
+        "ok": true
+      },
+      "eval_records": {
+        "path": "/home/hatch/workspace/quillan-v56-work/donor-geometry-eval-records.json",
+        "sha256": "d778d82d95374e2fca662c00eb8fbc8b14009510a1dd03f43998f4e05bf2764d",
+        "expected": "d778d82d95374e2fca662c00eb8fbc8b14009510a1dd03f43998f4e05bf2764d",
+        "ok": true
+      },
+      "mini_config": {
+        "path": "/home/hatch/workspace/quillan-v56-work/mini_ckpt/config.json",
+        "sha256": "a89584c59cd03cc911d87b7df8543a939d966b2e454a836ed7d747b573c03a55",
+        "expected": "a89584c59cd03cc911d87b7df8543a939d966b2e454a836ed7d747b573c03a55",
+        "ok": true
+      },
+      "mini_tokenizer": {
+        "path": "/home/hatch/workspace/quillan-v56-work/mini_ckpt/tokenizer.json",
+        "sha256": "7ea8bdf68c3e7549a3fb4342523288ce628f6ab56a618f9a4dfb234a0b4d46a8",
+        "expected": "7ea8bdf68c3e7549a3fb4342523288ce628f6ab56a618f9a4dfb234a0b4d46a8",
+        "ok": true
+      },
+      "ood50": {
+        "path": "/home/hatch/workspace/quillan-v56-work/ood-50-2026-12-20.jsonl",
+        "sha256": "bf6bbef75e443e490b26fa07520d13d5e1615a4d40e31a6566d7a7edb1260c16",
+        "expected": "bf6bbef75e443e490b26fa07520d13d5e1615a4d40e31a6566d7a7edb1260c16",
+        "ok": true
+      },
+      "union_id_maps": {
+        "path": "/home/hatch/workspace/quillan-v56-work/union-tokenizer-id-maps.json",
+        "sha256": "d909a33a31d8e5902b5ef8286a2e518c01db3f9346f61c4b596fcc4859bbaa8d",
+        "expected": "d909a33a31d8e5902b5ef8286a2e518c01db3f9346f61c4b596fcc4859bbaa8d",
+        "ok": true
+      },
+      "union_tokenizer": {
+        "path": "/home/hatch/workspace/quillan-v56-work/union-tokenizer.json",
+        "sha256": "4f47c192430dc831db019897a9212ab68bb4a3417cb8d0f40387eea53fd799ad",
+        "expected": "4f47c192430dc831db019897a9212ab68bb4a3417cb8d0f40387eea53fd799ad",
+        "ok": true
+      }
+    }
+  },
+  "G1_forward_equivalence": {
+    "ok": true,
+    "gen": [
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279,
+      279
+    ],
+    "max_hidden_rms": 0.9366909829396922,
+    "trace": [
+      0.3085007265429233,
+      0.34181846284463724,
+      0.3730396567157614,
+      0.39805798345733817,
+      0.41761674347148164,
+      0.442621087433186,
+      0.4689051800078659,
+      0.49359416974817427,
+      0.526134762696742,
+      0.5538290711126473,
+      0.5740564269816105,
+      0.608486459101303,
+      0.6318698340909694,
+      0.6608421541061683,
+      0.6845956318881352,
+      0.7110684047788456,
+      0.7303860290549431,
+      0.766667671874131,
+      0.800865805482176,
+      0.8306003948092918,
+      0.8539465354952558,
+      0.8771312265595164,
+      0.9123486665387447,
+      0.9366909829396922
+    ],
+    "tokenizer": {
+      "union": {
+        "vocab": 273648,
+        "roundtrip_bad": 0,
+        "examples": []
+      },
+      "like": {
+        "vocab": 200029,
+        "roundtrip_bad": 0,
+        "examples": []
+      }
+    },
+    "note": "artifact-native, alpha baked not reapplied; backbone scope"
+  },
+  "G2_retention": {
+    "ok": true,
+    "donors": {
+      "phi4": {
+        "backbone_pct": 94.20096769487596,
+        "pooled_pct": 92.36768166920713,
+        "embed_pct": 91.53528143904096,
+        "pack_unpack_exact": true
+      },
+      "llama": {
+        "backbone_pct": 93.57038957106471,
+        "pooled_pct": 93.45577685716403,
+        "embed_pct": 93.08222660488802,
+        "pack_unpack_exact": true
+      },
+      "falcon": {
+        "backbone_pct": 96.9517863991687,
+        "pooled_pct": 96.80789527216761,
+        "embed_pct": 96.56614098161207,
+        "pack_unpack_exact": true
+      },
+      "bitnet": {
+        "backbone_pct": 100.0,
+        "pooled_pct": 97.31779148036706,
+        "embed_pct": 92.91570618161855,
+        "pack_unpack_exact": true
+      }
+    }
+  },
+  "G3_ce_finite": {
+    "ok": true,
+    "full": {
+      "like_held_ce": 72.93680442027163,
+      "like_anchor_ce": 73.1542708858367,
+      "union_held_ce": 74.38744699643172,
+      "union_anchor_ce": 73.44601699729371,
+      "pooled_union_ce": 73.93544242571588,
+      "tokens": {
+        "like_heldout": 497,
+        "like_anchor": 465,
+        "union_heldout": 497,
+        "union_anchor": 459
+      }
+    }
+  },
+  "G4_ablation": {
+    "ok": false,
+    "deltas": {
+      "phi4": -2.7098878038478205,
+      "llama": 4.809160368213085,
+      "falcon": -3.9571649878593718,
+      "bitnet": -3.453983482456607
+    },
+    "per_split": {
+      "phi4": {
+        "delta_pooled_union": -2.7098878038478205,
+        "delta_like_held": -4.398126429475283,
+        "delta_like_anchor": -6.802017901020662,
+        "delta_union_held": -1.4799353985239634,
+        "delta_union_anchor": -4.041666334231181
+      },
+      "llama": {
+        "delta_pooled_union": 4.809160368213085,
+        "delta_like_held": 6.227885931310524,
+        "delta_like_anchor": 1.3742314820648573,
+        "delta_union_held": 7.693359620614302,
+        "delta_union_anchor": 1.686182092737269
+      },
+      "falcon": {
+        "delta_pooled_union": -3.9571649878593718,
+        "delta_like_held": -4.630102453097493,
+        "delta_like_anchor": -6.372334502845689,
+        "delta_union_held": -2.6241361744686884,
+        "delta_union_anchor": -5.400553485147313
+      },
+      "bitnet": {
+        "delta_pooled_union": -3.453983482456607,
+        "delta_like_held": -0.3198000257403777,
+        "delta_like_anchor": -7.306063547442037,
+        "delta_union_held": 0.07823908784739331,
+        "delta_union_anchor": -7.278634065116933
+      }
+    }
+  },
+  "G5_looping": {
+    "ok": false,
+    "looping_count": 9,
+    "of": 9,
+    "ood_correct": 0,
+    "ood_scored": 50,
+    "ood_nonlooping": 0,
+    "ood_accuracy": 0.0
+  },
+  "proper_merge_claim": {
+    "ok": false,
+    "claim": false,
+    "note": "withheld; core bind blocked; next lever new exact hash"
+  }
+}

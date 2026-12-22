@@ -1,0 +1,86 @@
+{
+  "binding_method": [
+    "hand_code_WSP_weights_first_no_training_no_optimizer",
+    "donors_ternary_native_first_gamma_plus_littlebit_residual_lossless_pack_unpack_exact",
+    "surgical_map_copy_unique_exact_map_matching_no_extraction_no_slice_garnish",
+    "merge_4to2to1_A_phi4_llama_B_falcon_bitnet_seat_partition_no_cross_donor_averaging",
+    "single_ternary_cold_start_params_le_700000000",
+    "ledger_retention_ablation_proof_before_any_claim",
+    "core_bind_only_after_merge_proof_testing_last"
+  ],
+  "date": "2026-12-22",
+  "diagnosis": "full-ternary-merge-seat-partition-diagnosis-2026-12-22.md",
+  "forbidden": [
+    "training_around_failed_merge",
+    "core_bind_before_pass",
+    "adoption_push_publish_upload_without_jd_approval",
+    "silent_gate_relaxation",
+    "cross_donor_backbone_averaging_or_vote",
+    "renormalized_ablation",
+    "pair_halving_embed",
+    "rope_half_averaging",
+    "cosine_weight_or_sign_flip",
+    "renormalize_noise_to_target_rms",
+    "single_level_ternary_discarding_littlebit_residual",
+    "alpha_floor_clamp_and_continue",
+    "dest_cos_as_retention_proof",
+    "slice_garnish",
+    "colab_without_separate_exact_hash"
+  ],
+  "gates": {
+    "G0_inputs": "config canonical hash + src artifact sha a7f13570 + ledger 1047 rows unread [] + 7481 tensors/665051877 params <=700M + calibration set hash logged disjoint from CE eval",
+    "G1_embed_scale": "wte row-norm p95/p5 <=3.0 AND coverage-class means ratio <=1.5 AND logit std mean <=2.0 AND logit max mean <=20 union eval",
+    "G2_trace": "full-24 max hidden RMS <=1.852 finite AND increment/xin <=0.20 every layer AND alpha floor-clamped layers ==0",
+    "G3_ternary_audit": "5594 matrices bad 0 finite, gamma+LittleBit pack/unpack exact every matrix incl wte",
+    "G4_ce": "pooled union CE <=12.0 (uniform 12.5196), splits finite verbatim; early kill pooled >12.30 after assembly = stop before ablation/looping spend",
+    "G5_retention_ablation": "quantization retention >=90% each donor (labeled donor-vs-ternary_deq) AND seat retention cos >=0.90 each donor AND corrected LODO deltaCE >=0.02 each donor (zero donor seats all layers, scales/alphas/embed/head held exact, no survivor renormalization), no averaging across donors",
+    "G6_looping": "looping <9/9, OOD-50 verbatim",
+    "GP_pilot_seat_KILL_BEFORE_FULL_BUILD": "layers 0/11/23 hybrid: pooled union CE <=12.45 (>=0.05 nat vs 8055 12.5017) AND per-donor seat-zeroing LODO deltaCE >0 every donor (pilot layers, scales/embed/head held exact, no renormalization) AND seat retention cos >=0.90 per donor vs donor ternary_deq in dest frame AND max hidden RMS <=1.852 finite AND selected-energy fraction reported verbatim; any fail = STOP, no full build",
+    "claim_rule": "proper-merge claim ONLY if GP+G0-G6 all pass; any fail = claim withheld, core bind blocked, stop verbatim, next lever new exact hash"
+  },
+  "honest_limits": [
+    "seat partition seats 1216/~8192 FFN neurons and 3/~32-48 q-subheads per donor/layer; rest ledgered not seated; seated knowledge fraction unproven until GP/G4/G5",
+    "residual truncation to 896 embed-consensus dims discards isotropic backbone energy (retained ~29-44%/donor); pairing preserved, full donor function not",
+    "hybrid pilot pass = mechanism evidence only, not proof full build CE <=12.0; fail kills cheap by design",
+    "phi4 forward sanity CE anomaly unresolved; selection fallback declared",
+    "even seated exact, 665M ternary cold start retaining 4 donors unproven; gates decide, claim withheld until all pass"
+  ],
+  "kill": "any gate fail = stop, report verbatim numbers, no push-through, no silent relaxation/fallback",
+  "launch": "JD exact-hash approval required; prep only, nothing launched under this config yet",
+  "name": "full-ternary-merge-mini-seat-partition-copy",
+  "outputs": [
+    "full-ternary-merge-seat-partition/pilot_seat.json",
+    "gates.json",
+    "merge_summary.json",
+    "alpha_ledger.json",
+    "ledger.jsonl",
+    "retention_ablation.json",
+    "summary.md verbatim"
+  ],
+  "pilot_first": "STAGE P seat-partition layers 0/11/23 ONLY inserted into 8055bb17 artifact (all other tensors exact, attention geometry amended in pilot layers only for probe), BEFORE any full build; GP fail = STOP verbatim, no assembly, no silent fallback, next design new exact hash",
+  "prior_verdict": "5b3c36a5 GP FAIL verbatim: LOO cos_post phi4 0.000873 llama 0.000545 falcon 0.000428 bitnet 0.000341 (gate >=0.10); Gram off-diag 0.012-0.021 (gate >=0.05); held-out embed cos mean 0.435 PASS; stopped before full build, no artifact",
+  "recipe": "phi4_reasoning+llama_3_2+bitnet_2b4t+falcon3 = Quillan-Ronin Mini starter, reasoning default, ternary-native first (gamma + LittleBit residual, lossless pack), copy unique exact direction, map matching by seat partition, merge 4->2->1 (A phi4+llama, B falcon+bitnet), single ternary cold start <=700M, 100% each donor accounted in ledger",
+  "seat_partition": {
+    "alpha_scale": "branch scale baked into o/down gamma from calibration branch budget; increment/xin <=0.20 every layer at alpha>=0.15; alpha floor-clamp ANY layer = KILL; per-donor seat gamma equalized so native RMS does not dominate; forward must not reapply alpha; alpha ledger published",
+    "attention": "dest geometry amended in this hash: 12 q-heads (3/donor) + 4 kv-heads (1/donor), head_dim 64, GQA 3:1 within donor; c_attn [1280,896], c_proj [896,768], param delta +3072 total = 665051877 <=700M, tensors 7481 unchanged. Stage2 pair A q0-5/kv0-1 (phi4 q0-2/kv0, llama q3-5/kv1), pair B q6-11/kv2-3 (falcon q6-8/kv2, bitnet q9-11/kv3); stage3 concatenates exact. Rationale: 14q/2kv forces cross-donor q.k; 3q+1kv per donor keeps grouping exact",
+    "embed_head": "common target row norm every coverage class (renorm voted direction), unique rows exact direction at common norm, no pair halving, falcon lm_head ledgered separate never averaged, tied wte, gamma+LittleBit two-level pack incl wte",
+    "ffn": "4864 neurons = 4 quarters x1216. Stage2 pair A seats 0-2431 (phi4 0-1215, llama 1216-2431), pair B seats 2432-4863 (falcon 2432-3647, bitnet 3648-4863). Stage3 2->1 concatenates pair seat blocks exact, no vote",
+    "ln": "ln_1/ln_2/ln_f quantile pool phi4/llama/falcon RMS-normalized (ln_f RMS 1.0); bitnet sub_norms aux ledger only, never ln pool",
+    "principle": "dest neurons/heads partitioned among donors; within-donor pairing copied exact; NO averaging/voting of uncorrelated cross-donor backbone matrices anywhere; correspondence replaced by partition",
+    "residual_frame": "one orthogonal map per donor, donor residual -> dest 896 embed-consensus coords (embed Procrustes, held-out cos 0.435), read W@Q write Q^T@W identical all layers; no per-layer basis, no embed-basis vote",
+    "scaffold": "prism/moe/router/swarm scaffold donor-seeded as c95480f5, hash-random forbidden, ledgered",
+    "unit_selection": "hand-coded WSP, no training: neurons ranked by calibration contribution energy mean|act(gate)*up|*||down_col|| donor-native activation (silu; bitnet relu2), top1216, gate/up rows+down column one triple; heads ranked by calibration attention-output energy, top3 q-heads + their GQA kv-head one group, split to 64-dim subheads, RoPE pairs intact, no RoPE-half averaging; unselected units ledgered with energy, selected-energy fraction reported per donor/layer; phi4 forward-sanity fail => weight-energy ranking fallback declared in log"
+  },
+  "src_artifact": {
+    "params": 665048805,
+    "path": "full-ternary-merge-embed-head-fix/quillan_mini_full_ternary_merge_embed_head_fix_8055bb17.safetensors",
+    "sha256": "a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66",
+    "tensors": 7481
+  },
+  "stage": "merge_fix_before_core_bind (hand-code WSP first; merge proof; core bind only after proof; testing last)",
+  "venue": {
+    "gpu": "only on logged infeasibility + separate exact-hash approval; no Colab spend authorized",
+    "local_first": "local VM numpy streaming/chunked checkpoint/resume, artifact+SHA local before report",
+    "no_training": true
+  }
+}

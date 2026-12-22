@@ -1,0 +1,98 @@
+ARM B v56-mini-diag-lowlr baseline held=5.5782 anch=5.4497 pull_ent=3.0370 max_pull=0.1736
+-mini-diag-lowlr"
+  },
+  "config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+  "memory_estimate": {
+    "total_params": 599064677,
+    "trainable_params": 599064677,
+    "trainable_assumed_upper_bound": true,
+    "es_params": 0,
+    "es_params_unknown_config_stage": false,
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-diag-lowlr",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-diag-lowlr --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-7 --aux-loss-scale 1.0 --max-steps 20 --approval /content/approval-b.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-diag-lowlr", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797620765.9647517, "event": "segment_start", "step": 0, "max_steps": 20, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config_stage": fal
+[0;31m---------------------------------------------------------------------------[0m[0;31mRecursionError[0m                            Traceback (most recent call last)[0;32m/tmp/ipykernel_689/3902290615.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m    102[0m [0mprint[0m[0;34m([0m[0;34m'CMD'[0m[0;34m,[0m [0;34m' '[0m[0;34m.[0m[0mjoin[0m[0;34m([0m[0mcmd[0m[0;34m)[0m[0;34m,[0m [0mflush[0m[0;34m=[0m[0;32mTrue[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    103[0m [0;32mtry[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 104[0;31m     [0mrc[0m [0;34m=[0m [0mR[0m[0;34m.[0m[0mmain[0m[0;34m([0m[0mcmd[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    105[0m [0;32mexcept[0m [0mSystemExit[0m [0;32mas[0m [0me[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    106[0m     [0mrc[0m [0;34m=[0m [0me[0m[0;34m.[0m[0mcode[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/content/training/colab_runner.py[0m in [0;36mmain[0;34m(argv)[0m
+[1;32m   2137[0m             [0;32mif[0m [0margs[0m[0;34m.[0m[0mfull[0m [0;32mand[0m [0margs[0m[0;34m.[0m[0mmax_minutes[0m [0;32melse[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   2138[0m         [0;32mwhile[0m [0;32mTrue[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 2139[0;31m             seg = train_segment(ctx["model"], ctx["splits"], ctx["tok"], cfg,
+[0m[1;32m   2140[0m                                 [0margs[0m[0;34m,[0m [0mctx[0m[0;34m[[0m[0;34m"device"[0m[0;34m][0m[0;34m,[0m [0mworkdir[0m[0;34m,[0m [0mbaseline[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   2141[0m                                 ctx["label"])
+[0;32m/content/training/colab_runner.py[0m in [0;36mtrain_segment[0;34m(model, splits, tok, cfg, args, device, workdir, baseline, label)[0m
+[1;32m   1701[0m         [0mstep[0m [0;34m+=[0m [0;36m1[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1702[0m         [0;32mif[0m [0mstep[0m [0;34m%[0m [0mint[0m[0;34m([0m[0mcfg[0m[0;34m[[0m[0;34m"probe_every_steps"[0m[0;34m][0m[0;34m)[0m [0;34m==[0m [0;36m0[0m [0;32mor[0m [0mstep[0m [0;34m==[0m [0mstart_step[0m [0;34m+[0m [0mmax_steps[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1703[0;31m             [0mheld_ce[0m [0;34m=[0m [0meval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mheld[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mmin[0m[0;34m([0m[0mseq[0m[0;34m,[0m [0;36m512[0m[0;34m)[0m[0;34m,[0m [0mdevice[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1704[0m             [0manchor_ce[0m [0;34m=[0m [0meval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0manchor[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mmin[0m[0;34m([0m[0mseq[0m[0;34m,[0m [0;36m512[0m[0;34m)[0m[0;34m,[0m [0mdevice[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1705[0m             [0mgen[0m [0;34m=[0m [0mgen_check[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mseq_len[0m[0;34m=[0m[0mmin[0m[0;34m([0m[0mseq[0m[0;34m,[0m [0;36m512[0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/tmp/ipykernel_689/3902290615.py[0m in [0;36mpatched_eval_ce[0;34m(model, records, tok, seq_len, device, batch, max_batches)[0m
+[1;32m     59[0m [0;34m[0m[0m
+[1;32m     60[0m [0;32mdef[0m [0mpatched_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0;36m4[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0;36m8[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 61[0;31m     [0mval[0m [0;34m=[0m [0morig_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0mbatch[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0mmax_batches[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     62[0m     [0;32mif[0m [0;32mnot[0m [0mstate[0m[0;34m[[0m[0;34m"captured_this_probe"[0m[0;34m][0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     63[0m         [0;31m# first eval_ce of a probe = heldout; capture pull on same records[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/tmp/ipykernel_689/14271955.py[0m in [0;36mpatched_eval_ce[0;34m(model, records, tok, seq_len, device, batch, max_batches)[0m
+[1;32m     59[0m [0;34m[0m[0m
+[1;32m     60[0m [0;32mdef[0m [0mpatched_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0;36m4[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0;36m8[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 61[0;31m     [0mval[0m [0;34m=[0m [0morig_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0mbatch[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0mmax_batches[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     62[0m     [0;32mif[0m [0;32mnot[0m [0mstate[0m[0;34m[[0m[0;34m"captured_this_probe"[0m[0;34m][0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     63[0m         [0;31m# first eval_ce of a probe = heldout; capture pull on same records[0m[0;34m[0m[0;34m[0m[0m
+... last 1 frames repeated, from the frame below ...
+[0;32m/tmp/ipykernel_689/14271955.py[0m in [0;36mpatched_eval_ce[0;34m(model, records, tok, seq_len, device, batch, max_batches)[0m
+[1;32m     59[0m [0;34m[0m[0m
+[1;32m     60[0m [0;32mdef[0m [0mpatched_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0;36m4[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0;36m8[0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 61[0;31m     [0mval[0m [0;34m=[0m [0morig_eval_ce[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mrecords[0m[0;34m,[0m [0mtok[0m[0;34m,[0m [0mseq_len[0m[0;34m,[0m [0mdevice[0m[0;34m,[0m [0mbatch[0m[0;34m=[0m[0mbatch[0m[0;34m,[0m [0mmax_batches[0m[0;34m=[0m[0mmax_batches[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     62[0m     [0;32mif[0m [0;32mnot[0m [0mstate[0m[0;34m[[0m[0;34m"captured_this_probe"[0m[0;34m][0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     63[0m         [0;31m# first eval_ce of a probe = heldout; capture pull on same records[0m[0;34m[0m[0;34m[0m[0m
+[0;31mRecursionError[0m: maximum recursion depth exceeded

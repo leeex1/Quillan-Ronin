@@ -1,0 +1,31 @@
+{
+  "run_id": "v56-mini-handwritten-council-ab",
+  "launched": false,
+  "purpose": "Adoption A/B for hand-written council deliberation circuit (program #3); JD exact approval required before launch",
+  "base": "gate-on Mini (hand-written moe_gate program #1 applied) on candidate-A CE-only isolation config (hash prefix 1a178648) -- verify full base config before launch; ABC verdict pending at config write time",
+  "arms": {
+    "A_off": {
+      "use_handwritten_moe_gate": true,
+      "use_handwritten_council_circuit": false,
+      "note": "gate-on baseline, legacy roster prior, no floor"
+    },
+    "B_on": {
+      "use_handwritten_moe_gate": true,
+      "use_handwritten_council_circuit": true,
+      "handwritten_council_amplitude": 0.5,
+      "handwritten_council_floor": 0.1,
+      "apply": "quillan_handwritten_council.apply_handwritten_council_circuit(model.h) AFTER checkpoint load + cfg flag true for floor"
+    }
+  },
+  "metrics": [
+    "heldout pure CE",
+    "anchor CE",
+    "generation looping",
+    "pull entropy/effective experts/max pull share/pull min",
+    "cluster shares by layer",
+    "expert grad norm"
+  ],
+  "kill": "same kill criteria as base config, plus pull entropy drop >0.05 or max mean pull >25%; stop on hash mismatch for re-approval",
+  "runner_wiring_needed": "colab_runner must accept council keys and apply post-load; not yet wired -- do not launch until wired + hash recomputed + JD approves exact hash",
+  "config_sha256": "c1203cb84fb3b458c36dd54ed1df81ba8e178c3db427b683a7818043b81c6ebe"
+}

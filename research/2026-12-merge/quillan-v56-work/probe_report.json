@@ -1,0 +1,621 @@
+{
+  "run_id": "v56-mini-probe-001",
+  "model": "mini",
+  "lane": "wsp",
+  "label": "real mini checkpoint + staging data",
+  "gpu": {
+    "cuda": true,
+    "gpu_class": "T4",
+    "name": "Tesla T4",
+    "total_mem_gb": 15.6,
+    "torch": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "preference": "A100 preferred, L4/T4 fallback (reported, not hidden)"
+  },
+  "deps": {
+    "installed": [],
+    "note": "all deps already present"
+  },
+  "gates": {
+    "config_hash": "e9baeabf8da5346c48e16e23537ff086a433452ed5916c55e6d6512701ca6538"
+  },
+  "config": {
+    "model": "mini",
+    "lane": "wsp",
+    "hidden_dim": 896,
+    "n_layer": 24,
+    "vocab_size": 200005,
+    "num_experts": 34,
+    "router_mode": "dense_pull",
+    "token_skipping": false,
+    "use_mod": false,
+    "use_mor": false,
+    "body_carrier_mode": false,
+    "full_mode_every": 1,
+    "compute_aux": true,
+    "eval_bypass": false,
+    "full_arch_every_step": true,
+    "strict_ternary": true,
+    "ternary_gamma_mode": "per_row",
+    "grt_recurrence": 2,
+    "tristack_rounds": 1,
+    "seq_len": 1024,
+    "max_seq_len": 1024,
+    "micro_batch": 2,
+    "grad_accum": 16,
+    "effective_batch_seqs": 32,
+    "gpu_class_assumed": "T4",
+    "gradient_scope": "lora_rank_adapters",
+    "gradient_max_epochs": 1.0,
+    "gradient_lr_peak": 0.0002,
+    "gradient_lr_floor_frac": 0.1,
+    "gradient_warmup_frac": 0.03,
+    "gradient_schedule": "cosine",
+    "gradient_weight_decay": 0.01,
+    "gradient_betas": [
+      0.9,
+      0.95
+    ],
+    "gradient_clip": 1.0,
+    "token_budget_cap": 200000000,
+    "es_sigma": 0.001,
+    "es_alpha": 0.0005,
+    "es_population": 30,
+    "es_rank": 4,
+    "es_antithetic": true,
+    "es_scope": "lora_rank_adapters",
+    "awd_l1_lambda": 0.01,
+    "awd_l2_lambda": 10.0,
+    "es_every_gradient_steps": 20,
+    "ppl_target": 7.0,
+    "ce_target": 1.9459101490553132,
+    "ce_floor": 1.0,
+    "plateau_patience_probes": 5,
+    "plateau_min_delta_ce": 0.01,
+    "anchor_max_regression_ce": 0.1,
+    "probe_every_steps": 20,
+    "checkpoint_every_steps": 100,
+    "heldout_permille": 20,
+    "anchor_permille": 10,
+    "split_seed": 20261216,
+    "seed": 20261216,
+    "run_id": "v56-mini-probe-001"
+  },
+  "config_hash": "e9baeabf8da5346c48e16e23537ff086a433452ed5916c55e6d6512701ca6538",
+  "checkpoint_dir": "/content/mini_ckpt",
+  "data_path": "/content/samurai_clean_reasoning_v1.jsonl",
+  "data_audit": {
+    "path": "/content/samurai_clean_reasoning_v1.jsonl",
+    "records": 28094,
+    "bad_json_or_nonobject": 0,
+    "empty_text": 0,
+    "exact_duplicate_records": 2046,
+    "unique_texts": 26048,
+    "field_schema": {
+      "source_file": 28094,
+      "dataset_source": 28094,
+      "quality_score": 28094,
+      "system": 28094,
+      "user": 28094,
+      "think": 28094,
+      "answer": 28094,
+      "has_explicit_think": 28094,
+      "has_structured_steps": 28094,
+      "defang_hits": 28094
+    },
+    "has_text_field": false,
+    "has_target_field": true,
+    "file_sha256": "6daaadc74eed630aa2ae98594b3f2530063b61be2e4266c4b6e113fb8aa112b2",
+    "tokenizer": {
+      "kind": "transformers",
+      "vocab_size": 200029,
+      "path": "/content/mini_ckpt",
+      "overflow_ids_mapped_to_eos": 200000,
+      "overflow_id_count": 7167
+    },
+    "token_count_total": 12515335,
+    "token_count_note": "real tokenizer",
+    "train_tokens": 12021832
+  },
+  "split": {
+    "train": {
+      "count": 25269,
+      "hashes_sha256": "8ba48973c71dfe0cb0512ad5961259bcbf18727cb8eb06e2f963ecc52a7a7792"
+    },
+    "heldout": {
+      "count": 513,
+      "hashes_sha256": "379f018201fc9ac1a5b0fbed90da1752e911d9cf6905b6759ec0e07df04efee5"
+    },
+    "anchor": {
+      "count": 266,
+      "hashes_sha256": "056c63f1e4f492c1ad63ac9a6d4e910daa68d7a4e0ab7b3f74662542a24495d7"
+    },
+    "exact_overlap_train_heldout": 0,
+    "exact_overlap_train_anchor": 0,
+    "exact_overlap_heldout_anchor": 0,
+    "note": "exact-text hash split; near-duplicate leakage is NOT claimed free -- separate shingle pass still owed"
+  },
+  "load_report": {
+    "checkpoint_dir": "/content/mini_ckpt",
+    "checkpoint_config_keys": [
+      "activation_quant",
+      "architectures",
+      "assert_finite_logits",
+      "auto_map",
+      "aux_aszr_weight",
+      "aux_ethics_weight",
+      "aux_load_weight",
+      "aux_spectral_weight",
+      "aux_z_weight",
+      "bitnet_variant",
+      "body_carrier_mode",
+      "bos_token_id",
+      "couil_sparse_heads",
+      "couil_sparse_ratio",
+      "council_clone_count",
+      "council_swarm_count",
+      "device",
+      "donor_transfer_policy",
+      "dropout",
+      "dtype",
+      "e_ice_limit_ms",
+      "entropy_bonus_weight",
+      "eos_token_id",
+      "expert_rank",
+      "ffn_dim",
+      "final_logit_softcapping",
+      "first_dense_intermediate_size",
+      "global_attention_every_n_layers",
+      "grad_checkpoint",
+      "grt_coda",
+      "grt_iterations",
+      "grt_n_core",
+      "grt_prelude",
+      "grt_recurrence",
+      "head_dim",
+      "hidden_act",
+      "hidden_dim",
+      "hidden_size",
+      "intermediate_size",
+      "lean_module_flags",
+      "local_attention_window",
+      "loop_config",
+      "lora_alpha",
+      "max_position_embeddings",
+      "max_seq_len",
+      "memo_alpha",
+      "moba_block_size",
+      "moba_top_k",
+      "mod_capacity",
+      "model_flavor",
+      "model_type",
+      "moe_expert_output_rms_norm",
+      "moe_expert_rank",
+      "moe_load_balance_strategy",
+      "moe_lora_alpha",
+      "moe_routed_scaling_factor",
+      "moe_routing_method",
+      "moe_swarm_rank",
+      "moe_top_k",
+      "n_head",
+      "n_layer",
+      "num_attention_heads",
+      "num_dense_blocks",
+      "num_experts",
+      "num_experts_per_tok",
+      "num_hidden_layers",
+      "num_key_value_heads",
+      "num_passes",
+      "pad_token_id",
+      "prism_rank",
+      "quantization_bits",
+      "quantization_config",
+      "quantization_method",
+      "recirc_alpha",
+      "recirc_dst_layer",
+      "recirc_enabled",
+      "recirc_src_layer",
+      "recirculation",
+      "rms_norm_eps",
+      "rope_base"
+    ],
+    "shape": {
+      "hidden_dim": 896,
+      "n_layer": 24,
+      "vocab": 200005,
+      "expected": {
+        "hidden_dim": 896,
+        "n_layer": 24,
+        "vocab": 200005
+      }
+    },
+    "shape_mismatches": [],
+    "config_overrides_forced_jd_binding": {
+      "use_mod": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "use_mor": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "max_seq_len": {
+        "checkpoint": 2097152,
+        "forced": 1024
+      },
+      "use_diverse_moe": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "recirc_enabled": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "recirculation": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "use_evo_moe": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "lean_module_flags.use_diverse_moe": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "lean_module_flags.use_mod": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "lean_module_flags.use_mor": {
+        "checkpoint": true,
+        "forced": false
+      },
+      "lean_module_flags.use_evo_moe": {
+        "checkpoint": true,
+        "forced": false
+      }
+    },
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "migration_dropped": [
+      "model.pocket_dfa.B"
+    ],
+    "missing_keys": [
+      "model.lm_head.weight",
+      "model.abductive_jump.physical_prior.0.weight",
+      "model.abductive_jump.physical_prior.0.bias",
+      "model.abductive_jump.physical_prior.2.weight",
+      "model.abductive_jump.physical_prior.2.bias",
+      "model.abductive_jump.sim_to_axiom.0.weight",
+      "model.abductive_jump.sim_to_axiom.0.bias",
+      "model.abductive_jump.sim_to_axiom.1.weight",
+      "model.abductive_jump.sim_to_axiom.1.bias",
+      "model.abductive_jump.sim_to_axiom.3.weight",
+      "model.abductive_jump.sim_to_axiom.3.bias",
+      "model.abductive_jump.surprise_net.0.weight",
+      "model.abductive_jump.surprise_net.0.bias",
+      "model.abductive_jump.surprise_net.2.weight",
+      "model.abductive_jump.surprise_net.2.bias",
+      "model.recurrence.iter_embed",
+      "model.recurrence.gate_in.weight",
+      "model.recurrence.gate_out.weight",
+      "model.recurrence.gate_out.bias"
+    ],
+    "unexpected_keys": [],
+    "known_missing_declared": [
+      "model.lm_head.weight",
+      "model.abductive_jump.physical_prior.0.weight",
+      "model.abductive_jump.physical_prior.0.bias",
+      "model.abductive_jump.physical_prior.2.weight",
+      "model.abductive_jump.physical_prior.2.bias",
+      "model.abductive_jump.sim_to_axiom.0.weight",
+      "model.abductive_jump.sim_to_axiom.0.bias",
+      "model.abductive_jump.sim_to_axiom.1.weight",
+      "model.abductive_jump.sim_to_axiom.1.bias",
+      "model.abductive_jump.sim_to_axiom.3.weight",
+      "model.abductive_jump.sim_to_axiom.3.bias",
+      "model.abductive_jump.surprise_net.0.weight",
+      "model.abductive_jump.surprise_net.0.bias",
+      "model.abductive_jump.surprise_net.2.weight",
+      "model.abductive_jump.surprise_net.2.bias",
+      "model.recurrence.iter_embed",
+      "model.recurrence.gate_in.weight",
+      "model.recurrence.gate_out.weight",
+      "model.recurrence.gate_out.bias"
+    ],
+    "unknown_missing": [],
+    "n_params": 601098695
+  },
+  "phase8_train_check": {
+    "present": true,
+    "exit": 2,
+    "stdout_tail": "\n    \"max_minutes_per_segment\": 1000000000.0,\n    \"batch_size\": 2,\n    \"lr\": 0.0001,\n    \"schedule\": \"cosine\",\n    \"warmup_steps\": 0,\n    \"grad_clip\": 1.0,\n    \"precision\": \"bf16\",\n    \"gradient_scope\": \"lora_rank_adapters\",\n    \"gradient_epochs\": 1.0,\n    \"weight_decay\": 0.0,\n    \"wsp_sigma\": 0.001,\n    \"wsp_alpha\": 0.0005,\n    \"wsp_population\": 30,\n    \"wsp_rank\": 4,\n    \"wsp_patterns\": \"lora_B|adapter\",\n    \"probe_every\": 0,\n    \"plateau_patience_probes\": 5,\n    \"plateau_min_delta_ce\": 0.01,\n    \"anchor_max_degradation_ce\": 0.5,\n    \"gen_check_kill\": false,\n    \"tiny_synthetic\": false,\n    \"heldout_frac\": 0.0,\n    \"anchor_frac\": 0.0,\n    \"seed\": 0\n  },\n  \"config_hash\": \"ea4037d0c591f813d0727034ad5b796fd3f6615a5dbc4d21d22da4ecb992855f\",\n  \"model_shape\": {\n    \"hidden_dim\": 896,\n    \"n_layer\": 24,\n    \"baseline_ce\": 5.61096,\n    \"baseline_ppl\": 273.4055,\n    \"baseline_label\": \"v5.5 stage2 report, not re-measured in build tree\"\n  },\n  \"label\": \"real run\",\n  \"order\": {\n    \"model\": \"mini\",\n    \"order_index\": 0,\n    \"blockers\": []\n  },\n  \"full_arch\": {\n    \"full_arch_every_step\": true,\n    \"router_mode\": \"dense_pull\",\n    \"num_experts\": 34,\n    \"vocab_size\": 200005,\n    \"max_seq_len\": 1024,\n    \"full_mode_every\": 1\n  },\n  \"missing_jd_inputs\": [\n    \"checkpoint\",\n    \"data\",\n    \"compute\",\n    \"out_dir\",\n    \"heldout (file or --heldout-frac)\",\n    \"total_steps>0\"\n  ],\n  \"approval\": null,\n  \"approval_needed\": {\n    \"file_fields\": [\n      \"run_id\",\n      \"model\",\n      \"lane\",\n      \"jd_approved=true\",\n      \"gradient_scope (gradient lane, must equal run_cfg.gradient_scope)\",\n      \"gradient_max_epochs in (0,2] (gradient lane)\",\n      \"approved_config_hash (must equal config_hash above)\",\n      \"expires_unix (recommended)\"\n    ],\n    \"note\": \"JD approves this exact config hash, per run; any config change invalidates the approval. See training/approval.example.json (example only).\"\n  },\n  \"launchable\": false,\n  \"next\": \"supply missing inputs / approval; re-run --check\"\n}\n",
+    "stderr_tail": ""
+  },
+  "probes": {
+    "P1_roundtrip": {
+      "missing_keys": [
+        "model.lm_head.weight",
+        "model.abductive_jump.physical_prior.0.weight",
+        "model.abductive_jump.physical_prior.0.bias",
+        "model.abductive_jump.physical_prior.2.weight",
+        "model.abductive_jump.physical_prior.2.bias",
+        "model.abductive_jump.sim_to_axiom.0.weight",
+        "model.abductive_jump.sim_to_axiom.0.bias",
+        "model.abductive_jump.sim_to_axiom.1.weight",
+        "model.abductive_jump.sim_to_axiom.1.bias",
+        "model.abductive_jump.sim_to_axiom.3.weight",
+        "model.abductive_jump.sim_to_axiom.3.bias",
+        "model.abductive_jump.surprise_net.0.weight",
+        "model.abductive_jump.surprise_net.0.bias",
+        "model.abductive_jump.surprise_net.2.weight",
+        "model.abductive_jump.surprise_net.2.bias",
+        "model.recurrence.iter_embed",
+        "model.recurrence.gate_in.weight",
+        "model.recurrence.gate_out.weight",
+        "model.recurrence.gate_out.bias"
+      ],
+      "unexpected_keys": [],
+      "known_missing_declared": [
+        "model.lm_head.weight",
+        "model.abductive_jump.physical_prior.0.weight",
+        "model.abductive_jump.physical_prior.0.bias",
+        "model.abductive_jump.physical_prior.2.weight",
+        "model.abductive_jump.physical_prior.2.bias",
+        "model.abductive_jump.sim_to_axiom.0.weight",
+        "model.abductive_jump.sim_to_axiom.0.bias",
+        "model.abductive_jump.sim_to_axiom.1.weight",
+        "model.abductive_jump.sim_to_axiom.1.bias",
+        "model.abductive_jump.sim_to_axiom.3.weight",
+        "model.abductive_jump.sim_to_axiom.3.bias",
+        "model.abductive_jump.surprise_net.0.weight",
+        "model.abductive_jump.surprise_net.0.bias",
+        "model.abductive_jump.surprise_net.2.weight",
+        "model.abductive_jump.surprise_net.2.bias",
+        "model.recurrence.iter_embed",
+        "model.recurrence.gate_in.weight",
+        "model.recurrence.gate_out.weight",
+        "model.recurrence.gate_out.bias"
+      ],
+      "migration_dropped": [
+        "model.pocket_dfa.B"
+      ],
+      "shape_mismatches": [],
+      "strict_pass": false
+    },
+    "forward": {
+      "logits_shape": [
+        2,
+        512,
+        200005
+      ],
+      "loss": 5.8426194190979,
+      "finite": true
+    },
+    "gen_check": {
+      "prompt": "The council decides",
+      "generated_ids": [
+        316,
+        290,
+        2684,
+        1890,
+        13,
+        623,
+        10958,
+        382,
+        625,
+        261,
+        1899,
+        11,
+        326,
+        290,
+        10958,
+        738,
+        413,
+        261,
+        1899,
+        11,
+        326,
+        290,
+        10958,
+        738,
+        413,
+        261,
+        1374,
+        4928,
+        13,
+        623,
+        10958,
+        382
+      ],
+      "generated_text": " to the same case. The reader is not a good, and the reader will be a good, and the reader will be a real question. The reader is",
+      "looping": false,
+      "finite": true
+    },
+    "P2_ternary_ab": {
+      "status": "measured",
+      "gamma_mode_config": "per_row",
+      "note": "per_row = checkpoint identity (Phase 2 declared deviation); per_tensor = paper-canonical; switching needs this A/B + CE delta on real weights first",
+      "sampled_tensors": [
+        {
+          "name": "model.wte.weight",
+          "shape": [
+            200005,
+            896
+          ],
+          "zero_frac_per_row": 0.3092,
+          "zero_frac_per_tensor": 0.5199,
+          "state_disagreement_frac": 0.3038
+        },
+        {
+          "name": "model.q1_bridge.weight",
+          "shape": [
+            896,
+            896
+          ],
+          "zero_frac_per_row": 0.3092,
+          "zero_frac_per_tensor": 0.3087,
+          "state_disagreement_frac": 0.0056
+        },
+        {
+          "name": "model.q2_bridge.weight",
+          "shape": [
+            896,
+            896
+          ],
+          "zero_frac_per_row": 0.3098,
+          "zero_frac_per_tensor": 0.3096,
+          "state_disagreement_frac": 0.0057
+        },
+        {
+          "name": "model.ingest_gate.weight",
+          "shape": [
+            896,
+            1792
+          ],
+          "zero_frac_per_row": 0.3102,
+          "zero_frac_per_tensor": 0.3097,
+          "state_disagreement_frac": 0.0043
+        },
+        {
+          "name": "model.h.0.attn.c_attn.weight",
+          "shape": [
+            1152,
+            896
+          ],
+          "zero_frac_per_row": 0.2434,
+          "zero_frac_per_tensor": 0.3878,
+          "state_disagreement_frac": 0.1444
+        },
+        {
+          "name": "model.h.0.attn.c_proj.weight",
+          "shape": [
+            896,
+            896
+          ],
+          "zero_frac_per_row": 0.3253,
+          "zero_frac_per_tensor": 0.3289,
+          "state_disagreement_frac": 0.0036
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Language.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.3007,
+          "zero_frac_per_tensor": 0.3009,
+          "state_disagreement_frac": 0.0012
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Sentiment.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.304,
+          "zero_frac_per_tensor": 0.3038,
+          "state_disagreement_frac": 0.0003
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Context.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.3124,
+          "zero_frac_per_tensor": 0.3125,
+          "state_disagreement_frac": 0.001
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Intent.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.3064,
+          "zero_frac_per_tensor": 0.3062,
+          "state_disagreement_frac": 0.0008
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Meta.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.3035,
+          "zero_frac_per_tensor": 0.3026,
+          "state_disagreement_frac": 0.0017
+        },
+        {
+          "name": "model.h.0.attn.prism.down.Creativity.weight",
+          "shape": [
+            16,
+            896
+          ],
+          "zero_frac_per_row": 0.3093,
+          "zero_frac_per_tensor": 0.3093,
+          "state_disagreement_frac": 0.0003
+        }
+      ],
+      "mean_state_disagreement": 0.0394
+    },
+    "P3_dense_pull": {
+      "status": "skip_declared",
+      "reason": "forward does not expose pull tensor; gate modules found: ['model.h.0.moe.pull_gate', 'model.h.0.moe.pull_gate.gate', 'model.h.1.moe.pull_gate', 'model.h.1.moe.pull_gate.gate', 'model.h.2.moe.pull_gate', 'model.h.2.moe.pull_gate.gate', 'model.h.3.moe.pull_gate', 'model.h.3.moe.pull_gate.gate', 'model.h.4.moe.pull_gate', 'model.h.4.moe.pull_gate.gate']. Dense-pull delta must be measured via gate telemetry before claiming P3."
+    },
+    "P4_recurrence": {
+      "status": "measured",
+      "R1_heldout_ce": 5.532819075416414,
+      "R2_heldout_ce": 5.511703673937146,
+      "delta_ce_R2_minus_R1": -0.021115401479268492,
+      "note": "equal data; R2 costs ~2x core compute (Phase 4)"
+    },
+    "P5_es_probe": {
+      "status": "measured",
+      "scope": "lora_rank_adapters",
+      "scoped_tensors": 1632,
+      "scoped_params": 5849088,
+      "sigma": 0.001,
+      "population_default": 30,
+      "probe_members": 2,
+      "base_heldout_ce": 5.511704997493954,
+      "member_rewards_neg_ce": [
+        -5.5117064691418385,
+        -5.511707845399278
+      ],
+      "restored_exact": true,
+      "note": "1 antithetic pair probe only; full N=30 generation runs in the WSP segment"
+    },
+    "P6_anchor": {
+      "anchor_ce": 5.619837244189956,
+      "anchor_ppl": 275.84448428861265,
+      "heldout_ce": 5.511710781618435,
+      "heldout_ppl": 247.57431055684023,
+      "baseline_reported": {
+        "params_label": "0.6B",
+        "hidden_dim": 896,
+        "n_layer": 24,
+        "baseline_ce": 5.611,
+        "baseline_ppl": 273.4
+      },
+      "label": "real mini checkpoint + staging data"
+    },
+    "P7_qlon_parity": {
+      "status": "error_declared",
+      "reason": "QlonExportError: model.h.0.attn.prism.down.Constraint.weight: Prism low-rank down/up pair has no .qlon v2 tensor names (spec has prism.0..8 full matrices only; canonical prism_rank=16). Composing down@up would drop the mid activation-quant and change semantics -- refusing to fake it. Spec/engine extension required.",
+      "note": "exporter fail-loud (unmapped/missing named above); training gate unaffected, .qlon parity NOT passed"
+    }
+  },
+  "mismatches": [],
+  "gate_passed": true,
+  "tokenizer": {
+    "kind": "transformers",
+    "vocab_size": 200029,
+    "path": "/content/mini_ckpt",
+    "overflow_ids_mapped_to_eos": 200000,
+    "overflow_id_count": 7167
+  }
+}

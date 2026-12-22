@@ -1,0 +1,1 @@
+BLOCKED 2026-12-17: L4 allocation HTTP 503 on 5 attempts (10:11-10:31 EST approx, UTC 15:11-15:31). Probe hash 78c12b4c526d010e13d129b05650e7cc1d4191ed14cd0a6f71cdfe29348e50a3 verified locally, not run. No GPU substituted, no config changed.

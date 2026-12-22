@@ -1,0 +1,58 @@
+CMD /usr/bin/python3 training/colab_runner.py --train-segment --model mini --lane wsp+gradient --run-id v56-mini-probe-allpapers --gradient-scope backbone_no_wte --gradient-lr-peak 1e-5 --micro-batch 2 --grad-accum 16 --gpu-class L4 --ccrl-weight 0.01 --checkpoint-every-steps 25 --max-steps 20 --approval /content/approval.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v1.jsonl --workdir /content/work --skip-probe
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[ledger] {"run_id": "v56-mini-probe-allpapers", "label": "real mini checkpoint + staging data", "lane": "wsp+gradient", "ts": 1797527078.1503603, "event": "segment_start", "step": 0, "max_steps": 20, "token_budget": 12021832, "dataset_train_tokens": 12021832, "anchor_baseline_ce": 5.619837244189956, "heldout_baseline_ce": 5.511710781618435, "config_hash": "78c12b4c526d010e13d129b05650e7cc1d4191ed14cd0a6f71
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[W1217 17:06:01.924625494 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20054016, total: 23659151360).
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/commands/execution.py:336 in exec_command                             │
+│                                                                              │
+│   333 │   │   │   )                                                          │
+│   334 │   │   │   state.store.add(s)                                         │
+│   335 │   │   │                                                              │
+│ ❱ 336 │   │   │   outputs = runtime.execute_code(                            │
+│   337 │   │   │   │   code,                                                  │
+│   338 │   │   │   │   output_hook=_make_script_output_hook(output_image),    │
+│   339 │   │   │   │   timeout=timeout,                                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:259 in execute_code                                        │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:329 in _execute_streaming                                  │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:305 in next_message                                        │
+│                                                                              │
+│   302 │   │   │   deadline = (time.monotonic() + timeout) if timeout is not  │
+│       None else None                                                         │
+│   303 │   │   │   while True:                                                │
+│   304 │   │   │   │   if not client.connection_ready.is_set():               │
+│ ❱ 305 │   │   │   │   │   raise RuntimeError("Connection was lost.")         │
+│   306 │   │   │   │   wait = _WAIT_SLICE_SEC                                 │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: Connection was lost.

@@ -1,0 +1,81 @@
+ARM experts-only v56-mini-structural-experts-only baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "4d4d904fffd93275806ad57b650da12dff9ab82c0cd82225dac7f8b3e76e5b4d",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-structural-experts-only",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "experts_only",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "4d4d904fffd93275806ad57b650da12dff9ab82c0cd82225dac7f8b3e76e5b4d",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 4d4d904fffd93275806ad57b650da12dff9ab82c0cd82225dac7f8b3e76e5b4d
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-structural-experts-only --gradient-scope experts_only --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-6 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.025 --expert-train-eval-parity --max-steps 200 --approval /content/approval-experts-only.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[handwritten-gate] applied 24 layers target_g 0.0125->0.0250
+[memory-gate] fits_budget est 8.505 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797647751.0594482, "event": "segment_start", "step": 0, "max_steps": 200, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 5849088, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.048557698726654, "eff_experts_per_token": 21.08491168625559, "max_mean_pull": 0.1670925, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797647980.8821795, "event": "probe", "step": 5, "train_loss": 6.233704015612602, "lr": 1e-06, "grad_norm_pre_clip": 2.885453939437866, "heldout_ce": 5.5181706371918615, "heldout_ppl": 249.17878159280156, "anchor_ce": 5.398332938913794, "tokens_seen": 163840, "weight_decay": 0.0
+PULL_CAPTURE {"entropy_per_token": 3.050468146800995, "eff_experts_per_token": 21.125231817679552, "max_mean_pull": 0.1661525, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797648202.4832234, "event": "probe", "step": 10, "train_loss": 6.504744470119476, "lr": 2e-06, "grad_norm_pre_clip": 2.4446089267730713, "heldout_ce": 5.517258831585863, "heldout_ppl": 248.95168253368104, "anchor_ce": 5.397267387363158, "tokens_seen": 327680, "weight_decay": 0.
+PULL_CAPTURE {"entropy_per_token": 3.0525057911872864, "eff_experts_per_token": 21.168321413429418, "max_mean_pull": 0.16502, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797648432.2373455, "event": "probe", "step": 15, "train_loss": 6.35253718495369, "lr": 1.998032264496897e-06, "grad_norm_pre_clip": 1.600763201713562, "heldout_ce": 5.515799429324623, "heldout_ppl": 248.5886268718168, "anchor_ce": 5.395990322073333, "tokens_seen": 491520, "weig
+PULL_CAPTURE {"entropy_per_token": 3.054564118385315, "eff_experts_per_token": 21.2119376179422, "max_mean_pull": 0.16395500000000002, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797648656.467957, "event": "probe", "step": 20, "train_loss": 6.516294568777084, "lr": 1.9900530835413218e-06, "grad_norm_pre_clip": 1.8338778018951416, "heldout_ce": 5.514744966751917, "heldout_ppl": 248.32663762198453, "anchor_ce": 5.394737114103311, "tokens_seen": 655360, "w
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797648676.8435833, "event": "checkpoint", "step": 20, "weights": "model.safetensors", "dir": "/content/work/runs/v56-mini-structural-experts-only/step-000020", "weights_sha256": "8c71b05e2af23b7ed1a8781d6686897af513d741c01a11efd20d2f42ea6010dc"}
+PULL_CAPTURE {"entropy_per_token": 3.055481255054474, "eff_experts_per_token": 21.231400787584544, "max_mean_pull": 0.1634475, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797648906.2870774, "event": "probe", "step": 25, "train_loss": 6.134167969226837, "lr": 1.975993937523205e-06, "grad_norm_pre_clip": 1.9624779224395752, "heldout_ce": 5.5138622907563075, "heldout_ppl": 248.10754236917046, "anchor_ce": 5.393873375512646, "tokens_seen": 819200, "
+PULL_CAPTURE {"entropy_per_token": 3.056974947452545, "eff_experts_per_token": 21.26313766620781, "max_mean_pull": 0.16267, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797649135.4193358, "event": "probe", "step": 30, "train_loss": 6.101901054382324, "lr": 1.9559508646656384e-06, "grad_norm_pre_clip": 2.2506814002990723, "heldout_ce": 5.513109414257393, "heldout_ppl": 247.92081833020754, "anchor_ce": 5.392895567980263, "tokens_seen": 983040, "
+[ledger] {"run_id": "v56-mini-structural-experts-only", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797649156.772355, "event": "segment_end", "final_step": 30, "tokens_seen": 983040, "end_reason": "plateau above PPL target over 5 probes (min delta 0.01 CE): stop, report, JD decides next lever"}
+{
+  "segment": {
+    "final_step": 30,
+    "tokens_seen": 983040,
+    "end_reason": "plateau above PPL target over 5 probes (min delta 0.01 CE): stop, report, JD decides next lever",
+    "verdict": {
+      "action": "kill",
+      "reason": "plateau above PPL target over 5 probes (min delta 0.01 CE): stop, report, JD decides next lever"
+    }
+  }
+}
+EXIT 3
+PULL_PROBES_SAVED 6

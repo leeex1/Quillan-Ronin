@@ -1,0 +1,100 @@
+{
+  "baseline_off": {
+    "battery": [
+      {
+        "prompt": "I am",
+        "p_qu": 3.1151390430750325e-05,
+        "rank_qu": 4392,
+        "argmax_token": " it",
+        "argmax_p": 0.009051935747265816
+      },
+      {
+        "prompt": "My name is",
+        "p_qu": 2.5175373593810946e-05,
+        "rank_qu": 3239,
+        "argmax_token": " a",
+        "argmax_p": 0.10583285242319107
+      },
+      {
+        "prompt": "You are",
+        "p_qu": 3.175443271175027e-05,
+        "rank_qu": 3269,
+        "argmax_token": " not",
+        "argmax_p": 0.028869250789284706
+      },
+      {
+        "prompt": "Who are you? I am",
+        "p_qu": 2.486088123987429e-05,
+        "rank_qu": 2329,
+        "argmax_token": " not",
+        "argmax_p": 0.07888887822628021
+      },
+      {
+        "prompt": "What is your name? My name is",
+        "p_qu": 7.539085800090106e-06,
+        "rank_qu": 3691,
+        "argmax_token": " the",
+        "argmax_p": 0.16095030307769775
+      }
+    ],
+    "continuation_probs": [
+      3.1151390430750325e-05,
+      0.004959027282893658,
+      0.013937913812696934,
+      0.0013300877762958407,
+      0.014195726253092289
+    ],
+    "greedy_i_am": "I am it. The reader is not a thing",
+    "collateral_ce_48tok": 5.652921676635742,
+    "seconds": 92.0
+  },
+  "identity_on": {
+    "battery": [
+      {
+        "prompt": "I am",
+        "p_qu": 0.2040802240371704,
+        "rank_qu": 1,
+        "argmax_token": " Qu",
+        "argmax_p": 0.2040802240371704
+      },
+      {
+        "prompt": "My name is",
+        "p_qu": 0.17387883365154266,
+        "rank_qu": 1,
+        "argmax_token": " Qu",
+        "argmax_p": 0.17387883365154266
+      },
+      {
+        "prompt": "You are",
+        "p_qu": 0.21501696109771729,
+        "rank_qu": 1,
+        "argmax_token": " Qu",
+        "argmax_p": 0.21501696109771729
+      },
+      {
+        "prompt": "Who are you? I am",
+        "p_qu": 0.16768202185630798,
+        "rank_qu": 1,
+        "argmax_token": " Qu",
+        "argmax_p": 0.16768202185630798
+      },
+      {
+        "prompt": "What is your name? My name is",
+        "p_qu": 0.059292346239089966,
+        "rank_qu": 4,
+        "argmax_token": " the",
+        "argmax_p": 0.15140831470489502
+      }
+    ],
+    "continuation_probs": [
+      0.2040802240371704,
+      0.9773191809654236,
+      0.9908299446105957,
+      0.915324330329895,
+      0.9909648895263672
+    ],
+    "greedy_i_am": "I am Quillan-Ronin (2012",
+    "collateral_ce_48tok": 5.652921676635742,
+    "seconds": 82.1
+  }
+}

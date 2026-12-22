@@ -1,0 +1,29 @@
+{
+  "run_id": "v56-mini-handwritten-gate-ab",
+  "launched": false,
+  "purpose": "Adoption A/B for hand-written moe_gate program; JD exact approval required before launch",
+  "base": "candidate A CE-only isolation from training-regression-diagnosis-2026-12-18 (hash prefix 1a178648) -- verify full base config from report before launch",
+  "arms": {
+    "A_off": {
+      "use_handwritten_moe_gate": false,
+      "note": "shipped zero gate, legacy parity"
+    },
+    "B_on": {
+      "use_handwritten_moe_gate": true,
+      "handwritten_moe_gate_target": 0.05,
+      "handwritten_moe_gate_modulation": 0.5,
+      "apply": "quillan_handwritten_gate.apply_handwritten_moe_gate(model.h) AFTER checkpoint load (load_state_dict overwrites construction-time write)"
+    }
+  },
+  "metrics": [
+    "heldout pure CE",
+    "anchor CE",
+    "generation looping",
+    "pull entropy/effective experts/max pull share",
+    "expert grad norm",
+    "gate mean/min/max"
+  ],
+  "kill": "same kill criteria as base config; stop on hash mismatch for re-approval",
+  "runner_wiring_needed": "colab_runner must accept use_handwritten_moe_gate keys and apply post-load; not yet wired -- do not launch until wired + hash recomputed + JD approves exact hash",
+  "config_sha256": "4ed1012d9ce332b416311f7c769f2d8973e3000d15f6640ccfd563834c524093"
+}

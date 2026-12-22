@@ -1,0 +1,262 @@
+missing 5 unexpected 22
+params 596237755
+/home/hatch/workspace/quillan-v56-work/mmlu_loglikelihood_adapter.py:100: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  gate_max = max(float(b.moe.moe_gate.weight.abs().max()) for b in model.h)
+shipped moe_gate max|w| 0.0 layers 24
+letter/trigger token ids verified
+dev slice subjects 30 val slice subjects 50
+== validation baseline (gate off) ==
+validation 0 abstract_algebra pred A gold A mass 0.0486 5.1s
+validation 11 anatomy pred A gold D mass 0.0468 3.4s
+validation 25 astronomy pred A gold D mass 0.0252 6.8s
+validation 41 business_ethics pred A gold C mass 0.0157 5.4s
+validation 52 clinical_knowledge pred A gold D mass 0.0246 4.7s
+validation 81 college_biology pred A gold C mass 0.0632 4.7s
+validation 97 college_chemistry pred A gold B mass 0.0616 3.3s
+validation 105 college_computer_science pred A gold A mass 0.0187 4.9s
+validation 116 college_mathematics pred A gold B mass 0.0584 4.9s
+validation 127 college_medicine pred A gold D mass 0.012 6.2s
+validation 149 college_physics pred A gold C mass 0.0306 6.9s
+validation 160 computer_security pred A gold B mass 0.0295 3.5s
+validation 171 conceptual_physics pred A gold A mass 0.0332 3.7s
+validation 197 econometrics pred A gold B mass 0.0358 3.8s
+validation 209 electrical_engineering pred A gold D mass 0.091 4.3s
+validation 225 elementary_mathematics pred A gold C mass 0.0242 3.3s
+validation 266 formal_logic pred A gold B mass 0.0311 6.6s
+validation 280 global_facts pred A gold B mass 0.0304 4.0s
+validation 290 high_school_biology pred A gold A mass 0.0366 7.7s
+validation 322 high_school_chemistry pred A gold C mass 0.0769 3.6s
+validation 344 high_school_computer_science pred A gold B mass 0.0088 4.2s
+validation 353 high_school_european_history pred A gold B mass 0.014 18.9s
+validation 371 high_school_geography pred A gold B mass 0.0323 4.1s
+validation 393 high_school_government_and_politics pred A gold A mass 0.0249 6.1s
+validation 414 high_school_macroeconomics pred A gold B mass 0.0419 3.1s
+validation 457 high_school_mathematics pred A gold A mass 0.0269 4.0s
+validation 486 high_school_microeconomics pred A gold B mass 0.0473 2.9s
+validation 512 high_school_physics pred A gold C mass 0.0555 5.4s
+validation 529 high_school_psychology pred A gold D mass 0.0352 3.6s
+validation 589 high_school_statistics pred A gold D mass 0.0356 5.2s
+validation 612 high_school_us_history pred A gold D mass 0.0101 15.0s
+validation 634 high_school_world_history pred A gold D mass 0.0146 9.4s
+validation 660 human_aging pred A gold B mass 0.0365 3.2s
+validation 683 human_sexuality pred A gold D mass 0.0357 4.9s
+validation 695 international_law pred A gold B mass 0.0171 5.9s
+validation 708 jurisprudence pred A gold A mass 0.0308 3.5s
+validation 719 logical_fallacies pred A gold A mass 0.0249 3.9s
+validation 737 machine_learning pred A gold B mass 0.0323 4.9s
+validation 748 management pred A gold D mass 0.0378 3.0s
+validation 759 marketing pred A gold B mass 0.0294 2.9s
+validation 784 medical_genetics pred A gold B mass 0.0239 4.8s
+validation 795 miscellaneous pred A gold B mass 0.0127 5.7s
+validation 881 moral_disputes pred A gold B mass 0.0241 6.5s
+validation 919 moral_scenarios pred A gold C mass 0.0265 6.8s
+validation 1019 nutrition pred A gold A mass 0.032 8.9s
+validation 1052 philosophy pred A gold D mass 0.0135 5.6s
+validation 1086 prehistory pred A gold C mass 0.0295 3.4s
+validation 1121 professional_accounting pred A gold C mass 0.0156 7.3s
+validation 1152 professional_law pred A gold B mass 0.0165 9.6s
+validation 1322 professional_medicine pred A gold D mass 0.0162 7.0s
+== dev gate-on (calibration fit) ==
+dev 0 abstract_algebra pred A gold B mass 0.0689 3.2s
+dev 5 anatomy pred A gold D mass 0.0543 4.3s
+dev 10 astronomy pred A gold D mass 0.0287 4.3s
+dev 15 business_ethics pred A gold D mass 0.0238 4.8s
+dev 20 clinical_knowledge pred A gold A mass 0.0605 3.1s
+dev 25 college_biology pred A gold B mass 0.036 4.9s
+dev 30 college_chemistry pred A gold D mass 0.0508 6.2s
+dev 35 college_computer_science pred A gold D mass 0.0535 4.2s
+dev 40 college_mathematics pred A gold D mass 0.0737 5.6s
+dev 45 college_medicine pred A gold A mass 0.0411 3.6s
+dev 50 college_physics pred A gold A mass 0.0344 3.7s
+dev 55 computer_security pred A gold A mass 0.0196 3.8s
+dev 60 conceptual_physics pred A gold A mass 0.0616 3.6s
+dev 65 econometrics pred A gold A mass 0.0244 3.2s
+dev 70 electrical_engineering pred A gold D mass 0.0822 3.4s
+dev 75 elementary_mathematics pred A gold A mass 0.0342 3.4s
+dev 80 formal_logic pred A gold C mass 0.0644 3.8s
+dev 85 global_facts pred A gold B mass 0.0171 7.6s
+dev 90 high_school_biology pred A gold A mass 0.0592 3.0s
+dev 95 high_school_chemistry pred A gold C mass 0.1104 4.0s
+dev 100 high_school_computer_science pred A gold C mass 0.0491 6.0s
+dev 105 high_school_european_history pred A gold B mass 0.0176 22.0s
+dev 110 high_school_geography pred A gold A mass 0.0409 7.8s
+dev 115 high_school_government_and_politics pred A gold A mass 0.0163 4.9s
+dev 120 high_school_macroeconomics pred A gold C mass 0.024 3.6s
+dev 125 high_school_mathematics pred A gold B mass 0.0213 5.4s
+dev 130 high_school_microeconomics pred A gold C mass 0.0491 4.2s
+dev 135 high_school_physics pred A gold D mass 0.0532 3.3s
+dev 140 high_school_psychology pred A gold D mass 0.0521 4.2s
+dev 145 high_school_statistics pred A gold D mass 0.1056 7.0s
+dev letter counts [30, 0, 0, 0] offsets [-2.5755, 0.8585, 0.8585, 0.8585]
+== validation gate-on ==
+validation 0 abstract_algebra pred A gold A mass 0.0479 3.0s
+validation 11 anatomy pred A gold D mass 0.0386 3.0s
+validation 25 astronomy pred A gold D mass 0.0306 7.2s
+validation 41 business_ethics pred A gold C mass 0.0123 4.2s
+validation 52 clinical_knowledge pred A gold D mass 0.0348 4.0s
+validation 81 college_biology pred A gold C mass 0.0671 4.7s
+validation 97 college_chemistry pred A gold B mass 0.0777 5.8s
+validation 105 college_computer_science pred A gold A mass 0.0204 5.8s
+validation 116 college_mathematics pred A gold B mass 0.0544 6.6s
+validation 127 college_medicine pred A gold D mass 0.0194 6.8s
+validation 149 college_physics pred A gold C mass 0.0407 6.0s
+validation 160 computer_security pred A gold B mass 0.0297 3.4s
+validation 171 conceptual_physics pred A gold A mass 0.0355 3.5s
+validation 197 econometrics pred A gold B mass 0.0416 3.9s
+validation 209 electrical_engineering pred A gold D mass 0.1152 5.4s
+validation 225 elementary_mathematics pred A gold C mass 0.0143 5.1s
+validation 266 formal_logic pred A gold B mass 0.0395 6.9s
+validation 280 global_facts pred A gold B mass 0.0277 6.6s
+validation 290 high_school_biology pred A gold A mass 0.052 9.2s
+validation 322 high_school_chemistry pred A gold C mass 0.0688 6.7s
+validation 344 high_school_computer_science pred A gold B mass 0.0071 6.2s
+validation 353 high_school_european_history pred A gold B mass 0.0183 23.8s
+validation 371 high_school_geography pred A gold B mass 0.0343 6.2s
+validation 393 high_school_government_and_politics pred A gold A mass 0.0262 8.5s
+validation 414 high_school_macroeconomics pred A gold B mass 0.0374 5.3s
+validation 457 high_school_mathematics pred A gold A mass 0.023 5.7s
+validation 486 high_school_microeconomics pred A gold B mass 0.0495 3.6s
+validation 512 high_school_physics pred A gold C mass 0.0633 6.0s
+validation 529 high_school_psychology pred A gold D mass 0.0305 6.4s
+validation 589 high_school_statistics pred A gold D mass 0.0363 7.9s
+validation 612 high_school_us_history pred A gold D mass 0.011 18.0s
+validation 634 high_school_world_history pred A gold D mass 0.0155 11.9s
+validation 660 human_aging pred A gold B mass 0.0311 5.5s
+validation 683 human_sexuality pred A gold D mass 0.0347 4.6s
+validation 695 international_law pred A gold B mass 0.0194 4.6s
+validation 708 jurisprudence pred A gold A mass 0.0231 3.2s
+validation 719 logical_fallacies pred A gold A mass 0.0228 4.2s
+validation 737 machine_learning pred A gold B mass 0.0354 7.2s
+validation 748 management pred A gold D mass 0.0328 2.6s
+validation 759 marketing pred A gold B mass 0.0249 3.0s
+validation 784 medical_genetics pred A gold B mass 0.0341 3.2s
+validation 795 miscellaneous pred A gold B mass 0.0119 4.4s
+validation 881 moral_disputes pred A gold B mass 0.0274 5.1s
+validation 919 moral_scenarios pred A gold C mass 0.0269 5.0s
+validation 1019 nutrition pred A gold A mass 0.037 5.4s
+validation 1052 philosophy pred A gold D mass 0.0155 7.3s
+validation 1086 prehistory pred A gold C mass 0.0296 2.5s
+validation 1121 professional_accounting pred A gold C mass 0.009 6.3s
+validation 1152 professional_law pred A gold B mass 0.0193 11.4s
+validation 1322 professional_medicine pred A gold D mass 0.022 6.3s
+== in-forward circuit verification ==
+verify row 0 max|diff| 0.01474761962890625
+verify row 11 max|diff| 0.01474761962890625
+verify row 25 max|diff| 0.01474761962890625
+verify row 41 max|diff| 0.01474761962890625
+verify row 52 max|diff| 0.01474761962890625
+in-forward == post-hoc within bf16 rounding, max diff 0.01474761962890625
+{
+  "baseline_shipped": {
+    "n": 50,
+    "correct": 9,
+    "accuracy": 0.18,
+    "letter_mass_mean": 0.031920615509152414,
+    "argmax_is_letter_rate": 0.0,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "A": 50
+    },
+    "gold_distribution": {
+      "A": 9,
+      "D": 13,
+      "C": 9,
+      "B": 19
+    },
+    "mean_seconds": 5.5298
+  },
+  "dev_gate_on": {
+    "n": 30,
+    "correct": 10,
+    "accuracy": 0.3333333333333333,
+    "letter_mass_mean": 0.04759913571178913,
+    "argmax_is_letter_rate": 0.03333333333333333,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "A": 30
+    },
+    "gold_distribution": {
+      "B": 5,
+      "D": 10,
+      "A": 10,
+      "C": 5
+    },
+    "mean_seconds": 5.071333333333333
+  },
+  "gate_on": {
+    "n": 50,
+    "correct": 9,
+    "accuracy": 0.18,
+    "letter_mass_mean": 0.033550836965441706,
+    "argmax_is_letter_rate": 0.02,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "A": 50
+    },
+    "gold_distribution": {
+      "A": 9,
+      "D": 13,
+      "C": 9,
+      "B": 19
+    },
+    "mean_seconds": 6.1868
+  },
+  "gate_on_circuit": {
+    "n": 50,
+    "correct": 9,
+    "accuracy": 0.18,
+    "letter_mass_mean": 0.6127449243969044,
+    "argmax_is_letter_rate": 0.96,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "A": 50
+    },
+    "gold_distribution": {
+      "A": 9,
+      "D": 13,
+      "C": 9,
+      "B": 19
+    },
+    "mean_seconds": 6.1868
+  },
+  "gate_on_circuit_cal": {
+    "n": 50,
+    "correct": 21,
+    "accuracy": 0.42,
+    "letter_mass_mean": 0.474834368482529,
+    "argmax_is_letter_rate": 0.9,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "B": 44,
+      "C": 5,
+      "D": 1
+    },
+    "gold_distribution": {
+      "A": 9,
+      "D": 13,
+      "C": 9,
+      "B": 19
+    },
+    "mean_seconds": 6.1868
+  },
+  "baseline_circuit": {
+    "n": 50,
+    "correct": 9,
+    "accuracy": 0.18,
+    "letter_mass_mean": 0.605941356075684,
+    "argmax_is_letter_rate": 1.0,
+    "argmax_is_letter_unknown": 0,
+    "pred_distribution": {
+      "A": 50
+    },
+    "gold_distribution": {
+      "A": 9,
+      "D": 13,
+      "C": 9,
+      "B": 19
+    },
+    "mean_seconds": 5.5298
+  }
+}
+DONE

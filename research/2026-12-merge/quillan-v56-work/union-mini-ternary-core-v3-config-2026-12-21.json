@@ -1,0 +1,56 @@
+{
+ "binding": "ternary stage1 backbone53.8% declared exempt embed/head etc, no whole-model claim; Mini cap0.7B; dense-pull; full prompt untouched/no removal; modules OFF declared not arch-active; 13GB additive; done=Quillan reasoning+near100% OOD talking (final bar, not this stage); loops deliberate internal only; exact-hash approval; no adoption/push/publish/originals untouched",
+ "changes_vs_fa4c0edf": {
+  "core_lr": "5e-7 -> 1e-5 peak warmup25 cosine->5e-6 (x20); fp32 deltas LN/bias/moe_gate; step1 drift assertion; bounds LN max0.05 bias rms0.05 unchanged",
+  "kd": "OFF: teacher not loaded (saves ~1.33GB bf16 + teacher forward/step, host-RAM death pressure down); loss = additive CE only; donor retention via 20% union replay + CE/pull gates, declared weaker anchor = monitored risk",
+  "lora_lr": "1e-6 -> 5e-6 warmup25 cosine->2.5e-6; targets unchanged layers16-23 attn.c_attn/c_proj+moe.c_proj rank4 declared",
+  "shadow_lr": "2e-5 -> 5e-6 cosine->1e-6 (backbone ternary stability; flips still required >0/100steps)",
+  "unchanged": "experts5e-6->2e-6 wd0.01, new_rows5e-6, loop_rows1e-5->5e-6, mix60 SFT completion-masked/20 text/20 union replay, seq512 batch1 accum8, 500 steps, ste_leak0.1, per-row gamma1.35 INT8, dense-pull34, modules OFF declared, no unlikelihood"
+ },
+ "date": "2026-12-21",
+ "diagnosis": {
+  "core_lr_nominal": "core fp32 deltas LR5e-7, drift norm0.0266@350 over 369560 params = RMS delta ~4.4e-5 vs bias RMS up to2.39/LN~1.0: movement real but negligible vs bias dominance (core-audit)",
+  "kd_teacher_broken": "teacher=bf16 union step90 itself CE5.8431 looping9/9 OOD0%; KD w0.5 T2 anchors student to looping distribution, fights additive CE escape",
+  "lora_lr_low": "backbone LoRA LR1e-6 layers16-23 attn/c_proj only (moe c_fc NOT LoRA in v2 runner despite config text q/v/o/down)",
+  "shadow_lr_high": "shadow LR2e-5 highest group; trit flips 1153 in 75 steps, CE worsening +0.094@350: backbone churn without capability"
+ },
+ "does_not_prove": "core capability, OOD generalization, whole-model ternary, donor full-memory, modules/prism/oscillator/swarm/governance, Flagship/Dragon, benchmarks (testing last)",
+ "gates": {
+  "final_pass": "primary non-looping >=2/3 both encodings AND secondary >=2/3 AND OOD > gate0 AND CE like/union held+anchor <= gate0+0.05 AND pull within floors AND ternary audit pass AND params665048805<=0.7B AND specials exact; bound artifact only on pass, no adoption/push without JD",
+  "ood": "OOD-50 bf6bbef7 at gate0/100/200/300/400/500, overlap0 assert",
+  "probe_every25": "CE like/union held+anchor EVERY probe, pooled CE pull + pooled gen pull (rows>=1000 gate0 assert), 48tok looping primary+secondary, ternary audit 96 tensors, core drift, LoRA fnorm, trit flips, loop-row drift",
+  "pull_floors": "floor=gate0 measured-0.05 each pooled ruler; sanity 2.5<baseline<=3.526"
+ },
+ "kill_conditions": [
+  "gate0 shock>0.15 nat (fail-branch) or audit fail or pull rows<1000 or baseline outside sanity: stop-report",
+  "step1 core_delta_norm==0",
+  "any probe: nonfinite, max pull>0.25, pooled pull drop>0.05 either ruler, LN delta>0.05, bias rms>0.05, LoRA fnorm>2.0, loop L2>0.10/cos<0.998",
+  "CE like-held > gate0+0.15 at two consecutive probes (KD-off divergence guard)",
+  "trit flips==0 over first 100 steps",
+  "OOD regress>10pts two consecutive probes",
+  "final gate any criterion fail = NO PASS report, no improvisation/LR escalation"
+ ],
+ "name": "union-mini-ternary-core-v3-config-2026-12-21",
+ "rejected_levers": {
+  "annealing": "unnecessary: shock0.0761 solved per-row gamma; armC absmean2.6738 confirms gamma is the fix",
+  "bias_damping_wsp": "killed 4dd15c0f arms A1-A4: looping unmoved/CE regression",
+  "loop_row_shrink": "4dd15c0f B1 only 12/15, pull 0.001 above floor, bugged ruler; not a lever",
+  "more_kd_steps": "CE worsening trend step300 +0.061 step350 +0.094 vs gate0; more of same = more degradation",
+  "teacher_swap_donor": "no donor teacher in Quillan geometry/vocab; donor-geometry adoption forbidden by JD; KD from broken self is the problem, removing KD is the test",
+  "unlikelihood": "killed 980b7d6d/89cd2ad3: fell while greedy looped"
+ },
+ "runner": "union_mini_ternary_core_v3_run.py fork of union_mini_ternary_v2_run.py b256faa5; libs bitlinear_ternary_v2_lib.py 45d24bc9 + union_mini_core_sft_v2_lib.py unchanged",
+ "starting_checkpoint_branch": {
+  "if_final_fails": "start FRESH ternary conversion from union base 487e3db4 + step90 floor 29d4f36a (gate0-equivalent, CE5.9148 arm B), NOT step350/500 KD-degraded checkpoint; gate0 arm B only (per-row gamma1.35+INT8 proven shock0.0761), re-baseline, shock must reproduce <=0.15 nat else stop-report",
+  "if_final_passes": "start from ternary v2 bound artifact (hash recorded at gate0); gate0 re-baseline pooled pull/CE/OOD/looping on that artifact; floors locked from measured gate0",
+  "never": "no start from intermediate KD checkpoint; no silent start substitution",
+  "rule": "branch decided by fa4c0edf final gate verdict, recorded in ledger gate0 before step1; approval of this hash approves this rule, no other start"
+ },
+ "status": "DRAFT prep only NO launch/training/Colab until JD exact-hash approval of this config",
+ "supersedes": "fa4c0edf Mini ternary v2 Stage A KD (interim step350: CE like-held 6.0092 vs gate0 5.9148, looping 9/9, OOD 0%, pooled pull holding)",
+ "venue_credits": {
+  "estimate": "500 steps no teacher: est 20-25s/step (vs34.3 with teacher, estimate not measured) + probes ~6min x20 = ~4.5-5.5h uninterrupted, ~6-7.5 units; deaths add resumes; sequential upload, checkpoint every25 keep2",
+  "fallback": "VM CPU only if credits gone per JD direction; no launch in prep",
+  "primary": "Colab T4 credits first (260.91 units Dec21 08:51EST, 1.32/hr); A100/L4/G4 refused Dec21 while T4 active, retry better GPU only when no session active, bounded 1 try/class"
+ }
+}

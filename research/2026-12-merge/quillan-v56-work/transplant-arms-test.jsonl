@@ -1,0 +1,12 @@
+{"arm": "baseline", "alpha": 0, "held_ce": 3.7399, "anchor_ce": 8.7261, "finite": true, "looping": false, "gen": " to the same case. The reader is not a good, and the reader is", "sec": 34.1}
+{"arm": "embed_norms_a0.1", "alpha": 0.1, "held_ce": 3.8281, "anchor_ce": 8.1512, "finite": true, "looping": false, "gen": " the political policy. The political economic policy is not a political policy, and the", "sec": 28.0}
+{"arm": "norms_only_a1", "alpha": 1.0, "held_ce": 6.9875, "anchor_ce": 10.4674, "finite": true, "looping": true, "gen": "", "sec": 31.4}
+{"arm": "residual_delta_a0.001", "alpha": 0.001, "held_ce": 3.786, "anchor_ce": 8.6696, "finite": true, "looping": false, "gen": " to the same case. The question is the answer, the answer is the answer", "sec": 28.1}
+{"arm": "residual_delta_a0.01", "alpha": 0.01, "held_ce": 7.6303, "anchor_ce": 11.2533, "finite": true, "looping": true, "gen": " and and and and and           ", "sec": 27.7}
+{"arm": "ffn_only_a0.02", "alpha": 0.02, "held_ce": 8.2893, "anchor_ce": 10.6199, "finite": true, "looping": true, "gen": " for,,,,,,,,,,,,,,,", "sec": 29.5}
+{"arm": "attn_only_a0.02", "alpha": 0.02, "held_ce": 7.2326, "anchor_ce": 10.9912, "finite": true, "looping": true, "gen": ",----\n\n\n\n\n\n\n\n\n\n\n", "sec": 29.0}
+{"arm": "layers0-5_a0.02", "alpha": 0.02, "held_ce": 7.9495, "anchor_ce": 12.0417, "finite": true, "looping": true, "gen": " and and and and and and and and and and and and and and and and", "sec": 28.0}
+{"arm": "layers18-23_a0.02", "alpha": 0.02, "held_ce": 5.3861, "anchor_ce": 9.3431, "finite": true, "looping": true, "gen": ", the ", "sec": 29.6}
+{"arm": "single_layer12_a1", "alpha": 1.0, "held_ce": 8.4797, "anchor_ce": 13.6151, "finite": true, "looping": false, "gen": " ( (,   ands  (,s  , (", "sec": 28.8}
+{"arm": "normrescale_backbone_a0.02", "alpha": 0.02, "held_ce": 3.7337, "anchor_ce": 8.4927, "finite": true, "looping": false, "gen": " to the same case. The reader is not a good, not a thing that", "sec": 112.9}
+{"arm": "normrescale_backbone_a0.1", "alpha": 0.1, "held_ce": 6.585, "anchor_ce": 10.1664, "finite": true, "looping": true, "gen": " in the state of of of of of of of of of of of of of", "sec": 108.6}

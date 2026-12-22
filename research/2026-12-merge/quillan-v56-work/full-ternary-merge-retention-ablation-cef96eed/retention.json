@@ -1,0 +1,291 @@
+{
+  "phi4": {
+    "scopes": {
+      "backbone": {
+        "retention": 0.9420096769487596,
+        "rel_rms": 0.24081180006644287,
+        "cosine": 0.9734845192481631,
+        "per_kind": {
+          "q": {
+            "retention": 0.9403660982278714,
+            "rel_rms": 0.24420053597838104,
+            "cosine": 0.9726518194240763,
+            "params": null
+          },
+          "k": {
+            "retention": 0.9404896761142747,
+            "rel_rms": 0.2439473793376868,
+            "cosine": 0.9727246454861979,
+            "params": null
+          },
+          "v": {
+            "retention": 0.9412042902399025,
+            "rel_rms": 0.24247826657269198,
+            "cosine": 0.9732003173411716,
+            "params": null
+          },
+          "o": {
+            "retention": 0.936739743055713,
+            "rel_rms": 0.2515159178745691,
+            "cosine": 0.9711105590013285,
+            "params": null
+          },
+          "gate": {
+            "retention": 0.9439252765951289,
+            "rel_rms": 0.23680102070065306,
+            "cosine": 0.9743495467686618,
+            "params": null
+          },
+          "up": {
+            "retention": 0.9434353949110172,
+            "rel_rms": 0.23783314548015105,
+            "cosine": 0.9741586251089034,
+            "params": null
+          },
+          "down": {
+            "retention": 0.9412737429796866,
+            "rel_rms": 0.24233500989397602,
+            "cosine": 0.973172795532195,
+            "params": null
+          }
+        }
+      },
+      "model.embed_tokens.weight": {
+        "retention": 0.9153528143904096,
+        "rel_rms": 0.29094189387159486,
+        "cosine": 0.96104573849509
+      },
+      "embed_pooled": {
+        "retention": 0.9153528143904096,
+        "rel_rms": 0.29094189387159486,
+        "cosine": 0.96104573849509
+      },
+      "pooled_backbone_embed": {
+        "retention": 0.9236768166920714,
+        "rel_rms": 0.2762665077564211,
+        "cosine": 0.9649096539828629
+      }
+    },
+    "scoped_tensors_read": 225,
+    "pack_unpack_exact": true,
+    "excluded": "norms/biases/scales declared excluded"
+  },
+  "llama": {
+    "scopes": {
+      "backbone": {
+        "retention": 0.935703895710647,
+        "rel_rms": 0.25356676495422853,
+        "cosine": 0.9705608516195574,
+        "per_kind": {
+          "q": {
+            "retention": 0.9335935222839025,
+            "rel_rms": 0.25769454343485343,
+            "cosine": 0.9696265778554103,
+            "params": null
+          },
+          "k": {
+            "retention": 0.9261338686468583,
+            "rel_rms": 0.271783243326629,
+            "cosine": 0.9658156346882563,
+            "params": null
+          },
+          "v": {
+            "retention": 0.912279412850163,
+            "rel_rms": 0.2961766147923177,
+            "cosine": 0.9595800154996094,
+            "params": null
+          },
+          "o": {
+            "retention": 0.9165411050273129,
+            "rel_rms": 0.28889253187420255,
+            "cosine": 0.9618097891870622,
+            "params": null
+          },
+          "gate": {
+            "retention": 0.9389362807220711,
+            "rel_rms": 0.2471107429431769,
+            "cosine": 0.9720370770862115,
+            "params": null
+          },
+          "up": {
+            "retention": 0.9394041798476003,
+            "rel_rms": 0.24616218262031983,
+            "cosine": 0.9723376380282446,
+            "params": null
+          },
+          "down": {
+            "retention": 0.9357367750651969,
+            "rel_rms": 0.25350192294103624,
+            "cosine": 0.9706116842235173,
+            "params": null
+          }
+        }
+      },
+      "model.embed_tokens.weight": {
+        "retention": 0.9308222660488802,
+        "rel_rms": 0.2630166039456821,
+        "cosine": 0.9682284041246847
+      },
+      "embed_pooled": {
+        "retention": 0.9308222660488802,
+        "rel_rms": 0.2630166039456821,
+        "cosine": 0.9682284041246847
+      },
+      "pooled_backbone_embed": {
+        "retention": 0.9345577685716402,
+        "rel_rms": 0.25581679270204266,
+        "cosine": 0.9700130866478147
+      }
+    },
+    "scoped_tensors_read": 113,
+    "pack_unpack_exact": true,
+    "excluded": "norms/biases/scales declared excluded"
+  },
+  "falcon": {
+    "scopes": {
+      "backbone": {
+        "retention": 0.9695178639916869,
+        "rel_rms": 0.17459134001522833,
+        "cosine": 0.9854727708294694,
+        "per_kind": {
+          "q": {
+            "retention": 0.9628265453326944,
+            "rel_rms": 0.19280418736973948,
+            "cosine": 0.9817942242113484,
+            "params": null
+          },
+          "k": {
+            "retention": 0.9619671215096189,
+            "rel_rms": 0.1950202002111092,
+            "cosine": 0.9814476939421243,
+            "params": null
+          },
+          "v": {
+            "retention": 0.9671918810648084,
+            "rel_rms": 0.18113011603593604,
+            "cosine": 0.9845224521426885,
+            "params": null
+          },
+          "o": {
+            "retention": 0.9666448373255502,
+            "rel_rms": 0.18263395816345288,
+            "cosine": 0.9842719880058335,
+            "params": null
+          },
+          "gate": {
+            "retention": 0.9706532555704976,
+            "rel_rms": 0.17130891520730124,
+            "cosine": 0.9859341847831838,
+            "params": null
+          },
+          "up": {
+            "retention": 0.9721998361915816,
+            "rel_rms": 0.16673381123341022,
+            "cosine": 0.9868434897554722,
+            "params": null
+          },
+          "down": {
+            "retention": 0.9694660478131045,
+            "rel_rms": 0.1747396697573148,
+            "cosine": 0.9856199504515032,
+            "params": null
+          }
+        }
+      },
+      "model.embed_tokens.weight": {
+        "retention": 0.9729620136918392,
+        "rel_rms": 0.164432315279451,
+        "cosine": 0.9870169794525766
+      },
+      "lm_head.weight": {
+        "retention": 0.9628229389669578,
+        "rel_rms": 0.19281353954803634,
+        "cosine": 0.9821977839575681
+      },
+      "embed_pooled": {
+        "retention": 0.9656614098161206,
+        "rel_rms": 0.1853067461909561,
+        "cosine": 0.9835413457236523
+      },
+      "pooled_backbone_embed": {
+        "retention": 0.9680789527216761,
+        "rel_rms": 0.17866462234679775,
+        "cosine": 0.9847524952149852
+      }
+    },
+    "scoped_tensors_read": 128,
+    "pack_unpack_exact": true,
+    "excluded": "norms/biases/scales declared excluded"
+  },
+  "bitnet": {
+    "scopes": {
+      "backbone": {
+        "retention": 1.0,
+        "rel_rms": 0.0,
+        "cosine": 1.0,
+        "per_kind": {
+          "q": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "k": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "v": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "o": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "gate": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "up": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          },
+          "down": {
+            "retention": 1.0,
+            "rel_rms": 0.0,
+            "cosine": 1.0,
+            "params": null
+          }
+        }
+      },
+      "model.embed_tokens.weight": {
+        "retention": 0.9291570618161855,
+        "rel_rms": 0.2661633674715859,
+        "cosine": 0.9672398332704921
+      },
+      "embed_pooled": {
+        "retention": 0.9291570618161855,
+        "rel_rms": 0.2661633674715859,
+        "cosine": 0.9672398332704921
+      },
+      "pooled_backbone_embed": {
+        "retention": 0.9731779148036707,
+        "rel_rms": 0.16377449495061583,
+        "cosine": 0.9868955951593179
+      }
+    },
+    "scoped_tensors_read": 211,
+    "pack_unpack_exact": true,
+    "excluded": "norms/biases/scales declared excluded"
+  }
+}

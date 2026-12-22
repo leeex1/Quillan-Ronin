@@ -1,0 +1,73 @@
+ARM g025 v56-mini-gatesweep-g025 baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "e6805bef6f268472ce23e9ae3881de319eb4a2dc3f33746842d9bd1cb973dc86",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-gatesweep-g025",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "e6805bef6f268472ce23e9ae3881de319eb4a2dc3f33746842d9bd1cb973dc86",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH e6805bef6f268472ce23e9ae3881de319eb4a2dc3f33746842d9bd1cb973dc86
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-gatesweep-g025 --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-7 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.025 --max-steps 20 --approval /content/approval-gatesweep-g025.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[handwritten-gate] applied 24 layers target_g 0.0125->0.0250
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-gatesweep-g025", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797633822.4215152, "event": "segment_start", "step": 0, "max_steps": 20, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config_stage":
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.0493417978286743, "eff_experts_per_token": 21.101450829891423, "max_mean_pull": 0.166655, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-gatesweep-g025", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797634254.6139634, "event": "probe", "step": 5, "train_loss": 6.2835007309913635, "lr": 1e-07, "grad_norm_pre_clip": 56.88508605957031, "heldout_ce": 5.513833613614487, "heldout_ppl": 248.1004274560094, "anchor_ce": 5.394280608635061, "tokens_seen": 163840, "weight_decay": 0.01, "gen_lo
+PULL_CAPTURE {"entropy_per_token": 3.051654100418091, "eff_experts_per_token": 21.15030022481158, "max_mean_pull": 0.1654675, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-gatesweep-g025", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797634676.0644865, "event": "probe", "step": 10, "train_loss": 6.573830485343933, "lr": 2e-07, "grad_norm_pre_clip": 61.492225646972656, "heldout_ce": 5.512134734853201, "heldout_ppl": 247.67929273884124, "anchor_ce": 5.395063240432027, "tokens_seen": 327680, "weight_decay": 0.01, "gen_
+[ledger] {"run_id": "v56-mini-gatesweep-g025", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797634702.614528, "event": "segment_end", "final_step": 10, "tokens_seen": 327680, "end_reason": "gen_check looping/degenerate"}
+{
+  "segment": {
+    "final_step": 10,
+    "tokens_seen": 327680,
+    "end_reason": "gen_check looping/degenerate",
+    "verdict": {
+      "action": "kill",
+      "reason": "gen_check looping/degenerate"
+    }
+  }
+}
+EXIT 3
+PULL_PROBES_SAVED 2

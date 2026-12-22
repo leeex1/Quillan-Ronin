@@ -1,0 +1,22 @@
+hash verified 7501b6045e332a019f26e239ce5fc6eb71367a0338c681601b4fa8812f2d4a99
+{"phase": "resume_eval_bind", "transplant_sha256": "5e5bc3a73082fa91c9eb7e6005041e0547532428da88febe02002ce52e08e111"}
+{"phase": "model_loaded", "params_live": 596237755, "missing": 5, "unexpected": 22}
+{"phase": "probe", "step": 0, "held_ce": 5.8451, "held_ppl": 345.5, "anchor_ce": 5.5291, "d_held_vs_slice_baseline": -0.0943, "d_anchor_vs_slice_baseline": -0.0326, "finite": true, "looping": false, "gen": " to the same case. The reader is not a good thing. I want to", "params_live": 596237755, "sec": 89.6, "pull_entropy": 3.3174, "max_mean_pull": 0.0534}
+{"phase": "bind_start", "trainable": 5849088, "lr": 2e-06, "steps": 10, "seq": 256}
+/home/hatch/workspace/quillan-v56-work/modular_4donor_bind_resume.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log({"phase":"train","step":step,"loss":round(float(loss),4),"grad_norm":round(float(gn),4),"sec":round(time.time()-t,1)})
+{"phase": "train", "step": 1, "loss": 5.4902, "grad_norm": 8.125, "sec": 37.7}
+{"phase": "train", "step": 2, "loss": 3.8651, "grad_norm": 20.875, "sec": 26.5}
+{"phase": "train", "step": 3, "loss": 2.8706, "grad_norm": 23.375, "sec": 31.5}
+{"phase": "train", "step": 4, "loss": 6.6407, "grad_norm": 7.0625, "sec": 30.8}
+{"phase": "train", "step": 5, "loss": 6.5438, "grad_norm": 6.8438, "sec": 34.4}
+{"phase": "probe", "step": 5, "held_ce": 5.8473, "held_ppl": 346.3, "anchor_ce": 5.5283, "d_held_vs_slice_baseline": -0.0921, "d_anchor_vs_slice_baseline": -0.0334, "finite": true, "looping": false, "gen": " to the same case. The reader is not a good thing. I want to", "params_live": 596237755, "sec": 89.6, "pull_entropy": 3.3175, "max_mean_pull": 0.0534}
+{"phase": "train", "step": 6, "loss": 6.293, "grad_norm": 8.125, "sec": 34.7}
+{"phase": "train", "step": 7, "loss": 6.5616, "grad_norm": 8.875, "sec": 31.5}
+{"phase": "train", "step": 8, "loss": 5.8668, "grad_norm": 11.125, "sec": 30.8}
+{"phase": "train", "step": 9, "loss": 6.9122, "grad_norm": 7.2188, "sec": 31.4}
+{"phase": "train", "step": 10, "loss": 6.7, "grad_norm": 9.5, "sec": 34.7}
+{"phase": "probe", "step": 10, "held_ce": 5.8444, "held_ppl": 345.3, "anchor_ce": 5.5277, "d_held_vs_slice_baseline": -0.095, "d_anchor_vs_slice_baseline": -0.034, "finite": true, "looping": false, "gen": " to the same case. The reader is not a good thing. I want to", "params_live": 596237755, "sec": 87.3, "pull_entropy": 3.3172, "max_mean_pull": 0.0535}
+{"phase": "saved_bound", "path": "/home/hatch/workspace/quillan-v56-work/donors/quillan_mini_modular4donor_bound10.safetensors", "sha256": "8ccf60653cfe6b24f4133f81522e85015b70809d102cf8e0bf54ab45f853231c", "total_sec": 642.8}
+DONE

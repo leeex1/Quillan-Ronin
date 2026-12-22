@@ -1,0 +1,252 @@
+{
+ "name": "param-reconcile-training-bind-draft-2026-12-19",
+ "date": "2026-12-19",
+ "launched": false,
+ "no_training": true,
+ "no_push": true,
+ "adoption": "none; JD exact-hash approval required before any build/train/adopt step",
+ "jd_correction_framing": {
+  "donor_geometry_transplant_role": "proof pattern only: exact-shape donor body + identity-at-init council graft + bounded prism/gate gains proved geometry was the blocker (llama_gate0 held CE 3.8842 slice, non-looping). It is NOT the final shape.",
+  "final_shape": "Quillan geometry, modular 4-donor (phi4 + llama + bitnet + falcon = Quillan per mini_ckpt donor_transfer_policy), Mini 24L/896/4864/vocab200005",
+  "oscillator_pretransplant": "rejected at approved gains (+0.332 held CE vs exact copy); do not shape donor tensors pre-bind at those gains"
+ },
+ "param_reconcile": {
+  "transplant_body_params": 1559257179,
+  "transplant_geometry": "16L hidden2048 ffn8192 vocab200005 heads32 kv8 head_dim64, council graft, tied lm_head",
+  "flagship_header_params": 1574105845,
+  "diff_header_minus_transplant": 14848666,
+  "diff_pct_of_header": 0.9433,
+  "verdict": "UNRECONCILED on VM: no flagship header/config on VM (full-math-bug-audit item 12); figure cited from PC header. No exact config-flag/aux combination in current build code sums to the diff. Do not claim adoption/identity of the two bodies until flagship tensor table + config are brought to VM.",
+  "method": "meta-construct (torch.device('meta')) with ~/.venv-torch/bin/python, exact donor_geometry_transplant_run.py build(): mini_ckpt/config.json + overrides hidden2048/16L/ffn8192/heads32/kv8/hd64/vocab200005, use_mod/use_mor/use_diverse_moe/use_evo_moe/recirc/use_ste_scaling/handwritten_* False, max_seq_len1024, expert_rank_mode uniform. Reproduced 1559257179 exactly, buffers 4195392 separate (parameters() count excludes buffers).",
+  "breakdown_by_module": {
+   "wte_tied_lm_head_200005x2048": 409610240,
+   "backbone_ffn_weights_c_fc+c_proj_16L": 805306368,
+   "backbone_attn_weights_c_attn+c_proj_16L": 167772160,
+   "prism_all_w_gate67108864+down_up_9vec_9437184": 76546048,
+   "council_experts_34x16_loraAB+swarmABCD+clone": 26741408,
+   "per_layer_other_router_pullgate_norms_biases": 2703376,
+   "global_aux_tristack_mamba_bridges_finalizers_gates_etc": 70577579,
+   "sum_check": 1559257179,
+   "core_backbone_no_bias_plus_wte": 1382688768,
+   "residual_aux_transplant": 176568411,
+   "residual_aux_header_implied": 191417077,
+   "buffers_not_in_param_count": {
+    "total": 4195392,
+    "pocket_dfa.B": 4194304,
+    "pull_gate_prior": 544,
+    "rope_inv_freq_cos_sin": 544
+   }
+  },
+  "cross_check_mini": "same meta-construct at Mini geometry with transplant flags = 596237755, exactly the full-math audit 'live unique' Mini count (header 599064677 includes dead pocket_dfa + unexpected keys). Counting method is sound; flagship header likely likewise includes dead/buffer/unexpected tensors from its PC build, not parameters() alone.",
+  "flag_flip_tests_current_build_code": [
+   {
+    "flip": "use_evo_moe=True",
+    "total": 1541985723,
+    "delta": -17271456,
+    "note": "replaces expert lora/swarm stack with evo_moe experts; moves away from header"
+   },
+   {
+    "flip": "use_ste_scaling=True",
+    "total": 1559257179,
+    "delta": 0,
+    "note": "params unchanged; buffers +409610240 (wte-scale buffer) - not the diff"
+   },
+   {
+    "flip": "use_mod=True",
+    "result": "FAIL guard: token-skip banned (JD decision 2)"
+   },
+   {
+    "flip": "use_mor=True",
+    "result": "FAIL guard: token-filtering banned (JD decision 2)"
+   },
+   {
+    "flip": "use_diverse_moe=True",
+    "result": "FAIL guard: sidecar deleted Phase 3"
+   },
+   {
+    "flip": "recirc_enabled+recirculation=True",
+    "result": "FAIL guard: undeclared combo, Phase 7 sweep"
+   },
+   {
+    "flip": "body_carrier_mode=True",
+    "result": "FAIL guard: banned Phase 1"
+   },
+   {
+    "flip": "max_seq_len=2097152",
+    "result": "FAIL guard: exceeds trained cap 4096"
+   },
+   {
+    "flip": "expert_rank 4->8",
+    "delta": 8912896,
+    "to_header": 5935770
+   },
+   {
+    "flip": "swarm_rank 4->8",
+    "delta": 17827968,
+    "to_header": -2979302
+   },
+   {
+    "flip": "prism_rank 16->32",
+    "delta": 9437184,
+    "to_header": 5411482
+   },
+   {
+    "flip": "num_experts !=34",
+    "result": "FAIL guard: Council canon 34"
+   },
+   {
+    "flip": "vocab !=200005",
+    "result": "FAIL guard: frozen vocab"
+   },
+   {
+    "flip": "untie lm_head",
+    "delta": 409610240,
+    "note": "far overshoots; header body is tied"
+   }
+  ],
+  "plausible_aux_candidates_not_proven": [
+   {
+    "candidate": "header includes pocket_dfa.B buffer (dead, as in Mini header)",
+    "size": 4194304,
+    "remaining_diff": 10654362
+   },
+   {
+    "candidate": "header includes all buffers",
+    "size": 4195392,
+    "remaining_diff": 10653274
+   },
+   {
+    "candidate": "flagship built pre-guard code with use_mod/use_mor/use_diverse_moe/recirc modules present (now banned/deleted, cannot meta-construct)",
+    "size": "unknown, plausibly ~10.65M after pocket_dfa",
+    "remaining_diff": "unquantifiable on VM"
+   },
+   {
+    "candidate": "rank differences (expert/swarm/prism) in flagship config",
+    "size": "per-unit deltas 2228224/4456992/589824",
+    "note": "all rank deltas are multiples of 589824/large powers of two; diff mod 2048 = 666, so ranks alone cannot sum to diff - small aux tensors must also differ"
+   },
+   {
+    "candidate": "subset-sum over 30 plausible aux groups + rank units (pocket, mamba, tristack, bridges, routers, gates, ranks)",
+    "result": "no exact subset; closest contrived combo remainder 10 - rejected as numerology, not evidence"
+   }
+  ],
+  "diff_factorization": "14848666 = 2 x 7^2 x 151517; mod2048=666 - signature of mixed small-aux + large-module differences, not a single clean module",
+  "needed_to_reconcile": [
+   "flagship safetensors header tensor table (name+shape) from PC",
+   "flagship config.json as built",
+   "build code version/commit at flagship build time"
+  ],
+  "claim_allowed_until_then": "transplant body 1559257179 is a distinct measured body at Llama geometry; flagship header 1574105845 remains PC-cited, unverified on VM (audit item 12 stands)"
+ },
+ "training_bind_draft": {
+  "status": "DRAFT ONLY - launched:false, no training, no push, JD exact-hash approval required",
+  "target_geometry_quillan_mini": {
+   "layers": 24,
+   "hidden": 896,
+   "ffn": 4864,
+   "vocab": 200005,
+   "heads": 14,
+   "kv_heads": 2,
+   "head_dim": 64,
+   "experts": 34,
+   "expert_rank": 4,
+   "prism_rank": 16,
+   "prism_vectors": 9,
+   "tie_word_embeddings": true,
+   "expected_live_params_transplant_flags": 596237755,
+   "mini_header_params": 599064677
+  },
+  "donors": {
+   "phi4": {
+    "geometry": "32L/3072/8192 heads24 kv8 hd128 vocab200064",
+    "repo": "microsoft/Phi-4-mini-reasoning"
+   },
+   "llama": {
+    "geometry": "16L/2048/8192 heads32 kv8 hd64 vocab128256",
+    "repo": "meta-llama/Llama-3.2-1B-Instruct"
+   },
+   "bitnet": {
+    "geometry": "30L/2560/6912 heads20 kv5 hd128 relu2 vocab128256",
+    "repo": "microsoft/bitnet-b1.58-2B-4T"
+   },
+   "falcon": {
+    "geometry": "18L/2048/8192 heads8 kv4 hd256 vocab131072 untied head",
+    "repo": "tiiuae/Falcon3-1B-Base",
+    "caution": "donor-geometry transplant FAILED (CE9.3014 looping, 39% embed overlap, untied head); council-seat use only until embed/head fix proven"
+   }
+  },
+  "modular_assignment_draft_proposal_requires_jd_approval": {
+   "embed_wte_tied_head": "phi4 primary (vocab200064 nearest frozen 200005; embed cos0.9673/norm-ratio0.94 measured compatible; exact token-string rows + subword-mean norm-matched fill for unmatched, specials 200000-200004 exact)",
+   "attention_qkvo": "llama primary (head_dim64 exact match to Mini hd64, GQA; pair-preserving head selection, never leading-half slice of hd128/256 donors)",
+   "ffn_gate_up_down": "phi4+llama shared SwiGLU neuron selection (silu match); bitnet relu2 FFN excluded from backbone FFN until activation-mismatch A/B measured",
+   "norms": "mapped per source module, never ln=1 fold unless A/B measured; norms-only transplant alpha1 measured destructive (CE6.99) - small alpha only",
+   "council_expert_seats": "SEAT_DONORS from merge audit: phi4 seats0-8, llama9-17, bitnet18-25, falcon26-33 (9/9/8/8=34); per-layer donor down/up transported into Mini residual space, rank-4 slices",
+   "ternary_ste_stack": "bitnet module role: ternary/STE scaling alignment only, weight_scale direction verified against reference on one tensor before build (open preflight from donor-merge-corrected config)",
+   "prism_handwritten": "Quillan-native graft, identity/bounded at init (below), no donor overwrite"
+  },
+  "per_module_norm_direction_alignment": {
+   "mandatory_norm_match": "per-tensor donor Frobenius norm rescaled to owner Mini norm before any blend (measured attn norm ratio 9.21x, FFN 20.75x, cos~0 unaligned - unrescaled alpha0.02 = destruction)",
+   "direction_alignment": "Procrustes/centered-ridge transport fit on calibration >=512 sentences seq>=128 (>=65k tokens; prior <=384 tokens is insufficient), per-module cos reported before/after, fit_n and ridge recorded in config",
+   "alpha_caps_until_measured": "backbone blend alpha <=0.02 norm-rescaled (only measured nonzero pass: held -0.006/anchor -0.233 slice); alpha0.1 measured fail (CE6.585 loop); embed alpha <=0.1 (measured pass); any alpha increase requires its own gated sweep arm",
+   "head_dim_rule": "pair-preserving dim/head selection only; hd128->64 leading-half slice banned (breaks RoPE half-split pairs)",
+   "layer_mapping": "depth-fraction mapping donor L -> Mini 24L recorded per module; staged layer-group arms gated cumulatively, only passing groups kept",
+   "no_oscillator_preshaping": "band shaping before bind rejected at approved gains (+0.332 CE); oscillator, if used, post-bind at reduced gains with own A/B"
+  },
+  "council_bounded_gains": {
+   "experts_identity_at_init": "lora_B=0, swarm contribution zero until training binds; no council gain claimed at init",
+   "moe_gate": "handwritten gate target 0.05, modulation 0.5 (transplant-proven setting); gate must be ON and nonzero-checked at runner start (audit S1: shipped zero gate = dead council, zero expert gradient)",
+   "prism_w_gate_bound": "x0.002 multiplicative bound (x0.05 measured destructive CE12.88, prism RMS 0.043 vs residual ~0.02; x0.002 measured safe 4.3116 vs 4.3407 gate0 noise-level); hard cap prism_out_rms <= 0.1 x residual_rms, measured per layer at bind",
+   "pull_gate": "dense_pull all 34 experts, prior handwritten amplitude 0.5, max_pull monitored (kill >0.25 per pivot config)",
+   "expert_train_eval_parity": true,
+   "moe_routed_scaling_factor": "single canonical value wired once (audit item 15: 0.05 vs 0.005 conflict unresolved - JD/code call before launch)"
+  },
+  "training_stages_draft": [
+   {
+    "stage": 0,
+    "what": "bind build only, no training: modular assembly + alignment, gate0 CE/gen gate vs Mini baseline held5.5782/anchor5.4497 frozen split seq512 32/32 (GPU; CPU slice is not a pass)"
+   },
+   {
+    "stage": 1,
+    "what": "experts-only gradient bind, backbone frozen, lr_peak 2e-6 (generation-safe proven), handwritten gate/council/format stack on, probe every 5 steps"
+   },
+   {
+    "stage": 2,
+    "what": "gate/prism gain ramp only if stage1 CE delta within pass band; prism bound x0.002 ceiling held"
+   },
+   {
+    "stage": 3,
+    "what": "backbone unfreeze only on separate JD exact-hash approval; prior evidence: every backbone gate-open recipe loops <=step25 on Mini checkpoint - presume kill until proven otherwise"
+   }
+  ],
+  "kill_criteria": [
+   "generation looping (any 4-gram >=3 repeats in greedy probe, or comma/degenerate loop as Falcon arm)",
+   "held CE delta > +0.10 vs baseline 5.5782 OR anchor delta > +0.10 vs 5.4497 at any probe (pass band <= +0.05 both)",
+   "non-finite logits/loss",
+   "specials 200000-200004 changed or tokenizer ids past embedding",
+   "param count != expected for target geometry (live 596237755 transplant-flags / header 599064677 - state which before launch)",
+   "max_pull > 0.25 or moe_gate collapses to 0 / saturates",
+   "prism_out_rms > 0.1 x residual_rms any layer",
+   "entropy drop > 0.05 vs 3.0370 (pivot config precedent)",
+   "gate skipped for memory = build invalid, rerun chunked/GPU, never waive"
+  ],
+  "gate_protocol": {
+   "split": "frozen hash seed20261216",
+   "records": "32 held / 32 anchor",
+   "seq": 512,
+   "baselines": {
+    "held_ce": 5.5782,
+    "anchor_ce": 5.4497
+   },
+   "pass": "dCE_held<=+0.05 and dCE_anchor<=+0.05 and non-looping and finite and params_exact and specials_exact",
+   "report": "full sweep table + raw generations, no skipped gates; donor model-card benchmark bar not claimed, testing last per JD order"
+  },
+  "open_items_before_launch": [
+   "JD approval of modular assignment map (draft proposal above)",
+   "flagship header/config to VM if flagship identity claim wanted (reconcile section)",
+   "bitnet weight_scale direction preflight",
+   "moe_routed_scaling_factor canonical value",
+   "falcon variant confirmation (Base assumed)",
+   "exact-hash approval of final bind config (this draft is not it)"
+  ]
+ }
+}

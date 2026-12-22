@@ -1,0 +1,7 @@
+config hash verified a8aafa789a2ba7310b4178076eff9bee424511cd77ca916c017a55e4cc649080
+{"phase": "stage0_verify", "config_sha256": "a8aafa789a2ba7310b4178076eff9bee424511cd77ca916c017a55e4cc649080", "base_sha256": "487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92", "step90_sha256": "1ba1a5607083d2f75b1592b54e14c2b84672a9485ef249b7dae7126b178214e8", "coverage": {"phi4": {"donor_vocab": 200029, "mapped": 200029, "coverage": 1.0}, "llama": {"donor_vocab": 128256, "mapped": 128256, "coverage": 1.0}, "bitnet": {"donor_vocab": 128256, "mapped": 128256, "coverage": 1.0}, "falcon": {"donor_vocab": 131072, "mapped": 131072, "coverage": 1.0}}, "roundtrip": "pass both tokenizers", "resume_ckpt": null, "resume_stage": null, "resume_step": 0}
+{"phase": "overflow_assertions", "direct_new": 32, "runner_new": 32, "direct_200000": 0, "runner_200000": 0, "mismatches": 0, "records": 4, "runner_vocab": 273648}
+{"phase": "code_corpus", "sft_def": 1345, "text_def": 622, "excluded_fibonacci": 18, "excluded_filter": 69, "dedup": 0, "surviving": 1880}
+{"phase": "merged", "source": "/home/hatch/workspace/quillan-v56-work/union-overflow-fix-trainable-step90.safetensors", "params_artifact": 665048805, "missing": 5, "unexpected": 22, "deviation": "CPU 2+2 seq512 eval slice, batch1 seq256 train; runner-only vocab unfreeze; delta-parameter new-row training (Adam wd=0, identical updates)"}
+{"phase": "trainable_scope", "expert_params": 5849088, "new_row_params": 65984128}
+{"phase": "data_ready", "records": 300, "scanned": 456, "new_tokens_mean": 5.46}

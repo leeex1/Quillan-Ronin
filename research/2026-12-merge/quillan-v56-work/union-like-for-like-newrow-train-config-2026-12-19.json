@@ -1,0 +1,97 @@
+{
+  "adoption": "none; prep only",
+  "date": "2026-12-19",
+  "diagnosis_basis": "fix-b mask -30 moved union CE only 6.3120->6.3065; union tokenizer re-tokenizes eval (8+18 new-row IDs heldout, divergence token31-58), CE denominators/labels differ from prior 5.8444, new-row input embeddings perturb hidden states regardless logit mask, new-row labels unreachable under mask",
+  "gate_like_for_like": {
+    "encoding": "mini tokenizer encoding ONLY, IDs <200005, same records/split frozen hash seed20261216, seq512, held32/anchor32 GPU if available else CPU 2+2 slice declared deviation",
+    "logit_bias_new_rows": -30.0,
+    "pass": "held dCE<=+0.05 vs 5.8444 AND anchor dCE<=+0.05 vs 5.5277, non-looping, finite; fail here = backbone damage, kill before training",
+    "prior_bind_anchor_ce": 5.5277,
+    "prior_bind_held_ce": 5.8444,
+    "purpose": "isolate backbone/transplant intactness vs prior modular bind, unlike-tokenization confound removed",
+    "raw_generation_prompts": [
+      "The council decides",
+      "The capital of France is",
+      "def fibonacci(n):"
+    ],
+    "slice_baseline_anchor_ce": 5.5617,
+    "slice_baseline_held_ce": 5.9394
+  },
+  "gate_union_separate": {
+    "encoding": "union tokenizer encoding, same records, seq512",
+    "final_gate": "after anneal bias0: union held CE must improve vs 6.3120 and dCE<=+0.10 vs slice baseline 5.9394 (target <=+0.05), anchor likewise vs 5.5617, non-looping raw gens; masked-only pass is not adoption",
+    "reference_ce": {
+      "masked30_anchor": 5.6653,
+      "masked30_held": 6.3065,
+      "unmasked_anchor": 5.6715,
+      "unmasked_held": 6.312
+    },
+    "reported_not_gated_at_gate0": true
+  },
+  "jd_basis": "JD chose prep like-for-like gate + train new rows 2026-12-19; Mini absolute limit 0.7B",
+  "kill_criteria": [
+    "like-for-like gate0 dCE>+0.05 vs prior bind (backbone damage)",
+    "generation looping at any probe",
+    "union final bias0 dCE>+0.10 vs slice baseline or no improvement vs 6.3120",
+    "nonfinite logits/loss",
+    "specials changed",
+    "params !=665048805 or >700000000",
+    "any donor token unmapped/dropped",
+    "roundtrip failure",
+    "max mean pull >0.25",
+    "pull entropy drop >0.05 vs baseline",
+    "anneal holds >2"
+  ],
+  "launched": false,
+  "name": "union-like-for-like-gate-newrow-train-config-2026-12-19",
+  "no_launch_until_jd_exact_hash_approval": true,
+  "no_push": true,
+  "open_items_jd": [
+    "exact-hash approval before launch",
+    "Falcon Base vs Instruct confirm (Falcon3-1B-Base on VM)"
+  ],
+  "param_budget": {
+    "absolute_limit": 700000000,
+    "added_params": 65984128,
+    "added_rows": 73643,
+    "base_params": 599064677,
+    "headroom": 34951195,
+    "total_params": 665048805,
+    "verdict": "665048805<=700000000 PASS; mask adds no params; no other additions"
+  },
+  "prior_failed_configs": [
+    "74a59c4aa441afe5d55fffc657584bf422bc9a8a7d8367a78de839f8a9c9cbfb",
+    "aecdcab753871e4880cba0269e37e0251a1d45e9487f7c29a69dd337ce8293c4"
+  ],
+  "stages": [
+    "stage0 verify artifact hash/coverage/params",
+    "stage1 like-for-like gate0 mini-encoding bias-30 + union CE reported separate",
+    "stage2 stage A masked new-row input training",
+    "stage3 stage B anneal",
+    "stage4 final gates both encodings bias0, report, no adoption/push without JD"
+  ],
+  "start_artifact": "donors/quillan_mini_union273648_modular4donor.safetensors sha256 487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92",
+  "tokenizer": {
+    "coverage": "100% all four donors zero dropped",
+    "mini_vocab_rows_old": 200005,
+    "new_rows": "200005-273647 (73643 rows)",
+    "type": "byte-level BPE",
+    "union_vocab": 273648
+  },
+  "training": {
+    "data": "union-encoded batches seq256 containing new-row tokens as inputs (donor-token-bearing text from clean dataset re-encoded union; report new-row token frequency per batch); labels existing+new tokens",
+    "probes": "every 10 steps: like-for-like CE, union CE, raw gens bias-current + bias0 shadow, pull entropy/max, new-row norm stats",
+    "stage_A_masked_input_train": {
+      "bias": -30.0,
+      "lr": "new rows 1e-5, experts 2e-6",
+      "signal": "input-side: loss on following tokens trains new-row input embeddings while mask prevents softmax steal / unreachable-label penalty excluded from loss (mask new-row label positions in stage A)",
+      "steps": "0-30"
+    },
+    "stage_B_anneal": {
+      "advance_rule": "advance only if probe like-for-like non-looping dCE<=+0.05 vs prior bind AND union CE not worsening >+0.05 vs previous probe; max 2 holds then kill",
+      "lr": "new rows 5e-6, experts 2e-6",
+      "schedule": "bias -12->-6 steps31-40, -6->-3 steps41-60, -3->0 steps61-90; new-row label positions included once bias>=-12"
+    },
+    "trainable": "new-row embeddings 200005-273647 (tied embed/head rows) + council experts only; backbone frozen, existing embedding rows frozen"
+  }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "label": "gate_on_council_off_baseline",
+    "ce": 5.524232387542725,
+    "pull_entropy_mean": 3.135429620742798,
+    "pull_entropy_min_layer": 2.0566048622131348,
+    "effective_experts": 22.99851417541504,
+    "max_pull_share_mean": 0.16740579903125763,
+    "max_mean_pull": 0.06578754633665085,
+    "pull_min": 0.0004850291006732732,
+    "frac_pull_below_floor": 0.008910334669053555,
+    "cluster_shares_pooled": [
+      0.203,
+      0.287,
+      0.2406,
+      0.2693
+    ],
+    "cluster_shares_layer0": [
+      0.0762,
+      0.6452,
+      0.1729,
+      0.1057
+    ],
+    "cluster_shares_layer_last": [
+      0.1946,
+      0.1481,
+      0.1803,
+      0.477
+    ],
+    "logits_abs_mean": 2.6376235485076904,
+    "seconds": 13.7
+  },
+  {
+    "label": "gate_on_council_on",
+    "ce": 5.527183532714844,
+    "pull_entropy_mean": 3.200472831726074,
+    "pull_entropy_min_layer": 2.390798807144165,
+    "effective_experts": 24.544132232666016,
+    "max_pull_share_mean": 0.15420931577682495,
+    "max_mean_pull": 0.060884781181812286,
+    "pull_min": 0.0035294254776090384,
+    "frac_pull_below_floor": 0.0,
+    "cluster_shares_pooled": [
+      0.197,
+      0.2901,
+      0.2529,
+      0.26
+    ],
+    "cluster_shares_layer0": [
+      0.0847,
+      0.5635,
+      0.1961,
+      0.1556
+    ],
+    "cluster_shares_layer_last": [
+      0.1632,
+      0.1312,
+      0.1772,
+      0.5285
+    ],
+    "logits_abs_mean": 2.641249895095825,
+    "seconds": 8.9
+  }
+]

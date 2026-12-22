@@ -1,0 +1,386 @@
+{
+  "phi4": {
+    "ce": {
+      "like_heldout": {
+        "ce": 12.127786072207169,
+        "nll": 6027.509677886963,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 197.1383399963379,
+            "tokens": 16,
+            "ce": 12.321146249771118,
+            "ids_len": 207,
+            "prefix_len": 191
+          },
+          {
+            "nll": 5830.371337890625,
+            "tokens": 481,
+            "ce": 12.121354132828742,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "like_anchor": {
+        "ce": 12.168224724390173,
+        "nll": 5658.224496841431,
+        "tokens": 465,
+        "per_record": [
+          {
+            "nll": 24.64530372619629,
+            "tokens": 2,
+            "ce": 12.322651863098145,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5633.579193115234,
+            "tokens": 463,
+            "ce": 12.167557652516704,
+            "ids_len": 488,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "union_heldout": {
+        "ce": 12.466113883005061,
+        "nll": 6195.658599853516,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 201.7725830078125,
+            "tokens": 16,
+            "ce": 12.610786437988281,
+            "ids_len": 199,
+            "prefix_len": 183
+          },
+          {
+            "nll": 5993.886016845703,
+            "tokens": 481,
+            "ce": 12.461301490323708,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "union_anchor": {
+        "ce": 12.511228665287458,
+        "nll": 5742.653957366943,
+        "tokens": 459,
+        "per_record": [
+          {
+            "nll": 25.28414535522461,
+            "tokens": 2,
+            "ce": 12.642072677612305,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5717.369812011719,
+            "tokens": 457,
+            "ce": 12.51065604378932,
+            "ids_len": 482,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "pooled_union_ce": 12.487774641443995,
+      "pooled_union_tokens": 956
+    },
+    "delta_pooled_union": -0.013891355761922242,
+    "delta_like_held": -0.0826857353839845,
+    "delta_like_anchor": -0.002238681752194438,
+    "delta_union_held": -0.047200270102058184,
+    "delta_union_anchor": 0.022175159329682614,
+    "method": "zero donor contribution; weights/signs/pair+stage denominators/target_rms/alphas/embed/head/ln held exact; no survivor renormalization"
+  },
+  "llama": {
+    "ce": {
+      "like_heldout": {
+        "ce": 12.403251743892309,
+        "nll": 6164.4161167144775,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 196.7191562652588,
+            "tokens": 16,
+            "ce": 12.294947266578674,
+            "ids_len": 207,
+            "prefix_len": 191
+          },
+          {
+            "nll": 5967.696960449219,
+            "tokens": 481,
+            "ce": 12.406854387628313,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "like_anchor": {
+        "ce": 12.48470947921917,
+        "nll": 5805.389907836914,
+        "tokens": 465,
+        "per_record": [
+          {
+            "nll": 24.520584106445312,
+            "tokens": 2,
+            "ce": 12.260292053222656,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5780.869323730469,
+            "tokens": 463,
+            "ce": 12.485678884947017,
+            "ids_len": 488,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "union_heldout": {
+        "ce": 12.668072844415123,
+        "nll": 6296.032203674316,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 201.37442779541016,
+            "tokens": 16,
+            "ce": 12.585901737213135,
+            "ids_len": 199,
+            "prefix_len": 183
+          },
+          {
+            "nll": 6094.657775878906,
+            "tokens": 481,
+            "ce": 12.670806186858433,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "union_anchor": {
+        "ce": 12.746680074787347,
+        "nll": 5850.726154327393,
+        "tokens": 459,
+        "per_record": [
+          {
+            "nll": 25.099475860595703,
+            "tokens": 2,
+            "ce": 12.549737930297852,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5825.626678466797,
+            "tokens": 457,
+            "ce": 12.747541966010496,
+            "ids_len": 482,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "pooled_union_ce": 12.705814182010156,
+      "pooled_union_tokens": 956
+    },
+    "delta_pooled_union": 0.20414818480423946,
+    "delta_like_held": 0.19277993630115553,
+    "delta_like_anchor": 0.3142460730768022,
+    "delta_union_held": 0.1547586913080039,
+    "delta_union_anchor": 0.257626568829572,
+    "method": "zero donor contribution; weights/signs/pair+stage denominators/target_rms/alphas/embed/head/ln held exact; no survivor renormalization"
+  },
+  "falcon": {
+    "ce": {
+      "like_heldout": {
+        "ce": 12.315855843680245,
+        "nll": 6120.980354309082,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 197.40161895751953,
+            "tokens": 16,
+            "ce": 12.33760118484497,
+            "ids_len": 207,
+            "prefix_len": 191
+          },
+          {
+            "nll": 5923.5787353515625,
+            "tokens": 481,
+            "ce": 12.315132505928405,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "like_anchor": {
+        "ce": 12.328226954962618,
+        "nll": 5732.625534057617,
+        "tokens": 465,
+        "per_record": [
+          {
+            "nll": 24.169937133789062,
+            "tokens": 2,
+            "ce": 12.084968566894531,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5708.455596923828,
+            "tokens": 463,
+            "ce": 12.329277747135698,
+            "ids_len": 488,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "union_heldout": {
+        "ce": 12.62672805018588,
+        "nll": 6275.483840942383,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 202.5402374267578,
+            "tokens": 16,
+            "ce": 12.658764839172363,
+            "ids_len": 199,
+            "prefix_len": 183
+          },
+          {
+            "nll": 6072.943603515625,
+            "tokens": 481,
+            "ce": 12.625662377371361,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "union_anchor": {
+        "ce": 12.644034512422184,
+        "nll": 5803.611841201782,
+        "tokens": 459,
+        "per_record": [
+          {
+            "nll": 24.8203067779541,
+            "tokens": 2,
+            "ce": 12.41015338897705,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5778.791534423828,
+            "tokens": 457,
+            "ce": 12.64505806219656,
+            "ids_len": 482,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "pooled_union_ce": 12.635037324418583,
+      "pooled_union_tokens": 956
+    },
+    "delta_pooled_union": 0.1333713272126662,
+    "delta_like_held": 0.10538403608909164,
+    "delta_like_anchor": 0.15776354882025068,
+    "delta_union_held": 0.11341389707876104,
+    "delta_union_anchor": 0.15498100646440882,
+    "method": "zero donor contribution; weights/signs/pair+stage denominators/target_rms/alphas/embed/head/ln held exact; no survivor renormalization"
+  },
+  "bitnet": {
+    "ce": {
+      "like_heldout": {
+        "ce": 12.286932156599264,
+        "nll": 6106.605281829834,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 195.88402938842773,
+            "tokens": 16,
+            "ce": 12.242751836776733,
+            "ids_len": 207,
+            "prefix_len": 191
+          },
+          {
+            "nll": 5910.721252441406,
+            "tokens": 481,
+            "ce": 12.288401772227456,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "like_anchor": {
+        "ce": 12.249436294391591,
+        "nll": 5695.98787689209,
+        "tokens": 465,
+        "per_record": [
+          {
+            "nll": 23.39482879638672,
+            "tokens": 2,
+            "ce": 11.69741439819336,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5672.593048095703,
+            "tokens": 463,
+            "ce": 12.251820838219661,
+            "ids_len": 488,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "union_heldout": {
+        "ce": 12.597318238655566,
+        "nll": 6260.867164611816,
+        "tokens": 497,
+        "per_record": [
+          {
+            "nll": 201.08020782470703,
+            "tokens": 16,
+            "ce": 12.56751298904419,
+            "ids_len": 199,
+            "prefix_len": 183
+          },
+          {
+            "nll": 6059.786956787109,
+            "tokens": 481,
+            "ce": 12.598309681470083,
+            "ids_len": 512,
+            "prefix_len": 31
+          }
+        ]
+      },
+      "union_anchor": {
+        "ce": 12.55661791134504,
+        "nll": 5763.487621307373,
+        "tokens": 459,
+        "per_record": [
+          {
+            "nll": 24.023082733154297,
+            "tokens": 2,
+            "ce": 12.011541366577148,
+            "ids_len": 36,
+            "prefix_len": 34
+          },
+          {
+            "nll": 5739.464538574219,
+            "tokens": 457,
+            "ce": 12.559003366683193,
+            "ids_len": 482,
+            "prefix_len": 25
+          }
+        ]
+      },
+      "pooled_union_ce": 12.577776972718818,
+      "pooled_union_tokens": 956
+    },
+    "delta_pooled_union": 0.07611097551290058,
+    "delta_like_held": 0.07646034900811038,
+    "delta_like_anchor": 0.07897288824922377,
+    "delta_union_held": 0.08400408554844674,
+    "delta_union_anchor": 0.06756440538726416,
+    "method": "zero donor contribution; weights/signs/pair+stage denominators/target_rms/alphas/embed/head/ln held exact; no survivor renormalization"
+  }
+}

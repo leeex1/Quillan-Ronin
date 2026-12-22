@@ -1,0 +1,33 @@
+{
+  "run_id": "v56-mini-handwritten-prism-ab",
+  "launched": false,
+  "purpose": "Adoption A/B for hand-written prism program #4; JD exact approval required before launch. Evaluator slice CE +0.056 at amplitude 0.5 exceeds plan kill +0.05, so A/B should include amplitude 0.25 arm or defer adoption.",
+  "base": "gate+council-on Mini; verify full base config + ABC verdict before launch",
+  "arms": {
+    "A_off": {
+      "use_handwritten_moe_gate": true,
+      "use_handwritten_council_circuit": true,
+      "use_handwritten_prism": false
+    },
+    "B_on_025": {
+      "use_handwritten_prism": true,
+      "handwritten_prism_amplitude": 0.25,
+      "apply": "quillan_handwritten_prism.apply_handwritten_prism(model.h, amplitude=0.25) AFTER checkpoint load"
+    },
+    "C_on_05": {
+      "use_handwritten_prism": true,
+      "handwritten_prism_amplitude": 0.5,
+      "apply": "apply_handwritten_prism(model.h, amplitude=0.5) AFTER checkpoint load"
+    }
+  },
+  "metrics": [
+    "heldout pure CE",
+    "anchor CE",
+    "generation looping",
+    "shard share vs written L1 + shard entropy",
+    "pull entropy/max pull"
+  ],
+  "kill": "base kill criteria plus evaluator CE regression >+0.05, pull entropy drop >0.05, max mean pull >25%; stop on hash mismatch",
+  "runner_wiring_needed": "colab_runner must accept prism keys and apply post-load; not yet wired -- do not launch until wired + hash recomputed + JD approves exact hash",
+  "config_sha256": "712db0e9d7307f8d77965b6804bf2a56d079555014d415c2be4880d4ac2809e4"
+}

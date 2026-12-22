@@ -1,0 +1,107 @@
+{
+  "adoption": "none; prep only, not launched",
+  "backbone_lora": {
+    "drift_bound": "merged per-layer delta Frobenius norm reported every probe; kill if any layer delta F-norm > 2.0 (declared, ~small vs weight norm) or CE/pull kill fires first",
+    "init": "A random small, B zero (zero delta at start, gate0 reproduction exact)",
+    "lr": "1e-6 peak, 5-step warmup, cosine to 5e-7, wd=0; historical evidence: backbone full LR 2e-6 poison / 2e-7 stable (ABC diagnostic) \u2014 LoRA rank4 at 1e-6 is the declared compromise, CE kill bounds guard it",
+    "params": "per layer q/v/o 3*(896+896)*4=21504 + down (4864+896)*4=23040 = 44544; x8 layers = 356,352 adapter params during training; MERGED into backbone at checkpoint, merged total exactly 665,048,805 (adapter never shipped separate; even unmerged 665,405,157 < 0.7B cap)",
+    "scope": "layers 16-23 (last 8 of 24), q_proj/v_proj/o_proj/down_proj, rank 4, alpha 8, dropout 0",
+    "why": "two scope expansions (experts-only, +loop rows) both failed to break attractors before pull collapse; loop rows used 2% of drift budget. Attractors plausibly live in late-layer hidden-state dynamics. Backbone LoRA is the next scope, smallest rank, late layers only."
+  },
+  "binding_constraints": {
+    "added_params_merged": 0,
+    "donor_token_coverage": "100% all four, preserve exact",
+    "geometry": "Quillan geometry; donor knowledge modular transplant, not donor base/shape",
+    "mini_absolute_cap": 700000000,
+    "moe_gate": "frozen handwritten 0.05, dense-pull 34 preserved",
+    "specials": "frozen exact rows 200000-200004",
+    "tied_head": "lm_head.weight=wte.weight verified; loop-row delta moves embedding+head together",
+    "total_params_merged": 665048805,
+    "vocab": 273648
+  },
+  "date": "2026-12-20",
+  "failure_evidence_predeclared": [
+    "gen pull collapses again (drop>0.05 own baseline) before looping breaks => bound was not the binding constraint; anti-loop pressure itself collapses expert diversity on generated text; next lever WSP anti-loop program or larger SFT, not more scope",
+    "looping persists 9/9 through step90 with pull/CE healthy => rank4 late-layer LoRA insufficient; attractors deeper (full backbone / data scale)",
+    "CE kills first => backbone LR too hot despite LoRA; historical poison evidence confirmed at 1e-6",
+    "gated prompts break, reported general still loop / substitute-token cycles => attractor general, prompt-local fix only",
+    "code breaks, council/capital persist or vice versa => domain-local only"
+  ],
+  "final_gate_pass": [
+    "3/3 primary non-looping 48tok raw greedy bias0 both encodings, >=2/3 secondary",
+    "like held<=5.8660 anchor<=5.5428; union held<=6.1568 anchor<=5.6150",
+    "pull both measurements within own-baseline bounds; drift bounds; params merged 665048805 exact; coverage 100%; raw gens verbatim; bound artifact ONLY on pass"
+  ],
+  "jd_basis": "JD direction 2026-12-20: continue after loop-token unfreeze KILL step25; exact-hash approval of THIS config required, prior approvals do not carry",
+  "kill_criteria": [
+    "gate0 reproduction/specials/params/coverage/overflow fail, or gen baseline >0.01 from 3.281 (stop-report)",
+    "any probe nonfinite, max mean pull>0.25, CE pull drop>0.05 vs 3.3174, gen pull drop>0.05 vs locked gate0 gen baseline",
+    "loop-row L2>0.10 or cosine<0.998; LoRA layer delta F-norm>2.0",
+    "like dCE>+0.05 vs 5.8460/5.5228 or union regress>+0.05 vs 6.1568/5.6150",
+    "final: any primary looping 48tok bias0 either encoding, secondary <2/3, CE bounds, specials/params/coverage break"
+  ],
+  "launched": false,
+  "loop_definition": "greedy 48tok bias0 no repetition penalty; looping if period<=4 cycle >=4 repeats OR token 6-gram repeats OR same token >=8 consecutive",
+  "name": "union-backbone-lora-genpull-rederived-config-2026-12-20",
+  "no_launch_until_jd_exact_hash_approval": true,
+  "no_push": true,
+  "open_items_jd": [
+    "exact-hash approval of this config",
+    "Falcon Base vs Instruct confirm (not blocking)"
+  ],
+  "originals_untouched": true,
+  "prior_runs": [
+    {
+      "config_sha256": "980b7d6d90c4d2320e0b30805793b9503f6c83bab92b609d668fbe84536691d1",
+      "verdict": "KILL s2-45 gen-probe pull 3.1404 drop0.177; CE-probe pull ~3.31 healthy; 9/9 looping"
+    },
+    {
+      "config_sha256": "89cd2ad3f20960eb457a8d43f4924253803cd8526a3d7d48f11babe50538971b",
+      "verdict": "KILL s1-25 gen-probe pull 3.1423 drop0.1751; CE-probe pull 3.3113 healthy; 8/9 looping, factorial broke; loop-row drift max0.00207/0.10"
+    }
+  ],
+  "pull_bound_rederivation_DECLARED": {
+    "data": {
+      "ce_probe_pull": "gate0 3.3158/3.3143; all CE probes both runs 3.3099-3.3152 (stable, never approached bound)",
+      "gen_probe_pull_collapse": "amended s2-45 3.1404; loop-token s1-25 3.1423",
+      "gen_probe_pull_early": "amended s2-5/15/25/35 ~3.281; loop-token s1-5 3.2823, s1-15 3.2809",
+      "measurement_offset": "gen-probe reads ~0.033-0.036 below CE baseline from the earliest probes, before any CE damage; old bound therefore left only ~0.014 of real headroom on gen measurement"
+    },
+    "early_warning": "drop >0.035 from own baseline either measurement = prominent ledger warning, no mid-run improvisation",
+    "gate0_gen_baseline_rule": "measure gen-probe pull at gate0 before any training step; if it differs from 3.281 by >0.01, STOP and report before training (bound derivation invalid); floor locked from measured gate0 value, never adjusted mid-run",
+    "max_mean_pull": "<=0.25 unchanged",
+    "new_bound": "each measurement judged against ITS OWN baseline, same 0.05 width: CE-probe floor 3.3174-0.05=3.2674 (unchanged); gen-probe floor = gate0 gen-probe baseline measured pre-training in this run, expected ~3.281, floor ~3.231",
+    "not_loosening_proof": "both historical collapses (3.1404, 3.1423) are drop ~0.14 from gen baseline 3.281 and would STILL kill under re-derived bound; no past verdict changes; width 0.05 unchanged, only baseline corrected per measurement",
+    "old_bound": "drop <=0.05 vs 3.3174 applied to BOTH CE-probe and gen-probe measurements"
+  },
+  "start_point": {
+    "chosen": "stage1-step90 floor 29d4f36ae016b931f1761e21be6b5e2af122bf2ec6aa1a5e7936ac943a4d14a2 merged on union base 487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92",
+    "gate0": "CE reproduction +/-0.005 (like 5.8431/5.5170 union 6.1559/5.6113), CE pull 3.3143+/-0.01, gen pull baseline measured+locked per rule above, specials/params/coverage/overflow/KV equivalence, baseline looping recorded not killed",
+    "why": "clean floor, single-variable vs loop-token run = backbone LoRA scope + declared bound recalibration (measurement only, no training change from bound itself until a probe that would have killed under old calibration)"
+  },
+  "trainable_scope": {
+    "backbone_lora": 356352,
+    "experts_lora": 5849088,
+    "implementation": "delta-parameter loop/new rows as prior runs; LoRA adapters merged at probe/checkpoint then re-zeroed-equivalent state saved; all other existing rows frozen, no gradient path",
+    "loop_rows_54": 48384,
+    "new_rows": 65984128,
+    "total_trainable": 72237952
+  },
+  "training": {
+    "corpus_exclusions": "identical: code surviving 1861, general 38044 expected; fibonacci/gate strings/continuations/eval excluded; code<500 or general<5000 kill pre-training",
+    "lr": {
+      "backbone_lora": "1e-6 peak warmup5 cosine->5e-7 wd0",
+      "experts": "5e-6->2e-6 cosine wd0.01",
+      "grad_clip": 1.0,
+      "loop_rows": "1e-5->5e-6 wd0",
+      "new_rows": "5e-6 const wd0"
+    },
+    "mix": "40% code CE / 40% general CE / 20% union replay, unlikelihood 0.5 repeat positions frozen rollouts 6 gated prompts (identical to loop-token run for attribution)",
+    "probes": "every 5 steps gens 9 prompts mini (+both encodings CE probes), pull both measurements vs own baselines, drift loop rows + LoRA delta norms; CE every 10; checkpoint every probe; rollback last passing, floor s1-90",
+    "steps": 90
+  },
+  "venue": {
+    "fallback": "VM CPU declared slice eval2+2 seq512 batch1 seq256 seed20261216",
+    "primary": "Colab T4 remaining credits JD-authorized 2026-12-20, stop after download verify none billing"
+  }
+}

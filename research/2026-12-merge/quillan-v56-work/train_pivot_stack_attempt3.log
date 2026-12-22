@@ -1,0 +1,65 @@
+ARM pivot-experts-stack-lr2e6 v56-mini-pivot-experts-stack-lr2e6 baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+cro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "c9c0da2d8204abb06b49c991752350eeed37110ddb32ece2f0f9830e7df46831",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-pivot-experts-stack-lr2e6",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "experts_only",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "c9c0da2d8204abb06b49c991752350eeed37110ddb32ece2f0f9830e7df46831",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH c9c0da2d8204abb06b49c991752350eeed37110ddb32ece2f0f9830e7df46831
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-pivot-experts-stack-lr2e6 --gradient-scope experts_only --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-6 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.025 --expert-train-eval-parity --use-handwritten-council-circuit --use-handwritten-format-circuit --max-steps 200 --approval /content/approval-pivot-stack.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[handwritten-gate] applied 24 layers target_g 0.0125->0.0250
+[handwritten-council] priors applied 24 layers floor=0.1
+[handwritten-format] boost=4.0 offsets=[0.0, 0.0, 0.0, 0.0]
+[memory-gate] fits_budget est 8.505 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797700560.2166445, "event": "segment_start", "step": 0, "max_steps": 200, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 5849088, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_conf
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.066449820995331, "eff_experts_per_token": 21.465560658500166, "max_mean_pull": 0.17879, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797700791.0456629, "event": "probe", "step": 5, "train_loss": 6.22272327542305, "lr": 1e-06, "grad_norm_pre_clip": 2.852595090866089, "heldout_ce": 5.519009527925092, "heldout_ppl": 249.38790306636662, "anchor_ce": 5.39901074479986, "tokens_seen": 163840, "weight_decay": 0.01
+PULL_CAPTURE {"entropy_per_token": 3.067340075969696, "eff_experts_per_token": 21.484678989485875, "max_mean_pull": 0.1782675, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797701014.4025116, "event": "probe", "step": 10, "train_loss": 6.492394864559174, "lr": 2e-06, "grad_norm_pre_clip": 2.4175117015838623, "heldout_ce": 5.518017570727599, "heldout_ppl": 249.14064359663246, "anchor_ce": 5.398044105335844, "tokens_seen": 327680, "weight_decay": 
+PULL_CAPTURE {"entropy_per_token": 3.0689088106155396, "eff_experts_per_token": 21.518409199728914, "max_mean_pull": 0.17746, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797701246.4149597, "event": "probe", "step": 15, "train_loss": 6.338998198509216, "lr": 1.998032264496897e-06, "grad_norm_pre_clip": 1.5695364475250244, "heldout_ce": 5.516617038406832, "heldout_ppl": 248.79195830236606, "anchor_ce": 5.39661298378455, "tokens_seen": 491520, "
+PULL_CAPTURE {"entropy_per_token": 3.06980299949646, "eff_experts_per_token": 21.53765932731277, "max_mean_pull": 0.1769775, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797701472.328589, "event": "probe", "step": 20, "train_loss": 6.505539387464523, "lr": 1.9900530835413218e-06, "grad_norm_pre_clip": 1.805195927619934, "heldout_ce": 5.515436457383688, "heldout_ppl": 248.49841254905098, "anchor_ce": 5.39541277065893, "tokens_seen": 655360, "w
+[ledger] {"run_id": "v56-mini-pivot-experts-stack-lr2e6", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797701489.9145174, "event": "checkpoint", "step": 20, "weights": "model.safetensors", "dir": "/content/work/runs/v56-mini-pivot-experts-stack-lr2e6/step-000020", "weights_sha256": "8c98d71b2cb36bde09c67edcba0a6e5099f1e37c6954b8353dbd7ed18774ad65"}

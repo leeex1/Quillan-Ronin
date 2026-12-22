@@ -1,0 +1,27 @@
+EXIT 3
+ith OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:14.905770900 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:15.844208986 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:15.844687438 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:16.093854457 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:16.094294886 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:17.039416369 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:17.039812122 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:18.961586487 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:18.961994559 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:19.887984147 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[W1217 03:49:19.888412940 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 926023680, total: 23659151360).
+[ledger] {"run_id": "v56-mini-seg-002", "label": "real mini checkpoint + staging data", "lane": "wsp+gradient", "ts": 1797479366.795056, "event": "probe", "step": 20, "train_loss": 6.552225410938263, "heldout_ce": 7.324464697290111, "heldout_ppl": 1516.9616476021906, "anchor_ce": 7.590633302940496, "tokens_seen": 716800, "gen_looping": true, "gen_text": ".3. 3. 3. 3. 3. 3. 3. 3. 3. 3. ", "action": "kill", 
+[ledger] {"run_id": "v56-mini-seg-002", "label": "real mini checkpoint + staging data", "lane": "wsp+gradient", "ts": 1797479394.7573957, "event": "segment_end", "final_step": 20, "tokens_seen": 716800, "end_reason": "gen_check looping/degenerate"}
+{
+  "segment": {
+    "final_step": 20,
+    "tokens_seen": 716800,
+    "end_reason": "gen_check looping/degenerate",
+    "verdict": {
+      "action": "kill",
+      "reason": "gen_check looping/degenerate"
+    }
+  }
+}
+

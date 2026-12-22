@@ -1,0 +1,146 @@
+{
+    "adoption": "none; prep only",
+    "alignment": {
+        "alpha_caps_measured": {
+            "backbone_normrescaled_max": 0.02,
+            "embed_max": 0.1,
+            "falcon_embed_or_head_max": 0.1,
+            "falcon_embed_plus_head_each_max": 0.05
+        },
+        "direction": "per-donor ridge/Procrustes alignment on exact token rows for embed/head; per-layer activation-matched Procrustes for backbone, calibration >=512 sentences seq>=128 (>=65k tokens)",
+        "norm_match_mandatory": "per-tensor donor norm rescaled to owner norm before any blend; embed/head delta per-row cap 0.35x owner row norm",
+        "oscillator_pre_shaping": "rejected at approved gains (+0.332 CE donor-geometry proof); reduced gains only with new gate",
+        "pair_preserving": "head_dim RoPE pairs and SwiGLU gate/up/down neuron pairing preserved in selection"
+    },
+    "council_graft_bounded": {
+        "experts_identity_at_init_lora_B": 0,
+        "handwritten_gate_target": 0.05,
+        "parity": "gate/parity on",
+        "prism_rms_cap": "prism out RMS <=0.1x residual RMS (x0.05 destroyed CE 12.88 in proof body)",
+        "prism_w_gate_multiplier": 0.002,
+        "router": "dense_pull all 34 every token"
+    },
+    "date": "2026-12-19",
+    "donors": {
+        "bitnet": {
+            "exact_row_overlap": 103245,
+            "geometry": "30L/2560/6912 ternary",
+            "role_proposal": "ternary/STE expert knowledge + council seats 18-25; effective weight = ternary / weight_scale (divide verified)",
+            "vocab": 128256
+        },
+        "falcon": {
+            "exact_row_overlap": 77988,
+            "geometry": "18L/2048/8192 head_dim256 untied head",
+            "role_proposal": "council seats 26-33 + embed/head knowledge as separate capped deltas; NEVER average embed+lm_head (cos 0.005); variant Base-vs-Instruct confirm owed",
+            "vocab": 131072
+        },
+        "llama": {
+            "exact_row_overlap": 103245,
+            "geometry": "16L/2048/8192 head_dim64",
+            "role_proposal": "attention direction (head_dim matches Quillan 64) + instruction FFN + council seats 9-17",
+            "vocab": 128256
+        },
+        "phi4": {
+            "exact_row_overlap": 200000,
+            "geometry": "32L/3072/8192",
+            "role_proposal": "embed primary + FFN reasoning neurons + council seats 0-8",
+            "vocab": 200064
+        }
+    },
+    "falcon_fix_measured_2026_12_19": {
+        "alignment_cos_holdout": {
+            "embed": 0.7852,
+            "head": 0.8367
+        },
+        "mini_geometry_arms_slice_seq512_2plus2": {
+            "baseline_owner": {
+                "anchor_ce": 5.5617,
+                "held_ce": 5.9394,
+                "looping": false
+            },
+            "falcon_embed_a0.1": {
+                "anchor_ce": 5.6002,
+                "held_ce": 5.9406,
+                "looping": false
+            },
+            "falcon_embed_a0.25": {
+                "anchor_ce": 5.7606,
+                "held_ce": 6.0268,
+                "looping": false
+            },
+            "falcon_embed_head_a0.05": {
+                "anchor_ce": 5.5958,
+                "held_ce": 5.9401,
+                "looping": false
+            },
+            "falcon_embed_head_a0.1": {
+                "anchor_ce": 5.653,
+                "held_ce": 5.9645,
+                "looping": false
+            },
+            "falcon_head_a0.1": {
+                "anchor_ce": 5.5967,
+                "held_ce": 5.9472,
+                "looping": false
+            }
+        },
+        "root_cause_donor_body_fail": "untied embed/lm_head averaged into tied head; embed-head row cos mean 0.0053, embed median norm 2.2977, head median norm 3.5549; averaging corrupts both",
+        "verdict": "separate capped deltas are safe/non-looping at alpha<=0.1 but buy no CE gain alone; Falcon value must come via council seats + training bind, not wte delta"
+    },
+    "gate": {
+        "anchor_records": 32,
+        "baseline_anchor_ce": 5.4497,
+        "baseline_held_ce": 5.5782,
+        "held_records": 32,
+        "pass": "dCE held<=+0.05 and anchor<=+0.05, non-looping, finite, specials exact, params exact",
+        "seq": 512,
+        "split": "frozen hash seed20261216"
+    },
+    "jd_correction": "Four donors combine into single modular Quillan starting point. Donor geometries mismatched; make geometry match Quillan geometry. Donor knowledge transplanted into Quillan geometry internally, NOT taking donor base/shape. Llama-geometry transplant is proof pattern only, not final shape.",
+    "kill_criteria": [
+        "generation looping",
+        "dCE > +0.10 held or anchor",
+        "nonfinite logits",
+        "specials 200000-200004 changed",
+        "param count mismatch",
+        "max mean pull > 0.25",
+        "pull entropy drop > 0.05 vs baseline"
+    ],
+    "launched": false,
+    "modular_principle": "Per-module transplant, not flat donor mean. Orthogonal donor directions (backbone cos~0 vs owner, norm 9.21x attn / 20.75x FFN) cancel/destroy when averaged or blended unscaled. Each donor module keeps its own direction in its assigned Quillan module (embed rows, attn roles, FFN neuron sets, council expert seats); council dense-pull mixes at runtime, not in weight space.",
+    "name": "modular-4donor-training-bind-config-2026-12-19",
+    "no_push": true,
+    "no_training_until_jd_exact_hash_approval": true,
+    "open_items_jd": [
+        "per-module donor assignment approval",
+        "Falcon Base vs Instruct confirm",
+        "exact-hash approval before any training launch",
+        "flagship header tensor table from PC if reconcile required"
+    ],
+    "param_reconcile": {
+        "diff": 14848666,
+        "flagship_header": 1574105845,
+        "llama_geometry_proof_body": 1559257179,
+        "verdict": "UNRECONCILED on VM; no flagship header/config on VM; pocket_dfa buffer 4194304 plausible part, 10654362 unexplained; proof body is distinct measured body, not adopted shape"
+    },
+    "target_geometry": {
+        "dense_pull_experts": 34,
+        "ffn": 4864,
+        "head_dim": 64,
+        "heads": 14,
+        "hidden": 896,
+        "kv_heads": 2,
+        "layers": 24,
+        "model": "Quillan Mini",
+        "params_header": 599064677,
+        "params_live_unique": 596237755,
+        "tied_lm_head": true,
+        "vocab": 200005
+    },
+    "training_bind_stages_proposal": [
+        "stage0 gate0 slice + full 32/32 seq512 gate on GPU before any adoption claim",
+        "stage1 experts-only bind lr2e-6 (generation-safe measured; backbone gate-open loops by step25 in prior recipes)",
+        "stage2 council gate/prism gain ramp within bounded caps, entropy/max-pull monitored",
+        "stage3 backbone unfreeze only on separate JD exact-hash approval"
+    ]
+}

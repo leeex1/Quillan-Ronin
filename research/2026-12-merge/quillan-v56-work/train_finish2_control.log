@@ -1,0 +1,75 @@
+ARM control v56-mini-finish2-control baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "6c1cf525d21a5b90d3fc378d3714f641932516fa0cbd5dbcf358b4ac00f5e54d",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-finish2-control",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "6c1cf525d21a5b90d3fc378d3714f641932516fa0cbd5dbcf358b4ac00f5e54d",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 6c1cf525d21a5b90d3fc378d3714f641932516fa0cbd5dbcf358b4ac00f5e54d
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-finish2-control --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-7 --aux-loss-scale 1.0 --max-steps 20 --approval /content/approval-control.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797628009.0366924, "event": "segment_start", "step": 0, "max_steps": 20, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config_stage"
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.0386916995048523, "eff_experts_per_token": 20.877910778449014, "max_mean_pull": 0.172745, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797628442.736099, "event": "probe", "step": 5, "train_loss": 6.276727229356766, "lr": 1e-07, "grad_norm_pre_clip": 61.547481536865234, "heldout_ce": 5.570064555386022, "heldout_ppl": 262.45104132170616, "anchor_ce": 5.442381180347619, "tokens_seen": 163840, "weight_decay": 0.01, "gen_l
+PULL_CAPTURE {"entropy_per_token": 3.042318046092987, "eff_experts_per_token": 20.953758761385703, "max_mean_pull": 0.1708925, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797628862.5750482, "event": "probe", "step": 10, "train_loss": 6.565516769886017, "lr": 2e-07, "grad_norm_pre_clip": 59.57410430908203, "heldout_ce": 5.560363607807164, "heldout_ppl": 259.9173271124708, "anchor_ce": 5.4353726216243174, "tokens_seen": 327680, "weight_decay": 0.01, "gen_
+PULL_CAPTURE {"entropy_per_token": 3.0461021065711975, "eff_experts_per_token": 21.033199260818648, "max_mean_pull": 0.168945, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797629303.0282433, "event": "probe", "step": 15, "train_loss": 6.376086562871933, "lr": 1.3781152949374527e-07, "grad_norm_pre_clip": 38.602027893066406, "heldout_ce": 5.56628984622395, "heldout_ppl": 261.4622323786032, "anchor_ce": 5.444827215366756, "tokens_seen": 491520, "weight_dec
+PULL_CAPTURE {"entropy_per_token": 3.048421084880829, "eff_experts_per_token": 21.082031392129753, "max_mean_pull": 0.1679275, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797629732.1036434, "event": "probe", "step": 20, "train_loss": 6.527525454759598, "lr": 2.4404913533436182e-08, "grad_norm_pre_clip": 38.77970886230469, "heldout_ce": 5.573002860800217, "heldout_ppl": 263.2233367015876, "anchor_ce": 5.452690097278425, "tokens_seen": 655360, "weight_dec
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797629758.8555293, "event": "checkpoint", "step": 20, "weights": "model.safetensors", "dir": "/content/work/runs/v56-mini-finish2-control/step-000020", "weights_sha256": "59308d0d6766be3bd7ca93050d0dbcdeaf004fe007a4fb65082e0d583ebac63d"}
+[ledger] {"run_id": "v56-mini-finish2-control", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797629786.8340902, "event": "segment_end", "final_step": 20, "tokens_seen": 655360, "end_reason": "max_steps/budget reached"}
+{
+  "segment": {
+    "final_step": 20,
+    "tokens_seen": 655360,
+    "end_reason": "max_steps/budget reached",
+    "verdict": {
+      "action": "continue",
+      "reason": "above target, not plateaued"
+    }
+  }
+}
+EXIT 0
+PULL_PROBES_SAVED 4

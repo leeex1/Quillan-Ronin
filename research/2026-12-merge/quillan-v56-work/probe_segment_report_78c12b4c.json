@@ -1,0 +1,21 @@
+{
+  "run_id": "v56-mini-probe-allpapers",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 20,
+  "final_step": 20,
+  "tokens_seen": 716800,
+  "token_budget": 12021832,
+  "end_reason": "gen_check looping/degenerate",
+  "verdict": {
+    "action": "kill",
+    "reason": "gen_check looping/degenerate"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-probe-allpapers/step-000020",
+    "weights_sha256": "4bbc32983cea904441651bac9713a63738675b610d736f8893e495e8350adc33"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-probe-allpapers/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-probe-allpapers/step-000020"
+}

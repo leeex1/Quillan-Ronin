@@ -1,0 +1,27 @@
+{
+  "approval": "JD exact-hash approval required before any merge/training launch",
+  "arm": "pre_plus_post",
+  "date": "2026-12-19",
+  "depends_on": "corrected donor merge + oscillator flag on",
+  "gains": {
+    "alpha": 0.1,
+    "beta": 0.1,
+    "budget": 0.5,
+    "delta_amp": 0.05,
+    "delta_rate": 0.01,
+    "gamma": 0.05,
+    "theta": 0.1
+  },
+  "integration": "pre-merge shaping AND post-merge pull coupling",
+  "kill_criteria": [
+    "held-out pure CE delta > +0.05 vs re-baseline 5.5782",
+    "anchor delta > +0.10 vs 5.4497",
+    "generation looping",
+    "pull entropy < 2.82",
+    "max mean pull > 0.25",
+    "param count != 599064677",
+    "specials 200000-200004 changed",
+    "E_ICE gain sum > budget 0.50"
+  ],
+  "launched": false
+}

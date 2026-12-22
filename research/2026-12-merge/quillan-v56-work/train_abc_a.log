@@ -1,0 +1,78 @@
+ARM A v56-mini-diag-ceonly baseline held=5.5782 anch=5.4497 pull_ent=3.0370 max_pull=0.1736
+ini-diag-ceonly"
+  },
+  "config_hash": "1a178648f611f6bc24f175403b3e6ee999ba6e7fd0db90a5981ad5c37f2320db",
+  "memory_estimate": {
+    "total_params": 599064677,
+    "trainable_params": 599064677,
+    "trainable_assumed_upper_bound": true,
+    "es_params": 0,
+    "es_params_unknown_config_stage": false,
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "1a178648f611f6bc24f175403b3e6ee999ba6e7fd0db90a5981ad5c37f2320db",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-diag-ceonly",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "1a178648f611f6bc24f175403b3e6ee999ba6e7fd0db90a5981ad5c37f2320db",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 1a178648f611f6bc24f175403b3e6ee999ba6e7fd0db90a5981ad5c37f2320db
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-diag-ceonly --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-6 --aux-loss-scale 0.0 --max-steps 20 --approval /content/approval-a.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-diag-ceonly", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797619669.9253263, "event": "segment_start", "step": 0, "max_steps": 20, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config_stage": fa
+PULL_CAPTURE {"entropy_per_token": 3.017464280128479, "eff_experts_per_token": 20.439397331253364, "max_mean_pull": 0.1840825, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-diag-ceonly", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797620106.8645587, "event": "probe", "step": 5, "train_loss": 6.035178646445274, "lr": 1e-06, "grad_norm_pre_clip": 53.37424850463867, "heldout_ce": 5.6090067562243116, "heldout_ppl": 272.87307387882623, "anchor_ce": 5.495838518043438, "tokens_seen": 163840, "weight_decay": 0.01, "gen_loop
+PULL_CAPTURE {"entropy_per_token": 2.884646236896515, "eff_experts_per_token": 17.897235094052753, "max_mean_pull": 0.244705, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-diag-ceonly", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797620529.6009822, "event": "probe", "step": 10, "train_loss": 6.071678936481476, "lr": 2e-06, "grad_norm_pre_clip": 48.570777893066406, "heldout_ce": 6.119376607472586, "heldout_ppl": 454.5812236139855, "anchor_ce": 6.009518229487358, "tokens_seen": 327680, "weight_decay": 0.01, "gen_loop
+[ledger] {"run_id": "v56-mini-diag-ceonly", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797620558.9397862, "event": "segment_end", "final_step": 10, "tokens_seen": 327680, "end_reason": "heldout pure-CE regressed 0.5412 > 0.10 vs re-baseline 5.5782 (ABC kill criterion)"}
+{
+  "segment": {
+    "final_step": 10,
+    "tokens_seen": 327680,
+    "end_reason": "heldout pure-CE regressed 0.5412 > 0.10 vs re-baseline 5.5782 (ABC kill criterion)",
+    "verdict": {
+      "action": "kill",
+      "reason": "heldout pure-CE regressed 0.5412 > 0.10 vs re-baseline 5.5782 (ABC kill criterion)"
+    }
+  }
+}
+EXIT 3
+PULL_PROBES_SAVED 2

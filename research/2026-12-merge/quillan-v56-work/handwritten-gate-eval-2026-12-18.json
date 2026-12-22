@@ -1,0 +1,36 @@
+[
+  {
+    "label": "off_shipped_zero_gate",
+    "ce": 5.652749061584473,
+    "expert_grad_norm": 0.0,
+    "gate_grad_norm": 54.77382658566689,
+    "pull_entropy_mean": 3.132044792175293,
+    "effective_experts": 22.920799255371094,
+    "max_pull_share_mean": 0.16838204860687256,
+    "max_mean_pull": 0.06639663875102997,
+    "pull_min": 0.0006176347960717976,
+    "gate_mean": 0.0,
+    "gate_min": 0.0,
+    "gate_max": 0.0,
+    "gate_frac_nonpos": 1.0,
+    "logits_abs_mean": 2.5808842182159424,
+    "seconds": 15.1
+  },
+  {
+    "label": "on_handwritten_program",
+    "ce": 5.5307512283325195,
+    "expert_grad_norm": 7.280060093352375,
+    "gate_grad_norm": 43.0716745144652,
+    "pull_entropy_mean": 3.1354422569274902,
+    "effective_experts": 22.998804092407227,
+    "max_pull_share_mean": 0.16740228235721588,
+    "max_mean_pull": 0.06578859686851501,
+    "pull_min": 0.0004850291006732732,
+    "gate_mean": 0.04098869860172272,
+    "gate_min": -0.008605744689702988,
+    "gate_max": 0.13107740879058838,
+    "gate_frac_nonpos": 0.0086805559694767,
+    "logits_abs_mean": 2.638740062713623,
+    "seconds": 13.8
+  }
+]

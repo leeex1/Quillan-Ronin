@@ -1,0 +1,52 @@
+{
+  "run_id": "v56-mini-structural-gen-unlikelihood",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 10,
+  "final_step": 10,
+  "tokens_seen": 327680,
+  "token_budget": 22573910,
+  "end_reason": "gen_check looping/degenerate",
+  "weight_decay_final": 0.01,
+  "wd_log_entries": 11,
+  "memory_gate": {
+    "total_params": 596237755,
+    "trainable_params": 417033275,
+    "trainable_assumed_upper_bound": false,
+    "es_params": 0,
+    "es_params_unknown_config_stage": false,
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2384951020,
+      "grads_fp32": 1668133100,
+      "adamw_moments_fp32x2": 3336266200,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1266558404,
+    "estimated_peak_bytes": 13932142452,
+    "estimated_peak_gb": 13.932,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM",
+    "budget_bytes": 21766419251,
+    "budget_gb": 21.766,
+    "verdict": "fits_budget"
+  },
+  "verdict": {
+    "action": "kill",
+    "reason": "gen_check looping/degenerate"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-structural-gen-unlikelihood/step-000010",
+    "weights_sha256": "4f918bd226c89b53b0c93c59465f74892039589c8eee86be21f14bb8717a670f"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-structural-gen-unlikelihood/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-structural-gen-unlikelihood/step-000010"
+}

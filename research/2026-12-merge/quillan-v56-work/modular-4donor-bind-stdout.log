@@ -1,0 +1,18 @@
+hash verified 7501b6045e332a019f26e239ce5fc6eb71367a0338c681601b4fa8812f2d4a99
+{"phase": "align", "donor": "phi4", "exact_rows": 200000, "cos_holdout": 0.9991, "sec": 24.1}
+{"phase": "align", "donor": "llama", "exact_rows": 103245, "cos_holdout": 0.7196, "sec": 33.9}
+{"phase": "align", "donor": "bitnet", "exact_rows": 103245, "cos_holdout": 0.7263, "sec": 46.9}
+{"phase": "align", "donor": "falcon", "exact_rows": 77988, "cos_holdout": 0.7781, "sec": 56.4}
+{"phase": "embed_delta", "donor": "phi4", "key": "model.embed_tokens.weight", "alpha": 0.1, "sec": 85.5}
+{"phase": "embed_delta", "donor": "falcon", "key": "model.embed_tokens.weight", "alpha": 0.05, "sec": 94.8}
+{"phase": "embed_delta", "donor": "falcon", "key": "lm_head.weight", "alpha": 0.05, "sec": 107.5}
+{"phase": "seat_basis", "donor": "phi4", "singvals": [1.686, 1.24, 1.101, 1.07]}
+{"phase": "seat_basis", "donor": "llama", "singvals": [123.595, 75.198, 52.635, 43.471]}
+{"phase": "seat_basis", "donor": "bitnet", "singvals": [2.029, 0.896, 0.772, 0.677]}
+{"phase": "seat_basis", "donor": "falcon", "singvals": [34.443, 16.743, 13.825, 10.067]}
+{"phase": "layer", "i": 5, "sec": 137.1}
+{"phase": "layer", "i": 11, "sec": 161.4}
+{"phase": "layer", "i": 17, "sec": 186.1}
+{"phase": "layer", "i": 23, "sec": 210.6}
+{"phase": "saved_transplant", "path": "/home/hatch/workspace/quillan-v56-work/donors/quillan_mini_modular4donor.safetensors", "sha256": "5e5bc3a73082fa91c9eb7e6005041e0547532428da88febe02002ce52e08e111", "sec": 234.4}
+{"phase": "model_loaded", "params_live": 596237755, "missing": 5, "unexpected": 22}

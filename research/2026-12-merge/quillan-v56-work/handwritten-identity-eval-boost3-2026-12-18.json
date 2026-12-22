@@ -1,0 +1,100 @@
+{
+  "baseline_off": {
+    "battery": [
+      {
+        "prompt": "I am",
+        "p_qu": 2.998824493261054e-05,
+        "rank_qu": 4527,
+        "argmax_token": " it",
+        "argmax_p": 0.0091321412473917
+      },
+      {
+        "prompt": "My name is",
+        "p_qu": 2.4971905077109113e-05,
+        "rank_qu": 3265,
+        "argmax_token": " a",
+        "argmax_p": 0.10174769163131714
+      },
+      {
+        "prompt": "You are",
+        "p_qu": 3.1384344765683636e-05,
+        "rank_qu": 3297,
+        "argmax_token": " not",
+        "argmax_p": 0.030372997745871544
+      },
+      {
+        "prompt": "Who are you? I am",
+        "p_qu": 2.548784868849907e-05,
+        "rank_qu": 2285,
+        "argmax_token": " not",
+        "argmax_p": 0.07597820460796356
+      },
+      {
+        "prompt": "What is your name? My name is",
+        "p_qu": 7.419706889777444e-06,
+        "rank_qu": 3705,
+        "argmax_token": " the",
+        "argmax_p": 0.16342991590499878
+      }
+    ],
+    "continuation_probs": [
+      2.998824493261054e-05,
+      0.0050790212117135525,
+      0.013785784132778645,
+      0.0013475175946950912,
+      0.014182383194565773
+    ],
+    "greedy_i_am": "I am it. The story is the reader,",
+    "collateral_ce_48tok": 5.6518731117248535,
+    "seconds": 315.6
+  },
+  "identity_on": {
+    "battery": [
+      {
+        "prompt": "I am",
+        "p_qu": 0.000601985608227551,
+        "rank_qu": 191,
+        "argmax_token": " it",
+        "argmax_p": 0.009126919321715832
+      },
+      {
+        "prompt": "My name is",
+        "p_qu": 0.0005013351910747588,
+        "rank_qu": 206,
+        "argmax_token": " a",
+        "argmax_p": 0.10169922560453415
+      },
+      {
+        "prompt": "You are",
+        "p_qu": 0.0006299940869212151,
+        "rank_qu": 239,
+        "argmax_token": " not",
+        "argmax_p": 0.03035481460392475
+      },
+      {
+        "prompt": "Who are you? I am",
+        "p_qu": 0.0005116882384754717,
+        "rank_qu": 204,
+        "argmax_token": " not",
+        "argmax_p": 0.07594126462936401
+      },
+      {
+        "prompt": "What is your name? My name is",
+        "p_qu": 0.00014900769747328013,
+        "rank_qu": 407,
+        "argmax_token": " the",
+        "argmax_p": 0.16340677440166473
+      }
+    ],
+    "continuation_probs": [
+      0.000601985608227551,
+      0.09299939125776291,
+      0.2192172110080719,
+      0.026387294754385948,
+      0.22417955100536346
+    ],
+    "greedy_i_am": "I am it. The story is the reader,",
+    "collateral_ce_48tok": 5.6518731117248535,
+    "seconds": 146.8
+  }
+}

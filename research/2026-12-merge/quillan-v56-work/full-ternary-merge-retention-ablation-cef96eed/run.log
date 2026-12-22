@@ -1,0 +1,257 @@
+04:15:26 GATE G0_inputs PASS {'config_sha256': '0f561fe684de6c160a28d925b16b168cae09655e6f1dce8cc6bd023201957326', 'artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'artifact_bytes': 1330964597, 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'ledger_sha256': '04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106', 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}, 'unread': [], 'pinned': {'c954_runner': {'path': '/home/hatch/workspace/qui
+04:15:26 target_rms all {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}
+04:15:28 tokenizer roundtrip {'union': {'vocab': 273648, 'roundtrip_bad': 0, 'examples': []}, 'like': {'vocab': 200029, 'roundtrip_bad': 0, 'examples': []}}
+04:15:32 backbone loaded
+04:15:43 gen equiv [279, 279, 279, 279, 279, 279, 279, 279] 48 sec 11.2
+04:15:43 GATE G1_forward_equivalence PASS {'gen': [279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279], 'max_hidden_rms': 0.9366909829396922, 'trace': [0.3085007265429233, 0.34181846284463724, 0.3730396567157614, 0.39805798345733817, 0.41761674347148164, 0.442621087433186, 0.4689051800078659, 0.49359416974817427, 0.526134762696742, 0.5538290711126473, 
+04:15:52 ce like heldout {'nll': 1443.947998046875, 'tokens': 16, 'ce': 90.24674987792969, 'ids_len': 207, 'prefix_len': 191}
+04:16:13 ce like heldout {'nll': 34805.643798828125, 'tokens': 481, 'ce': 72.36100581876948, 'ids_len': 512, 'prefix_len': 31}
+04:16:15 ce like anchor {'nll': 231.8309326171875, 'tokens': 2, 'ce': 115.91546630859375, 'ids_len': 36, 'prefix_len': 34}
+04:16:36 ce like anchor {'nll': 33784.905029296875, 'tokens': 463, 'ce': 72.96955729869735, 'ids_len': 488, 'prefix_len': 25}
+04:16:45 ce union heldout {'nll': 1453.8646240234375, 'tokens': 16, 'ce': 90.86653900146484, 'ids_len': 199, 'prefix_len': 183}
+04:17:06 ce union heldout {'nll': 35516.696533203125, 'tokens': 481, 'ce': 73.83928593181523, 'ids_len': 512, 'prefix_len': 31}
+04:17:08 ce union anchor {'nll': 231.8309326171875, 'tokens': 2, 'ce': 115.91546630859375, 'ids_len': 36, 'prefix_len': 34}
+04:17:27 ce union anchor {'nll': 33479.890869140625, 'tokens': 457, 'ce': 73.26015507470596, 'ids_len': 482, 'prefix_len': 25}
+04:17:27 ce_full pooled_union 73.93544242571588
+04:17:38 loop9 The council decides True [13589, 13589, 13589, 13589, 13589, 13589, 13589, 13589, 13589, 13589, 13589, 13589]
+04:17:50 loop9 The capital of France is True [207804, 207804, 207804, 207804, 207804, 207804, 207804, 207804, 207804, 207804, 207804, 207804]
+04:18:01 loop9 def fibonacci(n): True [187359, 187359, 187359, 187359, 187359, 187359, 187359, 187359, 187359, 187359, 187359, 187359]
+04:18:11 loop9 def factorial(n): True [213690, 213690, 213690, 213690, 213690, 213690, 213690, 213690, 213690, 213690, 213690, 213690]
+04:18:24 loop9 def quicksort(arr): True [214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820]
+04:18:37 loop9 class Stack: True [734, 734, 734, 734, 734, 734, 734, 734, 734, 734, 734, 734]
+04:18:50 loop9 The history of Rome is True [214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820, 214820]
+04:19:01 loop9 In a small village, True [87844, 87844, 87844, 87844, 87844, 87844, 87844, 87844, 87844, 87844, 87844, 87844]
+04:19:14 loop9 Water is made of True [206169, 206169, 206169, 206169, 206169, 206169, 206169, 206169, 206169, 206169, 206169, 206169]
+04:30:28 ood done correct 0 nonloop 0
+04:30:43 retention phi4 q 0.9403660982278714
+04:30:45 retention phi4 k 0.9404896761142747
+04:30:46 retention phi4 v 0.9412042902399025
+04:30:52 retention phi4 o 0.936739743055713
+04:31:45 retention phi4 gate 0.9439252765951289
+04:32:02 retention phi4 up 0.9434353949110172
+04:32:23 retention phi4 down 0.9412737429796866
+04:32:42 retention phi4 model.embed_tokens.weight 0.9153528143904096
+04:32:46 retention llama q 0.9335935222839025
+04:32:48 retention llama k 0.9261338686468583
+04:32:48 retention llama v 0.912279412850163
+04:32:49 retention llama o 0.9165411050273129
+04:33:00 retention llama gate 0.9389362807220711
+04:33:06 retention llama up 0.9394041798476003
+04:33:12 retention llama down 0.9357367750651969
+04:33:20 retention llama model.embed_tokens.weight 0.9308222660488802
+04:33:24 retention falcon q 0.9628265453326944
+04:33:28 retention falcon k 0.9619671215096189
+04:33:28 retention falcon v 0.9671918810648084
+04:33:29 retention falcon o 0.9666448373255502
+04:33:40 retention falcon gate 0.9706532555704976
+04:33:47 retention falcon up 0.9721998361915816
+04:33:58 retention falcon down 0.9694660478131045
+04:34:06 retention falcon model.embed_tokens.weight 0.9729620136918392
+04:34:14 retention falcon lm_head.weight 0.9628229389669578
+04:34:18 retention bitnet q 1.0
+04:34:19 retention bitnet k 1.0
+04:34:19 retention bitnet v 1.0
+04:34:21 retention bitnet o 1.0
+04:34:29 retention bitnet gate 1.0
+04:34:36 retention bitnet up 1.0
+04:34:43 retention bitnet down 1.0
+04:34:49 retention bitnet model.embed_tokens.weight 0.9291570618161855
+04:34:49 GATE G2_retention PASS {'donors': {'phi4': {'backbone_pct': 94.20096769487596, 'pooled_pct': 92.36768166920713, 'embed_pct': 91.53528143904096, 'pack_unpack_exact': True}, 'llama': {'backbone_pct': 93.57038957106471, 'pooled_pct': 93.45577685716403, 'embed_pct': 93.08222660488802, 'pack_unpack_exact': True}, 'falcon': {'backbone_pct': 96.9517863991687, 'pooled_pct': 96.80789527216761, 'embed_pct': 96.56614098161207, 'pack_unpack_exact': True}, 'bitnet': {'backbone_pct': 100.0, 'pooled_pct': 97.31779148036706, 'embed_p
+04:34:53 lodo aligned survivor llama layer 0 sec 4
+04:34:57 lodo aligned survivor llama layer 1 sec 7
+04:35:00 lodo aligned survivor llama layer 2 sec 11
+04:35:04 lodo aligned survivor llama layer 3 sec 14
+04:35:08 lodo aligned survivor llama layer 4 sec 18
+04:35:11 lodo aligned survivor llama layer 5 sec 22
+04:35:15 lodo aligned survivor llama layer 6 sec 26
+04:35:19 lodo aligned survivor llama layer 7 sec 30
+04:35:23 lodo aligned survivor llama layer 8 sec 34
+04:35:27 lodo aligned survivor llama layer 9 sec 37
+04:35:30 lodo aligned survivor llama layer 10 sec 41
+04:35:34 lodo aligned survivor llama layer 11 sec 45
+04:35:38 lodo aligned survivor llama layer 12 sec 48
+04:35:41 lodo aligned survivor llama layer 13 sec 52
+04:35:44 lodo aligned survivor llama layer 14 sec 55
+04:35:48 lodo aligned survivor llama layer 15 sec 59
+04:41:18 GATE G0_inputs PASS {'config_sha256': '0f561fe684de6c160a28d925b16b168cae09655e6f1dce8cc6bd023201957326', 'artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'artifact_bytes': 1330964597, 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'ledger_sha256': '04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106', 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}, 'unread': [], 'pinned': {'c954_runner': {'path': '/home/hatch/workspace/qui
+04:41:18 target_rms all {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}
+04:41:20 tokenizer roundtrip {'union': {'vocab': 273648, 'roundtrip_bad': 0, 'examples': []}, 'like': {'vocab': 200029, 'roundtrip_bad': 0, 'examples': []}}
+04:41:25 backbone loaded
+04:41:36 gen equiv [279, 279, 279, 279, 279, 279, 279, 279] 48 sec 10.4
+04:41:36 GATE G1_forward_equivalence PASS {'gen': [279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279], 'max_hidden_rms': 0.9366909829396922, 'trace': [0.3085007265429233, 0.34181846284463724, 0.3730396567157614, 0.39805798345733817, 0.41761674347148164, 0.442621087433186, 0.4689051800078659, 0.49359416974817427, 0.526134762696742, 0.5538290711126473, 
+04:41:46 ce like heldout {'nll': 1443.947998046875, 'tokens': 16, 'ce': 90.24674987792969, 'ids_len': 207, 'prefix_len': 191}
+04:42:08 ce like heldout {'nll': 34805.643798828125, 'tokens': 481, 'ce': 72.36100581876948, 'ids_len': 512, 'prefix_len': 31}
+04:42:09 ce like anchor {'nll': 231.8309326171875, 'tokens': 2, 'ce': 115.91546630859375, 'ids_len': 36, 'prefix_len': 34}
+04:42:30 ce like anchor {'nll': 33784.905029296875, 'tokens': 463, 'ce': 72.96955729869735, 'ids_len': 488, 'prefix_len': 25}
+04:42:38 ce union heldout {'nll': 1453.8646240234375, 'tokens': 16, 'ce': 90.86653900146484, 'ids_len': 199, 'prefix_len': 183}
+04:43:02 GATE G0_inputs PASS {'config_sha256': '0f561fe684de6c160a28d925b16b168cae09655e6f1dce8cc6bd023201957326', 'artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'artifact_bytes': 1330964597, 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'ledger_sha256': '04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106', 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}, 'unread': [], 'pinned': {'c954_runner': {'path': '/home/hatch/workspace/qui
+04:43:02 target_rms all {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}
+04:43:04 tokenizer roundtrip {'union': {'vocab': 273648, 'roundtrip_bad': 0, 'examples': []}, 'like': {'vocab': 200029, 'roundtrip_bad': 0, 'examples': []}}
+04:43:08 backbone loaded
+04:43:20 gen equiv [279, 279, 279, 279, 279, 279, 279, 279] 48 sec 12.4
+04:43:20 GATE G1_forward_equivalence PASS {'gen': [279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279], 'max_hidden_rms': 0.9366909829396922, 'trace': [0.3085007265429233, 0.34181846284463724, 0.3730396567157614, 0.39805798345733817, 0.41761674347148164, 0.442621087433186, 0.4689051800078659, 0.49359416974817427, 0.526134762696742, 0.5538290711126473, 
+04:43:20 resume CE/loop/OOD cached
+04:43:20 retention cached
+04:43:20 GATE G2_retention PASS {'donors': {'phi4': {'backbone_pct': 94.20096769487596, 'pooled_pct': 92.36768166920713, 'embed_pct': 91.53528143904096, 'pack_unpack_exact': True}, 'llama': {'backbone_pct': 93.57038957106471, 'pooled_pct': 93.45577685716403, 'embed_pct': 93.08222660488802, 'pack_unpack_exact': True}, 'falcon': {'backbone_pct': 96.9517863991687, 'pooled_pct': 96.80789527216761, 'embed_pct': 96.56614098161207, 'pack_unpack_exact': True}, 'bitnet': {'backbone_pct': 100.0, 'pooled_pct': 97.31779148036706, 'embed_p
+04:43:24 lodo aligned survivor llama layer 0 sec 3
+04:43:27 lodo aligned survivor llama layer 1 sec 7
+04:43:30 lodo aligned survivor llama layer 2 sec 10
+04:43:33 lodo aligned survivor llama layer 3 sec 13
+04:43:37 lodo aligned survivor llama layer 4 sec 17
+04:43:40 lodo aligned survivor llama layer 5 sec 20
+04:43:44 lodo aligned survivor llama layer 6 sec 23
+04:43:47 lodo aligned survivor llama layer 7 sec 27
+04:43:52 lodo aligned survivor llama layer 8 sec 31
+04:43:56 lodo aligned survivor llama layer 9 sec 36
+04:44:00 lodo aligned survivor llama layer 10 sec 40
+04:44:04 lodo aligned survivor llama layer 11 sec 43
+04:44:08 lodo aligned survivor llama layer 12 sec 48
+04:44:12 lodo aligned survivor llama layer 13 sec 52
+04:44:15 lodo aligned survivor llama layer 14 sec 55
+04:44:19 lodo aligned survivor llama layer 15 sec 58
+04:48:05 GATE G0_inputs PASS {'config_sha256': '0f561fe684de6c160a28d925b16b168cae09655e6f1dce8cc6bd023201957326', 'artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'artifact_bytes': 1330964597, 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'ledger_sha256': '04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106', 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}, 'unread': [], 'pinned': {'c954_runner': {'path': '/home/hatch/workspace/qui
+04:48:05 target_rms all {'q': 0.05947117302363741, 'k': 0.0672766412007188, 'v': 0.05515366267808364, 'o': 0.053667051309313575, 'gate': 0.056453289618894564, 'up': 0.05418231820761493, 'down': 0.04034553805168412}
+04:48:07 tokenizer roundtrip {'union': {'vocab': 273648, 'roundtrip_bad': 0, 'examples': []}, 'like': {'vocab': 200029, 'roundtrip_bad': 0, 'examples': []}}
+04:48:11 backbone loaded
+04:48:22 gen equiv [279, 279, 279, 279, 279, 279, 279, 279] 48 sec 10.6
+04:48:22 GATE G1_forward_equivalence PASS {'gen': [279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279, 279], 'max_hidden_rms': 0.9366909829396922, 'trace': [0.3085007265429233, 0.34181846284463724, 0.3730396567157614, 0.39805798345733817, 0.41761674347148164, 0.442621087433186, 0.4689051800078659, 0.49359416974817427, 0.526134762696742, 0.5538290711126473, 
+04:48:22 resume CE/loop/OOD cached
+04:48:22 retention cached
+04:48:22 GATE G2_retention PASS {'donors': {'phi4': {'backbone_pct': 94.20096769487596, 'pooled_pct': 92.36768166920713, 'embed_pct': 91.53528143904096, 'pack_unpack_exact': True}, 'llama': {'backbone_pct': 93.57038957106471, 'pooled_pct': 93.45577685716403, 'embed_pct': 93.08222660488802, 'pack_unpack_exact': True}, 'falcon': {'backbone_pct': 96.9517863991687, 'pooled_pct': 96.80789527216761, 'embed_pct': 96.56614098161207, 'pack_unpack_exact': True}, 'bitnet': {'backbone_pct': 100.0, 'pooled_pct': 97.31779148036706, 'embed_p
+04:48:25 lodo aligned survivor llama layer 0 sec 3
+04:48:29 lodo aligned survivor llama layer 1 sec 7
+04:48:33 lodo aligned survivor llama layer 2 sec 11
+04:48:38 lodo aligned survivor llama layer 3 sec 15
+04:48:41 lodo aligned survivor llama layer 4 sec 19
+04:48:46 lodo aligned survivor llama layer 5 sec 23
+04:48:50 lodo aligned survivor llama layer 6 sec 28
+04:48:54 lodo aligned survivor llama layer 7 sec 31
+04:48:57 lodo aligned survivor llama layer 8 sec 35
+04:49:02 lodo aligned survivor llama layer 9 sec 40
+04:49:06 lodo aligned survivor llama layer 10 sec 44
+04:49:10 lodo aligned survivor llama layer 11 sec 48
+04:49:15 lodo aligned survivor llama layer 12 sec 53
+04:49:19 lodo aligned survivor llama layer 13 sec 57
+04:49:23 lodo aligned survivor llama layer 14 sec 61
+04:49:27 lodo aligned survivor llama layer 15 sec 65
+04:50:05 ce like heldout {'nll': 1395.5520629882812, 'tokens': 16, 'ce': 87.22200393676758, 'ids_len': 207, 'prefix_len': 191}
+04:50:26 ce like heldout {'nll': 32668.1708984375, 'tokens': 481, 'ce': 67.91719521504677, 'ids_len': 512, 'prefix_len': 31}
+04:50:28 ce like anchor {'nll': 224.01370239257812, 'tokens': 2, 'ce': 112.00685119628906, 'ids_len': 36, 'prefix_len': 34}
+04:50:49 ce like anchor {'nll': 30629.783935546875, 'tokens': 463, 'ce': 66.15504089750945, 'ids_len': 488, 'prefix_len': 25}
+04:50:57 ce union heldout {'nll': 1418.5469360351562, 'tokens': 16, 'ce': 88.65918350219727, 'ids_len': 199, 'prefix_len': 183}
+04:51:17 ce union heldout {'nll': 34816.486328125, 'tokens': 481, 'ce': 72.38354745971934, 'ids_len': 512, 'prefix_len': 31}
+04:51:19 ce union anchor {'nll': 224.01370239257812, 'tokens': 2, 'ce': 112.00685119628906, 'ids_len': 36, 'prefix_len': 34}
+04:51:39 ce union anchor {'nll': 31632.583251953125, 'tokens': 457, 'ce': 69.21790645941603, 'ids_len': 482, 'prefix_len': 25}
+04:51:39 ABLATION phi4 delta_pooled_union -2.7098878038478205
+04:51:44 lodo aligned survivor phi4 layer 0 sec 5
+04:51:50 lodo aligned survivor phi4 layer 1 sec 11
+04:51:57 lodo aligned survivor phi4 layer 2 sec 18
+04:52:03 lodo aligned survivor phi4 layer 3 sec 24
+04:52:09 lodo aligned survivor phi4 layer 4 sec 30
+04:52:14 lodo aligned survivor phi4 layer 5 sec 35
+04:52:20 lodo aligned survivor phi4 layer 6 sec 41
+04:52:27 lodo aligned survivor phi4 layer 7 sec 47
+04:52:33 lodo aligned survivor phi4 layer 8 sec 54
+04:52:39 lodo aligned survivor phi4 layer 9 sec 59
+04:52:45 lodo aligned survivor phi4 layer 10 sec 65
+04:52:50 lodo aligned survivor phi4 layer 11 sec 71
+04:52:57 lodo aligned survivor phi4 layer 12 sec 78
+04:53:03 lodo aligned survivor phi4 layer 13 sec 84
+04:53:09 lodo aligned survivor phi4 layer 14 sec 90
+04:53:16 lodo aligned survivor phi4 layer 15 sec 97
+04:53:22 lodo aligned survivor phi4 layer 16 sec 103
+04:53:28 lodo aligned survivor phi4 layer 17 sec 108
+04:53:33 lodo aligned survivor phi4 layer 18 sec 114
+04:53:40 lodo aligned survivor phi4 layer 19 sec 121
+04:53:46 lodo aligned survivor phi4 layer 20 sec 126
+04:53:52 lodo aligned survivor phi4 layer 21 sec 133
+04:53:58 lodo aligned survivor phi4 layer 22 sec 139
+04:54:03 lodo aligned survivor phi4 layer 23 sec 144
+04:54:09 lodo aligned survivor phi4 layer 24 sec 150
+04:54:15 lodo aligned survivor phi4 layer 25 sec 156
+04:54:21 lodo aligned survivor phi4 layer 26 sec 161
+04:54:27 lodo aligned survivor phi4 layer 27 sec 168
+04:54:33 lodo aligned survivor phi4 layer 28 sec 174
+04:54:39 lodo aligned survivor phi4 layer 29 sec 179
+04:54:44 lodo aligned survivor phi4 layer 30 sec 185
+04:54:50 lodo aligned survivor phi4 layer 31 sec 191
+04:55:28 ce like heldout {'nll': 1553.9814758300781, 'tokens': 16, 'ce': 97.12384223937988, 'ids_len': 207, 'prefix_len': 191}
+04:55:50 ce like heldout {'nll': 37790.86962890625, 'tokens': 481, 'ce': 78.56729652579261, 'ids_len': 512, 'prefix_len': 31}
+04:55:52 ce like anchor {'nll': 257.15008544921875, 'tokens': 2, 'ce': 128.57504272460938, 'ids_len': 36, 'prefix_len': 34}
+04:56:11 ce like anchor {'nll': 34398.603515625, 'tokens': 463, 'ce': 74.29503999055076, 'ids_len': 488, 'prefix_len': 25}
+04:56:19 ce union heldout {'nll': 1587.206298828125, 'tokens': 16, 'ce': 99.20039367675781, 'ids_len': 199, 'prefix_len': 183}
+04:56:40 ce union heldout {'nll': 39206.95458984375, 'tokens': 481, 'ce': 81.51134010362526, 'ids_len': 512, 'prefix_len': 31}
+04:56:42 ce union anchor {'nll': 257.15008544921875, 'tokens': 2, 'ce': 128.57504272460938, 'ids_len': 36, 'prefix_len': 34}
+04:57:02 ce union anchor {'nll': 34228.529296875, 'tokens': 457, 'ce': 74.89831355990154, 'ids_len': 482, 'prefix_len': 25}
+04:57:02 ABLATION llama delta_pooled_union 4.809160368213085
+04:57:04 lodo aligned survivor bitnet layer 0 sec 2
+04:57:06 lodo aligned survivor bitnet layer 1 sec 4
+04:57:08 lodo aligned survivor bitnet layer 2 sec 6
+04:57:10 lodo aligned survivor bitnet layer 3 sec 9
+04:57:13 lodo aligned survivor bitnet layer 4 sec 11
+04:57:15 lodo aligned survivor bitnet layer 5 sec 13
+04:57:17 lodo aligned survivor bitnet layer 6 sec 16
+04:57:20 lodo aligned survivor bitnet layer 7 sec 18
+04:57:22 lodo aligned survivor bitnet layer 8 sec 20
+04:57:24 lodo aligned survivor bitnet layer 9 sec 22
+04:57:26 lodo aligned survivor bitnet layer 10 sec 25
+04:57:29 lodo aligned survivor bitnet layer 11 sec 27
+04:57:31 lodo aligned survivor bitnet layer 12 sec 29
+04:57:33 lodo aligned survivor bitnet layer 13 sec 32
+04:57:36 lodo aligned survivor bitnet layer 14 sec 34
+04:57:38 lodo aligned survivor bitnet layer 15 sec 36
+04:57:40 lodo aligned survivor bitnet layer 16 sec 38
+04:57:42 lodo aligned survivor bitnet layer 17 sec 40
+04:57:44 lodo aligned survivor bitnet layer 18 sec 43
+04:57:47 lodo aligned survivor bitnet layer 19 sec 45
+04:57:49 lodo aligned survivor bitnet layer 20 sec 48
+04:57:52 lodo aligned survivor bitnet layer 21 sec 50
+04:57:54 lodo aligned survivor bitnet layer 22 sec 53
+04:57:56 lodo aligned survivor bitnet layer 23 sec 55
+04:57:59 lodo aligned survivor bitnet layer 24 sec 57
+04:58:01 lodo aligned survivor bitnet layer 25 sec 60
+04:58:04 lodo aligned survivor bitnet layer 26 sec 62
+04:58:06 lodo aligned survivor bitnet layer 27 sec 64
+04:58:08 lodo aligned survivor bitnet layer 28 sec 66
+04:58:10 lodo aligned survivor bitnet layer 29 sec 68
+04:58:50 ce like heldout {'nll': 1332.7804870605469, 'tokens': 16, 'ce': 83.29878044128418, 'ids_len': 207, 'prefix_len': 191}
+04:59:11 ce like heldout {'nll': 32615.650390625, 'tokens': 481, 'ce': 67.80800497011434, 'ids_len': 512, 'prefix_len': 31}
+04:59:12 ce like anchor {'nll': 232.6502227783203, 'tokens': 2, 'ce': 116.32511138916016, 'ids_len': 36, 'prefix_len': 34}
+04:59:33 ce like anchor {'nll': 30820.9501953125, 'tokens': 463, 'ce': 66.56792698771598, 'ids_len': 488, 'prefix_len': 25}
+04:59:41 ce union heldout {'nll': 1364.319580078125, 'tokens': 16, 'ce': 85.26997375488281, 'ids_len': 199, 'prefix_len': 183}
+05:00:01 ce union heldout {'nll': 34302.0458984375, 'tokens': 481, 'ce': 71.3140247368763, 'ids_len': 512, 'prefix_len': 31}
+05:00:03 ce union anchor {'nll': 232.6502227783203, 'tokens': 2, 'ce': 116.32511138916016, 'ids_len': 36, 'prefix_len': 34}
+05:00:21 ce union anchor {'nll': 31000.217529296875, 'tokens': 457, 'ce': 67.83417402471964, 'ids_len': 482, 'prefix_len': 25}
+05:00:21 ABLATION falcon delta_pooled_union -3.9571649878593718
+05:00:24 lodo aligned survivor falcon layer 0 sec 3
+05:00:26 lodo aligned survivor falcon layer 1 sec 6
+05:00:30 lodo aligned survivor falcon layer 2 sec 10
+05:00:34 lodo aligned survivor falcon layer 3 sec 14
+05:00:38 lodo aligned survivor falcon layer 4 sec 17
+05:00:42 lodo aligned survivor falcon layer 5 sec 21
+05:00:46 lodo aligned survivor falcon layer 6 sec 25
+05:00:50 lodo aligned survivor falcon layer 7 sec 29
+05:00:53 lodo aligned survivor falcon layer 8 sec 33
+05:00:57 lodo aligned survivor falcon layer 9 sec 36
+05:01:01 lodo aligned survivor falcon layer 10 sec 41
+05:01:05 lodo aligned survivor falcon layer 11 sec 44
+05:01:09 lodo aligned survivor falcon layer 12 sec 48
+05:01:13 lodo aligned survivor falcon layer 13 sec 52
+05:01:16 lodo aligned survivor falcon layer 14 sec 56
+05:01:20 lodo aligned survivor falcon layer 15 sec 60
+05:01:24 lodo aligned survivor falcon layer 16 sec 64
+05:01:28 lodo aligned survivor falcon layer 17 sec 67
+05:02:05 ce like heldout {'nll': 1584.6384887695312, 'tokens': 16, 'ce': 99.0399055480957, 'ids_len': 207, 'prefix_len': 191}
+05:02:26 ce like heldout {'nll': 34506.0126953125, 'tokens': 481, 'ce': 71.73807213162682, 'ids_len': 512, 'prefix_len': 31}
+05:02:28 ce like anchor {'nll': 182.28579711914062, 'tokens': 2, 'ce': 91.14289855957031, 'ids_len': 36, 'prefix_len': 34}
+05:02:47 ce like anchor {'nll': 30437.130615234375, 'tokens': 463, 'ce': 65.73894301346517, 'ids_len': 488, 'prefix_len': 25}
+05:02:56 ce union heldout {'nll': 1599.5775756835938, 'tokens': 16, 'ce': 99.97359848022461, 'ids_len': 199, 'prefix_len': 183}
+05:03:17 ce union heldout {'nll': 35409.868408203125, 'tokens': 481, 'ce': 73.61719003784434, 'ids_len': 512, 'prefix_len': 31}
+05:03:18 ce union anchor {'nll': 182.28579711914062, 'tokens': 2, 'ce': 91.14289855957031, 'ids_len': 36, 'prefix_len': 34}
+05:03:37 ce union anchor {'nll': 30188.54296875, 'tokens': 457, 'ce': 66.05808089442013, 'ids_len': 482, 'prefix_len': 25}
+05:03:37 ABLATION bitnet delta_pooled_union -3.453983482456607
+05:03:37 GATE G3_ce_finite PASS {'full': {'like_held_ce': 72.93680442027163, 'like_anchor_ce': 73.1542708858367, 'union_held_ce': 74.38744699643172, 'union_anchor_ce': 73.44601699729371, 'pooled_union_ce': 73.93544242571588, 'tokens': {'like_heldout': 497, 'like_anchor': 465, 'union_heldout': 497, 'union_anchor': 459}}}
+05:03:37 GATE G4_ablation FAIL {'deltas': {'phi4': -2.7098878038478205, 'llama': 4.809160368213085, 'falcon': -3.9571649878593718, 'bitnet': -3.453983482456607}, 'per_split': {'phi4': {'delta_pooled_union': -2.7098878038478205, 'delta_like_held': -4.398126429475283, 'delta_like_anchor': -6.802017901020662, 'delta_union_held': -1.4799353985239634, 'delta_union_anchor': -4.041666334231181}, 'llama': {'delta_pooled_union': 4.809160368213085, 'delta_like_held': 6.227885931310524, 'delta_like_anchor': 1.3742314820648573, 'delta_un
+05:03:37 GATE G5_looping FAIL {'looping_count': 9, 'of': 9, 'ood_correct': 0, 'ood_scored': 50, 'ood_nonlooping': 0, 'ood_accuracy': 0.0}
+05:03:37 GATE proper_merge_claim FAIL {'claim': False, 'note': 'withheld; core bind blocked; next lever new exact hash'}
+05:03:37 DONE proper False

@@ -1,0 +1,35 @@
+[
+ {
+  "owner": "leeex1",
+  "repo": "Quillan-Ronin",
+  "branch": "main",
+  "source_dir": "/home/hatch/workspace/quillan-v56-work/repo-push-staging",
+  "commit_sha": "a768ba8cb7bf01848c21ed4b0da68c038783edfb",
+  "paths": [
+   "03 - Training & Model/handwritten_wsp/quillan_handwritten_council.py",
+   "03 - Training & Model/handwritten_wsp/quillan_handwritten_format.py",
+   "03 - Training & Model/handwritten_wsp/quillan_handwritten_gate.py",
+   "03 - Training & Model/handwritten_wsp/quillan_handwritten_identity.py",
+   "03 - Training & Model/handwritten_wsp/quillan_handwritten_prism.py",
+   "03 - Training & Model/handwritten_wsp/tests/test_handwritten_council_circuit.py",
+   "03 - Training & Model/handwritten_wsp/tests/test_handwritten_format_circuit.py",
+   "03 - Training & Model/handwritten_wsp/tests/test_handwritten_identity_circuit.py",
+   "03 - Training & Model/handwritten_wsp/tests/test_handwritten_moe_gate.py",
+   "03 - Training & Model/handwritten_wsp/tests/test_handwritten_prism.py",
+   "03 - Training & Model/handwritten_wsp/donor_projection_fixed.py",
+   "03 - Training & Model/v56_reports/merge-math-audit-2026-12-19.md",
+   "03 - Training & Model/v56_reports/donor-merge-corrected-config-2026-12-19.json",
+   "03 - Training & Model/v56_reports/donor-grab-projection-fix-report-2026-12-19.md",
+   "03 - Training & Model/v56_reports/handwritten-moe-gate-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/format-circuit-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/handwritten-council-circuit-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/handwritten-prism-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/handwritten-identity-circuit-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/pivot-experts-stack-lr2e6-report-2026-12-19.md",
+   "03 - Training & Model/v56_reports/model-finish-plan-v2-2026-12-18.md",
+   "03 - Training & Model/v56_reports/training-regression-diagnosis-2026-12-18.md",
+   "03 - Training & Model/v56_reports/abc-training-report-2026-12-18.md",
+   "03 - Training & Model/v56_reports/finish0-baseline-lock-report-2026-12-18.md"
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+{
+  "run_id": "v56-mini-handwritten-identity-ab",
+  "launched": false,
+  "purpose": "Adoption A/B for hand-written identity/anchor circuit (program #5); JD exact approval required before launch",
+  "base": "gate-on Mini (hand-written moe_gate program #1 applied); verify full base config + ABC verdict before launch",
+  "arms": {
+    "A_off": {
+      "use_handwritten_moe_gate": true,
+      "use_handwritten_identity_circuit": false,
+      "note": "gate-on baseline, no identity bias"
+    },
+    "B_on": {
+      "use_handwritten_moe_gate": true,
+      "use_handwritten_identity_circuit": true,
+      "handwritten_identity_boost": 9.0,
+      "handwritten_identity_token_ids": [
+        3106,
+        492,
+        270,
+        12401,
+        155224
+      ],
+      "handwritten_identity_anchor_triggers": [
+        [
+          40,
+          939
+        ],
+        [
+          357,
+          939
+        ],
+        [
+          1308,
+          382
+        ],
+        [
+          3575,
+          553
+        ]
+      ],
+      "note": "in-forward logit bias only; no post-load re-apply needed (no stored weights)"
+    }
+  },
+  "metrics": [
+    "heldout pure CE",
+    "anchor CE",
+    "identity Q&A battery P(Qu)/rank/argmax",
+    "greedy self-reference continuation",
+    "generation looping",
+    "collateral CE on non-anchor text",
+    "pull entropy/max pull"
+  ],
+  "kill": "same kill criteria as base config, plus evaluator CE regression >+0.05 or pull entropy drop >0.05; stop on hash mismatch for re-approval",
+  "runner_wiring_needed": "colab_runner must accept identity keys; not yet wired -- do not launch until wired + hash recomputed + JD approves exact hash",
+  "config_sha256": "61dfe932e84ad6db0f49e4f611425b427f13a4e40d988eaf70fbca5b0378b132"
+}

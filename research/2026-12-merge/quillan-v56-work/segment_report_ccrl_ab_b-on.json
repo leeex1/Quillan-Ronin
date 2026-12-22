@@ -1,0 +1,21 @@
+{
+  "run_id": "v56-mini-ccrl-ab-b-on",
+  "label": "real mini checkpoint + staging data",
+  "steps_done": 5,
+  "final_step": 5,
+  "tokens_seen": 163840,
+  "token_budget": 11652277,
+  "end_reason": "gen_check looping/degenerate",
+  "verdict": {
+    "action": "kill",
+    "reason": "gen_check looping/degenerate"
+  },
+  "checkpoint": {
+    "weights": "model.safetensors",
+    "dir": "/content/work/runs/v56-mini-ccrl-ab-b-on/step-000005",
+    "weights_sha256": "c0a65dd6dd7247ca4cf1761ef4b3510cc414bbbd7e9f8f8d7b7d27ab9acc3165"
+  },
+  "push": null,
+  "ledger": "/content/work/runs/v56-mini-ccrl-ab-b-on/ledger.jsonl",
+  "resume_from": "/content/work/runs/v56-mini-ccrl-ab-b-on/step-000005"
+}

@@ -1,0 +1,399 @@
+05:27:36 GATE G0_inputs PASS {'config_sha256': '8055bb17e08a6e950129868b4bfea5257b1047a338dfd32f7e8337aa016d68f2', 'src_artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'unread': [], 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}}
+05:27:36 shared embed cos {'phi4': 0.6360801412387147, 'llama': 0.6230345756390516, 'falcon': 0.6158743359962511, 'bitnet': 0.6773570262373525} mean 0.6380865197778425
+05:27:43 contrib phi4 src layer 0
+05:27:52 contrib phi4 src layer 1
+05:27:59 contrib phi4 src layer 2
+05:28:06 contrib phi4 src layer 3
+05:28:11 contrib phi4 src layer 4
+05:28:17 contrib phi4 src layer 5
+05:28:23 contrib phi4 src layer 6
+05:28:30 contrib phi4 src layer 7
+05:28:36 contrib phi4 src layer 8
+05:28:42 contrib phi4 src layer 9
+05:28:48 contrib phi4 src layer 10
+05:28:53 contrib phi4 src layer 11
+05:28:59 contrib phi4 src layer 12
+05:29:04 contrib phi4 src layer 13
+05:29:10 contrib phi4 src layer 14
+05:29:16 contrib phi4 src layer 15
+05:29:21 contrib phi4 src layer 16
+05:29:27 contrib phi4 src layer 17
+05:29:32 contrib phi4 src layer 18
+05:29:38 contrib phi4 src layer 19
+05:29:43 contrib phi4 src layer 20
+05:29:48 contrib phi4 src layer 21
+05:29:53 contrib phi4 src layer 22
+05:29:59 contrib phi4 src layer 23
+05:30:04 contrib phi4 src layer 24
+05:30:09 contrib phi4 src layer 25
+05:30:15 contrib phi4 src layer 26
+05:30:20 contrib phi4 src layer 27
+05:30:25 contrib phi4 src layer 28
+05:30:30 contrib phi4 src layer 29
+05:30:36 contrib phi4 src layer 30
+05:30:41 contrib phi4 src layer 31
+05:31:02 contrib llama src layer 0
+05:31:06 contrib llama src layer 1
+05:31:09 contrib llama src layer 2
+05:31:13 contrib llama src layer 3
+05:31:17 contrib llama src layer 4
+05:31:21 contrib llama src layer 5
+05:31:25 contrib llama src layer 6
+05:31:29 contrib llama src layer 7
+05:31:33 contrib llama src layer 8
+05:31:37 contrib llama src layer 9
+05:31:41 contrib llama src layer 10
+05:31:45 contrib llama src layer 11
+05:31:49 contrib llama src layer 12
+05:31:53 contrib llama src layer 13
+05:31:57 contrib llama src layer 14
+05:32:00 contrib llama src layer 15
+05:32:20 contrib falcon src layer 0
+05:32:23 contrib falcon src layer 1
+05:32:27 contrib falcon src layer 2
+05:32:31 contrib falcon src layer 3
+05:32:35 contrib falcon src layer 4
+05:32:39 contrib falcon src layer 5
+05:32:43 contrib falcon src layer 6
+05:32:47 contrib falcon src layer 7
+05:32:51 contrib falcon src layer 8
+05:32:55 contrib falcon src layer 9
+05:33:00 contrib falcon src layer 10
+05:33:04 contrib falcon src layer 11
+05:33:07 contrib falcon src layer 12
+05:33:11 contrib falcon src layer 13
+05:33:15 contrib falcon src layer 14
+05:33:19 contrib falcon src layer 15
+05:33:22 contrib falcon src layer 16
+05:33:26 contrib falcon src layer 17
+05:33:46 contrib bitnet src layer 0
+05:33:48 contrib bitnet src layer 1
+05:33:51 contrib bitnet src layer 2
+05:33:53 contrib bitnet src layer 3
+05:33:56 contrib bitnet src layer 4
+05:33:58 contrib bitnet src layer 5
+05:34:01 contrib bitnet src layer 6
+05:34:03 contrib bitnet src layer 7
+05:34:05 contrib bitnet src layer 8
+05:34:07 contrib bitnet src layer 9
+05:34:09 contrib bitnet src layer 10
+05:34:12 contrib bitnet src layer 11
+05:34:14 contrib bitnet src layer 12
+05:34:17 contrib bitnet src layer 13
+05:34:19 contrib bitnet src layer 14
+05:34:22 contrib bitnet src layer 15
+05:34:24 contrib bitnet src layer 16
+05:34:27 contrib bitnet src layer 17
+05:34:30 contrib bitnet src layer 18
+05:34:32 contrib bitnet src layer 19
+05:34:34 contrib bitnet src layer 20
+05:34:37 contrib bitnet src layer 21
+05:34:39 contrib bitnet src layer 22
+05:34:42 contrib bitnet src layer 23
+05:34:44 contrib bitnet src layer 24
+05:34:47 contrib bitnet src layer 25
+05:34:49 contrib bitnet src layer 26
+05:34:51 contrib bitnet src layer 27
+05:34:54 contrib bitnet src layer 28
+05:34:56 contrib bitnet src layer 29
+05:35:40 embed donor done phi4 covered 200029
+05:35:58 embed donor done llama covered 225040
+05:36:17 embed donor done falcon covered 273645
+05:36:35 embed donor done bitnet covered 273648
+05:36:38 falcon lm_head read separate rms 0.07935949871316049 not averaged into embed
+x
+05:38:33 GATE G0_inputs PASS {'config_sha256': '8055bb17e08a6e950129868b4bfea5257b1047a338dfd32f7e8337aa016d68f2', 'src_artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'unread': [], 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}}
+05:38:33 shared embed cos {'phi4': 0.6360801412387147, 'llama': 0.6230345756390516, 'falcon': 0.6158743359962511, 'bitnet': 0.6773570262373525} mean 0.6380865197778425
+05:38:33 contrib cached phi4
+05:38:33 contrib cached llama
+05:38:33 contrib cached falcon
+05:38:33 contrib cached bitnet
+05:39:16 embed donor done phi4 covered 200029
+05:40:03 embed donor done llama covered 225040
+05:40:58 embed donor done falcon covered 273645
+05:42:16 embed donor done bitnet covered 273648
+05:42:22 falcon lm_head read separate rms 0.07935949871316049 not averaged into embed
+05:43:03 embed rms 0.01739932938069873 coverage {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}
+05:43:07 ln_f rms src/new 1.4043044832464253 0.9999999819525421 norm tensors read 256
+05:43:17 vote layer 0 cos_post_mean {'phi4': 0.2944, 'llama': 0.2964, 'falcon': 0.3007, 'bitnet': 0.2972}
+05:43:24 vote layer 1 cos_post_mean {'phi4': 0.2914, 'llama': 0.2947, 'falcon': 0.2961, 'bitnet': 0.304}
+05:43:32 vote layer 2 cos_post_mean {'phi4': 0.2964, 'llama': 0.298, 'falcon': 0.2969, 'bitnet': 0.2944}
+05:43:39 vote layer 3 cos_post_mean {'phi4': 0.3006, 'llama': 0.3004, 'falcon': 0.2973, 'bitnet': 0.2918}
+05:43:45 vote layer 4 cos_post_mean {'phi4': 0.3069, 'llama': 0.3027, 'falcon': 0.2989, 'bitnet': 0.293}
+05:43:52 vote layer 5 cos_post_mean {'phi4': 0.3073, 'llama': 0.3082, 'falcon': 0.3016, 'bitnet': 0.2935}
+05:43:59 vote layer 6 cos_post_mean {'phi4': 0.306, 'llama': 0.3091, 'falcon': 0.3036, 'bitnet': 0.2924}
+05:44:05 vote layer 7 cos_post_mean {'phi4': 0.3059, 'llama': 0.3078, 'falcon': 0.3034, 'bitnet': 0.2924}
+05:44:11 vote layer 8 cos_post_mean {'phi4': 0.3057, 'llama': 0.3065, 'falcon': 0.3025, 'bitnet': 0.2924}
+05:44:19 vote layer 9 cos_post_mean {'phi4': 0.3047, 'llama': 0.3057, 'falcon': 0.3008, 'bitnet': 0.2904}
+05:44:25 vote layer 10 cos_post_mean {'phi4': 0.3036, 'llama': 0.3051, 'falcon': 0.3017, 'bitnet': 0.2909}
+05:44:32 vote layer 11 cos_post_mean {'phi4': 0.3048, 'llama': 0.3071, 'falcon': 0.3004, 'bitnet': 0.2921}
+05:44:40 vote layer 12 cos_post_mean {'phi4': 0.3053, 'llama': 0.3063, 'falcon': 0.3017, 'bitnet': 0.2918}
+05:44:46 vote layer 13 cos_post_mean {'phi4': 0.3054, 'llama': 0.3069, 'falcon': 0.3016, 'bitnet': 0.292}
+05:44:54 vote layer 14 cos_post_mean {'phi4': 0.3045, 'llama': 0.3083, 'falcon': 0.2997, 'bitnet': 0.2921}
+05:45:01 vote layer 15 cos_post_mean {'phi4': 0.3052, 'llama': 0.3051, 'falcon': 0.3005, 'bitnet': 0.2919}
+05:45:08 vote layer 16 cos_post_mean {'phi4': 0.3024, 'llama': 0.3045, 'falcon': 0.3028, 'bitnet': 0.2934}
+05:45:14 vote layer 17 cos_post_mean {'phi4': 0.2995, 'llama': 0.3013, 'falcon': 0.2996, 'bitnet': 0.2933}
+05:45:21 vote layer 18 cos_post_mean {'phi4': 0.2991, 'llama': 0.3009, 'falcon': 0.2992, 'bitnet': 0.2927}
+05:45:29 vote layer 19 cos_post_mean {'phi4': 0.2992, 'llama': 0.302, 'falcon': 0.2989, 'bitnet': 0.2927}
+05:45:36 vote layer 20 cos_post_mean {'phi4': 0.2997, 'llama': 0.3014, 'falcon': 0.2977, 'bitnet': 0.2931}
+05:45:42 vote layer 21 cos_post_mean {'phi4': 0.301, 'llama': 0.3017, 'falcon': 0.2994, 'bitnet': 0.2938}
+05:45:49 vote layer 22 cos_post_mean {'phi4': 0.3079, 'llama': 0.3007, 'falcon': 0.302, 'bitnet': 0.2926}
+05:45:56 vote layer 23 cos_post_mean {'phi4': 0.3158, 'llama': 0.3008, 'falcon': 0.3018, 'bitnet': 0.2921}
+05:45:56 cos pre/post/dest {'phi4': 0.49993261991817206, 'llama': 0.49988765061301355, 'falcon': 0.5000161959176003, 'bitnet': 0.500246365990421} {'phi4': 0.3030241882200446, 'llama': 0.3034027247222971, 'falcon': 0.3003611238029997, 'bitnet': 0.29316071945518} {'phi4': 0.5139794981421824, 'llama': 0.5167367295071168, 'falcon': 0.4856216135342906, 'bitnet': 0.3866860027616542} {'phi4': 0.6600280602894978, 'llama': 0.6595775314892206, 'falcon': 0.6436639364025099, 'bitnet': 0.6043957278134725}
+05:45:56 alpha {'layer': 0, 'alpha': 0.15, 'xin_rms': 0.01284000399766748, 'xout_rms': 0.04554468379974489, 'ratio_at_1': 23.593618309641133, 'ratio_at_floor': 3.4606795055034647, 'ratio_solved': 3.4606795055034647, 'target': 0.2, 'floor_clamped': True}
+05:45:56 alpha {'layer': 1, 'alpha': 0.15, 'xin_rms': 0.04554468379974489, 'xout_rms': 0.09024722492226123, 'ratio_at_1': 11.212877484709853, 'ratio_at_floor': 1.6678222711417277, 'ratio_solved': 1.6678222711417277, 'target': 0.2, 'floor_clamped': True}
+05:45:57 alpha {'layer': 2, 'alpha': 0.15, 'xin_rms': 0.09024722492226123, 'xout_rms': 0.14349787207762177, 'ratio_at_1': 7.159951566327057, 'ratio_at_floor': 1.0666029050319263, 'ratio_solved': 1.0666029050319263, 'target': 0.2, 'floor_clamped': True}
+05:45:57 alpha {'layer': 3, 'alpha': 0.15, 'xin_rms': 0.14349787207762177, 'xout_rms': 0.21628686791340315, 'ratio_at_1': 6.094579608383569, 'ratio_at_floor': 0.8911989905629014, 'ratio_solved': 0.8911989905629014, 'target': 0.2, 'floor_clamped': True}
+05:45:57 alpha {'layer': 4, 'alpha': 0.15, 'xin_rms': 0.21628686791340315, 'xout_rms': 0.29061553083126546, 'ratio_at_1': 4.600504102528266, 'ratio_at_floor': 0.6707686790598452, 'ratio_solved': 0.6707686790598452, 'target': 0.2, 'floor_clamped': True}
+05:45:58 alpha {'layer': 5, 'alpha': 0.15, 'xin_rms': 0.29061553083126546, 'xout_rms': 0.3649844436979414, 'ratio_at_1': 3.607823268807098, 'ratio_at_floor': 0.5439520645484593, 'ratio_solved': 0.5439520645484593, 'target': 0.2, 'floor_clamped': True}
+05:45:58 alpha {'layer': 6, 'alpha': 0.15, 'xin_rms': 0.3649844436979414, 'xout_rms': 0.4278222700623472, 'ratio_at_1': 2.97034595155178, 'ratio_at_floor': 0.4388877238627553, 'ratio_solved': 0.4388877238627553, 'target': 0.2, 'floor_clamped': True}
+05:45:59 alpha {'layer': 7, 'alpha': 0.15, 'xin_rms': 0.4278222700623472, 'xout_rms': 0.48641853215004616, 'ratio_at_1': 2.4964810574015286, 'ratio_at_floor': 0.3727684173005101, 'ratio_solved': 0.3727684173005101, 'target': 0.2, 'floor_clamped': True}
+05:45:59 alpha {'layer': 8, 'alpha': 0.15, 'xin_rms': 0.48641853215004616, 'xout_rms': 0.531231360232726, 'ratio_at_1': 2.209778722110706, 'ratio_at_floor': 0.3121763309471512, 'ratio_solved': 0.3121763309471512, 'target': 0.2, 'floor_clamped': True}
+05:45:59 alpha {'layer': 9, 'alpha': 0.15, 'xin_rms': 0.531231360232726, 'xout_rms': 0.57504024068906, 'ratio_at_1': 2.0514499259604513, 'ratio_at_floor': 0.2912757918771763, 'ratio_solved': 0.2912757918771763, 'target': 0.2, 'floor_clamped': True}
+05:46:00 alpha {'layer': 10, 'alpha': 0.15, 'xin_rms': 0.57504024068906, 'xout_rms': 0.6267743267530562, 'ratio_at_1': 2.008304113576341, 'ratio_at_floor': 0.29296342214768917, 'ratio_solved': 0.29296342214768917, 'target': 0.2, 'floor_clamped': True}
+05:46:00 alpha {'layer': 11, 'alpha': 0.15, 'xin_rms': 0.6267743267530562, 'xout_rms': 0.6860938661508522, 'ratio_at_1': 1.8403201798083928, 'ratio_at_floor': 0.2766682064132525, 'ratio_solved': 0.2766682064132525, 'target': 0.2, 'floor_clamped': True}
+05:46:01 alpha {'layer': 12, 'alpha': 0.15, 'xin_rms': 0.6860938661508522, 'xout_rms': 0.7462610465591226, 'ratio_at_1': 1.824646147733289, 'ratio_at_floor': 0.2673065413231475, 'ratio_solved': 0.2673065413231475, 'target': 0.2, 'floor_clamped': True}
+05:46:01 alpha {'layer': 13, 'alpha': 0.15, 'xin_rms': 0.7462610465591226, 'xout_rms': 0.8086159033949509, 'ratio_at_1': 1.7728904897289575, 'ratio_at_floor': 0.2530196570856248, 'ratio_solved': 0.2530196570856248, 'target': 0.2, 'floor_clamped': True}
+05:46:01 alpha {'layer': 14, 'alpha': 0.15, 'xin_rms': 0.8086159033949509, 'xout_rms': 0.8666744487770828, 'ratio_at_1': 1.5290221597011575, 'ratio_at_floor': 0.22811199867480786, 'ratio_solved': 0.22811199867480786, 'target': 0.2, 'floor_clamped': True}
+05:46:02 alpha {'layer': 15, 'alpha': 0.15, 'xin_rms': 0.8666744487770828, 'xout_rms': 0.9179049968365572, 'ratio_at_1': 1.4356979220215114, 'ratio_at_floor': 0.21448007967792432, 'ratio_solved': 0.21448007967792432, 'target': 0.2, 'floor_clamped': True}
+05:46:02 alpha {'layer': 16, 'alpha': 0.15, 'xin_rms': 0.9179049968365572, 'xout_rms': 0.9688445275972831, 'ratio_at_1': 1.470861380571042, 'ratio_at_floor': 0.21340299810673394, 'ratio_solved': 0.21340299810673394, 'target': 0.2, 'floor_clamped': True}
+05:46:02 alpha {'layer': 17, 'alpha': 0.15, 'xin_rms': 0.9688445275972831, 'xout_rms': 1.0170888317839384, 'ratio_at_1': 1.4244629417741173, 'ratio_at_floor': 0.2123878835931363, 'ratio_solved': 0.2123878835931363, 'target': 0.2, 'floor_clamped': True}
+05:46:04 alpha {'layer': 18, 'alpha': 0.1590789794921875, 'xin_rms': 1.0170888317839384, 'xout_rms': 1.057489330919951, 'ratio_at_1': 1.2649660321346625, 'ratio_at_floor': 0.18858129043469854, 'ratio_solved': 0.1999899013242585, 'target': 0.2, 'floor_clamped': False}
+05:46:05 alpha {'layer': 19, 'alpha': 0.1559661865234375, 'xin_rms': 1.057489330919951, 'xout_rms': 1.0960065058070974, 'ratio_at_1': 1.2756208621945249, 'ratio_at_floor': 0.19230005268437603, 'ratio_solved': 0.1999420784869263, 'target': 0.2, 'floor_clamped': False}
+05:46:06 alpha {'layer': 20, 'alpha': 0.1547210693359375, 'xin_rms': 1.0960065058070974, 'xout_rms': 1.1369217110819052, 'ratio_at_1': 1.2766703136372621, 'ratio_at_floor': 0.19386901628505196, 'ratio_solved': 0.19996291182670606, 'target': 0.2, 'floor_clamped': False}
+05:46:06 alpha {'layer': 21, 'alpha': 0.15, 'xin_rms': 1.1369217110819052, 'xout_rms': 1.1672367216368793, 'ratio_at_1': 1.3365932254098833, 'ratio_at_floor': 0.2030112712448561, 'ratio_solved': 0.2030112712448561, 'target': 0.2, 'floor_clamped': True}
+05:46:07 alpha {'layer': 22, 'alpha': 0.16841735839843752, 'xin_rms': 1.1672367216368793, 'xout_rms': 1.1976616043760664, 'ratio_at_1': 1.1081970382088362, 'ratio_at_floor': 0.17848999931601994, 'ratio_solved': 0.19998279202405495, 'target': 0.2, 'floor_clamped': False}
+05:46:08 alpha {'layer': 23, 'alpha': 0.189117431640625, 'xin_rms': 1.1976616043760664, 'xout_rms': 1.2203366121268358, 'ratio_at_1': 1.1831970404343333, 'ratio_at_floor': 0.15822885600128553, 'ratio_solved': 0.19996514631872175, 'target': 0.2, 'floor_clamped': False}
+05:47:04 GATE G0_inputs PASS {'config_sha256': '8055bb17e08a6e950129868b4bfea5257b1047a338dfd32f7e8337aa016d68f2', 'src_artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'unread': [], 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}}
+05:47:04 shared embed cos {'phi4': 0.6360801412387147, 'llama': 0.6230345756390516, 'falcon': 0.6158743359962511, 'bitnet': 0.6773570262373525} mean 0.6380865197778425
+05:47:04 contrib cached phi4
+05:47:04 contrib cached llama
+05:47:04 contrib cached falcon
+05:47:04 contrib cached bitnet
+05:47:06 embed cached (273648, 896)
+05:47:09 embed rms 0.01739932938069873 coverage {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}
+05:47:09 ln_f rms src/new 1.4043044832464253 0.9999999819525421 norm tensors read 256
+05:47:18 vote layer 0 cos_post_mean {'phi4': 0.008, 'llama': 0.0055, 'falcon': 0.0087, 'bitnet': 0.0073}
+05:47:28 vote layer 1 cos_post_mean {'phi4': 0.0031, 'llama': 0.0049, 'falcon': 0.0044, 'bitnet': 0.0036}
+05:47:38 vote layer 2 cos_post_mean {'phi4': 0.0046, 'llama': 0.0035, 'falcon': 0.0036, 'bitnet': 0.0045}
+05:47:48 vote layer 3 cos_post_mean {'phi4': 0.0035, 'llama': 0.004, 'falcon': 0.004, 'bitnet': 0.0047}
+05:47:58 vote layer 4 cos_post_mean {'phi4': 0.0038, 'llama': 0.0047, 'falcon': 0.0037, 'bitnet': 0.0036}
+05:48:08 vote layer 5 cos_post_mean {'phi4': 0.0039, 'llama': 0.0048, 'falcon': 0.0051, 'bitnet': 0.0041}
+05:48:17 vote layer 6 cos_post_mean {'phi4': 0.0038, 'llama': 0.0039, 'falcon': 0.0035, 'bitnet': 0.004}
+05:48:25 vote layer 7 cos_post_mean {'phi4': 0.0036, 'llama': 0.003, 'falcon': 0.0035, 'bitnet': 0.0039}
+05:48:33 vote layer 8 cos_post_mean {'phi4': 0.0045, 'llama': 0.0038, 'falcon': 0.0044, 'bitnet': 0.0048}
+05:48:42 vote layer 9 cos_post_mean {'phi4': 0.0039, 'llama': 0.004, 'falcon': 0.0042, 'bitnet': 0.0041}
+05:48:49 vote layer 10 cos_post_mean {'phi4': 0.0029, 'llama': 0.0046, 'falcon': 0.0046, 'bitnet': 0.0033}
+05:48:56 vote layer 11 cos_post_mean {'phi4': 0.0041, 'llama': 0.0041, 'falcon': 0.0044, 'bitnet': 0.0047}
+05:49:05 vote layer 12 cos_post_mean {'phi4': 0.0037, 'llama': 0.0042, 'falcon': 0.0029, 'bitnet': 0.0035}
+05:49:14 vote layer 13 cos_post_mean {'phi4': 0.0035, 'llama': 0.0041, 'falcon': 0.0038, 'bitnet': 0.0041}
+05:49:23 vote layer 14 cos_post_mean {'phi4': 0.0041, 'llama': 0.005, 'falcon': 0.0033, 'bitnet': 0.0036}
+05:49:30 vote layer 15 cos_post_mean {'phi4': 0.0037, 'llama': 0.0035, 'falcon': 0.0029, 'bitnet': 0.0042}
+05:49:38 vote layer 16 cos_post_mean {'phi4': 0.0046, 'llama': 0.0035, 'falcon': 0.0038, 'bitnet': 0.0044}
+05:49:46 vote layer 17 cos_post_mean {'phi4': 0.0038, 'llama': 0.0037, 'falcon': 0.0044, 'bitnet': 0.0041}
+05:49:53 vote layer 18 cos_post_mean {'phi4': 0.0039, 'llama': 0.0036, 'falcon': 0.0045, 'bitnet': 0.0048}
+05:50:00 vote layer 19 cos_post_mean {'phi4': 0.004, 'llama': 0.0029, 'falcon': 0.0042, 'bitnet': 0.004}
+05:50:08 vote layer 20 cos_post_mean {'phi4': 0.0037, 'llama': 0.0034, 'falcon': 0.0044, 'bitnet': 0.0031}
+05:50:15 vote layer 21 cos_post_mean {'phi4': 0.0028, 'llama': 0.0032, 'falcon': 0.0039, 'bitnet': 0.0033}
+05:50:23 vote layer 22 cos_post_mean {'phi4': 0.0038, 'llama': 0.0033, 'falcon': 0.004, 'bitnet': 0.0035}
+05:50:30 vote layer 23 cos_post_mean {'phi4': 0.0043, 'llama': 0.0042, 'falcon': 0.0043, 'bitnet': 0.0037}
+05:50:30 cos pre/post/dest {'phi4': -5.341642615999216e-05, 'llama': -0.00010526628566102557, 'falcon': 4.334330054707103e-05, 'bitnet': 0.00030919797820273115} {'phi4': 0.003984335994230088, 'llama': 0.003972054184520698, 'falcon': 0.004180493931875362, 'bitnet': 0.004111934526651896} {'phi4': 0.34583886799216074, 'llama': 0.3228875108715984, 'falcon': 0.3746263051916614, 'bitnet': 0.39180904679176976} {'phi4': 0.6009441988589265, 'llama': 0.5905253416339148, 'falcon': 0.6158745844561354, 'bitnet': 0.6138192177257857}
+05:50:31 alpha {'layer': 0, 'alpha': 0.15, 'xin_rms': 0.01284000399766748, 'xout_rms': 0.05666275957104362, 'ratio_at_1': 28.417481616722114, 'ratio_at_floor': 4.20149265310109, 'ratio_solved': 4.20149265310109, 'target': 0.2, 'floor_clamped': True}
+05:50:31 alpha {'layer': 1, 'alpha': 0.15, 'xin_rms': 0.05666275957104362, 'xout_rms': 0.09763560455702588, 'ratio_at_1': 9.123256270110888, 'ratio_at_floor': 1.358922685851226, 'ratio_solved': 1.358922685851226, 'target': 0.2, 'floor_clamped': True}
+05:50:32 alpha {'layer': 2, 'alpha': 0.15, 'xin_rms': 0.09763560455702588, 'xout_rms': 0.13439178968365884, 'ratio_at_1': 6.599528079296254, 'ratio_at_floor': 0.9621569782503008, 'ratio_solved': 0.9621569782503008, 'target': 0.2, 'floor_clamped': True}
+05:50:33 alpha {'layer': 3, 'alpha': 0.15, 'xin_rms': 0.13439178968365884, 'xout_rms': 0.1988889326770806, 'ratio_at_1': 6.863798250542398, 'ratio_at_floor': 1.014945669097266, 'ratio_solved': 1.014945669097266, 'target': 0.2, 'floor_clamped': True}
+05:50:34 alpha {'layer': 4, 'alpha': 0.15, 'xin_rms': 0.1988889326770806, 'xout_rms': 0.24645969098051637, 'ratio_at_1': 4.50353864882809, 'ratio_at_floor': 0.6521509324921309, 'ratio_solved': 0.6521509324921309, 'target': 0.2, 'floor_clamped': True}
+05:50:34 alpha {'layer': 5, 'alpha': 0.15, 'xin_rms': 0.24645969098051637, 'xout_rms': 0.2929644417958246, 'ratio_at_1': 4.094918715935255, 'ratio_at_floor': 0.6080116861233449, 'ratio_solved': 0.6080116861233449, 'target': 0.2, 'floor_clamped': True}
+05:50:35 alpha {'layer': 6, 'alpha': 0.15, 'xin_rms': 0.2929644417958246, 'xout_rms': 0.34207315646018865, 'ratio_at_1': 3.6725135708716126, 'ratio_at_floor': 0.49741820971357437, 'ratio_solved': 0.49741820971357437, 'target': 0.2, 'floor_clamped': True}
+05:50:35 alpha {'layer': 7, 'alpha': 0.15, 'xin_rms': 0.34207315646018865, 'xout_rms': 0.3762925416635349, 'ratio_at_1': 2.8668796489726387, 'ratio_at_floor': 0.4268219886026492, 'ratio_solved': 0.4268219886026492, 'target': 0.2, 'floor_clamped': True}
+05:50:36 alpha {'layer': 8, 'alpha': 0.15, 'xin_rms': 0.3762925416635349, 'xout_rms': 0.4208712458693179, 'ratio_at_1': 2.802138585146206, 'ratio_at_floor': 0.41566318274586744, 'ratio_solved': 0.41566318274586744, 'target': 0.2, 'floor_clamped': True}
+05:50:36 alpha {'layer': 9, 'alpha': 0.15, 'xin_rms': 0.4208712458693179, 'xout_rms': 0.45599561172528896, 'ratio_at_1': 2.451774369776153, 'ratio_at_floor': 0.34401074429977047, 'ratio_solved': 0.34401074429977047, 'target': 0.2, 'floor_clamped': True}
+05:50:36 alpha {'layer': 10, 'alpha': 0.15, 'xin_rms': 0.45599561172528896, 'xout_rms': 0.48524911474789534, 'ratio_at_1': 2.2934915874059634, 'ratio_at_floor': 0.3386367795479561, 'ratio_solved': 0.3386367795479561, 'target': 0.2, 'floor_clamped': True}
+05:50:37 alpha {'layer': 11, 'alpha': 0.15, 'xin_rms': 0.48524911474789534, 'xout_rms': 0.5150260380098448, 'ratio_at_1': 2.158916228987231, 'ratio_at_floor': 0.31013773558774255, 'ratio_solved': 0.31013773558774255, 'target': 0.2, 'floor_clamped': True}
+05:50:37 alpha {'layer': 12, 'alpha': 0.15, 'xin_rms': 0.5150260380098448, 'xout_rms': 0.5409300183633028, 'ratio_at_1': 1.9230240578933735, 'ratio_at_floor': 0.28827850647920644, 'ratio_solved': 0.28827850647920644, 'target': 0.2, 'floor_clamped': True}
+05:50:38 alpha {'layer': 13, 'alpha': 0.15, 'xin_rms': 0.5409300183633028, 'xout_rms': 0.5748707777255445, 'ratio_at_1': 2.0468013182369393, 'ratio_at_floor': 0.3084319373674145, 'ratio_solved': 0.3084319373674145, 'target': 0.2, 'floor_clamped': True}
+05:50:39 alpha {'layer': 14, 'alpha': 0.15, 'xin_rms': 0.5748707777255445, 'xout_rms': 0.5991225779385608, 'ratio_at_1': 2.115241970268749, 'ratio_at_floor': 0.3145622977069018, 'ratio_solved': 0.3145622977069018, 'target': 0.2, 'floor_clamped': True}
+05:50:39 alpha {'layer': 15, 'alpha': 0.15, 'xin_rms': 0.5991225779385608, 'xout_rms': 0.6378111524751536, 'ratio_at_1': 2.00042386008877, 'ratio_at_floor': 0.3029038058817937, 'ratio_solved': 0.3029038058817937, 'target': 0.2, 'floor_clamped': True}
+05:50:39 alpha {'layer': 16, 'alpha': 0.15, 'xin_rms': 0.6378111524751536, 'xout_rms': 0.6607110484160834, 'ratio_at_1': 2.052121916514078, 'ratio_at_floor': 0.296518746199837, 'ratio_solved': 0.296518746199837, 'target': 0.2, 'floor_clamped': True}
+05:50:40 alpha {'layer': 17, 'alpha': 0.15, 'xin_rms': 0.6607110484160834, 'xout_rms': 0.6972269202595867, 'ratio_at_1': 2.1142497622258367, 'ratio_at_floor': 0.3153318431363836, 'ratio_solved': 0.3153318431363836, 'target': 0.2, 'floor_clamped': True}
+05:50:40 alpha {'layer': 18, 'alpha': 0.15, 'xin_rms': 0.6972269202595867, 'xout_rms': 0.738987428271382, 'ratio_at_1': 1.8815989179149977, 'ratio_at_floor': 0.291536703779467, 'ratio_solved': 0.291536703779467, 'target': 0.2, 'floor_clamped': True}
+05:50:41 alpha {'layer': 19, 'alpha': 0.15, 'xin_rms': 0.738987428271382, 'xout_rms': 0.7623143830373372, 'ratio_at_1': 2.0985169742263183, 'ratio_at_floor': 0.306467299097882, 'ratio_solved': 0.306467299097882, 'target': 0.2, 'floor_clamped': True}
+05:50:41 alpha {'layer': 20, 'alpha': 0.15, 'xin_rms': 0.7623143830373372, 'xout_rms': 0.8019883475309078, 'ratio_at_1': 1.8377577438970978, 'ratio_at_floor': 0.288845705069694, 'ratio_solved': 0.288845705069694, 'target': 0.2, 'floor_clamped': True}
+05:50:41 alpha {'layer': 21, 'alpha': 0.15, 'xin_rms': 0.8019883475309078, 'xout_rms': 0.8183371396195562, 'ratio_at_1': 1.8375114286585186, 'ratio_at_floor': 0.2722214944742517, 'ratio_solved': 0.2722214944742517, 'target': 0.2, 'floor_clamped': True}
+05:50:42 alpha {'layer': 22, 'alpha': 0.15, 'xin_rms': 0.8183371396195562, 'xout_rms': 0.8352736306580091, 'ratio_at_1': 1.4817908532208148, 'ratio_at_floor': 0.2293061339143506, 'ratio_solved': 0.2293061339143506, 'target': 0.2, 'floor_clamped': True}
+05:50:42 alpha {'layer': 23, 'alpha': 0.15, 'xin_rms': 0.8352736306580091, 'xout_rms': 0.8394636874029618, 'ratio_at_1': 1.3968753834884033, 'ratio_at_floor': 0.21561964606495468, 'ratio_solved': 0.21561964606495468, 'target': 0.2, 'floor_clamped': True}
+05:53:23 GATE G0_inputs PASS {'config_sha256': '8055bb17e08a6e950129868b4bfea5257b1047a338dfd32f7e8337aa016d68f2', 'src_artifact_sha256': 'cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1', 'tensors': 7481, 'params': 665048805, 'ledger_rows': 1047, 'unread': [], 'ledger_by_donor': {'phi4': 194, 'llama': 146, 'falcon': 165, 'bitnet': 542}}
+05:53:23 shared embed cos {'phi4': 0.6360801412387147, 'llama': 0.6230345756390516, 'falcon': 0.6158743359962511, 'bitnet': 0.6773570262373525} mean 0.6380865197778425
+05:53:23 contrib cached phi4
+05:53:23 contrib cached llama
+05:53:23 contrib cached falcon
+05:53:23 contrib cached bitnet
+05:53:39 embed cached (273648, 896)
+05:53:43 embed rms 0.01739932938069873 coverage {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}
+05:53:48 ln_f rms src/new 1.4043044832464253 0.9999999819525421 norm tensors read 256
+05:53:48 final layers cached
+05:53:48 cos pre/post/dest {'phi4': -5.341642615999216e-05, 'llama': -0.00010526628566102557, 'falcon': 4.334330054707103e-05, 'bitnet': 0.00030919797820273115} {'phi4': 0.003984335994230088, 'llama': 0.003972054184520698, 'falcon': 0.004180493931875362, 'bitnet': 0.004111934526651896} {'phi4': 0.34583886799216074, 'llama': 0.3228875108715984, 'falcon': 0.3746263051916614, 'bitnet': 0.39180904679176976} {'phi4': 0.6009441988589265, 'llama': 0.5905253416339148, 'falcon': 0.6158745844561354, 'bitnet': 0.6138192177257857}
+05:53:49 alpha {'layer': 0, 'alpha': 0.15, 'xin_rms': 0.01284000399766748, 'xout_rms': 0.05666275957104362, 'ratio_at_1': 28.417481616722114, 'ratio_at_floor': 4.20149265310109, 'ratio_solved': 4.20149265310109, 'target': 0.2, 'floor_clamped': True}
+05:53:49 alpha {'layer': 1, 'alpha': 0.15, 'xin_rms': 0.05666275957104362, 'xout_rms': 0.09763560455702588, 'ratio_at_1': 9.123256270110888, 'ratio_at_floor': 1.358922685851226, 'ratio_solved': 1.358922685851226, 'target': 0.2, 'floor_clamped': True}
+05:53:50 alpha {'layer': 2, 'alpha': 0.15, 'xin_rms': 0.09763560455702588, 'xout_rms': 0.13439178968365884, 'ratio_at_1': 6.599528079296254, 'ratio_at_floor': 0.9621569782503008, 'ratio_solved': 0.9621569782503008, 'target': 0.2, 'floor_clamped': True}
+05:53:50 alpha {'layer': 3, 'alpha': 0.15, 'xin_rms': 0.13439178968365884, 'xout_rms': 0.1988889326770806, 'ratio_at_1': 6.863798250542398, 'ratio_at_floor': 1.014945669097266, 'ratio_solved': 1.014945669097266, 'target': 0.2, 'floor_clamped': True}
+05:53:51 alpha {'layer': 4, 'alpha': 0.15, 'xin_rms': 0.1988889326770806, 'xout_rms': 0.24645969098051637, 'ratio_at_1': 4.50353864882809, 'ratio_at_floor': 0.6521509324921309, 'ratio_solved': 0.6521509324921309, 'target': 0.2, 'floor_clamped': True}
+05:53:51 alpha {'layer': 5, 'alpha': 0.15, 'xin_rms': 0.24645969098051637, 'xout_rms': 0.2929644417958246, 'ratio_at_1': 4.094918715935255, 'ratio_at_floor': 0.6080116861233449, 'ratio_solved': 0.6080116861233449, 'target': 0.2, 'floor_clamped': True}
+05:53:52 alpha {'layer': 6, 'alpha': 0.15, 'xin_rms': 0.2929644417958246, 'xout_rms': 0.34207315646018865, 'ratio_at_1': 3.6725135708716126, 'ratio_at_floor': 0.49741820971357437, 'ratio_solved': 0.49741820971357437, 'target': 0.2, 'floor_clamped': True}
+05:53:52 alpha {'layer': 7, 'alpha': 0.15, 'xin_rms': 0.34207315646018865, 'xout_rms': 0.3762925416635349, 'ratio_at_1': 2.8668796489726387, 'ratio_at_floor': 0.4268219886026492, 'ratio_solved': 0.4268219886026492, 'target': 0.2, 'floor_clamped': True}
+05:53:53 alpha {'layer': 8, 'alpha': 0.15, 'xin_rms': 0.3762925416635349, 'xout_rms': 0.4208712458693179, 'ratio_at_1': 2.802138585146206, 'ratio_at_floor': 0.41566318274586744, 'ratio_solved': 0.41566318274586744, 'target': 0.2, 'floor_clamped': True}
+05:53:53 alpha {'layer': 9, 'alpha': 0.15, 'xin_rms': 0.4208712458693179, 'xout_rms': 0.45599561172528896, 'ratio_at_1': 2.451774369776153, 'ratio_at_floor': 0.34401074429977047, 'ratio_solved': 0.34401074429977047, 'target': 0.2, 'floor_clamped': True}
+05:53:54 alpha {'layer': 10, 'alpha': 0.15, 'xin_rms': 0.45599561172528896, 'xout_rms': 0.48524911474789534, 'ratio_at_1': 2.2934915874059634, 'ratio_at_floor': 0.3386367795479561, 'ratio_solved': 0.3386367795479561, 'target': 0.2, 'floor_clamped': True}
+05:53:54 alpha {'layer': 11, 'alpha': 0.15, 'xin_rms': 0.48524911474789534, 'xout_rms': 0.5150260380098448, 'ratio_at_1': 2.158916228987231, 'ratio_at_floor': 0.31013773558774255, 'ratio_solved': 0.31013773558774255, 'target': 0.2, 'floor_clamped': True}
+05:53:55 alpha {'layer': 12, 'alpha': 0.15, 'xin_rms': 0.5150260380098448, 'xout_rms': 0.5409300183633028, 'ratio_at_1': 1.9230240578933735, 'ratio_at_floor': 0.28827850647920644, 'ratio_solved': 0.28827850647920644, 'target': 0.2, 'floor_clamped': True}
+05:53:56 alpha {'layer': 13, 'alpha': 0.15, 'xin_rms': 0.5409300183633028, 'xout_rms': 0.5748707777255445, 'ratio_at_1': 2.0468013182369393, 'ratio_at_floor': 0.3084319373674145, 'ratio_solved': 0.3084319373674145, 'target': 0.2, 'floor_clamped': True}
+05:53:56 alpha {'layer': 14, 'alpha': 0.15, 'xin_rms': 0.5748707777255445, 'xout_rms': 0.5991225779385608, 'ratio_at_1': 2.115241970268749, 'ratio_at_floor': 0.3145622977069018, 'ratio_solved': 0.3145622977069018, 'target': 0.2, 'floor_clamped': True}
+05:53:57 alpha {'layer': 15, 'alpha': 0.15, 'xin_rms': 0.5991225779385608, 'xout_rms': 0.6378111524751536, 'ratio_at_1': 2.00042386008877, 'ratio_at_floor': 0.3029038058817937, 'ratio_solved': 0.3029038058817937, 'target': 0.2, 'floor_clamped': True}
+05:53:57 alpha {'layer': 16, 'alpha': 0.15, 'xin_rms': 0.6378111524751536, 'xout_rms': 0.6607110484160834, 'ratio_at_1': 2.052121916514078, 'ratio_at_floor': 0.296518746199837, 'ratio_solved': 0.296518746199837, 'target': 0.2, 'floor_clamped': True}
+05:53:58 alpha {'layer': 17, 'alpha': 0.15, 'xin_rms': 0.6607110484160834, 'xout_rms': 0.6972269202595867, 'ratio_at_1': 2.1142497622258367, 'ratio_at_floor': 0.3153318431363836, 'ratio_solved': 0.3153318431363836, 'target': 0.2, 'floor_clamped': True}
+05:53:58 alpha {'layer': 18, 'alpha': 0.15, 'xin_rms': 0.6972269202595867, 'xout_rms': 0.738987428271382, 'ratio_at_1': 1.8815989179149977, 'ratio_at_floor': 0.291536703779467, 'ratio_solved': 0.291536703779467, 'target': 0.2, 'floor_clamped': True}
+05:53:59 alpha {'layer': 19, 'alpha': 0.15, 'xin_rms': 0.738987428271382, 'xout_rms': 0.7623143830373372, 'ratio_at_1': 2.0985169742263183, 'ratio_at_floor': 0.306467299097882, 'ratio_solved': 0.306467299097882, 'target': 0.2, 'floor_clamped': True}
+05:54:00 alpha {'layer': 20, 'alpha': 0.15, 'xin_rms': 0.7623143830373372, 'xout_rms': 0.8019883475309078, 'ratio_at_1': 1.8377577438970978, 'ratio_at_floor': 0.288845705069694, 'ratio_solved': 0.288845705069694, 'target': 0.2, 'floor_clamped': True}
+05:54:01 alpha {'layer': 21, 'alpha': 0.15, 'xin_rms': 0.8019883475309078, 'xout_rms': 0.8183371396195562, 'ratio_at_1': 1.8375114286585186, 'ratio_at_floor': 0.2722214944742517, 'ratio_solved': 0.2722214944742517, 'target': 0.2, 'floor_clamped': True}
+05:54:01 alpha {'layer': 22, 'alpha': 0.15, 'xin_rms': 0.8183371396195562, 'xout_rms': 0.8352736306580091, 'ratio_at_1': 1.4817908532208148, 'ratio_at_floor': 0.2293061339143506, 'ratio_solved': 0.2293061339143506, 'target': 0.2, 'floor_clamped': True}
+05:54:02 alpha {'layer': 23, 'alpha': 0.15, 'xin_rms': 0.8352736306580091, 'xout_rms': 0.8394636874029618, 'ratio_at_1': 1.3968753834884033, 'ratio_at_floor': 0.21561964606495468, 'ratio_solved': 0.21561964606495468, 'target': 0.2, 'floor_clamped': True}
+05:56:21 artifact /home/hatch/workspace/quillan-v56-work/full-ternary-merge-embed-head-fix/quillan_mini_full_ternary_merge_embed_head_fix_8055bb17.safetensors 1330964597 a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66
+05:56:25 GATE G3_ternary_audit PASS {'matrices': 5594, 'bad': [], 'bad_count': 0, 'finite': True, 'artifact': '/home/hatch/workspace/quillan-v56-work/full-ternary-merge-embed-head-fix/quillan_mini_full_ternary_merge_embed_head_fix_8055bb17.safetensors', 'artifact_sha256': 'a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66', 'artifact_bytes': 1330964597}
+05:56:36 trace max 0.6022654331656403 wte row norm p5/p95 0.2789002717069292 0.48898691684094553 cov means {'1': 0.4553399411599505, '2': 0.3458946368147323, '3': 0.31898139331525815, '4': 0.2925056644863218}
+05:57:16 ce like heldout 12.210471807591153 497
+05:57:45 ce like anchor 12.170463406142368 465
+05:58:23 ce union heldout 12.51331415310712 497
+05:58:54 ce union anchor 12.489053505957775 459
+05:58:54 GATE G1_embed_scale FAIL {'wte_row_norm_p5': 0.2789002717069292, 'p95': 0.48898691684094553, 'p95_p5': 1.7532679830257647, 'coverage_class_means': {'1': 0.4553399411599505, '2': 0.3458946368147323, '3': 0.31898139331525815, '4': 0.2925056644863218}, 'coverage_ratio': 1.5566876011088093, 'logit_std_mean': 0.3667947020092789, 'logit_max_mean': 2.03116870987172, 'logit_positions': 1225, 'target_row_norm': 0.5986651818838307, 'coverage': {'0': 0, '1': 126303, '2': 39621, '3': 48828, '4': 58896}}
+05:58:54 GATE G2_trace PASS {'max_hidden_rms': 0.6022654331656403, 'trace': [0.046846165141009706, 0.07070779519682195, 0.09550556513873239, 0.13740608443301588, 0.16459815774775713, 0.20153872481690846, 0.2278485641518116, 0.24951717185227315, 0.26879566150008216, 0.2939736831259369, 0.3154084367765686, 0.34727215566356245, 0.3747219999542364, 0.3959162691767497, 0.41438390063338604, 0.4413604486232846, 0.46256225302346177, 0.4809457261964421, 0.5050552121594399, 0.5180020562142935, 0.5486733262026368, 0.5713114913163694, 0.5853315710002797, 0.6022654331656403], 'alphas': [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15,
+05:58:54 GATE G4_ce FAIL {'like_held_ce': 12.210471807591153, 'like_anchor_ce': 12.170463406142368, 'union_held_ce': 12.51331415310712, 'union_anchor_ce': 12.489053505957775, 'pooled_union_ce': 12.501665997205917, 'uniform_ln273648': 12.519597887939472, 'tokens': {'like_heldout': 497, 'like_anchor': 465, 'union_heldout': 497, 'union_anchor': 459}}
+05:59:08 loop9 The council decides True [48909, 48909, 48909, 48909, 48909, 48909, 48909, 48909, 48909, 48909, 48909, 48909]
+05:59:20 loop9 The capital of France is True [249877, 249877, 249877, 249877, 249877, 249877, 249877, 249877, 249877, 249877, 249877, 249877]
+05:59:34 loop9 def fibonacci(n): True [270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252]
+05:59:48 loop9 def factorial(n): True [270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252, 270252]
+05:59:59 loop9 def quicksort(arr): True [153357, 153357, 153357, 153357, 153357, 153357, 153357, 153357, 153357, 153357, 153357, 153357]
+06:00:12 loop9 class Stack: True [254984, 254984, 254984, 254984, 254984, 254984, 254984, 254984, 254984, 254984, 254984, 254984]
+06:00:24 loop9 The history of Rome is True [63854, 63854, 63854, 63854, 63854, 63854, 63854, 63854, 63854, 63854, 63854, 63854]
+06:00:35 loop9 In a small village, True [101133, 101133, 101133, 101133, 101133, 101133, 101133, 101133, 101133, 101133, 101133, 101133]
+06:00:49 loop9 Water is made of True [102017, 102017, 102017, 102017, 102017, 102017, 102017, 102017, 102017, 102017, 102017, 102017]
+06:12:17 ood correct 0 nonloop 0
+06:12:17 GATE G6_looping FAIL {'looping_count': 9, 'of': 9, 'ood_correct': 0, 'ood_scored': 50, 'ood_nonlooping': 0}
+06:12:29 lodo phi4 layer 0
+06:12:42 lodo phi4 layer 1
+06:12:51 lodo phi4 layer 2
+06:12:59 lodo phi4 layer 3
+06:13:07 lodo phi4 layer 4
+06:13:15 lodo phi4 layer 5
+06:13:23 lodo phi4 layer 6
+06:13:32 lodo phi4 layer 7
+06:13:39 lodo phi4 layer 8
+06:13:47 lodo phi4 layer 9
+06:13:55 lodo phi4 layer 10
+06:14:03 lodo phi4 layer 11
+06:14:12 lodo phi4 layer 12
+06:14:21 lodo phi4 layer 13
+06:14:30 lodo phi4 layer 14
+06:14:41 lodo phi4 layer 15
+06:14:52 lodo phi4 layer 16
+06:15:04 lodo phi4 layer 17
+06:15:15 lodo phi4 layer 18
+06:15:29 lodo phi4 layer 19
+06:15:40 lodo phi4 layer 20
+06:15:51 lodo phi4 layer 21
+06:16:04 lodo phi4 layer 22
+06:16:15 lodo phi4 layer 23
+06:16:47 ce like heldout 12.127786072207169 497
+06:17:10 ce like anchor 12.168224724390173 465
+06:17:44 ce union heldout 12.466113883005061 497
+06:18:08 ce union anchor 12.511228665287458 459
+06:18:08 ABLATION phi4 -0.013891355761922242
+06:18:16 lodo llama layer 0
+06:18:24 lodo llama layer 1
+06:18:32 lodo llama layer 2
+06:18:39 lodo llama layer 3
+06:18:46 lodo llama layer 4
+06:18:54 lodo llama layer 5
+06:19:01 lodo llama layer 6
+06:19:08 lodo llama layer 7
+06:19:15 lodo llama layer 8
+06:19:23 lodo llama layer 9
+06:19:31 lodo llama layer 10
+06:19:39 lodo llama layer 11
+06:19:46 lodo llama layer 12
+06:19:53 lodo llama layer 13
+06:20:00 lodo llama layer 14
+06:20:08 lodo llama layer 15
+06:20:15 lodo llama layer 16
+06:20:23 lodo llama layer 17
+06:20:30 lodo llama layer 18
+06:20:37 lodo llama layer 19
+06:20:44 lodo llama layer 20
+06:20:50 lodo llama layer 21
+06:20:57 lodo llama layer 22
+06:21:04 lodo llama layer 23
+06:21:36 ce like heldout 12.403251743892309 497
+06:22:00 ce like anchor 12.48470947921917 465
+06:22:35 ce union heldout 12.668072844415123 497
+06:23:01 ce union anchor 12.746680074787347 459
+06:23:01 ABLATION llama 0.20414818480423946
+06:23:04 lodo falcon layer 0
+06:23:07 lodo falcon layer 1
+06:23:11 lodo falcon layer 2
+06:23:14 lodo falcon layer 3
+06:23:17 lodo falcon layer 4
+06:23:20 lodo falcon layer 5
+06:23:24 lodo falcon layer 6
+06:23:27 lodo falcon layer 7
+06:23:30 lodo falcon layer 8
+06:23:33 lodo falcon layer 9
+06:23:36 lodo falcon layer 10
+06:23:40 lodo falcon layer 11
+06:23:43 lodo falcon layer 12
+06:23:47 lodo falcon layer 13
+06:23:50 lodo falcon layer 14
+06:23:53 lodo falcon layer 15
+06:23:56 lodo falcon layer 16
+06:24:04 lodo falcon layer 17
+06:24:12 lodo falcon layer 18
+06:24:18 lodo falcon layer 19
+06:24:25 lodo falcon layer 20
+06:24:31 lodo falcon layer 21
+06:24:39 lodo falcon layer 22
+06:24:46 lodo falcon layer 23
+06:25:17 ce like heldout 12.315855843680245 497
+06:25:41 ce like anchor 12.328226954962618 465
+06:26:16 ce union heldout 12.62672805018588 497
+06:26:41 ce union anchor 12.644034512422184 459
+06:26:41 ABLATION falcon 0.1333713272126662
+06:26:45 lodo bitnet layer 0
+06:26:49 lodo bitnet layer 1
+06:26:52 lodo bitnet layer 2
+06:26:55 lodo bitnet layer 3
+06:26:59 lodo bitnet layer 4
+06:27:02 lodo bitnet layer 5
+06:27:06 lodo bitnet layer 6
+06:27:09 lodo bitnet layer 7
+06:27:12 lodo bitnet layer 8
+06:27:16 lodo bitnet layer 9
+06:27:19 lodo bitnet layer 10
+06:27:23 lodo bitnet layer 11
+06:27:26 lodo bitnet layer 12
+06:27:29 lodo bitnet layer 13
+06:27:33 lodo bitnet layer 14
+06:27:36 lodo bitnet layer 15
+06:27:39 lodo bitnet layer 16
+06:27:43 lodo bitnet layer 17
+06:27:46 lodo bitnet layer 18
+06:27:54 lodo bitnet layer 19
+06:28:01 lodo bitnet layer 20
+06:28:07 lodo bitnet layer 21
+06:28:14 lodo bitnet layer 22
+06:28:20 lodo bitnet layer 23
+06:28:55 ce like heldout 12.286932156599264 497
+06:29:21 ce like anchor 12.249436294391591 465
+06:29:55 ce union heldout 12.597318238655566 497
+06:30:22 ce union anchor 12.55661791134504 459
+06:30:22 ABLATION bitnet 0.07611097551290058
+06:30:22 GATE G5_retention_ablation FAIL {'quantization_retention': {'phi4': {'backbone_pct': 94.20096769487596, 'pooled_pct': 92.36768166920713, 'embed_pct': 91.53528143904096, 'pack_unpack_exact': True, 'label': 'quantization retention donor vs ternary_deq, prior exact measurement reused'}, 'llama': {'backbone_pct': 93.57038957106471, 'pooled_pct': 93.45577685716403, 'embed_pct': 93.08222660488802, 'pack_unpack_exact': True, 'label': 'quantization retention donor vs ternary_deq, prior exact measurement reused'}, 'falcon': {'backbone_pct': 96.9517863991687, 'pooled_pct': 96.80789527216761, 'embed_pct': 96.56614098161207, 'pack_unpac
+06:30:22 GATE proper_merge_claim FAIL {'claim': False, 'note': 'withheld; core bind blocked; next lever new exact hash'}
+06:30:22 DONE proper False

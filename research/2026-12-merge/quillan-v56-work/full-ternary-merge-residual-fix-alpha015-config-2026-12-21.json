@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-21",
+  "fixes": {
+    "branch_calibration_wsp": "handcoded_gamma_alpha_per_layer_o_down_solved_calibration_prompts; increment_rms_over_xin_le_0.20; final_hidden_le_10x_embed_1.852; alpha_bounds_[0.15,1.0]_kill_below; alpha_ledger",
+    "native_rms": "per_layer_depth_fraction; assert_samples_eq_donor_layers_each_kind_falcon_18of18_kill",
+    "norm_pool": "phi_llama_falcon_prenorm_only_depth_fraction; bitnet_sub_norms_to_aux_never_ln; bitnet_input_post_excluded_gain_pool_ledgered; assert_ln_rms_le_0.65",
+    "pilot": "real_rmsnorm_input_residual_probe_0_12_23_plus_full24_hidden_trace_before_assembly"
+  },
+  "forbidden": [
+    "training_around_failed_merge",
+    "slice_garnish",
+    "hash_random_scaffold",
+    "rms_to_1",
+    "adoption_push_publish_upload_without_jd",
+    "silent_gate_relaxation"
+  ],
+  "gates": {
+    "hidden_rms_max_x_embed": 10,
+    "ledger_reconcile_pct": 100,
+    "params_max": 700000000,
+    "proper_merge_claim": "withheld_until_retention_ablation",
+    "retention_ablation": "separate_gpu_exact_hash",
+    "ternary_audit_bad": 0,
+    "unread_tensor": "kill"
+  },
+  "launch": "JD exact-hash approval required; prep only, nothing launched",
+  "method": [
+    "ternary_before_merge_residual_pack_exact",
+    "copy_unique_map_matching",
+    "merge_4to2to1_A_phi4_llama_B_falcon_bitnet"
+  ],
+  "name": "full-ternary-merge-mini-residual-scale-fix-alpha-floor-015",
+  "recipe": [
+    "phi4_reasoning",
+    "llama_3_2_1b_instruct",
+    "falcon3_1b",
+    "bitnet_b158_2b4t"
+  ],
+  "supersedes": "d4b7a952 alpha_floor FAIL layer11 ratio_at_0.2=0.2162 target0.20; required alpha min0.1743 L21, 11 layers<0.2"
+}

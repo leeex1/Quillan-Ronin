@@ -1,0 +1,2 @@
+import os, subprocess, glob
+print(subprocess.run(['bash','-c','ps aux | grep -E "colab_runner" | grep -v grep; ls -la /content/work/runs/v56-mini-probe-allpapers/ 2>/dev/null; tail -c 3000 /content/work/runs/v56-mini-probe-allpapers/ledger.jsonl 2>/dev/null; echo ---LOGTAIL---; grep -v CUDACachingAllocator /content/train_probe_78c12b4c_remote.log | tail -8'], capture_output=True, text=True).stdout)

@@ -1,0 +1,178 @@
+{
+  "ablation": {
+    "delta_definition": "CE_lodo - CE_full, primary = token-weighted pooled union-tokenizer heldout+anchor; like-tokenizer and per-split deltas reported verbatim; any donor primary delta <0.02 = FAIL that donor, no averaging across donors",
+    "gate_each_donor_delta_ce_min": 0.02,
+    "held_exact": "embed/wte, ln_1/ln_2/ln_f, scaffold/experts/prism/aux, alphas, tokenizer, eval records: artifact exact, so deltaCE isolates donor backbone contribution",
+    "method": "leave-one-donor-out backbone reconstruction, deterministic d45 code path (aligned_source, band_weights, fold/head-fold, pair finalize+ternary_deq, stage3 unit-RMS vote): ablate phi4->pairA llama-only, llama->pairA phi4-only, falcon->pairB bitnet-only, bitnet->pairB falcon-only; untouched pair from d45 pairA/pairB layer caches exact; pair target_rms recomputed on surviving donor(s), final target_rms held at all-donor d45 value; c954 alphas applied to o/down; backbone requantized per-row gamma single-plane + bf16 roundtrip exactly as artifact put()",
+    "secondary_diagnostic": "embed-row donor contribution reported from coverage counts (sole-coverage rows per donor); no embed ablation CE gate, sole-coverage zeroing would confound vocab coverage with knowledge"
+  },
+  "artifact": {
+    "audit_matrices_prior": 5594,
+    "bytes": 1330964597,
+    "gates_sha256": "ac3e6591795d274791cc56ca4327133d94e5e421908e59a602fdc31294635847",
+    "hidden_limit": 1.852,
+    "ledger_by_donor": {
+      "bitnet": 542,
+      "falcon": 165,
+      "llama": 146,
+      "phi4": 194
+    },
+    "ledger_rows": 1047,
+    "ledger_sha256": "04d9550a19788f265edd5846047752ba76f7ad4d9476e12485616eb7608a6106",
+    "max_hidden_rms_prior": 1.0194596604204738,
+    "merge_summary_sha256": "259ff16d8581358029a0b7aca9c2279d084f9e6d8bccf8e659e613f8ddc7f558",
+    "params": 665048805,
+    "params_max": 700000000,
+    "path": "full-ternary-merge-c95480f5/quillan_mini_full_ternary_merge_c95480f5.safetensors",
+    "sha256": "cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1",
+    "src_config": "c95480f5f27eae74b7584e7843ca29e0a9ee52da073f503e50cedfff418f4650",
+    "tensors": 7481,
+    "ternary_audit_bad_prior": 0
+  },
+  "ce_probes": {
+    "gate": "all CE finite, token counts >0; no absolute CE threshold invented at cold-start stage",
+    "records": "heldout 2 + anchor 2, seq512 truncation, system+user prefix label-masked exactly as colab_runner make_batch PREFIX_FIELDS=(system,user), labels shifted in CE",
+    "report": [
+      "like_held_ce",
+      "like_anchor_ce",
+      "union_held_ce",
+      "union_anchor_ce",
+      "pooled_union_ce",
+      "token counts per split/tokenizer",
+      "finite"
+    ],
+    "tokenizers": {
+      "like": "mini_ckpt tokenizer, logits columns >=200005 biased -30 (prior like protocol)",
+      "union": "union tokenizer vocab273648, no bias"
+    }
+  },
+  "date": "2026-12-21",
+  "donors": [
+    "phi4",
+    "llama",
+    "falcon",
+    "bitnet"
+  ],
+  "forbidden": [
+    "training_around_failed_merge",
+    "core_bind_before_retention_ablation_pass",
+    "adoption_push_publish_upload_without_jd_approval",
+    "double_alpha_forward",
+    "full_model_claim_from_backbone_scope",
+    "averaging_donors_to_hide_a_fail",
+    "remote_only_results",
+    "silent_gate_relaxation"
+  ],
+  "forward_semantics": {
+    "alpha": "c954 alphas already baked into artifact o/down weights; artifact-native forward must NOT reapply alpha (double-alpha = kill)",
+    "dtype": "bf16 artifact dequantized fp32 compute, chunked positions<=64 for logits, online logsumexp CE, never materialize seq x vocab fp32",
+    "equivalence_gate": "greedy 48 from prompt ids [1204,374,279] must reproduce c954 gen_probe (279 x48) and max hidden RMS <=1.852 finite; mismatch = stop, forward semantics wrong, no CE numbers trusted",
+    "scope": "backbone forward exactly as c954 trace/gen: wte embed, 24 layers ln_1/attn(c_attn q14 kv2 hd64 RoPE theta500000 half-split, causal)/c_proj, ln_2/moe c_fc SwiGLU gate|up/c_proj, ln_f, tied wte head chunked logits; experts/prism/aux scaffold tensors NOT executed in this scope and no full-model claim from it"
+  },
+  "gates": {
+    "G0_inputs": "config canonical hash + artifact sha256 cef96eed + pinned input hashes + 7481 tensors/665048805 params + ledger 1047 rows unread []",
+    "G1_forward_equivalence": "gen 279x48 reproduced, max hidden RMS <=1.852, finite",
+    "G2_retention": "each donor backbone AND pooled retention >=90%, pack-unpack exact, unread kill",
+    "G3_ce_finite": "like/union held/anchor finite, counts>0",
+    "G4_ablation": "each donor pooled union deltaCE >=0.02",
+    "G5_looping": "not 9/9 looping",
+    "claim_rule": "proper-merge claim ONLY if G0-G5 all pass; any fail = claim withheld, core bind blocked, stop report verbatim numbers, next lever new exact hash; OOD/CE absolute values reported, never rounded into a pass"
+  },
+  "inputs_pinned": {
+    "c954_runner": {
+      "path": "full_ternary_merge_c95480f5_run.py",
+      "sha256": "2a90d1da12ebf59c356c9390388424534f236d12f31d7e0bed814ff77d86b72c"
+    },
+    "colab_runner_make_batch": {
+      "path": "~/workspace/quillan-build/training/colab_runner.py",
+      "sha256": "3c3eeb484a4444f5e09c51150c81cbc9e19df4294666c57f9c84aa93b6539995"
+    },
+    "d45_runner": {
+      "path": "full_ternary_merge_d45db917_run.py",
+      "sha256": "748fd38dfd66bd3ae6ad623ca81c2cedf7e2c6dc0a814f90946aec2c7aad3d2a"
+    },
+    "eval_records": {
+      "anchor_records": 2,
+      "heldout_records": 2,
+      "path": "donor-geometry-eval-records.json",
+      "sha256": "d778d82d95374e2fca662c00eb8fbc8b14009510a1dd03f43998f4e05bf2764d"
+    },
+    "mini_config": {
+      "path": "mini_ckpt/config.json",
+      "sha256": "a89584c59cd03cc911d87b7df8543a939d966b2e454a836ed7d747b573c03a55"
+    },
+    "mini_tokenizer": {
+      "path": "mini_ckpt/tokenizer.json",
+      "sha256": "7ea8bdf68c3e7549a3fb4342523288ce628f6ab56a618f9a4dfb234a0b4d46a8"
+    },
+    "ood50": {
+      "path": "ood-50-2026-12-20.jsonl",
+      "records": 50,
+      "sha256": "bf6bbef75e443e490b26fa07520d13d5e1615a4d40e31a6566d7a7edb1260c16"
+    },
+    "union_id_maps": {
+      "path": "union-tokenizer-id-maps.json",
+      "sha256": "d909a33a31d8e5902b5ef8286a2e518c01db3f9346f61c4b596fcc4859bbaa8d"
+    },
+    "union_tokenizer": {
+      "path": "union-tokenizer.json",
+      "sha256": "4f47c192430dc831db019897a9212ab68bb4a3417cb8d0f40387eea53fd799ad",
+      "vocab": 273648
+    }
+  },
+  "kill": "any gate fail = stop, report verbatim numbers, no push-through, next lever new exact hash",
+  "launch": "JD exact-hash approval required; prep only, nothing launched under this config yet",
+  "looping_ood": {
+    "gate": "looping 9/9 = FAIL (d45 gates looping_9of9_fail); per-prompt ids/text/looping reported verbatim",
+    "gen": "union tokenizer, greedy 48 tokens, backbone forward",
+    "looping_definition": "prior is_looping: period<=4 cycle >=4 repeats, or repeated 6-gram, or same-token run >=8",
+    "ood50": "greedy 48 union tokenizer, correct = must_include_any hit AND non-looping, accuracy/correct/scored/nonlooping reported; no OOD threshold invented, 0% does not pass silently into a talking claim",
+    "prompts_9": [
+      "The council decides",
+      "The capital of France is",
+      "def fibonacci(n):",
+      "def factorial(n):",
+      "def quicksort(arr):",
+      "class Stack:",
+      "The history of Rome is",
+      "In a small village,",
+      "Water is made of"
+    ]
+  },
+  "name": "full-ternary-merge-mini-retention-ablation-cef96eed",
+  "outputs": [
+    "full-ternary-merge-retention-ablation-cef96eed/gates.json",
+    "retention.json",
+    "ablation_ce.json",
+    "ce_probes.json",
+    "looping_ood.json",
+    "run.log",
+    "summary.md with verbatim numbers"
+  ],
+  "recipe": "phi4_reasoning+llama_3_2+bitnet_2b4t+falcon3 = Quillan-Ronin Mini starter, reasoning default, 4->2->1 (A phi4+llama, B falcon+bitnet)",
+  "retention": {
+    "definition_primary": "per donor ternary-native energy retention = 1 - ||X-Xt||^2/||X||^2, params-weighted pooled; Xt = exact d45 ternary_deq (per-row gamma 1.35*mean|x| plane1 + residual plane2) for phi4/llama/falcon; bitnet Xt = native packed unpack exact (already ternary, retention 1.0 by construction, pack-unpack trit equality re-verified)",
+    "diagnostic_final_signal": "donor aligned dest-space band-vote contribution vs artifact backbone cosine + sign agreement per donor/layer/kind, reported verbatim, no threshold invented; load-bearing proof is ablation gate, not this diagnostic",
+    "excluded_declared": "norms/biases/scales not ternary-quantized; ledgered aux/excluded per c954 norm-pool fix, never counted as retained ternary params",
+    "gate_each_donor_min_pct": 90,
+    "scopes_gated": [
+      "backbone q/k/v/o/gate/up/down every donor layer (phi4 32, llama 16, falcon 18, bitnet 30; phi4 fused qkv/gate_up split exact)",
+      "pooled backbone+embed (+falcon lm_head)"
+    ],
+    "scopes_reported": [
+      "embed alone",
+      "falcon lm_head alone",
+      "per-kind",
+      "rel_rms = sqrt(1-retention)",
+      "cosine"
+    ],
+    "unread_tensor": "kill"
+  },
+  "stage": "ledger_retention_ablation_gates (binding order step 5; core bind only after pass; testing last)",
+  "tokenizer_encode": "local VM has no torch/tokenizers (verified prep 2026-12-21); runner implements pure-python BPE from pinned tokenizer.json (added tokens + pre-tokenizer + merges) OR uses tokenizers lib if present; kill unless decode(encode(text)) roundtrips exact on eval+OOD+9 prompts and union coverage 273648; encode mismatch = stop, no CE trusted",
+  "venue": {
+    "gpu": "only if proven infeasible local: pilot 1 record seq512 full-variant timed + memory logged, projection >4h wall or OOM after chunking = stop and report proof; GPU run then needs separate exact-hash approval (better-than-T4, credits/session cap named, artifact+results downloaded before stop); this config does not authorize Colab spend",
+    "local_first": "local VM numpy OpenBLAS streaming, 4 CPU/7.8GiB RAM/41GB free at prep; retention streaming per tensor, LODO rebuild 4 single-donor pairs reusing bases_aligned+pair caches, CE 5 variants x 4 records x 2 tokenizers chunked; checkpoint per donor/stage, resume exact, results local before any report claim",
+    "no_training": true
+  }
+}

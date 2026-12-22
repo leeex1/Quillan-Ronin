@@ -1,0 +1,162 @@
+{
+  "adoption": "none; prep only, not launched",
+  "amendment_reason": "Gate0 of a8aafa78 proved the weights merge exact (like 5.8460/5.5228, union 6.1568/5.6150, delta 0.0000) but falsified its baseline assumption: prior council/capital non-looping verdicts were 16-token generations; at this config's 48-token loop definition ALL SIX prompts loop at baseline, both encodings (council, capital, fibonacci, factorial, quicksort, stack). Looping is a general generation attractor, not fibonacci-only. This amendment fixes calibration honestly: baseline looping is recorded, not killed on; stage 2 anti-loop widens to general text; final strict gate is unchanged. No training has run under either config.",
+  "binding_constraints": {
+    "added_params": 0,
+    "backbone": "frozen; no backbone-scope gradient training (every gate-open backbone recipe looped <=step 25, incl. gen-unlikelihood 0.1 killed step 10 identical loop text)",
+    "donor_design": "four donors' full pre-training/memory combined modularly into Quillan geometry; donor knowledge, not donor base/shape; this config changes no geometry and no donor assignment",
+    "donor_token_coverage": "100% all four donors, zero dropped; preserve exact",
+    "mini_absolute_cap": 700000000,
+    "total_params": 665048805,
+    "trainable_scope": "council experts (5,849,088 LoRA params) + new-row tied embeddings 200005-273647 (73,643 rows x 896 = 65,984,128) only; existing embedding rows frozen, specials frozen, moe_gate frozen at handwritten 0.05, dense-pull 34 preserved",
+    "vocab": 273648
+  },
+  "date": "2026-12-20",
+  "declared_deviations_up_front": [
+    "CPU slice if no GPU: eval 2+2 seq512 batch1, train batch1 seq256, same frozen split seed20261216; CE comparisons valid only against same-slice references quoted here. Gate0 probe measured 2268.5s on CPU in a8aafa78 attempt 2; stage probes every 5/10 steps carry real wall-clock cost, declared not hidden",
+    "KV-cache generation only after exact-equivalence check vs uncached greedy ID-for-ID on a loop prompt (a8aafa78: matched, 323.8s uncached vs 166.9s cached); no repetition penalty or decoding trick anywhere",
+    "runner-only vocab unfreeze monkeypatch (colab_runner.VOCAB_SIZE=273648 and quillan_v5_4_oni.VOCAB_SIZE=273648), carried over from overflow fix; code still freezes 200005, adoption fix is separate",
+    "runtime-restart resilience: checkpoint trainable scope at every probe; on restart, resume from last probe checkpoint with fresh AdamW declared in report (prior runs lost sessions ~30-35 min); resumed-vs-exact trajectory difference declared, final gate numbers are what count",
+    "delta-parameter new-row training (Adam wd=0, identical updates) if memory requires, declared in report"
+  ],
+  "difficulty_assessment": {
+    "evidence_scope_insufficient": [
+      "stage2 probes: loop onset delays but cycles persist through step 90 on any primary prompt",
+      "unlikelihood loss falls on frozen continuations while fresh greedy rollouts still cycle (generalization gap: memorized suppression, attractor intact)",
+      "code prompts break but council/capital persist, or vice versa (domain-local fix, general attractor unmoved)",
+      "CE kill bounds (like +0.05 / union +0.05) are hit before looping breaks \u2014 the scope cannot buy loop-breaking without spending CE it does not have",
+      "reported general prompts loop at final even if gated prompts pass (gate-shaped fix, not general fix; reported honestly)"
+    ],
+    "honest_answer": "uncertain, plausibly partial. This is a harder bar than a8aafa78 prep implied: six attractors across two domains at 48 tokens, not one code prompt. Do not oversell a pass.",
+    "next_lever_separate_approval": "if scope proves insufficient, next levers each need their own JD-approved exact-hash config, none authorized here: (a) unfreeze a bounded subset of existing embedding/head rows (loop-token rows) at low LR; (b) low-LR backbone LoRA or late-layer training with loop-aware gates (historical backbone recipes looped, so design must answer that evidence); (c) larger-scale SFT on the clean corpus to lift base generation quality; (d) hand-written WSP anti-loop program in the model (not a decoding penalty). Decoding repetition penalty is explicitly not a model fix and stays excluded from the gate.",
+    "question": "is experts+new-rows scope plausibly enough to break general 48-token looping, given loop tokens are frozen existing rows?",
+    "why_it_could_work": "unlikelihood gradient reaches the attractor through expert hidden-state paths in every layer (dense-pull 34, all layers), and positive CE in both domains gives mass somewhere correct to go; tied lm_head is frozen but hidden states can move away from loop-token rows. Experts at 5e-6 is stronger than any generation-safe rate measured so far.",
+    "why_it_may_not": "loop tokens are frozen existing rows, so their embeddings/head vectors never move; new-row training barely touches existing-token logits except through hidden states. Council experts are 5,849,088 LoRA params with dense-pull scaling 0.05, a small residual contribution against a frozen backbone whose like-for-like CE is 5.8460 \u2014 general looping at 48 tokens is consistent with base generation quality, not a narrow defect. Experts-only training at 2e-6 for 90 steps in prior runs never broke looping; 5e-6 is untested and 2e-5 looped. The scope may delay loop onset or weaken cycles without reaching 48-token non-looping on all prompts."
+  },
+  "final_gate_pass": [
+    "all three primary prompts non-looping strict at bias0, 48 tokens raw greedy, no repetition penalty, both encodings",
+    "at least 2 of 3 secondary code prompts non-looping at 48 tokens",
+    "like-for-like held <=5.8660 and anchor <=5.5428 (dCE<=+0.02 vs overflow-fix final 5.8460/5.5228; backbone held)",
+    "union held <=6.1568 and union anchor <=5.6150 (no regression), with held improvement >=0.01 as the stage-1 success target; improvement shortfall with all else passing is reported honestly, not silently passed",
+    "specials exact, params 665048805 exact <=700000000, coverage 100%, roundtrip pass",
+    "max mean pull <=0.25, pull entropy drop <=0.05 vs 3.3174 baseline",
+    "finite throughout, zero ntok=0 optimizer steps",
+    "reported general prompts shown verbatim (evidence only, not gated)"
+  ],
+  "jd_basis": "JD approved combined longer anneal + loop fix (a8aafa78). That run killed at gate0 on calibration, not weights. Amendment keeps JD's combined design and the same final bar; it only stops demanding a baseline that measurement proved false, and widens stage 2 to match the measured problem (general looping). Exact-hash approval required again for this amended config.",
+  "kill_criteria": [
+    "gate0: CE reproduction beyond +/-0.005, specials/params/coverage break, pull breach, nonfinite (baseline looping recorded, NOT killed on)",
+    "runner overflow assertion fail",
+    "stage1 final: like-for-like dCE>+0.05 vs 5.8460/5.5228, or union CE regress >+0.05 vs 6.1568/5.6150, nonfinite, pull breach (looping recorded, not killed on)",
+    "any probe: nonfinite loss/logits, max mean pull >0.25, pull entropy drop >0.05",
+    "stage2 corpus: code <500 or general <5000 surviving records after exclusions",
+    "stage2: like dCE>+0.05 or union regress >+0.05 at any full CE probe",
+    "final bias0 any primary prompt looping at 48 tokens (strict, incl. fibonacci), or secondary code prompts <2/3 non-looping",
+    "final like-for-like dCE>+0.05 or union CE regress >+0.02 on either split",
+    "specials changed, params !=665048805 or >700000000, any donor token unmapped, roundtrip failure"
+  ],
+  "launched": false,
+  "loop_definition": {
+    "calibration": "CORRECTED 2026-12-20 by gate0 measurement: at 48 tokens greedy bias0 ALL SIX prompts loop at baseline, both encodings. Council cycles \"I want to be a good / the reader is not a good thing\"; capital cycles \"*The *The* (1980)\"; fibonacci/quicksort cycle { \"string\": ; factorial cycles \\frac{1}; stack cycles { \"description\": . Prior 16-token non-looping verdicts for council/capital are superseded at this horizon and must not be quoted as 48-token evidence. Loop definition itself unchanged from a8aafa78.",
+    "decoding": "greedy, 48 generated tokens, bias0, NO repetition penalty, NO decoding tricks of any kind; the gate measures the raw model",
+    "looping_if": "any period<=4 token cycle repeats >=4 times consecutively, OR any token 6-gram repeats, OR same token >=8 times consecutively",
+    "primary_prompts_strict": [
+      "The council decides",
+      "The capital of France is",
+      "def fibonacci(n):"
+    ],
+    "reported_general_note": "reported at stage2 probes and final gate for generalization evidence only; NOT gated, NOT trained on, exact strings excluded from stage-2 data",
+    "reported_general_prompts": [
+      "The history of Rome is",
+      "In a small village,",
+      "Water is made of"
+    ],
+    "secondary_code_prompts_reported": [
+      "def factorial(n):",
+      "def quicksort(arr):",
+      "class Stack:"
+    ],
+    "secondary_gate": "at least 2 of 3 secondary code prompts non-looping at final; proves the fix generalizes across code prompts and is not fibonacci memorization"
+  },
+  "name": "union-longer-anneal-plus-loopfix-amended-config-2026-12-20",
+  "no_launch_until_jd_exact_hash_approval": true,
+  "no_push": true,
+  "open_items_jd": [
+    "exact-hash approval before launch",
+    "Falcon Base vs Instruct confirm (Falcon3-1B-Base on VM)"
+  ],
+  "originals_untouched": true,
+  "prior_configs": [
+    "a8aafa789a2ba7310b4178076eff9bee424511cd77ca916c017a55e4cc649080 (longer anneal + loop fix, gate0 kill calibration, no training)",
+    "c4d81cef5dd32db3aaae3fc738dbddcdcd14eab07f1577df2ae3adef6fcd862b (overflow fix, final gate fail looping only)",
+    "7501b6045e332a019f26e239ce5fc6eb71367a0338c681601b4fa8812f2d4a99 (modular 4-donor bind)",
+    "725ef4a63b17ca8a657eea1fae72327e063d7dcc295d064feabe35c988d7f20d (gen-unlikelihood backbone-scope, killed step 10; mechanism deliberately not repeated)"
+  ],
+  "risks_declared": [
+    "experts 5e-6 is untested: safe at 2e-6, looping at 2e-5 in prior scope; 5-step gen probes + per-probe checkpoints bound the damage, kill leaves stage-1 weights intact as rollback",
+    "general looping may exceed experts+new-rows scope entirely (see difficulty_assessment); this config can fail honestly at the strict gate and that failure is evidence for the next lever, not a reason to widen scope mid-run",
+    "loop tokens are existing-vocab rows (frozen); unlikelihood gradient reaches attractors only through expert hidden-state paths",
+    "new-row LR 1e-5 at bias0 could softmax-steal or drift row norms; bounded by probe CE/norm-drift reporting and stage-1 advance rule",
+    "general-text pool is filtered from general clean data, not curated; quality variance declared; gate-prompt/continuation exclusions prevent memorization but remove closest positive examples",
+    "stage 2 widened to 90 steps (from 60) for six attractors/two domains; longer exposure at 5e-6 raises CE-drift risk, bounded by 10-step CE probes and kill bounds",
+    "union CE may still not reach delta<=+0.05 vs pre-union baseline (5.9394/5.5617); reported context, not this config's pass bar"
+  ],
+  "runner_requirements": [
+    "runner-only monkeypatch colab_runner.VOCAB_SIZE=273648 and quillan_v5_4_oni.VOCAB_SIZE=273648 before any eval or training (overflow fix carried over)",
+    "direct-vs-runner encode assertions ID-for-ID on heldout+anchor; zero IDs >=200005 collapsed to 200000; mismatch = kill before training",
+    "every training batch reports new-row token count; batches with 0 new-row inputs do not count toward steps in stage 1",
+    "empty-mask / ntok=0 batches are skipped entirely: no loss, no optimizer step, no weight-decay step (fixes the declared NaN-loss steps 42/49/66/67 of the prior run)",
+    "single-backward masked-mean CE (mathematically identical form that fit memory in attempt 2+); CPU 2+2 seq512 slice declared deviation if no GPU, same frozen split seed20261216",
+    "checkpoint trainable scope at every probe; rollback target is last probe passing all kill criteria; no adoption from a killed run without JD call"
+  ],
+  "stages": [
+    {
+      "kill": "kill before training only on CE reproduction beyond +/-0.005, specials/params/coverage break, pull breach, nonfinite, or overflow assertion failure; baseline looping recorded, never killed on",
+      "stage": "stage0_verify",
+      "what": "artifact hashes, params/coverage/specials, runner overflow assertions, deterministic step90 merge, gate0 reproduction probe (both encodings, bias0, 48-token raw gens all six prompts recorded as baseline-looping evidence, pull entropy/max, new-row norm stats, stage-2 corpus surviving counts code+general after exclusions)"
+    },
+    {
+      "advance_rule": "stage 2 starts only if stage1 final probe: like-for-like dCE<=+0.02 vs 5.8460/5.5228, union CE not regressed >+0.02 vs 6.1568/5.6150, pull bounds hold, finite. Looping is expected to persist through stage 1 (all six loop at baseline); loop onset token and cycle period are recorded at every probe for attribution, and looping alone never kills stage 1. Kill stage 1 only on like dCE>+0.05, union regress >+0.05, nonfinite, or pull breach.",
+      "attribution": "any union CE movement in stage 1 is new-row training effect only; loop phase has not run yet",
+      "bias": 0.0,
+      "data": "union-encoded batches seq256 with verified new-row tokens as inputs AND labels (bias0, nothing masked); zero-new-row batches do not count; same clean SFT/text record pool as prior runs, frozen split, eval records excluded",
+      "lr": "new rows 1e-5 cosine to 5e-6 (2x prior stage-B peak; rows barely moved at 5e-6), experts 2e-6 constant (proven generation-safe scope/rate)",
+      "optimizer": "fresh AdamW declared; grad clip 1.0; ntok=0 batches skipped with no optimizer step",
+      "probes": "every 10 steps: like-for-like CE, union CE, 48-token raw gens bias0 all six prompts with loop-onset/cycle recorded vs gate0 baseline, pull entropy/max, new-row norm mean/max drift vs stage0; checkpoint every probe",
+      "purpose": "longer anneal equivalent: the prior 90 steps were mostly bias schedule, not row learning (stage A masked union CE 7.2442->7.2429; row norms unmoved). This stage trains new rows at bias0 with real gradient for a full second anneal-length block so union rows actually bind",
+      "stage": "stage1_extended_newrow_train",
+      "steps": 90
+    },
+    {
+      "attribution": "stage 1 already banked/measured union-row effect; any loop/CE movement here is loop-phase effect, union replay bounds cross-talk and union CE is re-measured at every probe",
+      "bias": 0.0,
+      "kill": "kill stage 2 on like-for-like dCE>+0.05 vs 5.8460/5.5228, union CE regress >+0.05 vs 6.1568/5.6150, nonfinite, pull breach, or corpus surviving-count failure. Looping persisting at intermediate probes is recorded, not killed on (it is the target); looping at final gate fails the run honestly. If CE bounds are hit before looping breaks, that is declared scope-insufficiency evidence, not a reason to widen scope mid-run.",
+      "lr": "experts 5e-6 cosine to 2e-6 (between proven-safe 2e-6 and looping 2e-5; experts-only 2e-6 never moved looping in prior runs, so the loop phase needs the stronger rate), new rows 5e-6 constant",
+      "mechanism": [
+        "positive code CE (40% of positive batches): completion-token CE on diverse Python code records filtered from sft_clean.jsonl + text_clean.jsonl (def-containing records 1360 SFT + 644 text raw grep 2026-12-20; runner filter measured 1345+622, 1880 surviving after fibonacci/eval exclusion in a8aafa78 gate0; <500 surviving = kill before stage 2)",
+        "positive general-text CE (40% of positive batches): completion-token CE on non-code records from the same clean corpus (28082 SFT + 12830 text = 40912 records total; ~38900 non-code before filtering, so general text is ~20x the code pool and the mix is not data-starved; council-mentioning records 493 and france-mentioning 246 exist for topical coverage). Dedup, eval records excluded, length/quality filter declared by runner; <5000 surviving general records = kill before stage 2, prep failure declared",
+        "gate-memorization exclusions (both pools): ALL records containing fibonacci, and any record containing any exact gate prompt string (The council decides / The capital of France is / def fibonacci(n): / def factorial(n): / def quicksort(arr): / class Stack: / reported general prompts) or any exact gate continuation substring from the gate0 baseline generations (e.g. \"the reader is not a good thing\", \"*The *The* (1980)\", '{ \"string\":', '{ \"description\":', the factorial frac cycle) are excluded from training. The gate must be passed by generalization, never memorization; stage0 reports exclusion counts per rule",
+        "targeted unlikelihood, widened: at stage2 start, greedy-rollout all six prompts (48 tokens, bias0) from current weights, freeze the loop continuations; during training, unlikelihood loss -log(1-p) weight 0.5 applied ONLY at repeat positions (3rd and later occurrence of the cycle tokens) in those frozen continuations, per-token capped. Targets now include the council cycle, capital cycle, and code cycles equally; no domain is privileged",
+        "union replay (20% of positive batches): stage-1 union data so new-row gains cannot be traded away for the loop fix",
+        "batch mix per step: 40% code positive, 40% general positive, 20% union replay, unlikelihood term on frozen six-prompt loop continuations every step"
+      ],
+      "probes": "48-token raw gens all six prompts + 3 reported general prompts every 5 steps (loop can break or shift fast at 5e-6; record loop-onset token and cycle period per prompt vs gate0 baseline), full CE probe every 10 steps; checkpoint every probe; rollback target is last probe passing all kill criteria, stage-1 final weights are the floor rollback",
+      "purpose": "break the general 48-token generation attractor (council/capital general-text cycles AND code JSON-string/description/frac cycles) without touching backbone or existing rows",
+      "stage": "stage2_loop_target",
+      "steps": 90,
+      "why_not_prior_failed_recipe": "gen-unlikelihood 0.1 failed as backbone-scope gate-open training (417M trainable, killed step 10, identical loop) with no positive pairing. Here backbone and existing rows are frozen, gradient flows only through experts+new rows (the only generation-safe scopes measured), unlikelihood is paired with positive code AND general-text CE so mass has somewhere correct to go in both domains, and it targets repeat positions of the actual measured attractors instead of generic generated tokens"
+    },
+    {
+      "save": "bound artifact saved ONLY if final gate passes; on fail, trainable checkpoint retained, no bound artifact, no adoption, report declares which criterion failed",
+      "stage": "stage3_final_gate",
+      "what": "bias0, both encodings, 48-token raw greedy gens all six prompts + 3 reported general prompts shown verbatim, like-for-like CE, union CE, pull entropy/max, specials exact, params/coverage re-verified, new-row norm drift reported"
+    }
+  ],
+  "start_point": {
+    "base_artifact": "donors/quillan_mini_union273648_modular4donor.safetensors sha256 487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92",
+    "gate0_reproduction_kill": "before any training, merged weights at bias0 must reproduce overflow-fix final probe within CE +/-0.005 on all four numbers (like held 5.8460, like anchor 5.5228, union held 6.1568, union anchor 5.6150), specials exact, params 665048805 exact, coverage 100%, pull entropy/max within bounds (entropy drop <=0.05 vs 3.3174, max mean pull <=0.25), finite throughout, runner overflow assertions pass. Baseline looping at 48 tokens is RECORDED for all six prompts both encodings (expected: all six looping per a8aafa78 gate0 measurement) and is NOT a kill criterion. Any prompt non-looping at gate0 is recorded as a baseline deviation, not a kill. Kill before training only on CE/specials/params/coverage/pull/finiteness/assertion failure.",
+    "merge": "deterministic merge of step90 trainable (experts + new-row delta) onto base artifact, same merge the overflow-fix final probe used; bound90 was never saved because that gate failed on looping only, so this merge reconstructs the exact final-probe weights instead of discarding the completed anneal",
+    "trainable_artifact": "union-overflow-fix-trainable-step90.safetensors sha256 1ba1a5607083d2f75b1592b54e14c2b84672a9485ef249b7dae7126b178214e8"
+  },
+  "supersedes": "a8aafa789a2ba7310b4178076eff9bee424511cd77ca916c017a55e4cc649080 (approved, killed at gate0 before any training; CE reproduction exact, looping baseline assumption wrong at 48-token horizon)"
+}

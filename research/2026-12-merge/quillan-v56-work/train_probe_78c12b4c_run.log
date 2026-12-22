@@ -1,0 +1,60 @@
+CMD /usr/bin/python3 training/colab_runner.py --train-segment --model mini --lane wsp+gradient --run-id v56-mini-probe-allpapers --gradient-scope backbone_no_wte --gradient-lr-peak 1e-5 --micro-batch 2 --grad-accum 16 --gpu-class L4 --ccrl-weight 0.01 --checkpoint-every-steps 25 --max-steps 20 --approval /content/approval.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v1.jsonl --workdir /content/work --skip-probe
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[ledger] {"run_id": "v56-mini-probe-allpapers", "label": "real mini checkpoint + staging data", "lane": "wsp+gradient", "ts": 1797525638.3806093, "event": "segment_start", "step": 0, "max_steps": 20, "token_budget": 12021832, "dataset_train_tokens": 12021832, "anchor_baseline_ce": 5.619837244189956, "heldout_baseline_ce": 5.511710781618435, "config_hash": "78c12b4c526d010e13d129b05650e7cc1d4191ed14cd0a6f71
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[W1217 16:40:55.738199822 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 447873024, total: 23659151360).
+[W1217 16:42:04.818398858 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 869400576, total: 23659151360).
+[W1217 16:42:04.946719014 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 970063872, total: 23659151360).
+[W1217 16:42:14.923839769 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 875692032, total: 23659151360).
+[W1217 16:42:14.006936805 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 955383808, total: 23659151360).
+[W1217 16:42:19.481621441 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 877789184, total: 23659151360).
+[W1217 16:42:19.564854704 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 957480960, total: 23659151360).
+[W1217 16:42:28.603386125 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 879886336, total: 23659151360).
+[W1217 16:42:29.732220976 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 965869568, total: 23659151360).
+[W1217 16:42:34.200938399 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 879886336, total: 23659151360).
+[W1217 16:42:34.329453537 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 959578112, total: 23659151360).
+[W1217 16:42:40.812215551 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 877789184, total: 23659151360).
+[W1217 16:42:40.941431412 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 961675264, total: 23659151360).
+[W1217 16:42:48.944739672 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 745668608, total: 23659151360).
+[W1217 16:42:48.077934907 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 940703744, total: 23659151360).
+[W1217 16:43:01.062812073 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 865206272, total: 23659151360).
+[W1217 16:43:01.111498063 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 957480960, total: 23659151360).
+[W1217 16:43:18.088589832 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 720502784, total: 23659151360).
+[W1217 16:43:18.215644419 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:43:37.451638431 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:43:37.452021253 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:43:53.623183936 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1612709888 bytes (free: 710017024, total: 23659151360).
+[W1217 16:43:54.749276007 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1612709888 bytes (free: 764542976, total: 23659151360).
+[W1217 16:43:59.195776365 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:43:59.196213591 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:44:14.013700182 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 626130944, total: 23659151360).
+[W1217 16:44:14.145098857 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:44:31.461322326 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 764542976, total: 23659151360).
+[W1217 16:44:31.542569876 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:37.041538513 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:37.041922573 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:42.634367813 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:42.634728675 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:48.445852108 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:44:48.446288195 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:45:16.580804281 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 630325248, total: 23659151360).
+[W1217 16:45:16.712889685 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:45:22.179967378 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:45:22.180351976 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 791805952, total: 23659151360).
+[W1217 16:45:55.654796992 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 779223040, total: 23659151360).
+[W1217 16:45:56.735812833 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 796000256, total: 23659151360).
+[W1217 16:46:30.284469165 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1608515584 bytes (free: 796000256, total: 23659151360).
+[W1217 16:46:30.413512126 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1608515584 bytes (free: 972161024, total: 23659151360).
+[W1217 16:46:40.870789564 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 879886336, total: 23659151360).
+[W1217 16:46:40.999872615 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 965869568, total: 23659151360).
+[W1217 16:47:11.755392021 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 871497728, total: 23659151360).
+[W1217 16:47:11.884666295 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 961675264, total: 23659151360).
+[W1217 16:47:22.939068531 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 825360384, total: 23659151360).
+[W1217 16:47:22.069976293 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 965869568, total: 23659151360).
+[W1217 16:47:27.560532766 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 877789184, total: 23659151360).
+[W1217 16:47:27.689102490 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 951189504, total: 23659151360).
+[W1217 16:47:36.922723045 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 877789184, total: 23659151360).
+[W1217 16:47:36.051326219 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 965869568, total: 23659151360).

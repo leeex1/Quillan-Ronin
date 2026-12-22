@@ -1,0 +1,4 @@
+{"note":"3 arms completed; half-gains arm OOM-killed under parallel merge lane memory pressure, not retried","params":596237755,"batch":"1x48 CPU bf16 declared deviation","arms":[
+{"label":"gate_council_osc_off_baseline","ce":5.531007289886475,"pull_entropy_mean":3.2004618644714355,"effective_experts":24.54386329650879,"max_pull_share_mean":0.15421733260154724,"max_mean_pull":0.06088459491729736,"pull_min":0.0035294254776090384},
+{"label":"gate_council_osc_on_default_gains","ce":5.530799388885498,"pull_entropy_mean":3.124185800552368,"effective_experts":22.741371154785156,"max_pull_share_mean":0.17598670721054077,"max_mean_pull":0.06727271527051926,"pull_min":0.0019482697825878859},
+{"label":"gate_council_osc_on_second_pass","ce":5.530799388885498,"note":"identical to default arm; delta state was reset before pass, warm-delta unmeasured"}]}

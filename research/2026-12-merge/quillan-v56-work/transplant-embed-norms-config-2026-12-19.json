@@ -1,0 +1,21 @@
+{
+ "adoption": "JD exact-hash approval required",
+ "date": "2026-12-19",
+ "gate": {
+  "anchor_records": 32,
+  "baseline_anchor_ce": 5.4497,
+  "baseline_held_ce": 5.5782,
+  "held_records": 32,
+  "kill": "looping or dCE>+0.10 either or nonfinite or specials_changed",
+  "pass": "dCE_held<=+0.05 and dCE_anchor<=+0.05 and non_looping and finite and params_exact",
+  "seq": 512,
+  "split": "frozen hash seed20261216"
+ },
+ "launched": false,
+ "mandatory_norm_match": "per-tensor donor norm rescaled to owner norm before blend; measured norm ratio attn 9.21x ffn 20.75x cos~0; normrescale a0.02 passes slice, a0.1 fails",
+ "method": "embed+norms only alpha [0.04,0.1,0.25], backbone owner, specials exact",
+ "name": "transplant-embed-norms-config-2026-12-19",
+ "no_push": true,
+ "no_training": true,
+ "target": "mini"
+}

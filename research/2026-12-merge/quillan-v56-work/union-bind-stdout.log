@@ -1,0 +1,22 @@
+hash verified 74a59c4aa441afe5d55fffc657584bf422bc9a8a7d8367a78de839f8a9c9cbfb
+{"phase": "stage0_tokenizer", "union_vocab": 273648, "new_tokens": 73619, "merges_union": 431397, "coverage": {"phi4": {"donor_vocab": 200029, "mapped": 200029, "coverage": 1.0}, "llama": {"donor_vocab": 128256, "mapped": 128256, "coverage": 1.0}, "bitnet": {"donor_vocab": 128256, "mapped": 128256, "coverage": 1.0}, "falcon": {"donor_vocab": 131072, "mapped": 131072, "coverage": 1.0}}, "sec": 7.5}
+{"phase": "roundtrip", "samples": [{"text": "The council decides", "ids": [976, 31651, 48145], "roundtrip": true}, {"text": "The capital of France is Paris", "ids": [976, 9029, 328, 10128, 382, 12650, 13], "roundtrip": true}, {"text": "def fibonacci(n):\n    return n", "ids": [1314, 165916, 2406, 1883, 271, 622, 297], "roundtrip": true}, {"text": "Hello world! 12345", "ids": [13225, 2375, 0, 220, 7633, 2548], "roundtrip": true}, {"donor_only": "bject", "ids": [200029], "decode_eq": true}, {"dono
+{"phase": "transplant_loaded", "sha256": "5e5bc3a73082fa91c9eb7e6005041e0547532428da88febe02002ce52e08e111", "median_row_norm": 1.8964}
+{"phase": "align", "donor": "phi4", "exact": 200000, "cos": 0.999, "sec": 35.8}
+{"phase": "align", "donor": "llama", "exact": 103245, "cos": 0.7235, "sec": 44.5}
+{"phase": "align", "donor": "bitnet", "exact": 103245, "cos": 0.7306, "sec": 56.8}
+{"phase": "align", "donor": "falcon", "exact": 77988, "cos": 0.7877, "sec": 66.4}
+{"phase": "new_rows", "by_primary": {"phi4": 24, "llama": 25011, "bitnet": 3, "falcon": 48605}, "missing_owner_rows": [], "missing_count": 0}
+{"phase": "init_rows", "primary": "phi4", "rows": 24, "sec": 68.0}
+{"phase": "init_rows", "primary": "llama", "rows": 25011, "sec": 71.2}
+{"phase": "init_rows", "primary": "bitnet", "rows": 3, "sec": 71.6}
+{"phase": "init_rows", "primary": "falcon", "rows": 48605, "sec": 81.7}
+{"phase": "other_donor_delta", "donor": "bitnet", "rows": 25008, "sec": 85.2}
+{"phase": "other_donor_delta", "donor": "falcon", "rows": 4479, "sec": 86.3}
+{"phase": "resized", "params": 665048805, "limit": 700000000, "pass": true}
+{"phase": "saved_union_transplant", "path": "/home/hatch/workspace/quillan-v56-work/donors/quillan_mini_union273648_modular4donor.safetensors", "sha256": "487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92", "sec": 112.5}
+{"phase": "vocab_unfreeze_runner_only", "vocab_size": 273648}
+{"phase": "model_loaded", "params_live": 662221883, "missing": 5, "unexpected": 22}
+{"phase": "probe", "step": 0, "held_ce": 6.312, "held_ppl": 551.2, "anchor_ce": 5.6715, "d_held": 0.3726, "d_anchor": 0.1098, "finite": true, "looping": true, "gens": {"The council decides": {"gen": " to the same case. The reader is not a good thing. I want to", "looping": false, "ids": [316, 290, 2684, 1890, 13, 623, 10958, 382, 625, 261, 1899, 4435, 13, 357, 1682, 316]}, "The capital of France is": {"gen": " the *The *The* (1980) is the *The *The", "looping": false, "ids": [290, 425, 976, 425,
+{"phase": "KILL", "reason": "pre-bind gate", "probe": {"phase": "probe", "step": 0, "held_ce": 6.312, "held_ppl": 551.2, "anchor_ce": 5.6715, "d_held": 0.3726, "d_anchor": 0.1098, "finite": true, "looping": true, "gens": {"The council decides": {"gen": " to the same case. The reader is not a good thing. I want to", "looping": false, "ids": [316, 290, 2684, 1890, 13, 623, 10958, 382, 625, 261, 1899, 4435, 13, 357, 1682, 316]}, "The capital of France is": {"gen": " the *The *The* (1980) is the *Th
+KILL

@@ -1,0 +1,97 @@
+ARM gate-ramp100 v56-mini-structural-gate-ramp100 baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+ro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "5a6f80db8c81818c31700f76cb192854a934da69486f65742af398a7c1ed3334",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-structural-gate-ramp100",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "5a6f80db8c81818c31700f76cb192854a934da69486f65742af398a7c1ed3334",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 5a6f80db8c81818c31700f76cb192854a934da69486f65742af398a7c1ed3334
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-structural-gate-ramp100 --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 1e-7 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.025 --expert-train-eval-parity --handwritten-gate-ramp-steps 100 --max-steps 200 --approval /content/approval-gate-ramp.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/commands/execution.py:336 in exec_command                             │
+│                                                                              │
+│   333 │   │   │   )                                                          │
+│   334 │   │   │   state.store.add(s)                                         │
+│   335 │   │   │                                                              │
+│ ❱ 336 │   │   │   outputs = runtime.execute_code(                            │
+│   337 │   │   │   │   code,                                                  │
+│   338 │   │   │   │   output_hook=_make_script_output_hook(output_image),    │
+│   339 │   │   │   │   timeout=timeout,                                       │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:259 in execute_code                                        │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:329 in _execute_streaming                                  │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /home/hatch/workspace/tools/colab-cli/.venv/lib/python3.12/site-packages/col │
+│ ab_cli/runtime.py:310 in next_message                                        │
+│                                                                              │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+│   309 │   │   │   │   │   if left <= 0:                                      │
+│ ❱ 310 │   │   │   │   │   │   raise TimeoutError(                            │
+│   311 │   │   │   │   │   │   │   f"Timeout waiting for {waiting_for}: no    │
+│       message from "                                                         │
+│   312 │   │   │   │   │   │   │   f"the kernel for {timeout:g}s. Use         │
+│       --timeout to allow "                                                   │
+│   313 │   │   │   │   │   │   │   "longer silences."                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: Timeout waiting for output: no message from the kernel for 30s. 
+Use --timeout to allow longer silences.

@@ -1,0 +1,103 @@
+ARM B v56-mini-diag-lowlr baseline held=5.5782 anch=5.4497 pull_ent=3.0370 max_pull=0.1736
+-mini-diag-lowlr"
+  },
+  "config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+  "memory_estimate": {
+    "total_params": 599064677,
+    "trainable_params": 599064677,
+    "trainable_assumed_upper_bound": true,
+    "es_params": 0,
+    "es_params_unknown_config_stage": false,
+    "micro_batch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-diag-lowlr",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH dd3936e2a275d0c3e7a5312a487ec06fd6a86720234f709755e4efa93a0f3302
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-diag-lowlr --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 2e-7 --aux-loss-scale 1.0 --max-steps 20 --approval /content/approval-b.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-diag-lowlr", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797621387.0895398, "event": "segment_start", "step": 0, "max_steps": 20, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_config_stage": fal
+[0;31m---------------------------------------------------------------------------[0m[0;31mOutOfMemoryError[0m                          Traceback (most recent call last)[0;32m/tmp/ipykernel_689/4086431911.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m    105[0m [0mprint[0m[0;34m([0m[0;34m'CMD'[0m[0;34m,[0m [0;34m' '[0m[0;34m.[0m[0mjoin[0m[0;34m([0m[0mcmd[0m[0;34m)[0m[0;34m,[0m [0mflush[0m[0;34m=[0m[0;32mTrue[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    106[0m [0;32mtry[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 107[0;31m     [0mrc[0m [0;34m=[0m [0mR[0m[0;34m.[0m[0mmain[0m[0;34m([0m[0mcmd[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    108[0m [0;32mexcept[0m [0mSystemExit[0m [0;32mas[0m [0me[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    109[0m     [0mrc[0m [0;34m=[0m [0me[0m[0;34m.[0m[0mcode[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/content/training/colab_runner.py[0m in [0;36mmain[0;34m(argv)[0m
+[1;32m   2137[0m             [0;32mif[0m [0margs[0m[0;34m.[0m[0mfull[0m [0;32mand[0m [0margs[0m[0;34m.[0m[0mmax_minutes[0m [0;32melse[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   2138[0m         [0;32mwhile[0m [0;32mTrue[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 2139[0;31m             seg = train_segment(ctx["model"], ctx["splits"], ctx["tok"], cfg,
+[0m[1;32m   2140[0m                                 [0margs[0m[0;34m,[0m [0mctx[0m[0;34m[[0m[0;34m"device"[0m[0;34m][0m[0;34m,[0m [0mworkdir[0m[0;34m,[0m [0mbaseline[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   2141[0m                                 ctx["label"])
+[0;32m/content/training/colab_runner.py[0m in [0;36mtrain_segment[0;34m(model, splits, tok, cfg, args, device, workdir, baseline, label)[0m
+[1;32m   1683[0m                 [0;32mwith[0m [0mctx[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1684[0m                     [0m_[0m[0;34m,[0m [0mloss[0m[0;34m,[0m [0m_[0m [0;34m=[0m [0mmodel_logits_loss[0m[0;34m([0m[0mmodel[0m[0;34m,[0m [0mids[0m[0;34m,[0m [0mlabels[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1685[0;31m                 [0;34m([0m[0mloss[0m [0;34m/[0m [0maccum[0m[0;34m)[0m[0;34m.[0m[0mbackward[0m[0;34m([0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m   1686[0m                 [0mtotal_loss[0m [0;34m+=[0m [0mfloat[0m[0;34m([0m[0mloss[0m[0;34m.[0m[0mdetach[0m[0;34m([0m[0;34m)[0m[0;34m)[0m [0;34m/[0m [0maccum[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1687[0m             last_grad_norm = float(torch.nn.utils.clip_grad_norm_(
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/_tensor.py[0m in [0;36mbackward[0;34m(self, gradient, retain_graph, create_graph, inputs)[0m
+[1;32m    621[0m                 [0minputs[0m[0;34m=[0m[0minputs[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    622[0m             )
+[0;32m--> 623[0;31m         torch.autograd.backward(
+[0m[1;32m    624[0m             [0mself[0m[0;34m,[0m [0mgradient[0m[0;34m,[0m [0mretain_graph[0m[0;34m,[0m [0mcreate_graph[0m[0;34m,[0m [0minputs[0m[0;34m=[0m[0minputs[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    625[0m         )
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py[0m in [0;36mbackward[0;34m(tensors, grad_tensors, retain_graph, create_graph, grad_variables, inputs)[0m
+[1;32m    393[0m     [0;31m# some Python versions print out the first line of a multi-line function[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    394[0m     [0;31m# calls in the traceback and some print out the last line[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 395[0;31m     _engine_run_backward(
+[0m[1;32m    396[0m         [0mtensors[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    397[0m         [0mgrad_tensors_[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py[0m in [0;36m_engine_run_backward[0;34m(t_outputs, *args, **kwargs)[0m
+[1;32m   1070[0m [0;34m[0m[0m
+[1;32m   1071[0m     [0;32mtry[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m-> 1072[0;31m         return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[0m[1;32m   1073[0m             [0mt_outputs[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m[0m[0;34m[0m[0m
+[1;32m   1074[0m         )  # Calls into the C++ engine to run the backward pass
+[0;32m/usr/local/lib/python3.13/dist-packages/torch/_native/registry.py[0m in [0;36meager_router[0;34m(keyset, _fallback, _aten_overload, *args, **kwargs)[0m
+[1;32m    956[0m         [0mresult[0m [0;34m=[0m [0m_dispatch[0m[0;34m([0m[0margs[0m[0;34m,[0m [0mkwargs[0m[0;34m,[0m [0mswallow_cond_exceptions[0m[0;34m=[0m[0;32mFalse[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    957[0m         [0;32mif[0m [0mresult[0m [0;32mis[0m [0m_NO_MATCH[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 958[0;31m             [0;32mreturn[0m [0m_fallback[0m[0;34m.[0m[0mcall_boxed[0m[0;34m([0m[0mkeyset[0m[0;34m,[0m [0;34m*[0m[0margs[0m[0;34m,[0m [0;34m**[0m[0mkwargs[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    959[0m         [0;32mreturn[0m [0mresult[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    960[0m [0;34m[0m[0m
+[0;31mOutOfMemoryError[0m: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 3.12 MiB is free. Including non-PyTorch memory, this process has 22.02 GiB memory in use. Of the allocated memory 19.56 GiB is allocated by PyTorch, and 2.19 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

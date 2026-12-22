@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-21",
+ "prep_only": true,
+ "no_launch_no_training": true,
+ "seed_file": "quillan-teacher-seed-2026-12-21.jsonl",
+ "seed_sha256": "7724a8f8391d274c867c1717dad0dcb6916776524246320346a2deb62bb1e66d",
+ "rows": 120,
+ "categories": {
+  "deliberation": 24,
+  "factual": 20,
+  "reasoning": 24,
+  "code": 20,
+  "conversation": 16,
+  "multilingual": 16
+ },
+ "multilingual_split": "ES 4 / FR 4 / DE 4 / PT 4 (authored order in file)",
+ "schema_keys_exact": [
+  "source_file",
+  "dataset_source",
+  "quality_score",
+  "system",
+  "user",
+  "think",
+  "answer",
+  "has_explicit_think",
+  "has_structured_steps",
+  "defang_hits"
+ ],
+ "jsonl_parses": true,
+ "rendered_chars_min_med_max": [
+  111,
+  266,
+  540
+ ],
+ "rendered_chars_total": 33345,
+ "est_tokens_chars_div_4": 8336,
+ "token_count_note": "union tokenizer count NOT run on this VM (no tokenizers module); chars/4 estimate only, exact count is a gate0 dry-verify item",
+ "rows_rendered_under_100_chars_runner_floor": 0,
+ "answers_under_20_chars": 0,
+ "system_nonempty_rows": 6,
+ "structured_steps_rows": 57,
+ "exact_duplicate_rendered_rows": 0,
+ "duplicate_normalized_user_rows": 0,
+ "runner_filter_hits_gate_continuation_fibonacci": [],
+ "ood50_file_sha256": "bf6bbef75e443e490b26fa07520d13d5e1615a4d40e31a6566d7a7edb1260c16",
+ "ood50_exact_substring_overlaps_runner_method": 0,
+ "ood50_shared_8gram_overlaps_user_plus_answer_vs_prompt": 0,
+ "ood50_max_user_prompt_token_jaccard": [
+  0.571,
+  {
+   "seed_row": 97,
+   "ood_id": "ood-33"
+  }
+ ],
+ "answers_with_repeated_8gram": 0
+}

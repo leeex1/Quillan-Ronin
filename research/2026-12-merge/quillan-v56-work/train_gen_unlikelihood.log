@@ -1,0 +1,72 @@
+ARM gen-unlikelihood v56-mini-structural-gen-unlikelihood baseline held=5.5782 anch=5.4497 pull_ent=3.0370
+atch": 2,
+    "seq_len": 1024,
+    "parts_bytes": {
+      "weights_fp32_latent": 2396258708,
+      "grads_fp32": 2396258708,
+      "adamw_moments_fp32x2": 4792517416,
+      "es_buffers_fp32x3": 0,
+      "activations_bf16": 2818572288,
+      "logits_fp32_plus_bf16": 2457661440
+    },
+    "overhead_bytes": 1486126856,
+    "estimated_peak_bytes": 16347395416,
+    "estimated_peak_gb": 16.347,
+    "declared_coefficients": {
+      "activation_hidden_tensors_per_layer_bf16": 16,
+      "overhead_frac": 0.1,
+      "recurrence_multiplier": 2
+    },
+    "label": "declared-accounting estimate, not measured VRAM"
+  },
+  "gates": {
+    "config_hash": "725ef4a63b17ca8a657eea1fae72327e063d7dcc295d064feabe35c988d7f20d",
+    "approval": {
+      "required": true,
+      "status": "not_yet_approved",
+      "note": "print-config only; no training"
+    }
+  },
+  "approval_file_template": {
+    "run_id": "v56-mini-structural-gen-unlikelihood",
+    "model": "mini",
+    "lane": "gradient",
+    "jd_approved": true,
+    "gradient_scope": "backbone_no_wte",
+    "gradient_max_epochs": 1.0,
+    "approved_config_hash": "725ef4a63b17ca8a657eea1fae72327e063d7dcc295d064feabe35c988d7f20d",
+    "expires_unix": 0
+  }
+}
+
+HASH_MATCH 725ef4a63b17ca8a657eea1fae72327e063d7dcc295d064feabe35c988d7f20d
+CMD --train-segment --model mini --lane gradient --run-id v56-mini-structural-gen-unlikelihood --gradient-scope backbone_no_wte --micro-batch 2 --grad-accum 16 --gpu-class L4 --checkpoint-every-steps 20 --probe-every-steps 5 --gradient-lr-peak 1e-7 --aux-loss-scale 1.0 --use-handwritten-moe-gate --handwritten-moe-gate-target 0.025 --expert-train-eval-parity --gen-unlikelihood-weight 0.1 --max-steps 200 --approval /content/approval-gen-unlikelihood.json --checkpoint-dir /content/mini_ckpt/mini_ckpt --data-path /content/samurai_clean_reasoning_v2.jsonl --workdir /content/work --skip-probe
+[memory-gate] fits_budget est 16.347 GB budget 21.804 GB
+[transformers] You are using a model of type `quillan_ronin_oni` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[cfg-binding] core ccrl_reward_weight=0.0 beta=0.01 lambda_vir=1.0 lambda_ice=1.0
+[paper-wiring] flags enabled in config: 1/149; hooks attached: []
+[handwritten-gate] applied 24 layers target_g 0.0125->0.0250
+[memory-gate] fits_budget est 13.932 GB budget 21.766 GB
+[ledger] {"run_id": "v56-mini-structural-gen-unlikelihood", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797662636.091382, "event": "segment_start", "step": 0, "max_steps": 200, "two_stage_wd": false, "weight_decay_start": 0.01, "memory_gate": {"total_params": 596237755, "trainable_params": 417033275, "trainable_assumed_upper_bound": false, "es_params": 0, "es_params_unknown_c
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PULL_CAPTURE {"entropy_per_token": 3.049773633480072, "eff_experts_per_token": 21.110565156459923, "max_mean_pull": 0.1664775, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-gen-unlikelihood", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797662917.0737152, "event": "probe", "step": 5, "train_loss": 6.230056405067444, "lr": 5e-08, "grad_norm_pre_clip": 63.571556091308594, "heldout_ce": 5.515962299428885, "heldout_ppl": 248.6291178246871, "anchor_ce": 5.396273344651775, "tokens_seen": 163840, "weight_decay": 
+PULL_CAPTURE {"entropy_per_token": 3.0514124631881714, "eff_experts_per_token": 21.14519014227125, "max_mean_pull": 0.16557, "max_mean_pull_expert": 26, "error": null}
+[ledger] {"run_id": "v56-mini-structural-gen-unlikelihood", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797663189.395764, "event": "probe", "step": 10, "train_loss": 6.495995998382568, "lr": 1e-07, "grad_norm_pre_clip": 67.5016860961914, "heldout_ce": 5.51229681248629, "heldout_ppl": 247.7194392657126, "anchor_ce": 5.392689197006816, "tokens_seen": 327680, "weight_decay": 0.0
+[ledger] {"run_id": "v56-mini-structural-gen-unlikelihood", "label": "real mini checkpoint + staging data", "lane": "gradient", "ts": 1797663217.9802115, "event": "segment_end", "final_step": 10, "tokens_seen": 327680, "end_reason": "gen_check looping/degenerate"}
+{
+  "segment": {
+    "final_step": 10,
+    "tokens_seen": 327680,
+    "end_reason": "gen_check looping/degenerate",
+    "verdict": {
+      "action": "kill",
+      "reason": "gen_check looping/degenerate"
+    }
+  }
+}
+EXIT 3
+PULL_PROBES_SAVED 2

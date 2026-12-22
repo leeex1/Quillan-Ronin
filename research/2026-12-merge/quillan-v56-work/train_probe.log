@@ -1,0 +1,4 @@
+
+STDERR COLAB RUNNER GATE REFUSED: approval refused: run config hash does not match approved hash (e66c9501c8cf... vs 94f56cc6bc84...); config changed after approval -- JD re-approves the exact config
+
+EXIT 2

@@ -1,0 +1,11 @@
+owner params 599064677
+phi4 coverage 200000 cos 0.9993 60s
+bitnet coverage 103245 cos 0.6957 115s
+llama coverage 103245 cos 0.6853 150s
+falcon coverage 77988 cos 0.7585 178s
+embedding done 203s
+projected phi4 343s
+projected bitnet 481s
+projected llama 553s
+projected falcon 664s
+saved /home/hatch/workspace/quillan-v56-work/donors/quillan_mini_oscillator_substrate_a1.safetensors 1198931114 params 599064677 sha256 b915f0dacfc8bb3f44ceefb3828985f9541a9df12d06e644ac39c9759444c377 757s

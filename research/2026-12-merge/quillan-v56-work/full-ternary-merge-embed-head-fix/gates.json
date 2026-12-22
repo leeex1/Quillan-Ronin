@@ -1,0 +1,288 @@
+{
+  "G0_inputs": {
+    "ok": true,
+    "config_sha256": "8055bb17e08a6e950129868b4bfea5257b1047a338dfd32f7e8337aa016d68f2",
+    "src_artifact_sha256": "cef96eed60d1efcab02710088c9deec4d3197a691e03563f9ec7594f950cf9b1",
+    "tensors": 7481,
+    "params": 665048805,
+    "ledger_rows": 1047,
+    "unread": [],
+    "ledger_by_donor": {
+      "phi4": 194,
+      "llama": 146,
+      "falcon": 165,
+      "bitnet": 542
+    }
+  },
+  "G3_ternary_audit": {
+    "ok": true,
+    "matrices": 5594,
+    "bad": [],
+    "bad_count": 0,
+    "finite": true,
+    "artifact": "/home/hatch/workspace/quillan-v56-work/full-ternary-merge-embed-head-fix/quillan_mini_full_ternary_merge_embed_head_fix_8055bb17.safetensors",
+    "artifact_sha256": "a7f13570f4d8b5fcf69d049165742a2d61807c3b49d111e2d713dee2d08d5e66",
+    "artifact_bytes": 1330964597
+  },
+  "G1_embed_scale": {
+    "ok": false,
+    "wte_row_norm_p5": 0.2789002717069292,
+    "p95": 0.48898691684094553,
+    "p95_p5": 1.7532679830257647,
+    "coverage_class_means": {
+      "1": 0.4553399411599505,
+      "2": 0.3458946368147323,
+      "3": 0.31898139331525815,
+      "4": 0.2925056644863218
+    },
+    "coverage_ratio": 1.5566876011088093,
+    "logit_std_mean": 0.3667947020092789,
+    "logit_max_mean": 2.03116870987172,
+    "logit_positions": 1225,
+    "target_row_norm": 0.5986651818838307,
+    "coverage": {
+      "0": 0,
+      "1": 126303,
+      "2": 39621,
+      "3": 48828,
+      "4": 58896
+    }
+  },
+  "G2_trace": {
+    "ok": true,
+    "max_hidden_rms": 0.6022654331656403,
+    "trace": [
+      0.046846165141009706,
+      0.07070779519682195,
+      0.09550556513873239,
+      0.13740608443301588,
+      0.16459815774775713,
+      0.20153872481690846,
+      0.2278485641518116,
+      0.24951717185227315,
+      0.26879566150008216,
+      0.2939736831259369,
+      0.3154084367765686,
+      0.34727215566356245,
+      0.3747219999542364,
+      0.3959162691767497,
+      0.41438390063338604,
+      0.4413604486232846,
+      0.46256225302346177,
+      0.4809457261964421,
+      0.5050552121594399,
+      0.5180020562142935,
+      0.5486733262026368,
+      0.5713114913163694,
+      0.5853315710002797,
+      0.6022654331656403
+    ],
+    "alphas": [
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15
+    ],
+    "alpha_floor": 0.15,
+    "ratio_solved": [
+      4.20149265310109,
+      1.358922685851226,
+      0.9621569782503008,
+      1.014945669097266,
+      0.6521509324921309,
+      0.6080116861233449,
+      0.49741820971357437,
+      0.4268219886026492,
+      0.41566318274586744,
+      0.34401074429977047,
+      0.3386367795479561,
+      0.31013773558774255,
+      0.28827850647920644,
+      0.3084319373674145,
+      0.3145622977069018,
+      0.3029038058817937,
+      0.296518746199837,
+      0.3153318431363836,
+      0.291536703779467,
+      0.306467299097882,
+      0.288845705069694,
+      0.2722214944742517,
+      0.2293061339143506,
+      0.21561964606495468
+    ],
+    "floor_clamped_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "shared_embed_cos": {
+      "phi4": 0.6360801412387147,
+      "llama": 0.6230345756390516,
+      "falcon": 0.6158743359962511,
+      "bitnet": 0.6773570262373525
+    },
+    "shared_embed_cos_mean": 0.6380865197778425
+  },
+  "G4_ce": {
+    "ok": false,
+    "like_held_ce": 12.210471807591153,
+    "like_anchor_ce": 12.170463406142368,
+    "union_held_ce": 12.51331415310712,
+    "union_anchor_ce": 12.489053505957775,
+    "pooled_union_ce": 12.501665997205917,
+    "uniform_ln273648": 12.519597887939472,
+    "tokens": {
+      "like_heldout": 497,
+      "like_anchor": 465,
+      "union_heldout": 497,
+      "union_anchor": 459
+    }
+  },
+  "G6_looping": {
+    "ok": false,
+    "looping_count": 9,
+    "of": 9,
+    "ood_correct": 0,
+    "ood_scored": 50,
+    "ood_nonlooping": 0
+  },
+  "G5_retention_ablation": {
+    "ok": false,
+    "quantization_retention": {
+      "phi4": {
+        "backbone_pct": 94.20096769487596,
+        "pooled_pct": 92.36768166920713,
+        "embed_pct": 91.53528143904096,
+        "pack_unpack_exact": true,
+        "label": "quantization retention donor vs ternary_deq, prior exact measurement reused"
+      },
+      "llama": {
+        "backbone_pct": 93.57038957106471,
+        "pooled_pct": 93.45577685716403,
+        "embed_pct": 93.08222660488802,
+        "pack_unpack_exact": true,
+        "label": "quantization retention donor vs ternary_deq, prior exact measurement reused"
+      },
+      "falcon": {
+        "backbone_pct": 96.9517863991687,
+        "pooled_pct": 96.80789527216761,
+        "embed_pct": 96.56614098161207,
+        "pack_unpack_exact": true,
+        "label": "quantization retention donor vs ternary_deq, prior exact measurement reused"
+      },
+      "bitnet": {
+        "backbone_pct": 100.0,
+        "pooled_pct": 97.31779148036706,
+        "embed_pct": 92.91570618161855,
+        "pack_unpack_exact": true,
+        "label": "quantization retention donor vs ternary_deq, prior exact measurement reused"
+      }
+    },
+    "dest_cos_mean": {
+      "phi4": 0.34583886799216074,
+      "llama": 0.3228875108715984,
+      "falcon": 0.3746263051916614,
+      "bitnet": 0.39180904679176976
+    },
+    "dest_sign_mean": {
+      "phi4": 0.6009441988589265,
+      "llama": 0.5905253416339148,
+      "falcon": 0.6158745844561354,
+      "bitnet": 0.6138192177257857
+    },
+    "cos_pre_mean": {
+      "phi4": -5.341642615999216e-05,
+      "llama": -0.00010526628566102557,
+      "falcon": 4.334330054707103e-05,
+      "bitnet": 0.00030919797820273115
+    },
+    "cos_post_mean": {
+      "phi4": 0.003984335994230088,
+      "llama": 0.003972054184520698,
+      "falcon": 0.004180493931875362,
+      "bitnet": 0.004111934526651896
+    },
+    "ablation_deltas": {
+      "phi4": -0.013891355761922242,
+      "llama": 0.20414818480423946,
+      "falcon": 0.1333713272126662,
+      "bitnet": 0.07611097551290058
+    },
+    "ablation_per_split": {
+      "phi4": {
+        "delta_pooled_union": -0.013891355761922242,
+        "delta_like_held": -0.0826857353839845,
+        "delta_like_anchor": -0.002238681752194438,
+        "delta_union_held": -0.047200270102058184,
+        "delta_union_anchor": 0.022175159329682614
+      },
+      "llama": {
+        "delta_pooled_union": 0.20414818480423946,
+        "delta_like_held": 0.19277993630115553,
+        "delta_like_anchor": 0.3142460730768022,
+        "delta_union_held": 0.1547586913080039,
+        "delta_union_anchor": 0.257626568829572
+      },
+      "falcon": {
+        "delta_pooled_union": 0.1333713272126662,
+        "delta_like_held": 0.10538403608909164,
+        "delta_like_anchor": 0.15776354882025068,
+        "delta_union_held": 0.11341389707876104,
+        "delta_union_anchor": 0.15498100646440882
+      },
+      "bitnet": {
+        "delta_pooled_union": 0.07611097551290058,
+        "delta_like_held": 0.07646034900811038,
+        "delta_like_anchor": 0.07897288824922377,
+        "delta_union_held": 0.08400408554844674,
+        "delta_union_anchor": 0.06756440538726416
+      }
+    }
+  },
+  "proper_merge_claim": {
+    "ok": false,
+    "claim": false,
+    "note": "withheld; core bind blocked; next lever new exact hash"
+  }
+}
