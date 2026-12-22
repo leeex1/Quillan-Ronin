@@ -1,0 +1,65 @@
+20:11:15 upload part-aa try 1
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+20:11:55 upload part-aa try 2
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-aa' to '/content/chunks_core/part-aa'
+20:12:22 upload part-ab try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ab' to '/content/chunks_core/part-ab'
+20:12:50 upload part-ac try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ac' to '/content/chunks_core/part-ac'
+20:13:17 upload part-ad try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ad' to '/content/chunks_core/part-ad'
+20:13:44 upload part-ae try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ae' to '/content/chunks_core/part-ae'
+20:14:11 upload part-af try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-af' to '/content/chunks_core/part-af'
+20:14:38 upload part-ag try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ag' to '/content/chunks_core/part-ag'
+20:15:11 upload part-ah try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ah' to '/content/chunks_core/part-ah'
+20:15:39 upload part-ai try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ai' to '/content/chunks_core/part-ai'
+20:16:06 upload part-aj try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-aj' to '/content/chunks_core/part-aj'
+20:16:32 upload part-ak try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ak' to '/content/chunks_core/part-ak'
+20:16:58 upload part-al try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-al' to '/content/chunks_core/part-al'
+20:17:25 upload part-am try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-am' to '/content/chunks_core/part-am'
+20:17:53 upload part-an try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-an' to '/content/chunks_core/part-an'
+20:18:20 upload part-ao try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ao' to '/content/chunks_core/part-ao'
+20:18:48 upload part-ap try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ap' to '/content/chunks_core/part-ap'
+20:19:15 upload part-aq try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-aq' to '/content/chunks_core/part-aq'
+20:19:44 upload part-ar try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ar' to '/content/chunks_core/part-ar'
+20:20:11 upload part-as try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-as' to '/content/chunks_core/part-as'
+20:20:37 upload part-at try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-at' to '/content/chunks_core/part-at'
+20:21:03 upload part-au try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-au' to '/content/chunks_core/part-au'
+20:21:29 upload part-av try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-av' to '/content/chunks_core/part-av'
+20:21:56 upload part-aw try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-aw' to '/content/chunks_core/part-aw'
+20:22:24 upload part-ax try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ax' to '/content/chunks_core/part-ax'
+20:22:51 upload part-ay try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-ay' to '/content/chunks_core/part-ay'
+20:23:19 upload part-az try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_core/part-az' to '/content/chunks_core/part-az'
+20:23:46 upload part-ba try 1
+[colab] Upload failed: HTTPSConnectionPool(host='8080-gpu-t4-s-usc1f1-2991djepj862k-f.us-central1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/chunks_core/part-ba?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6IlMxR1Q0dyJ9.eyJhdWQiOiJncHUtdDQtcy11c2MxZjEtMjk5MWRqZXBqODYyayIsImV4cCI6MTc5NzgwMTA3MSwicG9ydCI6ODA4MH0.CubrBXLxXoj-wytxswPZsin8FKS7F-6ZzD0iseVZHvqky4MGaWXRhYgKRS-1lzveYXTJ2M1Ht5el0h9OrzZHHQ (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2417)')))
+20:24:11 upload part-ba try 2
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+20:24:49 upload part-ba try 3
+[colab] Upload failed: HTTPSConnectionPool(host='8080-gpu-t4-s-usc1f1-2991djepj862k-f.us-central1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/chunks_core/part-ba?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6IlMxR1Q0dyJ9.eyJhdWQiOiJncHUtdDQtcy11c2MxZjEtMjk5MWRqZXBqODYyayIsImV4cCI6MTc5NzgwMTA3MSwicG9ydCI6ODA4MH0.CubrBXLxXoj-wytxswPZsin8FKS7F-6ZzD0iseVZHvqky4MGaWXRhYgKRS-1lzveYXTJ2M1Ht5el0h9OrzZHHQ (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2417)')))
+20:24:59 upload part-ba try 4
+[colab] Upload failed: HTTPSConnectionPool(host='8080-gpu-t4-s-usc1f1-2991djepj862k-f.us-central1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/chunks_core/part-ba?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6IlMxR1Q0dyJ9.eyJhdWQiOiJncHUtdDQtcy11c2MxZjEtMjk5MWRqZXBqODYyayIsImV4cCI6MTc5NzgwMTA3MSwicG9ydCI6ODA4MH0.CubrBXLxXoj-wytxswPZsin8FKS7F-6ZzD0iseVZHvqky4MGaWXRhYgKRS-1lzveYXTJ2M1Ht5el0h9OrzZHHQ (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2417)')))
+20:25:06 upload part-ba try 5
+[colab] Upload failed: HTTPSConnectionPool(host='8080-gpu-t4-s-usc1f1-2991djepj862k-f.us-central1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/chunks_core/part-ba?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6IlMxR1Q0dyJ9.eyJhdWQiOiJncHUtdDQtcy11c2MxZjEtMjk5MWRqZXBqODYyayIsImV4cCI6MTc5NzgwMTA3MSwicG9ydCI6ODA4MH0.CubrBXLxXoj-wytxswPZsin8FKS7F-6ZzD0iseVZHvqky4MGaWXRhYgKRS-1lzveYXTJ2M1Ht5el0h9OrzZHHQ (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2417)')))
+FAILED part-ba

@@ -1,0 +1,145 @@
+{
+  "adoption": "none; build copy only; originals untouched; no push/publish",
+  "arms_screening_order": [
+    {
+      "alpha": 0.02,
+      "arm": "A1",
+      "edit": "bias_damping"
+    },
+    {
+      "alpha": 0.05,
+      "arm": "A2",
+      "edit": "bias_damping"
+    },
+    {
+      "alpha": 0.1,
+      "arm": "A3",
+      "edit": "bias_damping"
+    },
+    {
+      "alpha": 0.2,
+      "arm": "A4",
+      "edit": "bias_damping"
+    },
+    {
+      "arm": "B1",
+      "beta": 0.01,
+      "edit": "loop_row_shrink"
+    },
+    {
+      "arm": "B2",
+      "beta": 0.02,
+      "edit": "loop_row_shrink"
+    },
+    {
+      "arm": "B3",
+      "beta": 0.05,
+      "edit": "loop_row_shrink"
+    },
+    {
+      "arm": "C1",
+      "condition": "only if >=1 A and >=1 B arm pass pull bounds AND reduce total looping count vs gate0; otherwise C1 does not run",
+      "edit": "combination_smallest_passing_A_plus_smallest_passing_B"
+    }
+  ],
+  "date": "2026-12-20",
+  "edit_scope": {
+    "bias_tensors": "model.h.{18..23}.moe.c_fc.bias and model.h.{18..23}.attn.c_attn.bias (12 tensors, ramped factor)",
+    "loop_row_ids_54": [
+      8,
+      9,
+      11,
+      13,
+      15,
+      16,
+      17,
+      25,
+      77,
+      87,
+      90,
+      92,
+      261,
+      290,
+      314,
+      316,
+      326,
+      328,
+      350,
+      354,
+      357,
+      382,
+      392,
+      410,
+      413,
+      425,
+      484,
+      548,
+      623,
+      625,
+      672,
+      679,
+      885,
+      976,
+      1243,
+      1374,
+      1655,
+      1682,
+      1890,
+      1899,
+      2006,
+      2316,
+      2381,
+      2543,
+      2608,
+      2684,
+      3204,
+      4061,
+      4435,
+      4745,
+      9186,
+      10958,
+      35280,
+      63757
+    ],
+    "loop_rows_source": "enumerated cycle tokens, union-loop-token-unfreeze-prep-note-2026-12-20.md; set frozen, substitute-token cycle = failure evidence not widening excuse",
+    "untouched": "everything else incl backbone weights, LN, moe_gate (runner override 0.05 unchanged), experts, specials; params unchanged 665048805 <=0.7B cap; dense-pull 34 unchanged; no added params"
+  },
+  "failure_evidence_predeclared": "If no arm reduces looping within pull/CE bounds, bias-dominance + loop-row-gain hypothesis is insufficient at safe edit sizes; next lever larger clean SFT (own exact-hash config), not bigger alpha/beta, not training-scope widening, not repetition penalty.",
+  "final_gate_pass": [
+    "3/3 primary non-looping 48tok bias0 both encodings, >=2/3 secondary",
+    "like held<=5.8660 anchor<=5.5428; union held<=6.1568 anchor<=5.6150",
+    "gen pull >=3.2557 and CE pull >=3.2674, max pull <=0.25",
+    "scope audit exact, raw gens verbatim; bound artifact ONLY on pass; no adoption/push without JD"
+  ],
+  "jd_basis": "JD 2026-12-20: WSP anti-loop, faster in VM if possible. No training-scope widening (41a4b647 collapsed gen pull 0.1008 by step5).",
+  "kill_criteria": [
+    "gate0 reproduction fail or gen baseline >0.01 from 3.3057: STOP-report, no edits evaluated",
+    "any arm gen pull <3.2557 (floor locked, baseline 3.3057 - 0.05) or CE pull <3.2674 (3.3174 - 0.05) or max mean pull >0.25 or nonfinite: arm killed, no alpha/beta beyond grid",
+    "CE regression: like dCE >+0.05 vs 5.8460/5.5228 or union >+0.05 vs 6.1568/5.6150: arm killed",
+    "looping: arm killed as pass candidate if total looping count not reduced vs gate0 (9/9 mini + 6/6 union); substitute-token cycles count as looping",
+    "edited-tensor audit fail: any tensor outside declared scope differs from start point, params !=665048805, specials/coverage break: whole run killed"
+  ],
+  "method": "hand-written weight-space program, zero backprop, zero optimizer steps, deterministic closed-form edits on a build copy; fixed evaluator; alpha/beta grid pre-declared below, never extended mid-run",
+  "name": "union-wsp-antiloop-vm-config-2026-12-20",
+  "no_launch_until_jd_exact_hash_approval": true,
+  "probes_per_arm": [
+    "gen-probe pull entropy + max mean pull",
+    "48tok greedy bias0 looping: 9 mini-encoding + 6 union-encoding prompts, loop count + onset/period, raw generations verbatim",
+    "CE like held/anchor + union held/anchor (2+2 seq512 CPU slice, seed 20261216) and CE-probe pull - only for arms passing screening, and mandatory before any pass claim"
+  ],
+  "program_spec_le200_words": "Two independent closed-form edits, screened separately. (A) Bias damping: for layers 18-23, multiply moe.c_fc.bias and attn.c_attn.bias by (1-alpha*(layer-17)/6), alpha in grid; direction preserved, constant-offset dominance reduced most where audit found bias RMS 1.55-2.66 vs weight RMS 0.003-0.019. (B) Loop-row shrink: multiply tied wte/lm_head rows for the 54 enumerated cycle-token IDs by (1-beta), beta in grid; lowers both their input embedding and output logit gain. No other tensor changes. One combination arm only if an A arm and a B arm each pass pull bounds and reduce looping; combine the smallest passing alpha and beta. Rebuild-from-spec must reproduce edited tensors bit-exact in BF16.",
+  "start_point": {
+    "chosen": "stage1-step90 floor 29d4f36ae016b931f1761e21be6b5e2af122bf2ec6aa1a5e7936ac943a4d14a2 merged on union base 487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92 (same clean floor as 41a4b647 gate0)",
+    "gate0_reproduction": "CE like 5.8431/5.5170 union 6.1559/6.6113 +/-0.005; CE pull 3.3143+/-0.01; gen pull 3.3057+/-0.01 else STOP-report; params 665048805; vocab 273648; specials/coverage exact; baseline looping 9/9 mini 6/6 union 48tok bias0 recorded",
+    "rejected": "41a4b647 step5 kill checkpoint ee806f47 (gen pull already 3.2049, below floor)"
+  },
+  "status": "PREP ONLY - not launched/applied; JD exact-hash approval required",
+  "venue_vm_cpu": {
+    "comparison": "Colab T4 did gate0+5 steps in ~1h incl upload/session deaths; VM avoids upload/session risk but decode is slower per token. VM wins on turnaround for screening if torch env exists; if venv install + slow decode exceed ~4h, Colab is faster - report at first-arm timing checkpoint.",
+    "edit_step": "numpy/safetensors streaming edit of 12 bias tensors / 54 rows: seconds-to-minutes, <200MB working set beyond file IO; trivially VM-feasible",
+    "memory_estimate": "BF16 weights 665M x 2B = 1.33GB resident; keep BF16, no FP32 master copy (would add 2.66GB); CE logits must be chunked (seq512 x vocab273648 FP32 = 560MB unchunked); KV cache 24 layers negligible at 48tok; target peak <=3.5GB",
+    "probe_step_blocker": "CE/pull/generation probes need the model runner (torch). No torch in system python and none found under home at prep; runner must either reuse a prior CPU env if one exists at launch or create a venv with CPU torch (one-time install, declared deviation if needed). This is the only VM feasibility gap; it is an environment gap, not a compute gap.",
+    "runtime_estimate_per_arm": "generation probe 15 prompt-encodings x 48tok = 720 decode tokens, ~0.96 TFLOP at 2x665M FLOP/token plus dense-pull/custom-module overhead: est 5-20 min/arm on 4 cores. CE probe 2+2 seq512 = 2048 tokens batched, ~2.7 TFLOP but matmul-efficient: est 2-8 min/arm, run only for arms passing gen-pull + looping screen. Gate0 once: est 10-25 min. Full grid worst case (gate0 + 7 screening + up to 3 CE + C1): est 1.5-4 hours VM wall-clock. Estimates, not measurements; first arm timing must be reported and grid aborted/re-scoped with JD if >2x estimate.",
+    "vm_measured_2026_12_20": "4 cores, 7.8GiB RAM total (only ~0.6GiB available at prep time - run only when RAM freed, hard preflight >=4GiB available), 58G disk free, system python3 has numpy 1.26.4 and NO torch"
+  }
+}

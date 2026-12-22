@@ -1,0 +1,27 @@
+00:51:36 upload part-aa try 1
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+00:52:16 upload part-aa try 2
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-aa' to '/content/chunks_sft/part-aa'
+00:52:43 upload part-ab try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-ab' to '/content/chunks_sft/part-ab'
+00:53:09 upload part-ac try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-ac' to '/content/chunks_sft/part-ac'
+00:53:37 upload part-ad try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-ad' to '/content/chunks_sft/part-ad'
+00:54:16 upload part-ae try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-ae' to '/content/chunks_sft/part-ae'
+00:54:54 upload part-af try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-af' to '/content/chunks_sft/part-af'
+00:55:30 upload part-ag try 1
+[colab] Uploaded '/home/hatch/workspace/quillan-v56-work/chunks_sft/part-ag' to '/content/chunks_sft/part-ag'
+00:55:59 upload part-ah try 1
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+00:56:39 upload part-ah try 2
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+00:57:21 upload part-ah try 3
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+00:58:00 upload part-ah try 4
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+00:58:40 upload part-ah try 5
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+FAILED part-ah

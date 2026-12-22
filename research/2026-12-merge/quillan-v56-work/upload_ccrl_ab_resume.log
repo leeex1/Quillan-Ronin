@@ -1,0 +1,13 @@
+skip part-aa
+skip part-ab
+skip part-ac
+skip part-ad
+skip part-ae
+skip part-af
+skip part-ag
+08:00:22 retry 1 /content/chunks25/part-ah
+08:01:12 retry 2 /content/chunks25/part-ah
+08:02:08 retry 3 /content/chunks25/part-ah
+08:02:57 retry 4 /content/chunks25/part-ah
+08:03:41 retry 5 /content/chunks25/part-ah
+08:04:28 retry 6 /content/chunks25/part-ah
