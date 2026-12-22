@@ -1,0 +1,118 @@
+{
+  "adoption": "none; prep only, not launched",
+  "date": "2026-12-19",
+  "diagnosis_basis": "345ff1d3 like-for-like CE PASS held 5.8437 vs 5.8444, anchor 5.5294 vs 5.5277; killed on pre-existing fibonacci looping under mini encoding bias-30, generated IDs <200005. Runner bug: colab_runner.encode_text collapsed IDs >=200005 to 200000 because colab_runner.VOCAB_SIZE was not monkeypatched to 273648, so prior union CE 6.3120/6.3065 did not measure true new-row inputs and Stage A would have been defeated.",
+  "gate_like_for_like": {
+    "encoding": "mini tokenizer encoding ONLY, IDs <200005, same records/split frozen hash seed20261216, seq512, held32/anchor32 GPU if available else CPU 2+2 slice declared deviation",
+    "logit_bias_new_rows": -30.0,
+    "looping_baseline": {
+      "capital": "repetitive below loop threshold",
+      "council": "non-looping, identical to prior bind",
+      "fibonacci": "looping pre-existing in transplant, bias-30, generated IDs <200005"
+    },
+    "pass": "held dCE<=+0.05 vs 5.8444 AND anchor dCE<=+0.05 vs 5.5277, finite, council prompt non-looping and no NEW looping vs transplant baseline on capital/fibonacci prompts (pre-existing fibonacci loop recorded, not a gate0 kill); fail CE or new looping = kill before training",
+    "prior_bind_anchor_ce": 5.5277,
+    "prior_bind_held_ce": 5.8444,
+    "purpose": "isolate backbone/transplant intactness vs prior modular bind, unlike-tokenization confound removed",
+    "raw_generation_prompts": [
+      "The council decides",
+      "The capital of France is",
+      "def fibonacci(n):"
+    ],
+    "slice_baseline_anchor_ce": 5.5617,
+    "slice_baseline_held_ce": 5.9394
+  },
+  "gate_union_separate": {
+    "encoding": "union tokenizer encoding, same records, seq512",
+    "final_gate": "after anneal bias0: union held+anchor CE must improve vs gate0 fixed-runner union CE measured in this run AND like-for-like CE dCE<=+0.05 vs prior bind AND all three raw prompts non-looping strict (including fibonacci); masked-only pass is not adoption; union-vs-mini-baseline delta reported for context, not sole adoption bar because tokenization denominators differ",
+    "reference_ce": {
+      "invalid_prior_overflow_collapsed": {
+        "masked30_anchor": 5.6653,
+        "masked30_held": 6.3065,
+        "unmasked_anchor": 5.6715,
+        "unmasked_held": 6.312
+      },
+      "valid_reference": "gate0 fixed-runner union CE measured in this run"
+    },
+    "reported_not_gated_at_gate0": true
+  },
+  "jd_basis": "Prep only following 2026-12-19 like-for-like result; JD exact-hash approval still required before any launch. Recommended option was overflow fix + baseline-relative looping at gate0, strict all-prompt final; alternative any-prompt kill remains JD call.",
+  "kill_criteria": [
+    "runner overflow assertion fail (direct vs runner encode mismatch, collapsed new-row IDs, or zero new-row inputs in counted training batches)",
+    "like-for-like gate0 dCE>+0.05 vs prior bind (backbone damage)",
+    "new generation looping at gate0 beyond recorded transplant baseline, or council prompt looping",
+    "final bias0 any of council/capital/fibonacci prompts looping (strict)",
+    "union final bias0 no improvement vs gate0 fixed-runner union CE, or like-for-like final dCE>+0.05 vs prior bind",
+    "nonfinite logits/loss",
+    "specials changed",
+    "params !=665048805 or >700000000",
+    "any donor token unmapped/dropped",
+    "roundtrip failure",
+    "max mean pull >0.25",
+    "pull entropy drop >0.05 vs baseline",
+    "anneal holds >2"
+  ],
+  "launched": false,
+  "name": "union-overflow-fix-baseline-looping-newrow-train-config-2026-12-19",
+  "no_launch_until_jd_exact_hash_approval": true,
+  "no_push": true,
+  "open_items_jd": [
+    "exact-hash approval before launch",
+    "Falcon Base vs Instruct confirm (Falcon3-1B-Base on VM)"
+  ],
+  "param_budget": {
+    "absolute_limit": 700000000,
+    "added_params": 65984128,
+    "added_rows": 73643,
+    "base_params": 599064677,
+    "headroom": 34951195,
+    "total_params": 665048805,
+    "verdict": "665048805<=700000000 PASS; mask adds no params; no other additions"
+  },
+  "prior_failed_configs": [
+    "74a59c4aa441afe5d55fffc657584bf422bc9a8a7d8367a78de839f8a9c9cbfb",
+    "aecdcab753871e4880cba0269e37e0251a1d45e9487f7c29a69dd337ce8293c4",
+    "345ff1d365330603d174c452c3a6057115e513082e0fdf4bb123299a248312e1"
+  ],
+  "runner_overflow_fix": {
+    "assertions": [
+      "direct union encode vs runner encode ID-for-ID identical on heldout+anchor records; any mismatch = kill before training",
+      "new-row input ID counts in runner batches match direct encode (prior direct counts heldout 8+18, anchor 6 on 2+2 slice; recount and report actual for run slice)",
+      "zero IDs >=200005 collapsed to 200000; token 200000 count reported separately",
+      "every Stage A/B training batch reports new-row token count/frequency; a batch with 0 new-row inputs does not count toward steps"
+    ],
+    "required_before_any_eval_or_training": "runner-only monkeypatch colab_runner.VOCAB_SIZE=273648 (and quillan_v5_4_oni.VOCAB_SIZE=273648); originals untouched",
+    "union_ce_remeasure": "gate0 union CE re-measured with fixed runner and recorded as the only valid union reference; prior 6.3120/6.3065 are invalid references and must not be used as improvement bar"
+  },
+  "stages": [
+    "stage0 verify artifact hash/coverage/params + runner overflow assertions direct-vs-runner encode",
+    "stage1 like-for-like gate0 mini-encoding bias-30 baseline-relative looping + fixed-runner union CE re-measured as valid reference",
+    "stage2 stage A masked new-row input training (only batches with verified new-row inputs count)",
+    "stage3 stage B anneal",
+    "stage4 final gates both encodings bias0 strict all-prompt non-looping, report, no adoption/push without JD"
+  ],
+  "start_artifact": "donors/quillan_mini_union273648_modular4donor.safetensors sha256 487e3db43d3eaeadb9fb9945a99368651fec325056263d7a4d3f8ec31b99dc92",
+  "tokenizer": {
+    "coverage": "100% all four donors zero dropped",
+    "mini_vocab_rows_old": 200005,
+    "new_rows": "200005-273647 (73643 rows)",
+    "type": "byte-level BPE",
+    "union_vocab": 273648
+  },
+  "training": {
+    "data": "union-encoded batches seq256 containing verified new-row tokens as inputs (runner overflow fix asserted; report new-row token frequency per batch, zero-new-row batches do not count); labels existing+new tokens",
+    "probes": "every 10 steps: like-for-like CE, fixed-runner union CE, raw gens bias-current + bias0 shadow all 3 prompts with looping vs baseline, pull entropy/max, new-row norm stats, new-row input counts",
+    "stage_A_masked_input_train": {
+      "bias": -30.0,
+      "lr": "new rows 1e-5, experts 2e-6",
+      "signal": "input-side: loss on following tokens trains new-row input embeddings while mask prevents softmax steal / unreachable-label penalty excluded from loss (mask new-row label positions in stage A)",
+      "steps": "0-30"
+    },
+    "stage_B_anneal": {
+      "advance_rule": "advance only if probe like-for-like non-looping dCE<=+0.05 vs prior bind AND union CE not worsening >+0.05 vs previous probe; max 2 holds then kill",
+      "lr": "new rows 5e-6, experts 2e-6",
+      "schedule": "bias -12->-6 steps31-40, -6->-3 steps41-60, -3->0 steps61-90; new-row label positions included once bias>=-12"
+    },
+    "trainable": "new-row embeddings 200005-273647 (tied embed/head rows) + council experts only; backbone frozen, existing embedding rows frozen"
+  }
+}
