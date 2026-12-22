@@ -1,0 +1,115 @@
+{
+    "adoption": "none; prep only",
+    "date": "2026-12-19",
+    "embedding_init_new_rows": {
+        "falcon": "embed and lm_head separate capped deltas alpha<=0.05 each, NEVER averaged (row cos 0.0053)",
+        "rule": "each new union row initialized from donor(s) owning that token: alignment-project donor embed row into Quillan 896 space (per-donor ridge/Procrustes on exact rows), norm-match to owner median row norm, delta cap 0.35x; multi-donor tokens: priority phi4>llama>bitnet>falcon primary, others as capped alpha<=0.05 deltas, never flat mean",
+        "tied_head": "single tied matrix serves embed+lm_head; new rows trainable in bind stage for new-row subset only if gate passes"
+    },
+    "gate": {
+        "anchor_records": 32,
+        "held_records": 32,
+        "pass": "dCE held<=+0.05 and anchor<=+0.05 vs slice baseline, non-looping, finite, specials exact, params exact 665048805, tokenizer coverage 100%, raw generations coherent non-looping",
+        "prior_bind_anchor_ce": 5.5277,
+        "prior_bind_held_ce": 5.8444,
+        "raw_generation_prompts": [
+            "The council decides",
+            "The capital of France is",
+            "def fibonacci(n):"
+        ],
+        "seq": 512,
+        "slice_baseline_anchor_ce": 5.5617,
+        "slice_baseline_held_ce": 5.9394,
+        "split": "frozen hash seed20261216"
+    },
+    "jd_approval_basis": "JD approved union tokenizer 2026-12-19; Mini absolute limit 0.7B, nothing more",
+    "jd_correction": "Quillan gets own alphabet/IDs from combination of all four donors, not Phi-4 copy. Four donors modular knowledge into Quillan geometry; donor shape not adopted. Merge first, bases, WSP after merge, beat donor repository/model-card baselines, testing last.",
+    "kill_criteria": [
+        "generation looping",
+        "dCE > +0.10 held or anchor vs slice baseline",
+        "nonfinite logits/loss",
+        "specials 200000-200004 or tokenizer specials changed",
+        "param count != 665048805 or >700000000",
+        "any donor token unmapped/dropped",
+        "encode/decode roundtrip failure",
+        "max mean pull > 0.25",
+        "pull entropy drop > 0.05 vs baseline"
+    ],
+    "launched": false,
+    "modular_bind_rerun": [
+        "stage0 build union tokenizer + ID maps; verify coverage 100% all donors, roundtrip, specials exact, params 665048805 exact",
+        "stage1 resize embedding to 273648 rows, init new rows per rule, rerun modular transplant exactly as approved 7501b604 recipe (phi4 embed a0.1+FFN, llama attention, backbone norm-matched a0.02, falcon embed/head separate a0.05, council seats phi4 0-8/llama 9-17/bitnet 18-25/falcon 26-33 lora_A a0.02, handwritten gate 0.05, dense-pull 34)",
+        "stage2 gate0: held/anchor CE seq512 (full 32/32 GPU if available; CPU 2+2 slice declared deviation otherwise), raw generations, looping check, pull entropy/max",
+        "stage3 experts-only bind lr2e-6 10 steps seq256 probes 0/5/10 (same as 7501b604) + new-row embedding bind only within same step budget; backbone unfreeze NOT in this config",
+        "stage4 report vs prior bind held 5.8444/anchor 5.5277 and slice baseline 5.9394/5.5617; no adoption/push without JD"
+    ],
+    "name": "union-tokenizer-modular-bind-config-2026-12-19",
+    "no_launch_until_jd_exact_hash_approval": true,
+    "no_push": true,
+    "open_items_jd": [
+        "exact-hash approval before launch",
+        "Falcon Base vs Instruct confirm (run uses Falcon3-1B-Base on VM)"
+    ],
+    "param_budget": {
+        "absolute_limit": 700000000,
+        "added_params": 65984128,
+        "added_params_formula": "73643 x 896",
+        "added_rows": 73643,
+        "base_params_header": 599064677,
+        "headroom": 34951195,
+        "total_params": 665048805,
+        "verdict": "665,048,805 <= 700,000,000 PASS; 0.665B under JD 0.7B absolute Mini limit; no other parameter additions allowed in this config"
+    },
+    "prior_config_sha256": "7501b6045e332a019f26e239ce5fc6eb71367a0338c681601b4fa8812f2d4a99",
+    "target_geometry": {
+        "dense_pull_experts": 34,
+        "ffn": 4864,
+        "head_dim": 64,
+        "heads": 14,
+        "hidden": 896,
+        "kv_heads": 2,
+        "layers": 24,
+        "model": "Quillan Mini",
+        "tied_lm_head": true,
+        "vocab_rows_new": 273648,
+        "vocab_rows_old": 200005
+    },
+    "tokenizer": {
+        "donor_coverage_verified_2026_12_19": {
+            "bitnet": {
+                "donor_only_vs_quillan": 25011,
+                "merges": 280147,
+                "vocab": 128256
+            },
+            "falcon": {
+                "donor_only_vs_quillan": 53084,
+                "merges": 128810,
+                "vocab": 131072
+            },
+            "llama": {
+                "donor_only_vs_quillan": 25011,
+                "merges": 280147,
+                "vocab": 128256
+            },
+            "phi4": {
+                "donor_only_vs_quillan": 0,
+                "merges": 199742,
+                "vocab": 200029
+            }
+        },
+        "id_assignment": "preserve existing Quillan IDs 0-200028 (incl rowless specials 200005-200028 now get rows); assign new union tokens IDs 200029-273647 deterministic sorted by (donor priority phi4>llama>bitnet>falcon, donor token id); emit donor->quillan ID map artifact for all four donors, coverage 100% each, zero dropped",
+        "merges": "union of donor merges re-expressed in Quillan token strings; order: existing Quillan/Phi-4 merges first (unchanged IDs), then llama/bitnet-only merges, then falcon-only merges, each in donor rank order, deduplicated; verify encode/decode roundtrip on held-out + anchor + donor-only token samples",
+        "new_tokens_beyond_quillan": 73619,
+        "quillan_current_merges": 199742,
+        "quillan_current_vocab": 200029,
+        "specials": {
+            "bos": 200001,
+            "eos_pad": 200000,
+            "no_special_id_change": true,
+            "preserve_model_specials_200000_200004": true,
+            "tokenizer_specials_get_rows": "200005-200028 incl <|assistant|> <|user|> <|system|> <|endofprompt|>"
+        },
+        "type": "byte-level BPE (ByteLevel pre-tokenizer/decoder, 256-byte alphabet)",
+        "union_vocab": 273648
+    }
+}
