@@ -72,3 +72,14 @@ band (teardown-first fix in `rebuildBandAttachments`).
 Display upgrades: live dynamic summed curve (bright) over a dim static
 ghost, so compression pumps the curve FabFilter-style; analyzer range
 widened to +24/−60 dB so quiet signals stay visible.
+
+## 2026-12-22 (v1.0.0 finalized Release build + oversampling bugfix)
+
+- **Critical bug fixed (`Source/PluginProcessor.{h,cpp}`):** JUCE `dsp::Oversampling` takes `log2(factor)`, so `kOversampleFactor = 2` was actually running **4× oversampling** (192 kHz at 48 kHz) while biquads/spectrum assumed `2×` (96 kHz) — shifting EQ frequencies by a full octave. Changed to `kOversampleOrder = 1` (`2^1 = 2×`) and read `oversampling.getOversamplingFactor()` directly in `prepareToPlay()` and `computeLogSpectrum()`.
+- **Build portability (`CMakeLists.txt`):** Flipped `COPY_PLUGIN_AFTER_BUILD` to `OFF` so Release builds succeed without Administrator rights; install via `Release\Install-RoninEQ-Admin.bat`.
+- **Verified offline (`VS Build Tools 18 / MSVC 19.51`, cached `JUCE 8.0.8`, `SDK 10.0.26100.0`):**
+  - `ctest -C Release`: `1/1` passed (`dsp_smoke`, `0.08s`); staged `Release\dsp_smoke.exe`: **29/29 PASS** (biquads, dynamics, Left/Mid/Side placement, external sidechain key, 512-sample FIR delay, `-0.3 LUFS` meter, silence floor).
+  - `Release\RoninEQ.vst3\Contents\x86_64-win\RoninEQ.vst3` | `6,611,456 B` | SHA-256 `8D0FA819C885BBB915FF815BD7501E86E0380B954D1A8C0C100DA2F92B31A39A` | `moduleinfo.json` v`1.0.0` (`VST 3.7.12`, `CrashOverrideX`, CID `...526E4551`).
+  - `Release\RoninEQ.exe` | `6,861,312 B` | SHA-256 `E922FDC3C7A8442DF1DF9CBDE090F67DBF68E55544D832750BDDE3B3517627E0`.
+  - `Release\dsp_smoke.exe` | `32,768 B` | SHA-256 `D625341D64A50DBA35FC45F1127FD184B7B30DE9CBF22B7BC65F40218405F406`.
+- **Remaining manual step:** Run `Release\Install-RoninEQ-Admin.bat` as Administrator to replace the older `2026-09-28` build (`889DB3BB...`) in `C:\Program Files\Common Files\VST3\RoninEQ.vst3`, then listen/rescan in DAW (`pluginval` not installed locally).

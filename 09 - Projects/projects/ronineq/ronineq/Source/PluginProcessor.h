@@ -13,8 +13,9 @@
 class RoninEQAudioProcessor  : public juce::AudioProcessor
 {
 public:
-    static constexpr int kNumBands       = 6;
-    static constexpr int kOversampleFactor = 2;
+    static constexpr int kNumBands        = 6;
+    static constexpr int kOversampleOrder = 1;                  // 2^1 = 2x oversampling
+    static constexpr int kOversampleFactor = 1 << kOversampleOrder; // 2
     static constexpr int kFftOrder        = 11;
     static constexpr int kFftSize         = 1 << kFftOrder;   // 2048
     static constexpr int kNumSpectrumBins = 256;              // log-spaced 20Hz..20kHz

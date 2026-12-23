@@ -57,7 +57,7 @@ juce_add_plugin (RoninEQ
     NEEDS_MIDI_OUTPUT           FALSE
     IS_MIDI_EFFECT              FALSE
     VST3_CATEGORIES             "Fx|EQ|Dynamics"
-    COPY_PLUGIN_AFTER_BUILD     TRUE)
+    COPY_PLUGIN_AFTER_BUILD     OFF)
 
 # Brand-new plugin: no VST2 ever released, so the VST3 must NOT claim to
 # replace a VST2 (JUCE errors out otherwise — see juce_audio_plugin_client_VST3.cpp).

@@ -132,7 +132,7 @@ RoninEQAudioProcessor::RoninEQAudioProcessor()
                           .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "RoninEQState", createParameterLayout()),
-      oversampling (2, kOversampleFactor, // stereo max: mono buses reuse channel 0
+      oversampling (2, kOversampleOrder, // stereo max: mono buses reuse channel 0 (2^1 = 2x)
                     juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,
                     false,   // maxQuality: keep latency + CPU low
                     false)   // useIntegerLatency
@@ -193,7 +193,8 @@ juce::AudioProcessorEditor* RoninEQAudioProcessor::createEditor()
 //==============================================================================
 void RoninEQAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    effectiveSampleRate = sampleRate * (double) kOversampleFactor;
+    const double osFactor = (double) oversampling.getOversamplingFactor();
+    effectiveSampleRate = sampleRate * osFactor;
 
     oversampling.initProcessing ((size_t) juce::jmax (1, samplesPerBlock));
     oversampling.reset();
@@ -360,7 +361,7 @@ void RoninEQAudioProcessor::computeLogSpectrum (const float* src, float* dst)
     window.multiplyWithWindowingTable (d, (size_t) kFftSize);
     fft.performFrequencyOnlyForwardTransform (d); // magnitudes now in d[0 .. kFftSize/2]
 
-    const float binHz = (float) (effectiveSampleRate / (double) kOversampleFactor
+    const float binHz = (float) (effectiveSampleRate / (double) oversampling.getOversamplingFactor()
                                  / (double) kFftSize);
     const float halfStep = std::pow (10.0f, 3.0f / (2.0f * (float) kNumSpectrumBins));
 
