@@ -231,6 +231,39 @@ static void testDelay (double sr)
     destroyModule (mod);
 }
 
+static void testPerStageBypassAndRates()
+{
+    // Verify per-stage bypass on Vocal chain (9 stages): disabling all stages passes audio dry.
+    ChainInstance chain;
+    chain.build (ChainMode::Vocal, 48000.0);
+    for (int i = 0; i < chain.getNumModules(); ++i)
+        chain.setModuleEnabled (i, false);
+
+    const int frames = 4096;
+    auto in = sineAt (440.0f, 0.25f, frames, 48000.0);
+    std::vector<float> L = in, R = in;
+    processThrough (chain, L, R);
+    double maxDiff = 0.0;
+    for (int i = 0; i < frames; ++i)
+        maxDiff = std::fmax (maxDiff, std::fabs ((double) L[(size_t) i] - (double) in[(size_t) i]));
+    std::printf ("  All-stages-bypassed max diff = %.2e\n", maxDiff);
+    CHECK (maxDiff < 1e-6, "bypassing all stages passes input unchanged");
+
+    // Verify 44100 Hz builds and stays finite across all 5 modes.
+    for (int m = 0; m < (int) ChainMode::NumModes; ++m)
+    {
+        ChainInstance c44;
+        c44.build ((ChainMode) m, 44100.0);
+        auto s = sineAt (1000.0f, 0.2f, 4410, 44100.0);
+        std::vector<float> L2 = s, R2 = s;
+        processThrough (c44, L2, R2);
+        bool ok = true;
+        for (int i = 0; i < 4410; ++i)
+            ok = ok && std::isfinite (L2[(size_t) i]) && std::isfinite (R2[(size_t) i]);
+        CHECK (ok, "44100 Hz mode stays finite");
+    }
+}
+
 int main()
 {
     const double sr = 48000.0;
@@ -243,6 +276,7 @@ int main()
     testLimiter (sr);
     testGate (sr);
     testDelay (sr);
+    testPerStageBypassAndRates();
 
     std::printf ("\n%d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

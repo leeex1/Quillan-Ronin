@@ -1,25 +1,40 @@
 @echo off
-REM JDXX Chains — install the built VST3 to the system-wide VST3 folder.
-REM MUST be run as Administrator (Program Files is protected).
+REM JDXX Chains VST3 installer — RIGHT-CLICK this file and choose "Run as administrator".
+REM Copies the staged bundle into the system VST3 folder that your DAW scans.
 
 setlocal
-set "SRC=%~dp0build\JdxxChains_artefacts\Release\VST3\JDXX Chains.vst3"
+set "SRC=%~dp0JDXX Chains.vst3"
+if not exist "%SRC%" set "SRC=%~dp0Release\JDXX Chains.vst3"
 set "DEST=C:\Program Files\Common Files\VST3\JDXX Chains.vst3"
 
-if not exist "%SRC%" (
-  echo [ERROR] Built plugin not found at:
-  echo         %SRC%
-  echo Run the Release build first:
-  echo   cmake --build build --config Release
-  exit /b 1
+echo Installing JDXX Chains VST3...
+echo   From: %SRC%
+echo   To:   %DEST%
+echo.
+
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    echo ERROR: Not running as administrator.
+    echo Right-click Install-JDXXChains-Admin.bat and choose "Run as administrator".
+    pause
+    exit /b 1
 )
 
-echo Installing JDXX Chains to system VST3 folder...
-xcopy /E /I /Y "%SRC%" "%DEST%"
-if errorlevel 1 (
-  echo [ERROR] Copy failed. Are you running as Administrator?
-  exit /b 1
+if not exist "%SRC%" (
+    echo ERROR: Could not find "%SRC%"
+    pause
+    exit /b 1
 )
-echo [OK] Installed: %DEST%
-echo Restart your DAW (or rescan plugins) to see "JDXX Chains".
+
+robocopy "%SRC%" "%DEST%" /MIR /NFL /NDL /NJH /NJS
+if %errorlevel% geq 8 (
+    echo ERROR: Copy failed with code %errorlevel%.
+    pause
+    exit /b 1
+)
+
+echo.
+echo SUCCESS: JDXX Chains.vst3 installed.
+echo Next: restart your DAW (or rescan VST3 plugins) to load "JDXX Chains".
+pause
 endlocal

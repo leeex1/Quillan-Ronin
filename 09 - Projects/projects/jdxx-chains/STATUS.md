@@ -78,3 +78,20 @@ namespace JdxxChains closed; createPluginFilter() + getTailLengthSeconds/accepts
 static inline DB_TO_LIN/LIN_TO_DB (constexpr cannot call pow); COPY_PLUGIN_AFTER_BUILD=OFF
 (system VST3 folder needs admin — use Install-JDXXChains-Admin.bat)
 ```
+
+## 2026-12-22 — v1.0.0 finalized Release build
+
+- **Real-time safety fixes (`Source/PluginProcessor.{h,cpp}`):**
+  - Pre-built all 5 `ChainInstance` objects in `prepareToPlay()` (eliminated `new`/`delete`/`vector::reserve` on the audio thread during mode switches; mode switches now only call `reset()`).
+  - Pre-allocated `dryBuffer` in `prepareToPlay()` (eliminated `dryCopy.makeCopyOf(buffer)` heap allocation on the audio thread during bypass crossfade) and cached raw APVTS pointers.
+  - Added clean `releaseResources()` reset and explicit `setLatencySamples(0)`.
+- **M2 controls & metering (`Source/PluginEditor.{h,cpp}`):**
+  - Wired automatable per-stage bypass parameters `stage1_enabled`..`stage9_enabled` (default `true`) to `chain.setModuleEnabled(i, ...)` with clickable stage rows that dynamically show each chain's exact load-bearing stages (9/8/8/7/8).
+  - Added lock-free stereo IN/OUT peak meters with dB readouts and red clip indicator (20 Hz decay).
+- **Packaging & installer:** Bumped version `0.1.0` → **`1.0.0`** in `CMakeLists.txt`; upgraded `Install-JDXXChains-Admin.bat` (admin check + `robocopy /MIR`); staged `Release\` folder with VST3, Standalone `.exe`, `chain_smoke.exe`, and installer.
+- **Verified offline (`VS Build Tools 18 / MSVC 19.51`, cached `JUCE 8.0.8`, `SDK 10.0.26100.0`):**
+  - `ctest -C Release`: `1/1` passed (`chain_smoke`, `0.60s`); staged `Release\chain_smoke.exe`: **42 checks, 0 failures** (added all-stages-bypassed `0.00e+00` dry parity + 5× `44.1 kHz` finite checks).
+  - `Release\JDXX Chains.vst3\Contents\x86_64-win\JDXX Chains.vst3` | `5,422,080 B` | SHA-256 `6E5829FF43E2830F5BAD063AA84ADDE953E275FCC13BB11486660DE82EC52DD7` | `moduleinfo.json` v`1.0.0` (`VST 3.7.12`, `CrashOverrideX`, CID `...4A445858`).
+  - `Release\JDXX Chains.exe` | `6,784,000 B` | SHA-256 `45BD2A76C021A821950245C4A1D564FFB15E0DB6B495550FCCAF2B8607528CAA`.
+  - `Release\chain_smoke.exe` | `69,120 B` | SHA-256 `585BACA596FEB7A6E5A50E13B9078BE52E85344E11252DB6D12CCC4CCBC6AC0B`.
+- **Remaining manual step:** Run `Release\Install-JDXXChains-Admin.bat` as Administrator to install into `C:\Program Files\Common Files\VST3\JDXX Chains.vst3`, then listening pass by JDXX on real material (`pluginval` not installed locally).

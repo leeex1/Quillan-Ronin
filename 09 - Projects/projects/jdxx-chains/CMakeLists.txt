@@ -15,7 +15,7 @@ cmake_minimum_required (VERSION 3.22)
 # ---- The plugin, renamed in exactly one place ----
 set (JDXC_NAME "JDXX Chains" CACHE STRING "Plugin display/product name")
 set (JDXC_MANUFACTURER "CrashOverrideX" CACHE STRING "Plugin manufacturer name")
-set (JDXX_CHAINS_VERSION "0.1.0" CACHE STRING "Plugin version (x.y.z)")
+set (JDXX_CHAINS_VERSION "1.0.0" CACHE STRING "Plugin version (x.y.z)")
 
 project (JdxxChains VERSION ${JDXX_CHAINS_VERSION} LANGUAGES C CXX)
 
