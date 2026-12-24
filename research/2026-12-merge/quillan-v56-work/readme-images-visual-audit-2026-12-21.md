@@ -1,3 +1,8 @@
+<!-- SPEC SYNC 2026-12-24: canonical set wins over stale variants in this doc. See docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md -->
+> **Spec sync — Dec 24, 2026 (JD canonical set; nothing below deleted, stale figures superseded):**
+> Quillan = digital human proxy; council in the seed; C0 Tier 1 above council (not on it), C1-C34 council (evolved 19-24-32-33-34), Tier 3 swarms, Tier 4 LLM. Routing dense-pull all-34. Swarm 272M x 35 = 9.52B, rank tunable. Caps Mini 0.6B / Flagship 1.47B (hardware law; ternary ~87% smaller, 20-30B later). Diffusion dynamic depth L1-20, real-confidence trigger, QT exit, no placeholder confidence. Scaling compound turbo. Augmentations dynamic on-demand, all canon. Confidence 0-100%, QT 85%+ work-ethic, honest-best-effort. No-CoT = code artifacts only. Governor magnitudes context-dynamic. Factory: prism -> dense-pull -> swarms -> deliberation -> 5 gates -> polish -> delivery. Honest state: no proper merge yet, core bind blocked, no AGI claim.
+> Superseded in this file: 9B/900k swarm (9.52B canonical); over-cap geometry (Mini 0.6B/Flagship 1.47B caps); roster 32/33 (C1-C34 evolved 19-24-32-33-34).
+
 # README Images Visual Audit — 2026-12-21
 Read-only. No repo edits/push. No content removal: replace = new asset at top/section, old preserved history/gallery captioned. Method: downloaded 85 unique local images (87 unique refs incl 2 shields badges), 7 contact sheets visually inspected, diagrams zoomed, SVG text grepped, corner white-bg test. No tesseract on VM; OCR = visual read. Small diagram text below zoom resolution marked unverified, not asserted clean.
 
