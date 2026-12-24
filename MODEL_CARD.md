@@ -28,6 +28,12 @@ base_model_relation: merge
 # Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for historical sparse-routing experiments, superseded — the current council is dense-pull, all 34 experts on every token, no top-k/sparse routing) — no Mistral weights were transplanted.
 ---
 
+<!-- SPEC SYNC 2026-12-24: canonical set wins over stale variants in this doc. See docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md -->
+> **Spec sync — Dec 24, 2026 (JD canonical set; nothing below deleted, stale figures superseded):**
+> Quillan = digital human proxy; council in the seed; C0 Tier 1 above council (not on it), C1-C34 council (evolved 19-24-32-33-34), Tier 3 swarms, Tier 4 LLM. Routing dense-pull all-34. Swarm 272M x 35 = 9.52B, rank tunable. Caps Mini 0.6B / Flagship 1.47B (hardware law; ternary ~87% smaller, 20-30B later). Diffusion dynamic depth L1-20, real-confidence trigger, QT exit, no placeholder confidence. Scaling compound turbo. Augmentations dynamic on-demand, all canon. Confidence 0-100%, QT 85%+ work-ethic, honest-best-effort. No-CoT = code artifacts only. Governor magnitudes context-dynamic. Factory: prism -> dense-pull -> swarms -> deliberation -> 5 gates -> polish -> delivery. Honest state: no proper merge yet, core bind blocked, no AGI claim.
+> Superseded in this file: top-k routing (dense-pull all-34 canonical); fixed swarm rank (rank tunable); 9B/900k swarm (9.52B canonical); over-cap geometry (Mini 0.6B/Flagship 1.47B caps).
+
+
 > **Spec sync (Dec 24, 2026):** Canonical design set resolved (12 contradictions, stale-doc sync): dense-pull factory flow, 9.52B swarm, caps Mini 0.6B/Flagship 1.47B hardware-law, tier law C0 above C1-C34, compound turbo, QT 85%. See `docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md` in the GitHub repo. Spec sync only — no capability/merge claim change.
 
 
