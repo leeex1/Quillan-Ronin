@@ -30,7 +30,7 @@ def main() -> int:
 
     def build(vocab):
         cfg = QuillanOniConfig(vocab_size=vocab, hidden_dim=1024, ffn_dim=2048,
-                               n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                               n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
         return QuillanRoninOni(cfg)
 
     d = torch.load(SRC, map_location="cpu", weights_only=True)

@@ -119,9 +119,9 @@ def train():
         ffn_dim=2048,
         n_layer=args.layers,
         num_experts=34,
-        top_k=4,
+        top_k=34,
         max_seq_len=512,
-        router_mode="topk",
+        router_mode="dense_pull",
     )
     if args.use_ma:
         setattr(cfg, "use_memory_attention", True)

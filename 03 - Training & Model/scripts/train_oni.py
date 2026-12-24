@@ -91,7 +91,7 @@ def parse_args():
     ap.add_argument("--sample-every", type=int, default=500)
     ap.add_argument("--save-every", type=int, default=500)
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--router-mode", type=str, default="gumbel_topk",
+    ap.add_argument("--router-mode", type=str, default="dense_pull",
                     choices=["dense_pull", "gumbel_topk"])
     ap.add_argument("--top-k", type=int, default=2,
                     help="Top-k active experts per token in gumbel_topk mode (default: 2)")

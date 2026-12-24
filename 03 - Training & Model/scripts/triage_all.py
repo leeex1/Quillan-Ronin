@@ -49,7 +49,7 @@ def main() -> int:
             continue
         try:
             cfg = QuillanOniConfig(vocab_size=50257, hidden_dim=1024, ffn_dim=2048,
-                                   n_layer=nlayers, num_experts=34, top_k=4,
+                                   n_layer=nlayers, num_experts=34, top_k=34,
                                    max_seq_len=512)
             model = QuillanRoninOni(cfg)
             d = torch.load(ckpt, map_location="cpu", weights_only=True)

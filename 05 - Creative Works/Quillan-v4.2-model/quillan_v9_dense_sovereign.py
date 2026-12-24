@@ -34,7 +34,7 @@ class QuillanDenseConfig:
     n_layer: int = 12
     n_head: int = 16
     num_experts: int = 34
-    top_k: int = 4
+    top_k: int = 34
 
 class CausalSelfAttention(nn.Module):
     def __init__(self, cfg: QuillanDenseConfig):

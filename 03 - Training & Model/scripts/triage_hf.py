@@ -9,7 +9,7 @@ torch.set_num_threads(3)
 from quillan_v5_4_oni import QuillanOniConfig, QuillanRoninOni
 CKPT = REPO / "checkpoints" / "hf_restore" / "quillan_frontier_v2_best_loss0.0789_step2500.pt"
 cfg = QuillanOniConfig(vocab_size=50257, hidden_dim=1024, ffn_dim=2048,
-                       n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                       n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
 m = QuillanRoninOni(cfg)
 d = torch.load(CKPT, map_location="cpu", weights_only=True)
 sd = d.get("model_state_dict", d.get("model", d))

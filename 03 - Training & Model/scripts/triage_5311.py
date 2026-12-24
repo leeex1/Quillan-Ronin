@@ -25,7 +25,7 @@ def main() -> int:
     ckpt = REPO / "checkpoints" / "checkpoints_oni" / "quillan_6l_step_5311.pt"
     print(f"loading {ckpt.name} ...", flush=True)
     cfg = QuillanOniConfig(vocab_size=50257, hidden_dim=1024, ffn_dim=2048,
-                           n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                           n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
     model = QuillanRoninOni(cfg)
     d = torch.load(ckpt, map_location="cpu", weights_only=True)
     sd = d.get("model_state_dict", d.get("model", d))

@@ -31,7 +31,7 @@ if pascal:
 print('Building model...', flush=True)
 cfg = QuillanArchConfig(
     device='cpu', pascal_mode=pascal, text_only=True,
-    low_mem=True, low_gpu=(device != 'cuda'), top_k=2
+    low_mem=True, low_gpu=(device != 'cuda'), top_k=34
 )
 model = QuillanRoninSovereign(cfg)
 print('Model built. Loading checkpoint...', flush=True)

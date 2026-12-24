@@ -135,7 +135,7 @@ class EvolvableVectorizedMoE(nn.Module):
         final_out = torch.zeros_like(flat_x)
 
         # CRITICAL FIX: only iterate experts that actually received tokens.
-        # With top_k=4, typically 4–8 experts are active per batch, not all 34.
+        # With top_k=34, typically 4–8 experts are active per batch, not all 34.
         active_experts = torch.unique(topk_idx)
 
         for e in active_experts.tolist():
@@ -280,8 +280,8 @@ class HarnessConfig:
     ffn_dim: int = 256
     vocab_size: int = 128
     num_experts: int = 34
-    num_experts_active: int = 4
-    top_k: int = 4
+    num_experts_active: int = 34
+    top_k: int = 34
     use_lora: bool = True
     device: str = 'cpu'
     eggroll_rank: int = 8

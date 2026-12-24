@@ -34,7 +34,7 @@ class QuillanUnrolledConfig:
     n_head: int = 16
     head_dim: int = 64
     num_experts: int = 34
-    top_k: int = 4
+    top_k: int = 34
     expert_rank: int = 64
     swarm_rank: int = 24
     lora_alpha: float = 16.0

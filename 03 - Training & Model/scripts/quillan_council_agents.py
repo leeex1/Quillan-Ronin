@@ -347,7 +347,7 @@ COUNCIL: List[CouncilAgent] = [
 BY_ID: Dict[str, CouncilAgent] = {a.bb_id: a for a in COUNCIL}
 
 
-def route(query: str, top_k: int = 4) -> List[Tuple[CouncilAgent, float]]:
+def route(query: str, top_k: int = 34) -> List[Tuple[CouncilAgent, float]]:
     scored = [(a, a.relevance(query)) for a in COUNCIL]
     for a, _ in scored:
         if a.bb_id in ("C6", "C17"):

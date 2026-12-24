@@ -57,7 +57,7 @@ def load_model_from_ckpt(ckpt_path: Path, n_layer: int = 6):
     from quillan_v5_4_oni import QuillanOniConfig, QuillanRoninOni
     cfg = QuillanOniConfig(
         vocab_size=50257, hidden_dim=1024, ffn_dim=2048,
-        n_layer=n_layer, num_experts=34, top_k=4, max_seq_len=512,
+        n_layer=n_layer, num_experts=34, top_k=34, max_seq_len=512,
     )
     model = QuillanRoninOni(cfg)
     LOGGER.info("Loading checkpoint: %s", ckpt_path.name)

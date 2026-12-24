@@ -49,7 +49,7 @@ def main():
         ffn_dim=3072,
         num_experts=34,
         router_mode="dense_pull",
-        top_k=4,
+        top_k=34,
         device="cpu",
     )
 

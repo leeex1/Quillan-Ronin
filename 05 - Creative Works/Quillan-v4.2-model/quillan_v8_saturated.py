@@ -184,17 +184,17 @@ class QuillanArchConfig:
     split_attention_4bit: bool = False # Split attention with 1.58-bit compression
     vocab_size: int = 50257
     num_experts: int = 34
-    num_experts_active: int = 4 # 4-32 active experts
+    num_experts_active: int = 34 # 4-32 active experts
     sparse_attention: bool = False # Sparse attention for CPU optimization
     sparse_attention_1_58bit: bool = False # Sparse attention with 1.58-bit compression
-    top_k: int = 4
+    top_k: int = 34
     use_lora: bool = True # Set to True to enable LoRA (only available in training mode)
     layer_checkpointing: bool = False # Set to True to enable layer checkpointing (only available in training mode)
     device: str = 'cuda' if (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 7) else 'cpu'
     pascal_mode: bool = True if (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] < 7) else False
     eggroll_rank: int = 512 # EGGROLL identity anchors (rank-r perturbation) for BitLinear
     e_ice_limit_ms: int = 100 # e-ICE latency limit in milliseconds
-    train_diffusion_steps: int = 5  # Reduced steps during training (5 vs 14 inference)
+    train_diffusion_steps: int = 20  # CAP only: dynamic depth L1-20, real-confidence trigger, QT exit (JD Dec 24 2026; was fixed 5)
     max_seq_len: int = 1024
     image_vocab_size: int = 16384
     audio_feature_dim: int = 80
@@ -325,7 +325,7 @@ class CouncilExpertSwarm(nn.Module):
     Simulates 9.52B virtual agents (human population scale) via Rank-24 EGGROLL.
     Implements clone augmentation for population-scale diversity.
     """
-    def __init__(self, dim, rank=24, num_virtual_agents: int = 9000000000):
+    def __init__(self, dim, rank=24, num_virtual_agents: int = 9520000000):
         super().__init__()
         self.dim = dim
         self.rank = rank
@@ -807,7 +807,7 @@ class DynamicQuantumSwarmOscillation(nn.Module):
     Implements Kuramoto model for synchronizing 9.52B virtual agents (human population scale).
     Uses phase coupling and coherence optimization for swarm coordination.
     """
-    def __init__(self, hidden_dim: int, num_virtual_agents: int = 9000000000):
+    def __init__(self, hidden_dim: int, num_virtual_agents: int = 9520000000):
         super().__init__()
         self.hidden_dim = hidden_dim
         self.num_virtual_agents = num_virtual_agents  # 9.52B agents

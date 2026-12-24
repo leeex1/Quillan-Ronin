@@ -23,7 +23,7 @@ class QuillanConfig:
     ffn_dim: int = 4096
     vocab_size: int = 50257
     num_experts: int = 34
-    top_k: int = 4
+    top_k: int = 34
     swarm_rank: int = 8
     swarm_instances: int = 8
     diffusion_layers: int = 6

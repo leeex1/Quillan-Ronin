@@ -25,7 +25,7 @@ class QuillanConfig(PretrainedConfig):
         pad_token_id: int = 1,
         bos_token_id: int = 2,
         router_mode: str = "dense_pull",
-        top_k: int = 4,
+        top_k: int = 34,
         eggroll_rank: int = 24,
         thermodynamics: Optional[Dict[str, Any]] = None,
         moe_layers: Optional[List[int]] = None,
@@ -69,17 +69,17 @@ class QuillanArchConfig:
     split_attention_4bit: bool = False # Split attention with 1.58-bit compression
     vocab_size: int = 50257
     num_experts: int = 16
-    num_experts_active: int = 4 # 4-16 active experts
+    num_experts_active: int = 34 # 4-16 active experts
     sparse_attention: bool = False # Sparse attention for CPU optimization
     sparse_attention_1_58bit: bool = False # Sparse attention with 1.58-bit compression
-    top_k: int = 4
+    top_k: int = 34
     use_lora: bool = True # Set to True to enable LoRA (only available in training mode)
     layer_checkpointing: bool = False # Set to True to enable layer checkpointing (only available in training mode)
     device: str = 'cuda' if (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 7) else 'cpu'
     pascal_mode: bool = True if (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] < 7) else False
     eggroll_rank: int = 512 # EGGROLL identity anchors (rank-r perturbation) for BitLinear
     e_ice_limit_ms: int = 100 # e-ICE latency limit in milliseconds
-    train_diffusion_steps: int = 5  # Reduced steps during training (5 vs 14 inference)
+    train_diffusion_steps: int = 20  # CAP only: dynamic depth L1-20, real-confidence trigger, QT exit (JD Dec 24 2026; was fixed 5)
     max_seq_len: int = 1024
     image_vocab_size: int = 16384
     audio_feature_dim: int = 80

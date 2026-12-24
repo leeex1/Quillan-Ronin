@@ -23,7 +23,7 @@ class HighFidelityWorldModel(nn.Module):
         self.dynamics = nn.Sequential(nn.Linear(hidden_dim*2, hidden_dim), nn.Tanh(), nn.Linear(hidden_dim, hidden_dim*2)) # mean+logvar
         # Causal discovery: structural causal model (SCM) edges
         self.causal_graph = nn.ParameterDict()  # to be learned from data
-        self.register_buffer("confidence_decay", torch.tensor(0.95))
+        self.register_buffer("confidence_decay", torch.tensor(0.95))  # TODO-gate: threshold only — must read measured confidence signal, no placeholder confidence (JD Dec 24 2026)
 
     def estimate(self, obs: torch.Tensor, prior: BeliefState = None) -> BeliefState:
         # Sensor fusion + Bayesian update (handles missing/noisy obs)

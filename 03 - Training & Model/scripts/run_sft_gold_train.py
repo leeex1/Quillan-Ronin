@@ -107,9 +107,9 @@ def main():
         ffn_dim=2048,
         n_layer=6,
         num_experts=34,
-        top_k=4,
+        top_k=34,
         max_seq_len=512,
-        router_mode="topk"
+        router_mode="dense_pull"
     )
     model = QuillanRoninOni(cfg)
     param_count = sum(p.numel() for p in model.parameters())

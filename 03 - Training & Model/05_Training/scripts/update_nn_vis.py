@@ -132,7 +132,7 @@ button.gold:hover,button.gold.active{background:rgba(255,215,0,0.2);color:#ffd70
   <button onclick="toggleMode('weights')" id="btn-weights">BITNET STE WEIGHTS</button>
   <button onclick="toggleMode('prism')" id="btn-prism">9-VECTOR PRISM</button>
   <button onclick="toggleMode('council')" id="btn-council" class="active">34-COUNCIL CONSENSUS</button>
-  <button onclick="toggleMode('swarm')" id="btn-swarm">9B SWARM SIM</button>
+  <button onclick="toggleMode('swarm')" id="btn-swarm">9.52B SWARM SIM</button>
   <button onclick="autoCenter(true)">🎯 RE-CENTER GRAPH</button>
   <button onclick="togglePause()" id="btn-pause">⏸ PAUSE</button>
 </div>
@@ -166,8 +166,8 @@ const STAGES = [
   { id:'exp_exec', label:'5C. EXECUTION & MASTERY', n:6, col:4, color:'#2ec4b6', act:'BitNet 1.58b', desc:'C4-PRAXIS, C10-CODEWEAVER, C14-KAIDO, C20-ARTIFEX, C26-TECHNE' },
   { id:'exp_meta', label:'5D. CREATIVE & SYSTEM', n:6, col:4, color:'#f48fb1', act:'BitNet 1.58b', desc:'C3-SOLACE, C8-METASYNTH, C9-AETHER, C15-LUMINARIS, C30-TESSERACT' },
 
-  // 5. 9B Virtual Swarm Mesh & Governor
-  { id:'swarm_mesh', label:'6. 9B SWARM MESH', n:7, col:5, color:'#9d4edd', act:'Rank-24 EGGROLL', desc:'Planet-Scale Agent Diversity\\n272M Clones per Expert + Lee-Mach-6 PID' },
+  // 5. 9.52B Virtual Swarm Mesh & Governor
+  { id:'swarm_mesh', label:'6. 9.52B SWARM MESH', n:7, col:5, color:'#9d4edd', act:'Rank-24 EGGROLL', desc:'Planet-Scale Agent Diversity\\n272M Clones per Expert + Lee-Mach-6 PID' },
 
   // 6. Flash Thermodynamic Diffusion & Ethics
   { id:'diffusion', label:'7. FLASH DIFFUSION & E_ICE', n:7, col:6, color:'#3a86ff', act:'Langevin + E_ICE', desc:'14-Step Thermodynamic Denoising\\nZero-Drift Toxicity Constraint' },

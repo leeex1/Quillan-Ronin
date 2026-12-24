@@ -48,13 +48,13 @@ class QuillanArchConfig:
     head_dim: int = 64
     ffn_dim: int = 2048
     num_experts: int = 34
-    top_k: int = 4
+    top_k: int = 34
     expert_rank: int = 64
     swarm_rank: int = 24
     eggroll_rank: int = 64
     lora_alpha: float = 16.0
     e_ice_limit_ms: int = 100
-    diffusion_steps: int = 5
+    diffusion_steps: int = 20  # CAP only: dynamic depth L1-20, real-confidence trigger, QT exit (JD Dec 24 2026; was fixed 5)
     text_only: bool = True
     use_rope: bool = True
     device: str = 'cpu'

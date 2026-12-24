@@ -10,7 +10,7 @@ combining:
     (T_1 * gamma_1 + T_2 * gamma_2), W1.58A8 INT8 [-128, 127] activation quant,
     lazy on-the-fly unpack, and EGGROLL rank-r online closed-form Woodbury WSP.
   - PackedLittleBitLinear & PackedCouncilMoE: 34-Expert Council MoE + rank-16
-    virtual 9B swarm + LeeMach6Governor with active-expert-only lazy unpack and
+    virtual 9.52B swarm + LeeMach6Governor with active-expert-only lazy unpack and
     zero-initialized residual gating (tanh(alpha_l)|_{t=0} == 0).
   - QuillanSovereignBlock & QuillanSovereignBitNetLM: GQA, 2M NTK-aware RoPE,
     per-layer incremental KV cache, RMSNorm, SwiGLU FFN, INT8 quantized embeddings,
@@ -59,7 +59,7 @@ class QuillanSovereignConfig:
     ffn_planes: int = 3
     eggroll_rank: int = 16
     num_experts: int = 34
-    num_experts_active: int = 2
+    num_experts_active: int = 34
     moe_ffn_dim: int = 512
     moe_layer_indices: Tuple[int, ...] = (11, 22)
     lm_head_rank: int = 0  # fp32 LoRA on untied lm_head (0 = legacy, no change)
@@ -408,7 +408,7 @@ class PackedCouncilMoE(nn.Module):
     """
     34-Expert Council MoE with:
       - Active-expert-only 2-bit lazy unpack (eliminates 1.78 GB bank dequant spikes)
-      - Rank-16 virtual 9B swarm modulation
+      - Rank-16 virtual 9.52B swarm modulation
       - LeeMach6Governor + zero-initialized residual gate (tanh(alpha_l)|_{t=0} == 0)
     """
 
@@ -417,7 +417,7 @@ class PackedCouncilMoE(nn.Module):
         hidden_size: int,
         moe_ffn_dim: int = 512,
         num_experts: int = 34,
-        top_k: int = 2,
+        top_k: int = 34,
         group_size: int = 128,
         swarm_rank: int = 16,
     ) -> None:
@@ -465,7 +465,7 @@ class PackedCouncilMoE(nn.Module):
             torch.zeros(num_experts, hidden_size, g_ffn, dtype=torch.float16),
         )
 
-        # Rank-16 virtual 9B swarm modulation per expert
+        # Rank-16 virtual 9.52B swarm modulation per expert
         self.swarm_a = nn.Parameter(
             torch.zeros(num_experts, swarm_rank, hidden_size, dtype=torch.float16)
         )

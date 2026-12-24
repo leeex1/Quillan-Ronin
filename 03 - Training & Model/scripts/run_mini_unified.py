@@ -21,7 +21,7 @@ ntr = int(len(ids) * 0.8)
 tr, va = ids[:ntr], ids[ntr:]
 print(f"train={len(tr)} val={len(va)} (80/20)", flush=True)
 cfg = QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                       n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                       n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
 m = QuillanRoninOni(cfg)
 bd = torch.load(CKPT, map_location="cpu", weights_only=True)
 missing, unexp = m.load_state_dict(bd.get("model_state_dict", bd), strict=False)

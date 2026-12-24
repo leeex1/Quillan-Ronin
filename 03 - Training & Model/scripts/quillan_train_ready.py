@@ -92,7 +92,7 @@ def train_model(
     batch_size: Optional[int] = None,
     lr: Optional[float] = None,
     grad_accum: Optional[int] = None,
-    router_mode: str = "topk",
+    router_mode: str = "dense_pull"  # canonical all-34 (JD Dec 24 2026; superseded topk),
 ) -> Path:
     """Launches high-performance training for either Mini (6L) or Main (12L)."""
     check_disk_headroom()
@@ -204,7 +204,7 @@ def main() -> int:
     parser.add_argument("--steps-mini", type=int, default=50, help="Training steps for mini if model=both")
     parser.add_argument("--steps-main", type=int, default=30, help="Training steps for main if model=both")
     parser.add_argument("--seq-len", type=int, default=160, help="Sequence length (default: 160)")
-    parser.add_argument("--router-mode", choices=["topk", "gumbel_topk", "dense_pull"], default="topk", help="MoE router mode (default: topk for 8.5x CPU velocity)")
+    parser.add_argument("--router-mode", choices=["topk", "gumbel_topk", "dense_pull"], default="dense_pull", help="MoE router mode (default: dense_pull all-34 canonical (JD Dec 24 2026))")
     parser.add_argument("--lr", type=float, default=None, help="Custom learning rate")
     parser.add_argument("--audit", action="store_true", default=True, help="Run 10-question benchmark audit after training (default: True)")
     parser.add_argument("--no-audit", dest="audit", action="store_false", help="Skip 10-question benchmark audit after training")

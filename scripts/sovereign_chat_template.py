@@ -123,7 +123,7 @@ vectors = {{
 #### [🔹 PHASE 2: STRATEGY & EXPLORATION]
 resources = {{
     "Council_Agents": 34,
-    "micro_agents": 9_000_000_000,
+    "micro_agents": 9520000000,
     "cross_domain_Hyper_Quantized_vectorized_Swarm": 4_500_000_000
 }}
 

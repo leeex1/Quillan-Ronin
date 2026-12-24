@@ -160,7 +160,7 @@ def make_swarm_agent(cid: str, name: str, domain: str) -> BaseAgent:
         instruction=(
             f"You are {swarm_name}: 272,000,000 micro-agents cloned from {name}. "
             f"BitNet 1.58b STE ternary quantization + EGGROLL rank-32 low-rank mutation (U @ V.T), "
-            f"sparse top-k=19 activation, mutation rate eta_m=0.035. Domain: {domain}. "
+            f"dense-pull all-34 activation, mutation rate eta_m=0.035. Domain: {domain}. "
             f"Execute high-throughput exploratory passes and report strictly up to parent {cid}."
         ),
         output_key=f"{swarm_name.replace('-', '_')}_telemetry",

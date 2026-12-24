@@ -54,7 +54,7 @@ def main():
         num_layers=16,
         num_heads=32,
         num_experts=34,
-        num_experts_active=4,
+        num_experts_active=34,
         max_seq_len=16384,
     )
 

@@ -302,7 +302,7 @@ class QuillanTrainingOrchestrator:
             ffn_dim=2048,
             n_layer=n_layer,
             num_experts=34,
-            top_k=4,
+            top_k=34,
             router_mode=router_mode,
             max_seq_len=512,
             use_proxy_kd=False,

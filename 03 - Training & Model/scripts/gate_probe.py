@@ -14,7 +14,7 @@ qoni = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(qoni)
 tok = QuillanBPETokenizer()
 cfg = qoni.QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                            n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                            n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
 m = qoni.QuillanRoninOni(cfg)
 bd = torch.load(REPO / "checkpoints" / "hf_restore" / "mini_sft_best.pt",
                 map_location="cpu", weights_only=True)

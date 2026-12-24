@@ -268,7 +268,7 @@ def run_trinity_merge(
         ffn_dim=ffn_dim,
         n_layer=target_layers,
         num_experts=34,
-        top_k=4,
+        top_k=34,
         router_mode="dense_pull",
         max_seq_len=512,
     )

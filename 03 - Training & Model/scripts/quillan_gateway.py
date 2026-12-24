@@ -119,7 +119,7 @@ def get_model(name: str, force_reload: bool = False):
                 ffn_dim=2048,
                 n_layer=12,
                 num_experts=34,
-                top_k=4,
+                top_k=34,
                 max_seq_len=512,
             )
             model = QuillanRoninOni(cfg).to(device)
@@ -150,7 +150,7 @@ def get_model(name: str, force_reload: bool = False):
                 ffn_dim=2048,
                 n_layer=6,
                 num_experts=34,
-                top_k=4,
+                top_k=34,
                 max_seq_len=512,
             )
             model = QuillanRoninOni(cfg).to(device)

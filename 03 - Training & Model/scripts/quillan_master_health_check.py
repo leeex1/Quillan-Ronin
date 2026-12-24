@@ -148,7 +148,7 @@ def test_checkpoints() -> bool:
                 ffn_dim=2048,
                 n_layer=expected_layers,
                 num_experts=34,
-                top_k=4,
+                top_k=34,
                 max_seq_len=512,
             )
             model = QuillanRoninOni(cfg)

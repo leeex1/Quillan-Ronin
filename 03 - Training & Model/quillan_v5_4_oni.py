@@ -859,7 +859,7 @@ class QuillanOniConfig:
     num_experts: int = 34
     # Dense council (user canon): all 34 deliberate every token, pull-weighted.
     router_mode: str = "dense_pull"  # 'dense_pull' | 'gumbel_topk'
-    top_k: int = 4  # only used in gumbel_topk mode
+    top_k: int = 34  # only used in gumbel_topk mode
     expert_rank: int = 4  # Canonical ONI v2 default (saturation path: 8/16/32; Samurai max: 64)
     swarm_rank: int = 4  # Canonical ONI v2 EGGROLL default (saturation path: 8/16; Samurai max: 24)
     lora_alpha: float = 16.0
@@ -2803,7 +2803,7 @@ class GundamTriggerModes:
                 "diffusion_depth_delta": 2,
             }
         elif mode_name == "unicorn_destroy":
-            governor.velocity_momentum *= 0.7
+            governor.velocity_momentum *= getattr(governor, "context_velocity_factor", 0.7)  # context-dynamic magnitude (JD Dec 24 2026); 0.7 = fallback only
             return {
                 "mode": mode_name,
                 "velocity_momentum": governor.velocity_momentum,
@@ -2901,7 +2901,7 @@ ZOIDS_COUNCIL_MAP = {
 class ZoidsSwarmMechanics:
     """Zoids-derived swarm behaviors for the Hyper-Quantized Micro-Agent Swarm.
 
-    These mechanics govern how the 9B swarm agents cooperate, fuse, and evolve
+    These mechanics govern how the 9.52B swarm agents cooperate, fuse, and evolve
     alongside the council and Quillan Core.
     """
 
@@ -4107,7 +4107,7 @@ class ModalityIsolatedThermoDiffusion(nn.Module):
         hidden_dim: int,
         heads: int = 8,
         max_depth: int = 6,
-        confidence_threshold: float = 0.70,
+        confidence_threshold: float = 0.70,  # TODO-gate: threshold only — must read measured confidence signal, no placeholder confidence (JD Dec 24 2026)
         max_noise: float = 0.12,
         halting_threshold: float = 1e-3,
         residual_alpha: float = 0.7,

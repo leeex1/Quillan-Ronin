@@ -27,7 +27,7 @@ base_sd = bd.get("model_state_dict", bd.get("model", bd))
 results = {}
 for c in CONFIGS:
     cfg = QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                           n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                           n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
     m = QuillanRoninOni(cfg)
     missing, unexp = m.load_state_dict(base_sd, strict=False)
     print(f"[{c['name']}] bound missing={len(missing)} unexp={len(unexp)}",

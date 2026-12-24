@@ -25,7 +25,7 @@ cal.device = _t.device("cpu")
 cal.checkpoint_path, cal.dataset_path, cal.lr = CKPT, DATA, 1.5e-5
 cal.tokenizer = QuillanBPETokenizer()
 cal.cfg = QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                           n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                           n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
 cal.model = QuillanRoninOni(cal.cfg).to(cal.device)
 _m = _t.load(CKPT, map_location=cal.device, weights_only=True)
 _sd = _m.get("model", _m.get("model_state_dict", _m))

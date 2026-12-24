@@ -35,7 +35,7 @@
     "swarms_mode": "DYNAMICALLY_REPROGRAMMABLE_BY_PARENTS_PER_USE_CASE",
     "quantization": "BitNet 1.58b STE Ternary {-1, 0, +1}",
     "mutation_engine": "EGGROLL Rank-32 Low-Rank Matrices (U @ V.T)",
-    "activation_sparsity": "Top-k=19"
+    "activation_sparsity": "dense-pull all-34 (canonical JD Dec 24 2026; superseded Top-k=19)"
   },
   "platform_sync_matrix": {
     "antigravity_ide": {

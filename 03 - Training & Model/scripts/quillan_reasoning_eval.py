@@ -65,7 +65,7 @@ class QuillanReasoningEvaluator:
             ffn_dim=2048,
             n_layer=n_layer,
             num_experts=34,
-            top_k=4,
+            top_k=34,
             max_seq_len=512,
         )
 

@@ -43,7 +43,7 @@ def main() -> int:
     cal.checkpoint_path, cal.dataset_path, cal.lr = CKPT, DATA, PEAK
     cal.tokenizer = QuillanBPETokenizer()
     cal.cfg = QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                               n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                               n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
     cal.model = QuillanRoninOni(cal.cfg).to(cal.device)
     m = torch.load(CKPT, map_location="cpu", weights_only=True)
     sd = m.get("model", m.get("model_state_dict", m))

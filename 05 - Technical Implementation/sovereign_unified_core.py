@@ -140,7 +140,7 @@ class STMoERouter(nn.Module):
         self,
         d_model: int,
         num_experts: int = 34,
-        top_k: int = 2,
+        top_k: int = 34,
         z_loss_coeff: float = 1e-4,
         aux_loss_coeff: float = 1e-2
     ):
@@ -289,7 +289,7 @@ class SovereignUnifiedEngine(nn.Module):
         num_layers: int = 12,
         num_experts: int = 34,
         subspace_rank: int = 32,
-        top_k: int = 2
+        top_k: int = 34
     ):
         super().__init__()
         self.d_model = d_model

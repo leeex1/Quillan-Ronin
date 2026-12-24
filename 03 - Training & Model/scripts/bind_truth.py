@@ -18,7 +18,7 @@ for name, path in COPIES.items():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         cfg = mod.QuillanOniConfig(vocab_size=50262, hidden_dim=1024, ffn_dim=2048,
-                                   n_layer=6, num_experts=34, top_k=4, max_seq_len=512)
+                                   n_layer=6, num_experts=34, top_k=34, max_seq_len=512)
         m = mod.QuillanRoninOni(cfg)
         fresh_keys = len(m.state_dict())
         missing, unexp = m.load_state_dict(sd, strict=False)

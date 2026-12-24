@@ -649,7 +649,7 @@ def _get_registry(force: bool = False) -> Dict[str, Any]:
     return _REGISTRY_CACHE
 
 
-def _score_skills(query: str, top_k: int = 4) -> List[Dict[str, Any]]:
+def _score_skills(query: str, top_k: int = 34) -> List[Dict[str, Any]]:
     reg = _get_registry()["entries"]
     q = query.lower()
     scored = []

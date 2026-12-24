@@ -108,7 +108,7 @@ class QuillanDeliberativeAGICore:
             ffn_dim=2048,
             n_layer=6,
             num_experts=34,
-            top_k=4,
+            top_k=34,
             max_seq_len=512,
         )
         self.model_mini = QuillanRoninOni(self.cfg_mini).to(self.device)
@@ -122,7 +122,7 @@ class QuillanDeliberativeAGICore:
             ffn_dim=2048,
             n_layer=12,
             num_experts=34,
-            top_k=4,
+            top_k=34,
             max_seq_len=512,
         )
         self.model_main = QuillanRoninOni(self.cfg_main).to(self.device)
@@ -209,7 +209,7 @@ class QuillanDeliberativeAGICore:
             system_origin="System-1 (Mini-6L)",
             thought_content=sys1_hypothesis,
             latency_seconds=round(dt1, 2),
-            confidence_score=0.70,
+            confidence_score=0.70,  # TODO-gate: threshold only — must read measured confidence signal, no placeholder confidence (JD Dec 24 2026)
         )
         trace.append(node_1)
 

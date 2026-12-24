@@ -69,7 +69,7 @@ class QuillanOniConfig:
     num_experts: int = 34
     # Dense council (user canon): all 34 deliberate every token, pull-weighted.
     router_mode: str = "dense_pull"          # 'dense_pull' | 'gumbel_topk'
-    top_k: int = 4                           # only used in gumbel_topk mode
+    top_k: int = 34                           # only used in gumbel_topk mode
     expert_rank: int = 8                     # dense rank-8 (option C: cheaper than sparse-4/64)
     swarm_rank: int = 8
     lora_alpha: float = 16.0
@@ -997,7 +997,7 @@ class QuillanAgenticExecutor(nn.Module):
 
 class ModalityIsolatedThermoDiffusion(nn.Module):
     def __init__(self, hidden_dim: int, heads: int = 8, max_depth: int = 6,
-                 confidence_threshold: float = 0.70, max_noise: float = 0.12,
+                 confidence_threshold: float = 0.70, max_noise: float = 0.12,  # TODO-gate: threshold only — must read measured confidence signal, no placeholder confidence (JD Dec 24 2026)
                  halting_threshold: float = 1e-3, residual_alpha: float = 0.7,
                  entropy_reg_weight: float = 0.01, max_hard_tokens: int = 4096):
         super().__init__()

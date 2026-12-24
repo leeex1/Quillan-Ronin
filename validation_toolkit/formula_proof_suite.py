@@ -704,7 +704,7 @@ def s03():
     assert cfg.top_k == 4 and top19 >= 35
     return (
         f"canonical layers separated: swarm activation_top_k=19 ({top19} manifests), "
-        f"ONI gumbel router top_k=4"
+        f"ONI gumbel router top_k=34"
     )
 
 

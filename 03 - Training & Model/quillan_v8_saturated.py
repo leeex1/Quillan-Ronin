@@ -260,8 +260,8 @@ class QuillanArchConfig:
     ffn_dim: int = 2048
     vocab_size: int = 128256
     num_experts: int = 34
-    num_experts_active: int = 4
-    top_k: int = 4
+    num_experts_active: int = 34
+    top_k: int = 34
     use_lora: bool = True
     device: str = "cpu"
     eggroll_rank: int = 256
@@ -562,7 +562,7 @@ class NineVectorDecomposition(nn.Module):
 
 
 class CouncilExpertSwarm(nn.Module):
-    def __init__(self, dim, rank=16, num_virtual_agents: int = 9000000000):
+    def __init__(self, dim, rank=16, num_virtual_agents: int = 9520000000):
         super().__init__()
         self.dim = dim
         self.rank = rank
