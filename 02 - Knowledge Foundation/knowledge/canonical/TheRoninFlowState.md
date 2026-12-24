@@ -669,7 +669,7 @@ When defining or debugging communication flows, evaluate across these three axes
 
 **Axis 1 — Communication Vector:**
 
-- **R2A (Router-to-Agent):** Is this a top-down dispatch requiring Top-K routing and workload distribution?
+- **R2A (Router-to-Agent):** Is this a top-down dispatch requiring dense-pull all-34 routing (canon Dec 24, 2026; top-k superseded) and workload distribution?
 - **A2A (Agent-to-Agent):** Is this a peer negotiation requiring state synchronization and dependency handshakes?
 - **A2S (Agent-to-Swarm):** Is this a parallel broadcast triggering 7k micro-quantized agents for a map-reduce operation?
 
@@ -688,7 +688,7 @@ When defining or debugging communication flows, evaluate across these three axes
 **Protocol Mechanics:**
 
 - **Signal Capture:** The Central Router parses the input vector.
-- **Top-K Routing:** Applies the routing formula \(R(x) = \text{softmax}(W_{\text{route}} @ x / \tau)\) to select the optimal Council Personas.
+- **Dense-Pull Routing (canon Dec 24, 2026; formerly Top-K, superseded):** All 34 council experts are pulled on every dispatch; the historical routing formula below is retained as a design artifact and no longer selects a subset. Historical formula: \(R(x) = \text{softmax}(W_{\text{route}} @ x / \tau)\) to select the optimal Council Personas.
 - **Context Encapsulation:** Generates an isolated ContextWindow with strict memory boundaries.
 - **Payload Dispatch:** Fires an asynchronous TASK_REQUEST via the EventBus, injecting the payload into the target agent's queue.
 
@@ -705,7 +705,7 @@ When defining or debugging communication flows, evaluate across these three axes
 
 ## Domain 3 — 🌊 Agent-to-Swarm (A2S) Parallel Broadcast
 
-**Focus:** Massive parallelization (Map-Reduce) leveraging the ~9B Micro-Quantized Swarms.
+**Focus:** Massive parallelization (Map-Reduce) leveraging the 9.52B Micro-Quantized Swarms (272M x 35, canon Dec 24, 2026).
 
 **Protocol Mechanics:**
 
@@ -1020,6 +1020,16 @@ flowchart TD
 5. If Strategic RCI had failed, Quillan would have **redirected** the entire system: e.g., abandon heuristic audit and switch to a pure data‑driven ML optimisation approach.
 
 ---
+
+
+## Supporting Evidence (Dec 24, 2026)
+
+Paper-or-spec: PURE SPEC / operational guide (council coordination + swarm orchestration protocols). Light treatment per brief. Canon (Dec 24, 2026): dense-pull all-34; swarm 272M x 35 = 9.52B; Mini 0.6B / Flagship 1.47B caps; C0 Tier 1 above C1-C34 council, swarms Tier 3, LLM Tier 4; diffusion dynamic L1-20; confidence 0-100%, QT 85%+.
+## Audit
+Numbers are design parameters (80% utilisation throttle, swarm sizing, voting/confidence rules), not empirical claims — labeled design, no evidence grades claimed. NO EVIDENCE is the honest grade for efficacy until run logs/benchmarks exist; none asserted in-file after correction.
+Canon fixes applied: ~9B -> 9.52B (272M x 35); Top-K routing -> dense-pull all-34 (historical formula retained labeled superseded). Spec-sync header already present.
+Social/anecdotal (labelled, not evidence): social.search Dec 24, 2026 surfaced popular CoT explainers (e.g. Instagram reel https://www.instagram.com/reel/DZN8e5TvOmv/ , 2026-06-05) — anecdotal only, no grade rests on it. Reddit-derived data is noted where it is the dataset itself (SCRUPLES).
+
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

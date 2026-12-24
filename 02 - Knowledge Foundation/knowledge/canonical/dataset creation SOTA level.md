@@ -10,7 +10,7 @@ Blueprint for State-of-the-Art Artificial General Intelligence (AGI) Dataset Spe
 I. Defining the AGI Data Mandate: Requirements for General Intelligence
 The development of State-of-the-Art (SOTA) Artificial General Intelligence (AGI) models necessitates a fundamental divergence from the data architectures that underpinned successful Artificial Narrow Intelligence (ANI) systems. ANI models are designed to excel at specific, constrained tasks such as image recognition or natural language processing. AGI, however, is defined by its ability to understand or learn any intellectual task a human being can, characterized primarily by generalization ability, common sense knowledge, and effective adaptation to novel, ambiguous environments.   
 
-The current high performance observed in existing large models, often achieved through scaling data and compute, runs the risk of only optimizing for imitation rather than true general intelligence. Evaluation methods that rely purely on similarity to human output are prone to being "gamed" if the system circumvents the metric’s true intention. Consequently, an AGI training dataset must move beyond simple input-output pairs to incorporate meta-tasks that explicitly test generalization and common sense knowledge, encompassing facts, relationships, and social norms. The philosophy underlying critical capability benchmarks, such as the Abstract Reasoning Corpus for AGI (ARC-AGI), emphasizes tasks that are not economically useful to target but serve purely as an objective measure of core cognitive capacity.   
+The current high performance observed in existing large models, often achieved through scaling data and compute, runs the risk of only optimizing for imitation rather than true general intelligence. Evaluation methods that rely purely on similarity to human output are prone to being "gamed" if the system circumvents the metric’s true intention. Consequently, an AGI training dataset must move beyond simple input-output pairs to incorporate meta-tasks that explicitly test generalization and common sense knowledge, encompassing facts, relationships, and social norms. The philosophy underlying critical capability benchmarks, such as the Abstraction and Reasoning Corpus for Artificial General Intelligence (ARC-AGI), emphasizes tasks that are not economically useful to target but serve purely as an objective measure of core cognitive capacity.   
 
 A. Necessity of Generalization and Dual Input Encoding
 Achieving SOTA AGI requires training models to synthesize knowledge across disparate domains, a capability currently missing in narrow models. The architectural implication is that the dataset must support dual input encoding. This means training on natural language instructions (the traditional Large Language Model, or LLM, path) must be coupled with structured, visual, or programmatic inputs (the abstract reasoning path exemplified by ARC-AGI).   
@@ -33,7 +33,7 @@ The architecture mandates that problem-solving tasks be paired with schema-const
 B. Causality, Physics, and Counterfactuals
 A key differentiator for AGI is the capacity to understand causal relationships, allowing it to reason about interventions and counterfactual outcomes—the understanding of why and what if.   
 
-Structured Causal Models (SCMs) provide a framework for modeling complex causal dependencies, interventions, and counterfactual reasoning superior to simpler knowledge graphs. Therefore, AGI data instances must contain a structured representation of the underlying causal model (e.g., nodes, edges, dependencies) either as context or as an intermediate reasoning step. By operating on this metadata, LLMs have already demonstrated the ability to generate causal arguments and construct causal graphs from natural language, surpassing existing algorithms in accuracy for tasks like pairwise causal discovery and event causality. This capability must be systematically trained and verified.   
+Structured Causal Models (SCMs) provide a framework for modeling complex causal dependencies, interventions, and counterfactual reasoning superior to simpler knowledge graphs. Therefore, AGI data instances must contain a structured representation of the underlying causal model (e.g., nodes, edges, dependencies) either as context or as an intermediate reasoning step. By operating on this metadata, LLMs have already demonstrated the ability to generate causal arguments and construct causal graphs from natural language, surpassing existing algorithms on specific benchmarks — 97% pairwise causal discovery (13-point gain), 92% counterfactual reasoning (20-point gain), 86% actual-causality vignettes (Kiciman et al., 2023) — which does not establish general causal competence. This capability must be systematically trained and verified.   
 
 Furthermore, generalizable causal laws, particularly intuitive physics, must be grounded in actionable data. The scale-maximalist approach, successful for text-based LLMs, falters here due to the scarcity of natural deposits of embodiment data necessary for AGI. To circumvent this limitation, the dataset must heavily rely on synthetic data generated from high-fidelity physics engines and virtual worlds. These simulations provide the model with essential knowledge about physical laws (gravity, force, deformation) and allow agents to learn how real-world phenomena behave, supporting counterfactual queries and generalizable prediction. This reliance on structured, synthetic interaction data bridges the gap created by the lack of readily available real-world embodiment logs.   
 
@@ -55,7 +55,7 @@ SCRUPLES dataset , MT-bench
 
 Community judgment distributions, multi-turn dialogue history, role identification.
 Multimodal Synergy	Joint reasoning across text, image, video, requiring explicit correlation.	
-General-Bench (700+ tasks) , CCoT Framework 
+General-Bench (over 700 tasks, 325,800 instances; Fei et al., 2025) , CCoT Framework 
 
 External URI references, fine-grained cross-modal annotations (e.g., scene graphs).
   
@@ -64,7 +64,7 @@ For an AGI system to operate responsibly and effectively in human environments, 
 
 The dataset must incorporate examples drawn from descriptive ethics, reflecting actual human judgments on complex moral dilemmas. Datasets like SCRUPLES provide large-scale ethical judgments over real-life anecdotes. Crucially, ethical norms are not always clean-cut; many situations are naturally divisive. Therefore, the data structure must encode the distribution of judgments (e.g., community scores or likelihood functions) rather than forcing a single 'correct' answer. This trains the model to understand intrinsic uncertainty and separate disagreement arising from the situation itself from model error. Furthermore, to progress beyond simple descriptive ethics, the data should embed specialized contexts or instructions that invoke philosophical frameworks, such as utilitarianism or deontology, refining the model's capacity for theoretical ethical analysis.   
 
-To simulate realistic social interaction, the dataset must include multi-user, multi-turn social tasks. Adopting the structure of benchmarks like MT-bench , each instance must track the conversational history (e.g., using a dialogue_turn_id), identify the role or intent of each speaker, and span complex categories like roleplay and social science.   
+To simulate realistic social interaction, the dataset must include multi-user, multi-turn social tasks. Adopting the multi-turn structure of benchmarks like MT-bench (multi-turn, not multi-user; multi-user social tasks are a separate benchmark family), each instance must track the conversational history (e.g., using a dialogue_turn_id), identify the role or intent of each speaker, and span complex categories like roleplay and social science.   
 
 III. Multimodal Data Architecture and Encoding Strategy
 SOTA AGI models are rapidly evolving towards the Multimodal Generalist (MLLM) paradigm, capable of both comprehending and generating across arbitrary modalities. The primary evaluation criterion for these models is Synergy, the measure of whether capabilities are preserved across comprehension, generation, and complex multimodal interactions.   
@@ -74,10 +74,10 @@ To train for this synergy, the dataset structure must facilitate joint reasoning
 
 This detailed encoding supports Visual Instruction Tuning (VIT), which is critical for LMM success. VIT requires the provision of high-quality training data that passes specific textual descriptions and precise object location information directly to the model.   
 
-B. Complex Multimodal Chain-of-Thought (CCoT) Implementation
-Complex visual reasoning tasks require combining visual instruction tuning with explicit, structured thought processes. Relying solely on latent visual features embedded by the model is insufficient for robust, explicit reasoning.   
+B. Compositional Multimodal Chain-of-Thought (CCoT) Implementation
+Compositional visual reasoning tasks require combining visual instruction tuning with explicit, structured thought processes. Relying solely on latent visual features embedded by the model is insufficient for robust, explicit reasoning.   
 
-A specialized form of Complex Chain-of-Thought (CCoT) must be implemented. For a multimodal query, the data instance is structured to guide the model to first generate a scene graph—a symbolic, structured representation of objects and their spatial and semantic relationships within the visual input. This scene graph serves as an intermediate, verifiable artifact that externalizes the visual reasoning process into a symbolic format. The final response is then generated by prompting the model using the original instruction, the input media, and the intermediate scene graph. This architecture ensures that the model trains on an explicit, structured reasoning process, moving beyond simple textual CoT justification to a verifiable, executable sequence specific to visual and spatial transformations, mirroring the need for structured output observed in programmatic tasks.   
+A specialized form of Compositional Chain-of-Thought (CCoT) must be implemented. For a multimodal query, the data instance is structured to guide the model to first generate a scene graph—a symbolic, structured representation of objects and their spatial and semantic relationships within the visual input. This scene graph serves as an intermediate, verifiable artifact that externalizes the visual reasoning process into a symbolic format. The final response is then generated by prompting the model using the original instruction, the input media, and the intermediate scene graph. This architecture ensures that the model trains on an explicit, structured reasoning process, moving beyond simple textual CoT justification to a verifiable, executable sequence specific to visual and spatial transformations, mirroring the need for structured output observed in programmatic tasks.   
 
 IV. The Foundational JSONL Schema: Technical Specification
 The AGI dataset is delivered in the JSON Lines (JSONL) format, optimized for large-scale instruction tuning. Each line is a complete, independent JSON object representing a single instruction-response entry. This structure integrates standard instructional fields with advanced structures for multimodal input, structured reasoning, and explicit output constraints.
@@ -156,7 +156,7 @@ Strict schema for complex outputs (e.g., generated code, structured data).
 
 Expected Output	response	String/Object	The final, validated answer or action sequence.
 Governance ID	provenance_uuid	String	
-Globally unique identifier (OTDI requirement).
+Globally unique identifier (JD-spec requirement, OTDI-inspired; not an OTDI-mandated instance field — corrected Dec 24, 2026).
 
 Safety Data	safety_labels	Object	
 Detailed toxicity, bias, and PII assessment scores.[23, 24]
@@ -173,7 +173,7 @@ The provenance_uuid field, a globally unique identifier (UUID), is mandatory for
 The range_dates_data_generation field is mandatory to track the span of time during which the data was collected. This temporal context is vital for assessing the timeliness and potential obsolescence of information, particularly in rapidly changing knowledge domains.   
 
 B. Licensing and Regulatory Compliance
-Legal transparency is a core requirement for open scientific progress. Mandatory fields include dataset_license (with cdla-permissive-2.0 strongly recommended by OTDI) and consent_documentation_location, which specifies where consent agreements for third-party contributed data can be found.   
+Legal transparency is a core requirement for open scientific progress. Mandatory fields include dataset_license (with CDLA-Permissive-2.0 as the license OTDI cataloged datasets must be providable under) and consent_documentation_location, which specifies where consent agreements for third-party contributed data can be found.   
 
 A powerful implication of including governance data is the ability to address culturally relative requirements. For instance, the data_origin_geography must be specified if geographical restrictions apply. This field is highly valuable for deployment: if an AGI model exhibits regional bias in its social or ethical judgments, the geographical data allows researchers to trace that bias directly back to the regionally sourced data used during training, enabling targeted mitigation strategies and ensuring compliance with local regulations (such as GDPR or specific cultural norms).   
 
@@ -184,9 +184,9 @@ The safety_labels field must capture detailed, multi-dimensional toxicity scores
 
 Furthermore, mandatory disclosure concerning personal and sensitive information (PII/SPI) is required via the personal_and_sensitive_information field. This disclosure must be paired with the use_of_privacy_enhancing_technologies_pets field, indicating whether any techniques were employed to protect sensitive data. Finally, the bias_risks_limitations field requires a description of known biases (e.g., demographic skew in annotators or cultural assumptions in ethical scenarios) to inform users of the training data's limitations.   
 
-Table 3: Mandatory Ethical Governance and Provenance Fields (OTDI/Croissant Specification)
+Table 3: Mandatory Ethical Governance and Provenance Fields (JD specification, OTDI/Croissant-inspired; 'Mandatory' below is this blueprint's requirement, not a claim that OTDI mandates each instance-level field — corrected Dec 24, 2026)
 
-Field Name	OTDI Requirement	AGI Functional Significance	Source Reference
+Field Name	Requirement in this blueprint	AGI Functional Significance	Source Reference
 provenance_uuid	Mandatory	Enables unambiguous, instance-level lineage tracking.	
 dataset_license	Mandatory	Legal compliance and defining usage rights.	
 source_datasets	Mandatory	Correlating model failures with upstream data source characteristics.	
@@ -334,6 +334,27 @@ Opens in a new window
 
 developers.google.com
 Intro to How Structured Data Markup Works | Google Search Central | Documentation
+
+
+## Supporting Evidence (Dec 24, 2026)
+
+Paper-or-spec: PAPER-LIKE SPEC BLUEPRINT (AGI dataset JSONL schema + governance). Empirical sub-claims audited; schema itself is JD design. Canon (Dec 24, 2026): dense-pull all-34; swarm 272M x 35 = 9.52B; Mini 0.6B / Flagship 1.47B caps; C0 Tier 1 above C1-C34 council, swarms Tier 3, LLM Tier 4; diffusion dynamic L1-20; confidence 0-100%, QT 85%+. No canon numbers in file. 'SOTA/AGI' in title is aspirational design language, not a measured result — no AGI claim graded.
+## Evidence grades
+- SUPPORTED: ARC-AGI = Abstraction and Reasoning Corpus, grid tasks resisting memorization (Chollet 2019; name corrected). https://aiwiki.ai/wiki/arc-agi_1
+- SUPPORTED: MMLU-Pro >12,000 questions, options 4->10. Wang et al. 2024. https://arxiv.org/html/2406.01574v1
+- SUPPORTED: SCRUPLES 32,000 anecdotes / 625,000 judgments, distribution modeling. Lourie et al. AAAI 2021. https://arxiv.org/pdf/2008.09094 (Reddit-sourced — demographic bias counter-evidence.)
+- SUPPORTED: General-Bench over 700 tasks, 325,800 instances, Synergy criterion. Fei et al. 2025. https://arxiv.org/abs/2505.04620v1
+- SUPPORTED (scoped): LLM causal benchmarks 97%/92%/86% as above. Kiciman et al. 2023. https://arxiv.org/abs/2305.00050v2 Counter: metadata/benchmark-scoped, unpredictable failure modes per authors.
+- SUPPORTED: CCoT = Compositional (not Complex) Chain-of-Thought, scene-graph intermediate. Mitra et al. CVPR 2024. https://www.alphaxiv.org/overview/2311.17076v3
+- SUPPORTED: SRL/SchemaBench ~40K schemas, best models 61.06% correctness, SRL up to +16% valid complex JSON. Lu et al. 2025. https://arxiv.org/html/2502.18878v1
+- PARTIALLY: OTDI/Croissant governance — OTDI requires dataset-card provenance and CDLA-Permissive-2.0-providable data https://the-ai-alliance.github.io/open-trusted-data-initiative/dataset-requirements/ ; instance-level provenance_uuid etc. are JD-spec, NOT OTDI-mandated (corrected). Croissant is dataset-level metadata. https://arxiv.org/html/2403.19546v3
+- CONTRADICTED/relabeled: MT-bench as multi-user (it is multi-turn); corrected.
+- Counter-evidence: recursive synthetic training -> model collapse. Shumailov et al., Nature 2024. https://pmc.ncbi.nlm.nih.gov:443/articles/PMC11269175/ — synthetic physics/causal data needs real-data anchoring/provenance, which this blueprint's governance layer partly addresses.
+- NO EVIDENCE: that this schema produces AGI/generalization; dual-encoding necessity as stated. Design hypothesis.
+Social/anecdotal (labelled, not evidence): social.search Dec 24, 2026 surfaced popular CoT explainers (e.g. Instagram reel https://www.instagram.com/reel/DZN8e5TvOmv/ , 2026-06-05) — anecdotal only, no grade rests on it. Reddit-derived data is noted where it is the dataset itself (SCRUPLES).
+## Numeric audit
+VERIFIED: 700+ tasks (now exact 325,800 instances added), SCRUPLES/MMLU-Pro scale in evidence. REPLACE: CCoT expansion, ARC expansion, causal claim scoped with figures. REMOVE-OR-RELABEL: OTDI-mandatory instance fields relabeled JD-mandatory; MT-bench multi-user corrected.
+
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

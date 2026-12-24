@@ -5,6 +5,8 @@ domain: alignment
 status: active
 tags: [quillan, anthropic, cognition, user-modeling, hci]
 ---
+
+> **Evidence audit (Dec 24, 2026):** CCPS figure verified with precision correction (approximately 55% ECE reduction, +6 percentage points AUROC, 8B–32B MMLU; arXiv:2505.21772). The 84.7% differential-diagnosis, 95% item-relevance, and near-0% unknown-recall figures are unverified as attributed and must not be cited as established. 'Anthropic' = human-centred modelling, not Anthropic PBC. See Supporting Evidence.
 \==============================
 ANTHROPIC MODELING & USER COGNITION MAPPING — CONCEPTUAL & DESIGN FRAMEWORKS
 ============================================================================
@@ -931,7 +933,7 @@ Neuromorphic SNN controllers implemented Stanley, PID, and MPC algorithms in a s
 
 ### Closed- and Open-Ended Tasks
 
-- **MMLU** (Multiple-Choice University): CCPS achieved up to 55% ECE reduction and 6% AUROC improvement across models from 8B to 32B parameters, outperforming fine-tuning methods like CT and LitCab.  
+- **MMLU** (Multiple-Choice University): CCPS achieved approximately 55% ECE reduction and +6 percentage points AUROC vs the strongest prior method (Khanmohammadi et al., arXiv:2505.21772) across models from 8B to 32B parameters, outperforming fine-tuning methods like CT and LitCab.  
 - **STREAM** and **GEMINI** multimodal tasks: benchmarking LLMs on image‐text reasoning via frameworks like HE𝖫𝖬 and BIG-bench.
 
 ### Medical QA
@@ -1041,3 +1043,53 @@ Real-time metacognitive reflection elevates LLMs from static transformers to **s
 - [[00 - Meta/02 - Knowledge Foundation.md]]
 
 - [[system prompts/Quillan-Samurai.md]]
+
+---
+
+# Supporting Evidence (Dec 24, 2026 audit)
+
+*Researched 2026-12-24. Note: "Anthropic" here means human-centred/anthropomorphic modelling, not Anthropic PBC. Grades: SUPPORTED / PARTIALLY / CONTRADICTED / NO EVIDENCE. Conceptual/design dossier with embedded literature snippets.*
+
+## Summary
+
+| # | Core claim | Grade |
+|---|---|---|
+| 15-1 | Modelling user cognition/mental models improves interaction | PARTIALLY |
+| 15-2 | LLMs show theory-of-mind-like ability usable for user modelling | PARTIALLY |
+| 15-3 | Anthropomorphic cues increase trust/engagement | PARTIALLY (also resistance/privacy cost) |
+| 15-4 | Personalization/user profiling carries privacy, manipulation, misfit risks | PARTIALLY |
+| 15-5 | CCPS calibration: ~55% ECE reduction, +6pp AUROC (8B–32B, MMLU) | SUPPORTED |
+| 15-6 | Multiagent diagnostics "up to 84.7% accuracy"; 95% item relevance; near-0% unknown recall | NO EVIDENCE as attributed |
+| 15-7 | Quillan user-cognition mapping design as specified | NO EVIDENCE |
+
+Counts: SUPPORTED 1 · PARTIALLY 4 · CONTRADICTED 0 · NO EVIDENCE 2 (of 7).
+
+## Evidence
+
+**15-1 PARTIALLY.** Personalized, user-initiated recommendations increase adherence vs system-initiated ones, amplified by anthropomorphic cues (Laban & Araujo, HAI 2022). https://dl.acm.org/doi/fullHtml/10.1145/3527188.3561929 Counter: a personalized explanation that mischaracterizes the user lowers trust more than no explanation (Frontiers in Psychology, 2026, three online studies). https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1955393/full User models help when right and user-controlled; wrong models actively harm trust.
+
+**15-2 PARTIALLY.** GPT-4 performed "at, or even sometimes above, human levels at identifying indirect requests, false beliefs and misdirection, but struggled with detecting faux pas" vs 1,907 humans (Nature Human Behaviour, published online 20 May 2024). https://www.nature.com/articles/s41562-024-01882-z.pdf Kosinski (2023/2024): ChatGPT-4 (June 2023) "solved 75% of the tasks, matching the performance of six-year-old children" on 640 false-belief prompts; smaller/older models solved none. https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2302/2302.02083v6.pdf Counter: performance is brittle under perturbation and instruction-tuning-dependent; base LLMs "mostly unable to solve ToM tasks" (van Duijn et al., arXiv:2310.20320). https://arxiv.org/pdf/2310.20320 ToM-like behaviour ≠ robust user-state tracking.
+
+**15-3 PARTIALLY.** Higher perceived anthropomorphism → greater trust and choice confidence, but "lower willingness to disclose personal information" (Wang, Liu & Yao 2025, New Media & Society 27(6)). https://psycnet.apa.org/record/2026-34556-009
+
+**15-4 PARTIALLY.** Same sources: anthropomorphic/personalized systems raise resistance, privacy concern, and misfit costs (15-1, 15-3). No single quantified manipulation rate is established by these sources; dossier's risk framing is directionally supported, magnitudes are not.
+
+**15-5 SUPPORTED.** Khanmohammadi et al., CCPS (arXiv:2505.21772, 27 May 2025; EMNLP 2025): "Across four LLMs and three MMLU variants, CCPS reduces Expected Calibration Error by approximately 55% and Brier score by 21%, while increasing accuracy by 5 percentage points … and AUROC by 6 percentage points, all relative to the strongest prior method," models 8B–32B. https://arxiv.org/abs/2505.21772v2 Body text says "up to 55% … 6% AUROC improvement" — corrected to approximately 55% average (up to 88% in paper) and 6 percentage points.
+
+**15-6 NO EVIDENCE as attributed.** "84.7% accuracy on differential diagnosis" could not be traced to the named Problem of Inclusion-Exclusion framework; 84.7% appears in unrelated diagnostic tables (e.g. GPT-4 baseline cell, MLAD NAACL 2025). https://aclanthology.org/2025.naacl-short.46.pdf "95% item relevance" (Persian writing toolkit) and "near 0% unknown recall" likewise untraced to a primary source in this pass. All three relabelled unverified in banner; do not cite.
+
+**15-7 NO EVIDENCE.** No implementation or user study of the dossier's Quillan mapping pipeline was found.
+
+## Numeric audit
+
+| Claim as written | Verdict | Treatment |
+|---|---|---|
+| CCPS "up to 55% ECE reduction and 6% AUROC improvement", 8B–32B | REPLACE (precision) | "approximately 55% ECE reduction and +6 percentage points AUROC vs strongest prior method (8B–32B, MMLU variants; arXiv:2505.21772)." Applied in banner/evidence; body figure is directionally correct. |
+| 84.7% differential-diagnosis accuracy | REMOVE-OR-RELABEL | Unverified attribution; banner-labelled, not established. |
+| 95% item relevance; near 0% unknown recall | REMOVE-OR-RELABEL | Untraced; banner-labelled unverified. |
+| "sparse" mentions (evidence sparse; sparse profile; sparse/MoE techniques) | KEEP | Generic usage, not Quillan routing; canon is dense-pull all-34. |
+| Design parameters (heuristics, pipeline stages) | KEEP-DESIGN | Author design, labelled as such. |
+
+## Canon alignment (Dec 24, 2026)
+
+No stale canon numbers present. Canon note appended: dense-pull all-34; swarm 272M x 35 = 9.52B; caps Mini 0.6B / Flagship 1.47B; Tier 1 C0 above Tier 2 C1–C34, Tier 3 swarms, Tier 4 LLM; confidence 0–100%, QT 85%+; diffusion dynamic L1–20.

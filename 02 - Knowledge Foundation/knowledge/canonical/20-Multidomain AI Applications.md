@@ -5,6 +5,8 @@ domain: deployment
 status: active
 tags: [quillan, multidomain, applications, deployment, architecture]
 ---
+
+> **Evidence audit note (December 24, 2026, CrashOverrideX / JD Ramos).** This paper was audited claim-by-claim against external sources. Grades, citations, counter-evidence, and the numeric audit are in the Supporting Evidence section at the end and in the companion appendix in `quillan-papers-evidence/`. Precise figures tagged *[Unverified figure]* had no source located in this audit and must not be cited as findings; they are retained, labelled, to preserve the original draft rather than silently deleted. Design assertions remain the author's.
 ==============================
 MULTIDOMAIN AI APPLICATIONS — ARCHITECTURAL PRINCIPLES & DEPLOYMENT STRATEGIES
 
@@ -352,6 +354,29 @@ As AI becomes increasingly embedded in the physical world—through adaptive mat
 ## Sources
 
 Peer-reviewed journals, conference proceedings, and research reports across physics, materials science, civil engineering, and AI-driven engineering systems, including major publications and national laboratory case studies.
+
+---
+## Supporting Evidence (added December 24, 2026)
+
+### Claim grades
+| # | Core claim | Grade |
+|---|---|---|
+| 1 | AI is productively deployed across life/health, social/cognitive, physical/engineering domains as an AGI testbed | SUPPORTED (deployment breadth); PARTIALLY for AGI-testbed inference |
+| 2 | ML/DL, RL/multi-agent, NLP/LLMs, symbolic integration are the core biomedical AI technologies | SUPPORTED as taxonomy |
+| 3 | Precision medicine/genomics/neuroinformatics/diagnostics/drug discovery/synthetic biology benefit from AI | PARTIALLY SUPPORTED (strong pockets, uneven clinical translation) |
+| 4 | Ethical/privacy/regulatory challenges constrain deployment | SUPPORTED |
+| 5 | Cross-domain integration/transfer fosters general intelligence | NO EVIDENCE as stated (design hypothesis, not measured result) |
+
+### Evidence
+- AlphaFold DB (EMBL-EBI/DeepMind, 2022-07-28): database expanded "from nearly 1 million protein structures to over 200 million". https://www.ebi.ac.uk/about/news/technology-and-innovation/alphafold-200-million ; current portal: "over 260 million protein structure predictions". https://www.alphafold.com/
+- FDA AI-enabled device list as counted 2026-12-23: 1,709 devices authorized through 2026-09-30; 335 in 2025 vs 235 in 2024; radiology 75.8%. https://insights.moraph.com/fda-ai-enabled-medical-devices-list-2026-by-year-and-panel (secondary count of FDA list; FDA notes list not comprehensive).
+- Counter-evidence / generalization: Yu et al., Radiology: Artificial Intelligence 2022 — of 86 externally validated radiology DL algorithms, "70 of 86, 81%" decreased externally, 49% by >=0.05, 24% by >=0.10. https://pmc.ncbi.nlm.nih.gov/articles/PMC9152694/
+- Counter-evidence: authorization counts measure marketing clearance (mostly 510(k) equivalence), not clinical benefit.
+
+### Numeric audit
+No quantitative (%) claims in original: 0 figures to verify/replace/remove. Figures above are new, sourced additions in this section only.
+
+Canon check (Dec 24, 2026): no stale canon numbers found in this file (no superseded swarm size, routing scheme, fixed diffusion steps, or old roster count). Where Quillan design is invoked, current canon is dense-pull all-34 council, 272M x 35 = 9.52B swarm, Mini 0.6B / Flagship 1.47B caps, C0 above council (Tier 1), council Tier 2, swarms Tier 3, LLM Tier 4, dynamic diffusion depth L1-20, QT 85%+ confidence standard.
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

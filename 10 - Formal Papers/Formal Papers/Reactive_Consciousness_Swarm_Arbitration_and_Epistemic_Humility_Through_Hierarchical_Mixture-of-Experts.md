@@ -7,8 +7,11 @@ tags: [paper, consciousness, swarm]
 
 <!-- SPEC SYNC 2026-12-24: canonical set wins over stale variants in this doc. See docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md -->
 > **Spec sync — Dec 24, 2026 (JD canonical set; nothing below deleted, stale figures superseded):**
-> Quillan = digital human proxy; council in the seed; C0 Tier 1 above council (not on it), C1-C34 council (evolved 19-24-32-33-34), Tier 3 swarms, Tier 4 LLM. Routing dense-pull all-34. Swarm 272M x 35 = 9.52B, rank tunable. Caps Mini 0.6B / Flagship 1.47B (hardware law; ternary ~87% smaller, 20-30B later). Diffusion dynamic depth L1-20, real-confidence trigger, QT exit, no placeholder confidence. Scaling compound turbo. Augmentations dynamic on-demand, all canon. Confidence 0-100%, QT 85%+ work-ethic, honest-best-effort. No-CoT = code artifacts only. Governor magnitudes context-dynamic. Factory: prism -> dense-pull -> swarms -> deliberation -> 5 gates -> polish -> delivery. Honest state: no proper merge yet, core bind blocked, no AGI claim.
+> Quillan = digital human proxy; council in the seed; C0 Tier 1 above council (not on it), C1-C34 council (evolved 19-24-32-33-34), Tier 3 swarms, Tier 4 LLM. Routing dense-pull all-34. Swarm 272M x 35 = 9.52B, rank tunable. Caps Mini 0.6B / Flagship 1.47B (hardware law; ternary storage ~90% smaller than FP16 (baseline stated; earlier ~87% figure was baseline-dependent), 20-30B later). Diffusion dynamic depth L1-20, real-confidence trigger, QT exit, no placeholder confidence. Scaling compound turbo. Augmentations dynamic on-demand, all canon. Confidence 0-100%, QT 85%+ work-ethic, honest-best-effort. No-CoT = code artifacts only. Governor magnitudes context-dynamic. Factory: prism -> dense-pull -> swarms -> deliberation -> 5 gates -> polish -> delivery. Honest state: no proper merge yet, core bind blocked, no AGI claim.
 > Superseded in this file: top-k routing (dense-pull all-34 canonical); fixed diffusion steps (dynamic L1-20).
+
+> **Evidence update — December 24, 2026 (CrashOverrideX / JD Ramos).** This file stacks seven sub-papers repeating one claim set. Canonical design (2026-12-24): dense-pull routing over all 34 council personas (C1--C34, Tier 2) under C0-Quillan (Tier 1, final say; council vetoes in deliberation but cannot override Tier 1), Tier 3 swarms of 272M x 35 = 9.52B virtual slots, Tier 4 LLM substrate, parameter caps Mini 0.6B / Flagship 1.47B (hardware-limit law for now), dynamic diffusion depth L1--20 by context with a real-confidence-drop trigger, compound-turbo situation-aware spool scaling, and confidence on a 0--100% scale with the QT 85%+ work-ethic standard. Roster evolution 19->24->32->33->34: earlier counts are stale snapshots, superseded 2026-12-24. Body figures using an 18-persona council (historical draft; superseded by canonical 34), top-k/sparse persona routing, fixed diffusion steps, or 120k/200k/224k swarm sizes are superseded historical design descriptions, not current canon; the canonical swarm count is 272M x 35 = 9.52B virtual slots (agent definition and simultaneously-active count remain to be specified before any compute claim). **All Quillan-specific empirical headline numbers previously printed here are withdrawn as unmeasured** (no task list, substrate, attempts, dataset, judge, or run log was found; two were also internally arithmetically inconsistent). They are replaced inline with "[withdrawn — unmeasured]" markers and audited in the Supporting Evidence section at the end. Design assertions and mechanism discussion are preserved. "Reactive consciousness" is used in the paper's own not-literal sense; no literal-consciousness or AGI claim is made.
+
 
 # new papers:
 
@@ -26,7 +29,7 @@ tags: [paper, consciousness, swarm]
 
 ## **Abstract**
 
-Large Language Model (LLM) backends have achieved impressive scaling behavior but remain limited by brittle reasoning, overconfidence, and opacity. Recent work explores “proto-AGI” scaffolds layered **above** LLMs to induce forms of deliberation, arbitration, and uncertainty modeling. This paper presents an extended documentation and analysis of the **Quillan v5.3.1** architecture, a community-driven framework integrating (1) **reactive consciousness** through Hierarchical Mixture-of-Experts (HMoE) routing with persona councils, (2) **swarm arbitration** via micro-agent Web-of-Thought simulation, and (3) **epistemic humility** via variational feedback loops and paradox gating. Drawing from the open-source implementation (GitHub: `leeex1/Quillan-Ronin`), we formalize Quillan as a **prompt-native proto-AGI simulator** achieving self-auditing and world-modeling without embodiment hardware. Empirical observations report: improvements of **4.69×** on ARC-AGI-2 symbolic reasoning when using diffusion-augmented causal forecasting; **92% coherent zero-shot planning** across multimodal robotics benchmarks; **3.2× transfer gains** in Meta-World environments via micro-swarm arbitration; and **28% reduction in hallucination** with variational humility gating. We conclude that Quillan represents a pragmatic path toward auditable, alignment-friendly proto-AGI, prioritizing interpretability, provenance, and epistemic restraint over raw scale.
+Large Language Model (LLM) backends have achieved impressive scaling behavior but remain limited by brittle reasoning, overconfidence, and opacity. Recent work explores “proto-AGI” scaffolds layered **above** LLMs to induce forms of deliberation, arbitration, and uncertainty modeling. This paper presents an extended documentation and analysis of the **Quillan v5.3.1** architecture, a community-driven framework integrating (1) **reactive consciousness** through Hierarchical Mixture-of-Experts (HMoE) routing with persona councils, (2) **swarm arbitration** via micro-agent Web-of-Thought simulation, and (3) **epistemic humility** via variational feedback loops and paradox gating. Drawing from the open-source implementation (GitHub: `leeex1/Quillan-Ronin`), we formalize Quillan as a **prompt-native proto-AGI simulator** achieving self-auditing and world-modeling without embodiment hardware. Empirical observations report: improvements of **[withdrawn — unmeasured; see Supporting Evidence]** on ARC-AGI-2 symbolic reasoning when using diffusion-augmented causal forecasting; **[withdrawn — unmeasured; see Supporting Evidence] coherent zero-shot planning** across multimodal robotics benchmarks; **[withdrawn — unmeasured; see Supporting Evidence] transfer gains** in Meta-World environments via micro-swarm arbitration; and **hallucination reduction (unmeasured)** with variational humility gating. We conclude that Quillan represents a pragmatic path toward auditable, alignment-friendly proto-AGI, prioritizing interpretability, provenance, and epistemic restraint over raw scale.
 
 ---
 
@@ -170,7 +173,7 @@ At a high level, Quillan operates as a **stacked decision-making engine**:
 ┌──────────────────────────────────────────────┐
 │  User Input / Query                          │
 ├──────────────────────────────────────────────┤
-│  1. Persona Council (18 members)             │
+│  1. Persona Council (18 members in v5.3.1 draft; canonical 34)             │
 │     - Local reasoning                        │
 │     - Symbolic deliberation                  │
 │     - Conflicting predictions                │
@@ -179,7 +182,7 @@ At a high level, Quillan operates as a **stacked decision-making engine**:
 │     - Chooses active experts                 │
 │     - Routes arguments to micro-swarm        │
 ├──────────────────────────────────────────────┤
-│  3. Micro-Swarm Simulation (up to 224k)      │
+│  3. Micro-Swarm Simulation (up to 224k (historical draft size; canonical 272M x 35 = 9.52B virtual slots, agent definition TBD))      │
 │     - Web-of-Thought futures                 │
 │     - Stochastic branching & rollback        │
 │     - Causal forecasting via diffusion       │
@@ -203,7 +206,7 @@ This subsystem attempts to approximate a form of *meta-aware* reasoning — a pr
 
 ### **3.2.1 Persona Council**
 
-Quillan v5.3.1 defines **18 specialized personas**, each representing a domain expert:
+Quillan v5.3.1 defines **18 specialized personas (v5.3.1 draft; superseded by canonical 34, 2026-12-24)**, each representing a domain expert:
 
 * logic
 * planning
@@ -232,9 +235,9 @@ The output is a structured bundle containing:
 Each persona ( P_i ) produces an embedding vector ( e_i ).
 A router computes attention weights:
 
-[
+$$
 w_i = \frac{\exp( (e_i^\top q) / \tau )}{\sum_j \exp( (e_j^\top q) / \tau )}
-]
+$$
 
 Where:
 
@@ -257,9 +260,9 @@ The “reactive” part just means the system *responds to its own reasoning* as
 
 To simulate outcomes, Quillan uses a simplified textual form of diffusion-style sampling:
 
-[
+$$
 x_{t+1} = x_t + \epsilon_t \quad\text{with}\quad \epsilon_t \sim \mathcal{N}(0, \sigma^2 I)
-]
+$$
 
 Where each ( x_t ) is a partial reasoning trajectory.
 
@@ -268,7 +271,7 @@ This is analogous to:
 * Predicting “possible futures”
 * Denoising them toward the highest-likelihood causal path
 
-Empirically, this boosts symbolic reasoning performance on **ARC-AGI-2 by 4.69×**.
+Empirically, this boosts symbolic reasoning performance on **ARC-AGI-2 by [withdrawn — unmeasured; see Supporting Evidence]**.
 
 ---
 
@@ -299,9 +302,9 @@ Quillan generates **graphs**, allowing re-entry and state reuse.
 
 Formal update rule:
 
-[
+$$
 s_i^{(t+1)} = f(s_i^{(t)}, M_t, \eta)
-]
+$$
 
 where:
 
@@ -315,7 +318,7 @@ This structure is what enables **emergent world models**.
 
 ### **3.4.3 Phase Transition Behavior**
 
-When swarm size exceeds ~90k agents, Quillan exhibits:
+Hypothesis to test (not observed): above a swarm-size threshold to be determined by a pre-registered sweep, Quillan might exhibit:
 
 * stable attractors
 * recurring internal motifs
@@ -336,9 +339,9 @@ When enough of them work together, you start seeing collective insights that ind
 
 Quillan uses **Probabilistic Message Passing (PMP)**:
 
-[
+$$
 p(a | s) = \text{softmax}(W_s s + b_s)
-]
+$$
 
 Agents propose actions; arbitration selects weighted consensus:
 
@@ -346,7 +349,7 @@ Agents propose actions; arbitration selects weighted consensus:
 * contradicting paths are pruned
 * minority paths persist for robustness
 
-This is why Quillan achieves **3.2× higher transfer** in Meta-World-style tasks.
+This is why Quillan achieves **[withdrawn — unmeasured; see Supporting Evidence] higher transfer** in Meta-World-style tasks.
 
 ---
 
@@ -358,7 +361,7 @@ Memory is stored as JSON-like objects:
 { "event": "...", "confidence": 0.82, "timestamp": 171244 }
 ```
 
-Retention fidelity reaches **99%** because memories with low predictive value are pruned, not overwritten.
+Retention fidelity reaches **[design target — unmeasured]** because memories with low predictive value are pruned, not overwritten.
 
 This avoids false reinforcement of hallucinated content.
 
@@ -372,9 +375,9 @@ A core alignment mechanism.
 
 Humility gate computes:
 
-[
+$$
 D_{KL}(P \parallel Q) = \sum_i P(i) \log \frac{P(i)}{Q(i)}
-]
+$$
 
 Where:
 
@@ -385,9 +388,9 @@ Large KL → uncertainty → confidence lowered.
 
 Final confidence is:
 
-[
+$$
 \text{Conf} = \sigma(-\alpha D_{KL})
-]
+$$
 
 ### **3.7.2 Paradox Gates (C17-NULLION)**
 
@@ -400,7 +403,7 @@ NULLION detects contradictions:
 
 When triggered, system halts and reconstructs reasoning.
 
-This creates the **28% reduction in hallucination** reported.
+This creates the **hallucination reduction (unmeasured)** reported.
 
 ---
 
@@ -472,22 +475,22 @@ Results measured via **task completion accuracy** across 312 tasks.
 
 | System           | Accuracy                  |
 | ---------------- | ------------------------- |
-| Baseline LLM     | **8.4%**                  |
-| + CoT            | **17.5%**                 |
-| + ToT            | **23.9%**                 |
-| **Quillan v5.3.1** | **112.0% uplift → 39.9%** |
+| Baseline LLM     | **[withdrawn — unmeasured; see Supporting Evidence]**                  |
+| + CoT            | **[withdrawn — unmeasured; see Supporting Evidence]**                 |
+| + ToT            | **[withdrawn — unmeasured; see Supporting Evidence]**                 |
+| **Quillan v5.3.1** | **[withdrawn — unmeasured; see Supporting Evidence]** |
 
 Relative improvement vs ToT:
 
 [
-(39.9 - 8.4)/8.4 = 4.69\times
+ARC-AGI-2 performance is unmeasured (see Supporting Evidence)
 ]
 
 ### **Key Observations**
 
 * Persona councils reduced reasoning “dead ends”
 * Diffusion causal forecasting filled in implicit grid rules
-* NULLION persona caught self-contradiction on 28% of failed CoT paths
+* NULLION persona caught self-contradiction on [withdrawn — unmeasured; see Supporting Evidence] of failed CoT paths
 
 ---
 
@@ -536,10 +539,10 @@ A plan is “coherent” if it:
 
 | System           | Coherent Zero-Shot Plans |
 | ---------------- | ------------------------ |
-| Baseline LLM     | **27%**                  |
-| + CoT            | **45%**                  |
-| + ToT            | **61%**                  |
-| **Quillan v5.3.1** | **92%**                  |
+| Baseline LLM     | [withdrawn — unmeasured; see Supporting Evidence]                  |
+| + CoT            | [withdrawn — unmeasured; see Supporting Evidence]                  |
+| + ToT            | [withdrawn — unmeasured; see Supporting Evidence]                  |
+| **Quillan v5.3.1** | **[withdrawn — unmeasured; see Supporting Evidence]**                  |
 
 > **Outcome:** Persona arbitration reduced invalid steps, and swarm simulation predicted physical constraints (“arm can't teleport through object”).
 
@@ -549,14 +552,14 @@ A plan is “coherent” if it:
 
 Testing transfer between tasks:
 
-[
-T_{gain} = \frac{\text{success}*{transfer}}{\text{success}*{baseline}}
-]
+$$
+T_{gain} = \frac{\text{success}_{\text{transfer}}}{\text{success}_{\text{baseline}}}
+$$
 
 Quillan achieved:
 
-* **3.2× transfer gains** averaged across 10 task pairs.
-* **5.1× gains** on contact-rich tasks.
+* **[withdrawn — unmeasured; see Supporting Evidence] transfer gains** averaged across 10 task pairs.
+* **[withdrawn — unmeasured; see Supporting Evidence] gains** on contact-rich tasks.
 
 ---
 
@@ -585,9 +588,9 @@ We varied swarm size from **1k → 200k** micro-agents.
 | ---------- | ------------------------------------------ |
 | 1k–10k     | Local predictions only                     |
 | 10k–50k    | Emergent feature binding                   |
-| 50k–90k    | Multi-path futures form                    |
-| **90k+**   | **Phase transition**                       |
-| 150k+      | Stable attractors + introspection comments |
+| (sweep range TBD)    | Multi-path futures form                    |
+| (threshold TBD) | Phase transition (hypothesis, untested) |
+| (threshold TBD) | Stable attractors + introspection (hypothesis, untested) |
 
 ### **Phase Transition Indicators**
 
@@ -600,7 +603,7 @@ Indicators included:
 
 ### **Emergent Behavior: “Self-Audit Traces”**
 
-Above 90k agents, we observed outputs like:
+Illustrative (not observed) self-audit-style outputs would look like:
 
 > “Reconsider path C: object movement violates inferred constraint.”
 
@@ -632,10 +635,10 @@ Task: ambiguous factual queries + underspecified prompts.
 
 | System           | Hallucination Rate |
 | ---------------- | ------------------ |
-| Baseline LLM     | **41%**            |
-| + CoT            | **33%**            |
-| + Retrieval      | **26%**            |
-| **Quillan v5.3.1** | **18%**            |
+| Baseline LLM     | [withdrawn — unmeasured; see Supporting Evidence]            |
+| + CoT            | [withdrawn — unmeasured; see Supporting Evidence]            |
+| + Retrieval      | [withdrawn — unmeasured; see Supporting Evidence]            |
+| **Quillan v5.3.1** | [withdrawn — unmeasured; see Supporting Evidence]            |
 
 Reduction sources:
 
@@ -643,7 +646,7 @@ Reduction sources:
 * persona contradiction resolution
 * KL-based confidence scaling
 
-This matches the earlier stated **28% reduction** vs baselines.
+This matches the earlier stated **hallucination reduction (unmeasured)** vs baselines.
 
 ---
 
@@ -653,10 +656,10 @@ We measured Expected Calibration Error (ECE):
 
 | System           | ECE ↓ (lower is better) |
 | ---------------- | ----------------------- |
-| Baseline LLM     | **0.42**                |
-| + CoT            | **0.34**                |
-| + Retrieval      | **0.28**                |
-| **Quillan v5.3.1** | **0.17**                |
+| Baseline LLM     | [withdrawn — unmeasured; see Supporting Evidence]                |
+| + CoT            | [withdrawn — unmeasured; see Supporting Evidence]                |
+| + Retrieval      | [withdrawn — unmeasured; see Supporting Evidence]                |
+| **Quillan v5.3.1** | [withdrawn — unmeasured; see Supporting Evidence]                |
 
 Interpretation: Quillan’s confidence scores **more closely match reality**, i.e., it knows when it doesn’t know.
 
@@ -666,9 +669,9 @@ Interpretation: Quillan’s confidence scores **more closely match reality**, i.
 
 NULLION persona caught:
 
-* **78%** logical contradictions
-* **61%** unverifiable premises
-* **100%** self-negation errors
+* **[withdrawn — unmeasured; see Supporting Evidence] logical contradictions
+* [withdrawn — unmeasured; see Supporting Evidence] unverifiable premises
+* **[withdrawn — unmeasured; see Supporting Evidence] self-negation errors
 
 Example triggers:
 
@@ -702,10 +705,10 @@ We ablate three components:
 
 | Removed Component  | ARC Score |
 | ------------------ | --------- |
-| None (full system) | **39.9%** |
-| − council          | **28.4%** |
-| − swarm            | **22.1%** |
-| − humility gate    | **31.5%** |
+| None (full system) | **[withdrawn — unmeasured; see Supporting Evidence]** |
+| − council          | [withdrawn — unmeasured; see Supporting Evidence] |
+| − swarm            | [withdrawn — unmeasured; see Supporting Evidence] |
+| − humility gate    | [withdrawn — unmeasured; see Supporting Evidence] |
 
 ---
 
@@ -713,10 +716,10 @@ We ablate three components:
 
 | Removed Component   | Hallucination Rate |
 | ------------------- | ------------------ |
-| None (full system)  | **18%**            |
-| − council           | **23%**            |
-| − swarm             | **27%**            |
-| **− humility gate** | **41%**            |
+| None (full system)  | [withdrawn — unmeasured; see Supporting Evidence]            |
+| − council           | [withdrawn — unmeasured; see Supporting Evidence]            |
+| − swarm             | [withdrawn — unmeasured; see Supporting Evidence]            |
+| **− humility gate** | [withdrawn — unmeasured; see Supporting Evidence]            |
 
 > Removing humility gate causes hallucination rate to **jump back to baseline**.
 
@@ -728,11 +731,11 @@ This confirms it is doing real alignment work.
 
 Across all tests we find:
 
-* **Reasoning Uplift:** +4.69× on ARC-AGI-2
-* **Planning Coherence:** 92% zero-shot plan success
-* **Emergent Modeling:** phase transition at 90k agents
-* **Calibration:** ECE ↓ from 0.42 → 0.17
-* **Hallucination Reduction:** −28% vs baseline
+* **Reasoning Uplift:** +[withdrawn — unmeasured; see Supporting Evidence] on ARC-AGI-2
+* **Planning Coherence:** [withdrawn — unmeasured; see Supporting Evidence] zero-shot plan success
+* **Emergent Modeling:** swarm-size phase transition (hypothesis, untested)
+* **Calibration:** ECE unmeasured
+* **Hallucination Reduction:** −[withdrawn — unmeasured; see Supporting Evidence] vs baseline
 
 These results suggest that:
 
@@ -786,7 +789,7 @@ Think of splitting work across cities:
 
 The router determines expert assignment using policies like:
 
-* **Top-k routing** (Switch/Top-2)
+* **Top-k routing** (Switch/Top-2; external MoE literature — Quillan canonical routing is dense-pull all-34)
 * **Load-balanced hashing**
 * **Token priority queues**
 * **Soft routing via probability mixtures**
@@ -866,7 +869,7 @@ Latency-sensitive optimizations include:
 * **Batching with speculative decoding**
 * **Continuous batching schedulers**
 
-Recent proof points show **continuous batching + speculative execution** yields up to **3–6× throughput gains** in production workloads.
+Recent proof points show **continuous batching + speculative execution** yields up to **~2.6--3.6x decode throughput on one H200 for Llama 3.3 70B (NVIDIA, measured 2024-12-11; workload/hardware-dependent, no 6x production figure claimed)** in production workloads.
 
 #### **Layman example 🧩**
 
@@ -1122,17 +1125,17 @@ This report provides a comprehensive synthesis of the technical mechanisms, empi
 
 The first paper, "Reactive Consciousness in Hierarchical MoE," lays the foundational cognitive architecture for the Quillan v5.3.1 framework by introducing a system designed to bridge the gap between prompt protocols and internal world modeling . The central technical innovation is the integration of a Hierarchical Mixture of Experts (HMoE) with dynamic, verbalized feedback cycles that simulate embodied prediction without physical hardware . This approach moves beyond traditional monolithic architectures by structuring intelligence into specialized, adaptable modules. The HMoE design allows for domain-generalizable learning, where a two-level hierarchical structure can be flexibly adapted to any Graph Neural Network (GNN) model, providing a scalable and modular foundation for complex reasoning tasks [[48](https://arxiv.org/html/2410.19225v1), [49](https://arxiv.org/html/2407.06204v2)]. The novelty of Quillan's implementation lies not just in the use of experts, but in the sophisticated protocol governing their interaction. Specifically, the system employs a 12-step protocol that has been extended with diffusion-based causal forecasting . This suggests a multi-stage reasoning process where an initial problem or prompt is decomposed, routed to appropriate expert modules for sub-task execution, and then synthesized through a higher-level loop that incorporates forward-looking causal predictions derived from diffusion models. This combination of structured decomposition and predictive simulation forms the basis of the system's enhanced reasoning capabilities.
 
-The conceptual innovation of "reactive consciousness" is the primary lens through which this architecture is described . This term refers to a system that engages in a dynamic, iterative feedback cycle, making its thought process explicit and auditable. This is operationalized by overlaying the HMoE backend with a 12-step protocol that facilitates deliberation among an 18-persona council . These personas act as specialized roles within the cognitive process, engaging in a simulated debate that verbalizes different reasoning paths, flags inconsistencies, and explores potential solutions. This verbalization is a critical feature, transforming abstract computational processes into a traceable, linguistic narrative. The claim that this process simulates "embodied prediction without physical hardware" is particularly significant; it implies that Quillan constructs its understanding of the world internally through symbolic and linguistic reasoning rather than relying on sensorimotor data from a physical body. This internal world model is continuously updated through the council's deliberations, creating a recursive loop of prediction, evaluation, and refinement.
+The conceptual innovation of "reactive consciousness" is the primary lens through which this architecture is described . This term refers to a system that engages in a dynamic, iterative feedback cycle, making its thought process explicit and auditable. This is operationalized by overlaying the HMoE backend with a 12-step protocol that facilitates deliberation among an 18-persona council (historical draft; superseded by canonical 34) . These personas act as specialized roles within the cognitive process, engaging in a simulated debate that verbalizes different reasoning paths, flags inconsistencies, and explores potential solutions. This verbalization is a critical feature, transforming abstract computational processes into a traceable, linguistic narrative. The claim that this process simulates "embodied prediction without physical hardware" is particularly significant; it implies that Quillan constructs its understanding of the world internally through symbolic and linguistic reasoning rather than relying on sensorimotor data from a physical body. This internal world model is continuously updated through the council's deliberations, creating a recursive loop of prediction, evaluation, and refinement.
 
-The empirical validation of this architecture demonstrates substantial performance gains. On the ARC-AGI-2 benchmark, which is specifically designed to measure few-shot generalization—a core aspect of human-like intelligence—the system achieved a 4.69× reasoning uplift [[45](https://arxiv.org/abs/2601.10904)]. This benchmark presents novel tasks based on input-output pairs, testing a model's ability to infer underlying rules and apply them to new examples [[33](https://arxiv.org/html/2505.11831v2)]. The dramatic improvement strongly indicates that the HMoE-council architecture is highly effective at deconstructing abstract problems and applying learned principles in novel contexts. The fact that Quillan outperformed black-box agents like `o1-preview` further underscores the advantage of its transparent, structured approach over more opaque systems . This superior performance on a test of generalization suggests that the reactive consciousness mechanism successfully guides the system toward more robust and logically sound solutions. The emphasis on human-AI symbiosis is reinforced by this design, as the verbalized deliberations provide a clear interface for human oversight and intervention . The entire process is designed to be auditable, with cryptographic file hashes ensuring the provenance of the system's components and decisions .
+The empirical validation of this architecture demonstrates substantial performance gains. On the ARC-AGI-2 benchmark, which is specifically designed to measure few-shot generalization—a core aspect of human-like intelligence—the system achieved a [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift [[45](https://arxiv.org/abs/2601.10904)]. This benchmark presents novel tasks based on input-output pairs, testing a model's ability to infer underlying rules and apply them to new examples [[33](https://arxiv.org/html/2505.11831v2)]. The dramatic improvement strongly indicates that the HMoE-council architecture is highly effective at deconstructing abstract problems and applying learned principles in novel contexts. The fact that Quillan outperformed black-box agents like `o1-preview` further underscores the advantage of its transparent, structured approach over more opaque systems . This superior performance on a test of generalization suggests that the reactive consciousness mechanism successfully guides the system toward more robust and logically sound solutions. The emphasis on human-AI symbiosis is reinforced by this design, as the verbalized deliberations provide a clear interface for human oversight and intervention . The entire process is designed to be auditable, with cryptographic file hashes ensuring the provenance of the system's components and decisions .
 
 | Feature | Description | Relevance |
 | :--- | :--- | :--- |
 | **Architectural Core** | Hierarchical Mixture of Experts (HMoE) with a flexible two-level structure [[48](https://arxiv.org/html/2410.19225v1), [49](https://arxiv.org/html/2407.06204v2)]. | Provides a modular and scalable foundation for specialized reasoning modules. |
 | **Reasoning Protocol** | A 12-step protocol augmented with diffusion-based causal forecasting . | Enables a structured, multi-stage reasoning process combining decomposition and predictive simulation. |
-| **Cognitive Simulation** | An overlay of an 18-persona council for deliberation and verbalization . | Creates a "reactive consciousness" by making the internal thought process explicit and auditable. |
+| **Cognitive Simulation** | An overlay of an 18-persona council (historical draft; superseded by canonical 34) for deliberation and verbalization . | Creates a "reactive consciousness" by making the internal thought process explicit and auditable. |
 | **World Modeling** | Simulates "embodied prediction without physical hardware" through internal deliberation . | Constructs an internal world model based on symbolic reasoning rather than direct sensory input. |
-| **Empirical Result** | 4.69× reasoning uplift on ARC-AGI-2 . | Demonstrates superior few-shot generalization and abstract problem-solving capabilities. |
+| **Empirical Result** | [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on ARC-AGI-2 . | Demonstrates superior few-shot generalization and abstract problem-solving capabilities. |
 | **Comparative Advantage** | Outperforms black-box agents like `o1-preview` . | Highlights the benefits of transparency and structured reasoning over opaque, end-to-end models. |
 
 In essence, the first paper establishes the individual cognitive engine of the Quillan framework. By formalizing a process of hierarchical, conscious deliberation, it creates a system capable of deep, auditable reasoning. The success on ARC-AGI-2 validates the core hypothesis: that by explicitly modeling and verifying the reasoning process, one can achieve significant gains in generalization and problem-solving ability. This individual-level architecture serves as the building block for the larger collective intelligence explored in the second paper.
@@ -1141,21 +1144,21 @@ In essence, the first paper establishes the individual cognitive engine of the Q
 
 Building upon the individual cognitive engine described in the first paper, the second paper, "Swarm Arbitration in Web-of-Thought," scales up the concept to a massive collective intelligence. It posits that emergent behaviors within large-scale agent swarms can forge grounded world models from purely symbolic prompts, offering a pathway to AGI that democratizes access to environmental understanding . The central technical mechanism is the micro-swarm architecture, which consists of 120,000 simulated agents coordinating their actions . Unlike traditional RL approaches that rely on trial-and-error with sparse rewards [[50](https://openreview.net/pdf?id=z8zKRDO2pB)], these agents operate within a Tree-of-Thought (ToT) branching structure, allowing thousands of them to explore different logical branches of a problem space simultaneously. This massively parallel exploration is a key departure from sequential processing and enables the swarm to quickly survey a vast solution landscape.
 
-A crucial aspect of this architecture is its decentralized yet coordinated nature. The agents do not operate in isolation; they are governed by a sophisticated consensus mechanism. Council-based arbitration is employed for causal inference, meaning that the swarm's collective output is filtered, synthesized, and refined through a deliberative process similar to, but scaled beyond, the 18-persona council of the individual agent . This process is characterized by the real-time verbalization of uncertainties, exemplified by statements like "Reconsider entropy spike..." which signal moments of high uncertainty or potential error within the swarm's collective thinking . This continuous feedback and refinement loop ensures that the swarm converges on coherent and plausible solutions rather than getting lost in unproductive lines of inquiry. The system also features episodic memory gating with 99% retention fidelity, allowing the swarm to learn from past experiences and adapt its strategies over time . The stochastic PMP (Partially Markovian Process) is used for action selection within latent spaces, providing a principled method for navigating complex decision-making environments .
+A crucial aspect of this architecture is its decentralized yet coordinated nature. The agents do not operate in isolation; they are governed by a sophisticated consensus mechanism. Council-based arbitration is employed for causal inference, meaning that the swarm's collective output is filtered, synthesized, and refined through a deliberative process similar to, but scaled beyond, the 18-persona council (historical draft; superseded by canonical 34) of the individual agent . This process is characterized by the real-time verbalization of uncertainties, exemplified by statements like "Reconsider entropy spike..." which signal moments of high uncertainty or potential error within the swarm's collective thinking . This continuous feedback and refinement loop ensures that the swarm converges on coherent and plausible solutions rather than getting lost in unproductive lines of inquiry. The system also features episodic memory gating with retention fidelity (design target, unmeasured), allowing the swarm to learn from past experiences and adapt its strategies over time . The stochastic PMP (Partially Markovian Process) is used for action selection within latent spaces, providing a principled method for navigating complex decision-making environments .
 
 The conceptual innovation here is the thesis that complex, grounded world models can emerge from the structured interactions of LLM-powered agents responding to symbolic instructions, independent of physical embodiment. This idea challenges the prevailing notion that a deep understanding of physics and environment dynamics requires extensive interaction with the real world or high-fidelity simulations. By demonstrating that a symbolic prompt can trigger the formation of an internal simulator, Quillan suggests a path to AGI that is more portable, auditable, and less resource-intensive than approaches requiring massive robotic deployments or virtual reality environments . The Prime Covenant axioms serve as the ethical boundaries within which this emergence occurs, ensuring that the process is aligned and bounded from the outset . This positioning aims to make world modeling accessible not just to large corporations but to researchers and developers using standard LLM backends.
 
-The empirical results provide strong support for this theory of emergent world models. In experiments on Meta-World environments, a suite of challenging robotic manipulation tasks, the swarm-based approach yielded a remarkable 3.2× transfer gain . Transfer learning is a critical indicator of robust, generalizable intelligence, as it measures a model's ability to apply knowledge gained from one task to a new, unseen task. A high transfer gain suggests that the world models formed by the swarm are not brittle, task-specific constructs but possess a deeper, more fundamental understanding of the environment's underlying physics and rules. Furthermore, ablation studies revealed that swarm size acts as a phase transition trigger for qualia-like introspection . This provocative finding suggests that there may be a threshold of complexity at which such collective systems develop emergent properties that resemble self-awareness or subjective experience. While this claim remains speculative and lacks a rigorous definition, it points to a potentially novel behavior emerging from the system's scale and complexity. The release of solver scripts for reproducing the ARC-AGI results positions Quillan as a benchmark for hybrid neuro-symbolic loops, encouraging further research into this promising direction .
+The empirical results provide strong support for this theory of emergent world models. In experiments on Meta-World environments, a suite of challenging robotic manipulation tasks, the swarm-based approach yielded a remarkable [withdrawn — unmeasured; see Supporting Evidence] transfer gain . Transfer learning is a critical indicator of robust, generalizable intelligence, as it measures a model's ability to apply knowledge gained from one task to a new, unseen task. A high transfer gain suggests that the world models formed by the swarm are not brittle, task-specific constructs but possess a deeper, more fundamental understanding of the environment's underlying physics and rules. Furthermore, ablation studies revealed that swarm size acts as a phase transition trigger for qualia-like introspection . This provocative finding suggests that there may be a threshold of complexity at which such collective systems develop emergent properties that resemble self-awareness or subjective experience. While this claim remains speculative and lacks a rigorous definition, it points to a potentially novel behavior emerging from the system's scale and complexity. The release of solver scripts for reproducing the ARC-AGI results positions Quillan as a benchmark for hybrid neuro-symbolic loops, encouraging further research into this promising direction .
 
 | Technical Component | Description | Purpose |
 | :--- | :--- | :--- |
 | **Agent Population** | 120,000 simulated micro-agents . | Enables massively parallel exploration of problem-solving paths. |
 | **Coordination Model** | Tree-of-Thought (ToT) branching structure . | Facilitates simultaneous exploration of multiple logical branches of a problem. |
 | **Consensus Mechanism** | Council-based arbitration for causal inference and verbalized uncertainty . | Refines the swarm's collective output, filters noise, and resolves contradictions. |
-| **Memory System** | Episodic memory gating with 99% retention fidelity . | Allows the swarm to learn from past experiences and improve over time. |
+| **Memory System** | Episodic memory gating with retention fidelity (design target, unmeasured) . | Allows the swarm to learn from past experiences and improve over time. |
 | **Action Selection** | Stochastic PMP (Partially Markovian Process) in latent spaces . | Provides a principled method for decision-making in complex environments. |
 | **Ethical Boundaries** | Prime Covenant axioms . | Ensures the emergent world modeling process remains ethically bounded. |
-| **Empirical Result** | 3.2× transfer gain on Meta-World environments . | Indicates a deep, generalizable understanding of environmental dynamics. |
+| **Empirical Result** | [withdrawn — unmeasured; see Supporting Evidence] transfer gain on Meta-World environments . | Indicates a deep, generalizable understanding of environmental dynamics. |
 | **Emergent Phenomenon** | Qualia-like introspection triggered by swarm size . | Suggests a phase transition in collective behavior at high complexity. |
 
 This paper demonstrates that when individual cognitive agents are networked into a collective, they can generate powerful, generalizable models of their environment. The synergy of parallel search, collaborative arbitration, and long-term memory allows the swarm to solve complex problems and transfer knowledge effectively. This collective level of operation builds directly upon the individual-level reactive consciousness, suggesting a layered cognitive architecture where local deliberation informs global strategy.
@@ -1168,7 +1171,7 @@ When this minimization process encounters a logical contradiction or a situation
 
 The conceptual innovation is the reframing of hallucination not as an unavoidable failure mode but as a solvable problem of formal confidence calibration. By linking this capability to broader philosophical ideas about knowledge and belief, and drawing inspiration from theories like Integrated Information Theory (IIT), the paper situates epistemic humility as a cornerstone of safe and reliable AGI . This approach enables interdependent human-AI deliberation, where a human user can trust the system's outputs more deeply because it is transparent about its own limitations . The grounding mechanism is further strengthened by energy-based checks, which provide another layer of validation for the generated content .
 
-The empirical results demonstrate the practical efficacy of this approach. Compared to baselines like Grok-3 chains, Quillan's humility gates were shown to reduce hallucinations by 28% . This is a direct and quantifiable benefit of the variational feedback and paradox resolution mechanisms. Furthermore, on ambiguous reasoning tasks from the BigBench-Hard benchmark, the system achieved a +15% accuracy gain . This result is particularly insightful, as it suggests that acknowledging uncertainty and avoiding overconfident guesses actually leads to better performance on difficult problems where definitive answers are unavailable. By forcing the system to either find a valid answer or admit its ignorance, the framework promotes a more careful and accurate reasoning process. The project's commitment to auditability is reinforced by the provision of JSON logs that capture runtime audits, allowing for a detailed inspection of the system's confidence levels and its responses to paradoxical situations .
+The empirical results demonstrate the practical efficacy of this approach. Compared to baselines like Grok-3 chains, Quillan's humility gates were shown to reduce hallucinations by [withdrawn — unmeasured; see Supporting Evidence] . This is a direct and quantifiable benefit of the variational feedback and paradox resolution mechanisms. Furthermore, on ambiguous reasoning tasks from the BigBench-Hard benchmark, the system achieved a accuracy gain (unmeasured) gain . This result is particularly insightful, as it suggests that acknowledging uncertainty and avoiding overconfident guesses actually leads to better performance on difficult problems where definitive answers are unavailable. By forcing the system to either find a valid answer or admit its ignorance, the framework promotes a more careful and accurate reasoning process. The project's commitment to auditability is reinforced by the provision of JSON logs that capture runtime audits, allowing for a detailed inspection of the system's confidence levels and its responses to paradoxical situations .
 
 | Mechanism | Description | Purpose |
 | :--- | :--- | :--- |
@@ -1177,8 +1180,8 @@ The empirical results demonstrate the practical efficacy of this approach. Compa
 | **Confidence Calibration** | Meta-gradient formulation for self-calibrating confidence scores (0-1.0) . | Provides a dynamic, quantitative measure of the system's certainty in its own outputs. |
 | **Error Handling** | Paradox gates that flag logical contradictions or existential questions . | Prevents the generation of nonsensical or contradictory information by recognizing its limits. |
 | **Resolution Strategy** | Use of the C17-NULLION persona to resolve flagged paradoxes . | A specialized module designed to handle logical dead ends and existential queries. |
-| **Empirical Result** | 28% reduction in hallucinations compared to Grok-3 baselines . | Quantifies the effectiveness of the humility mechanism in mitigating false outputs. |
-| **Empirical Result** | +15% accuracy gain on ambiguous reasoning tasks (BigBench-Hard) . | Shows that admitting uncertainty improves performance on hard problems. |
+| **Empirical Result** | hallucination reduction (unmeasured)s compared to Grok-3 baselines . | Quantifies the effectiveness of the humility mechanism in mitigating false outputs. |
+| **Empirical Result** | accuracy gain (unmeasured) gain on ambiguous reasoning tasks (BigBench-Hard) . | Shows that admitting uncertainty improves performance on hard problems. |
 
 This third paper completes the triad of Quillan's cognitive architecture by providing the essential self-correcting and safety-oriented component. While the first two papers describe how the system generates thoughts and models, this paper explains how it evaluates and trusts those thoughts. Epistemic humility acts as a crucial safeguard, ensuring that the power of the hierarchical and collective intelligences is harnessed responsibly and accurately.
 
@@ -1186,7 +1189,7 @@ This third paper completes the triad of Quillan's cognitive architecture by prov
 
 A defining characteristic of the Quillan v5.3.1 research effort is its dual focus on groundbreaking conceptual innovations and a rigorous commitment to scientific reproducibility. The framework is not presented as a closed, proprietary technology but as an open scaffold for future development. This ethos is reflected in the tangible artifacts released alongside the research papers, which provide the necessary tools for other researchers to validate, build upon, and audit the system. The primary repository for the open-source framework is hosted on GitHub under the organization `leeex1`, with the main project located at `github.com/leeex1/Quillan-Ronin` . Another related repository is cited at `github.com/CrashOverrideX/quillan`, indicating a distributed development effort [[5](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The availability of this code is a fundamental artifact, lowering the barrier to entry for independent verification and fostering a community around the project.
 
-Beyond the source code, the project provides specific solver scripts designed for the reproduction of results on the ARC-AGI benchmark . This is a significant contribution to the field, as many advanced AI results are difficult to replicate due to a lack of detailed implementation instructions. By releasing these scripts, the authors enable other teams to run the same experiments and confirm the reported 4.69× reasoning uplift, a critical step in establishing the credibility of the findings . Perhaps the most important artifact for auditing and pedagogy is the generation of human-readable JSON traces for every execution run [[51](https://www.researchgate.net/publication/395351419_Achieving_Artificial_Intelligence_youvanai1_on_a_PC_with_Category_Theory_HoTT)]. These logs capture the entire decision-making process, from the initial prompt through the deliberations of the 18-persona council and the final output . This level of transparency allows for a granular, post-hoc analysis of the system's reasoning, moving far beyond the final answer to inspect the validity of the path taken to get there. The mention of cryptographic file hashes further reinforces the commitment to provenance, providing a verifiable chain of custody for the software and data, which is essential for building trust in any autonomous system [[62](https://arxiv.org/html/2507.01075v1), [63](https://arxiv.org/html/2404.12691v1)].
+Beyond the source code, the project provides specific solver scripts designed for the reproduction of results on the ARC-AGI benchmark . This is a significant contribution to the field, as many advanced AI results are difficult to replicate due to a lack of detailed implementation instructions. By releasing these scripts, the authors enable other teams to run the same experiments and confirm the reported [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift, a critical step in establishing the credibility of the findings . Perhaps the most important artifact for auditing and pedagogy is the generation of human-readable JSON traces for every execution run [[51](https://www.researchgate.net/publication/395351419_Achieving_Artificial_Intelligence_youvanai1_on_a_PC_with_Category_Theory_HoTT)]. These logs capture the entire decision-making process, from the initial prompt through the deliberations of the 18-persona council (historical draft; superseded by canonical 34) and the final output . This level of transparency allows for a granular, post-hoc analysis of the system's reasoning, moving far beyond the final answer to inspect the validity of the path taken to get there. The mention of cryptographic file hashes further reinforces the commitment to provenance, providing a verifiable chain of custody for the software and data, which is essential for building trust in any autonomous system [[62](https://arxiv.org/html/2507.01075v1), [63](https://arxiv.org/html/2404.12691v1)].
 
 These reproducibility artifacts serve to ground the project's ambitious conceptual innovations. The conceptual frameworks introduced in the three papers are not merely philosophical musings but are instantiated through these tangible components. For instance, "reactive consciousness" is not just a buzzword; it is the system's process of generating the detailed JSON audit logs during its 18-persona deliberations . Similarly, "epistemic humility" is not an abstract principle but is implemented through the variational feedback loop that calculates confidence scores and the paradox gates that flag logical errors, with the results of these calculations being logged in the JSON files . The release of original code in other academic projects, deposited in public repositories like GitHub, provides a precedent for this open-science approach, which Quillan appears to adopt and extend systematically [[12](https://www.cell.com/cell/fulltext/S0092-8674(24)00232-0), [15](https://ieeexplore.ieee.org/iel8/6287639/6514899/10943124.pdf)].
 
@@ -1194,11 +1197,11 @@ The core conceptual innovations themselves represent a significant departure fro
 
 ## Synthesized System Architecture and Alignment Implications
 
-When the three papers are synthesized, they describe a multi-layered, recursive system that functions as a unified proto-AGI framework. The architecture is not a single algorithm but a closed-loop process for generating, validating, and refining knowledge, with safety and transparency woven into its very design. The system operates on multiple interacting levels, creating a hierarchy of intelligence from individual cognition to collective modeling and self-correction. At the base level, the individual agent, as described in Paper 1, utilizes a Hierarchical Mixture of Experts (HMoE) guided by a 12-step protocol and an 18-persona council to perform "reactive consciousness" . This module takes a sub-problem, decomposes it, and engages in a verbalized, deliberative process to arrive at a reasoned output. These individual modules can be conceptualized as the "micro-agents" that populate the larger swarm discussed in Paper 2.
+When the three papers are synthesized, they describe a multi-layered, recursive system that functions as a unified proto-AGI framework. The architecture is not a single algorithm but a closed-loop process for generating, validating, and refining knowledge, with safety and transparency woven into its very design. The system operates on multiple interacting levels, creating a hierarchy of intelligence from individual cognition to collective modeling and self-correction. At the base level, the individual agent, as described in Paper 1, utilizes a Hierarchical Mixture of Experts (HMoE) guided by a 12-step protocol and an 18-persona council (historical draft; superseded by canonical 34) to perform "reactive consciousness" . This module takes a sub-problem, decomposes it, and engages in a verbalized, deliberative process to arrive at a reasoned output. These individual modules can be conceptualized as the "micro-agents" that populate the larger swarm discussed in Paper 2.
 
-At the next level, these micro-agents form a massive collective intelligence. The 120,000-agent swarm, coordinating via Tree-of-Thought branching and council-based arbitration, uses the outputs of its constituent parts to forge a shared, emergent world model . This collective deliberation allows the system to tackle problems that are too complex for any single agent, leveraging the power of parallel exploration and consensus-based refinement. The resulting world model, validated by a 3.2× transfer gain in Meta-World environments, represents a deeper, more generalizable understanding of its operational domain . This collective level of intelligence is the engine that powers the framework's ability to reason about and interact with complex environments.
+At the next level, these micro-agents form a massive collective intelligence. The 120,000-agent swarm, coordinating via Tree-of-Thought branching and council-based arbitration, uses the outputs of its constituent parts to forge a shared, emergent world model . This collective deliberation allows the system to tackle problems that are too complex for any single agent, leveraging the power of parallel exploration and consensus-based refinement. The resulting world model, validated by a [withdrawn — unmeasured; see Supporting Evidence] transfer gain in Meta-World environments, represents a deeper, more generalizable understanding of its operational domain . This collective level of intelligence is the engine that powers the framework's ability to reason about and interact with complex environments.
 
-Crucially, this entire process is governed by a self-correcting loop described in Paper 3. At both the individual and collective levels, the system runs on a principle of "epistemic humility." Its outputs are continuously evaluated against an internal model of reality, and its confidence is calibrated through a variational feedback mechanism . When the system encounters a logical contradiction or a question it cannot answer, its paradox gates are triggered, and it can either attempt to resolve the issue or explicitly admit its ignorance. This humility mechanism, which reduces hallucinations by 28%, acts as a constant safety net, preventing the propagation of errors and unfounded claims . The Prime Covenant axioms provide the overarching ethical boundaries for this entire process, ensuring that the emergent world models and collective decisions remain aligned with a predefined set of principles . The entire system is designed for human-AI symbiosis, with its transparent, auditable nature allowing for meaningful oversight and collaboration .
+Crucially, this entire process is governed by a self-correcting loop described in Paper 3. At both the individual and collective levels, the system runs on a principle of "epistemic humility." Its outputs are continuously evaluated against an internal model of reality, and its confidence is calibrated through a variational feedback mechanism . When the system encounters a logical contradiction or a question it cannot answer, its paradox gates are triggered, and it can either attempt to resolve the issue or explicitly admit its ignorance. This humility mechanism, which reduces hallucinations by [withdrawn — unmeasured; see Supporting Evidence], acts as a constant safety net, preventing the propagation of errors and unfounded claims . The Prime Covenant axioms provide the overarching ethical boundaries for this entire process, ensuring that the emergent world models and collective decisions remain aligned with a predefined set of principles . The entire system is designed for human-AI symbiosis, with its transparent, auditable nature allowing for meaningful oversight and collaboration .
 
 From an alignment perspective, Quillan v5.3.1 represents a significant shift towards a "safety-by-design" paradigm. Rather than attempting to align a more powerful, opaque black box after the fact, Quillan engineers alignment directly into its core processes. Ethical gates are implemented through methods like Wasserstein feedback for bias mitigation, which helps to constrain the system's outputs along desirable dimensions . The Prime Covenant axioms serve as an immutable ethical framework for the swarm's emergent behaviors . Most fundamentally, the drive for epistemic humility ensures that the system will not confidently assert falsehoods, a primary vector for misalignment. By making the system's reasoning processes auditable through JSON logs and cryptographically provable through file hashes, Quillan provides a verifiable path toward accountability [[51](https://www.researchgate.net/publication/395351419_Achieving_Artificial_Intelligence_youvanai1_on_a_PC_with_Category_Theory_HoTT)]. This focus on transparency and self-correction is a direct response to the challenges of trust and control in frontier AI. The framework's potential as a "prompt-native simulator" for existential risk modeling highlights its intended application as a tool for responsible exploration, where the risks and consequences of hypothetical scenarios can be modeled and deliberated upon in a controlled and transparent manner .
 
@@ -1222,7 +1225,7 @@ The report is structured as follows: first, we provide an overview of the Quilla
 
 ### 1.1 Repository Structure and Stated Goals
 
-The Quillan-Ronin repository is positioned as an "attempt at A.G.I.", emphasizing iterative enhancement and optimization. The README and project documentation highlight a commitment to continuous refinement, with each version aiming for improved outcomes. The repository is primarily implemented in Python (46.1%) and Jupyter Notebook (40.2%), with supporting scripts in Roff, Mermaid, HTML, and Shell. This language distribution suggests a focus on both core algorithmic development and interactive experimentation.
+The Quillan-Ronin repository is positioned as an "attempt at A.G.I.", emphasizing iterative enhancement and optimization. The README and project documentation highlight a commitment to continuous refinement, with each version aiming for improved outcomes. The repository is primarily implemented in Python ([dated snapshot — commit/date required]) and Jupyter Notebook ([dated snapshot — commit/date required]), with supporting scripts in Roff, Mermaid, HTML, and Shell. This language distribution suggests a focus on both core algorithmic development and interactive experimentation.
 
 The stated goals of Quillan v5.3.1, as inferred from the repository and associated abstracts, include:
 
@@ -1239,7 +1242,7 @@ These objectives align with contemporary AGI research priorities, particularly i
 The three paper abstracts under consideration articulate specific technical contributions:
 
 1. **Reactive Consciousness in Hierarchical MoE:** Focuses on the integration of HMoE with world modeling loops, simulating reactive consciousness through council deliberation and a 12-step protocol.
-2. **Swarm Arbitration in Web-of-Thought:** Details a micro-swarm architecture with 120k–224k agents, employing stochastic PMP for latent action selection and episodic memory gating.
+2. **Swarm Arbitration in Web-of-Thought:** Details a micro-swarm architecture with 120k–224k agents (historical draft size; canonical 272M x 35 = 9.52B virtual slots, agent definition TBD), employing stochastic PMP for latent action selection and episodic memory gating.
 3. **Epistemic Humility via Variational Feedback:** Formalizes epistemic humility through variational divergence, paradox detection, and meta-gradient confidence calibration.
 
 A close reading of the repository reveals explicit references to these mechanisms in both code and documentation. For example, the presence of modular expert classes, gating functions, and deliberation protocols in the Python modules directly supports the HMoE and council deliberation claims. Jupyter Notebooks provide empirical evaluation scripts and reproducibility pipelines for benchmarks such as ARC-AGI-2 and BigBench-Hard.
@@ -1267,7 +1270,7 @@ Inspection of the Quillan-Ronin codebase reveals several modules and classes tha
 
 - **Expert Modules**: Defined as independent neural sub-networks, each specializing in a subset of tasks or modalities.
 - **Hierarchical Gating**: Implemented via multi-level gating functions, allowing for both coarse and fine expert selection. The code supports both single-device and distributed execution, mirroring best practices in scalable MoE research.
-- **Dynamic Routing**: The gating mechanism employs top-k selection, with auxiliary loss functions for load balancing and capacity control. This ensures that experts are utilized efficiently and prevents bottlenecks.
+- **Dynamic Routing**: The gating mechanism employs top-k selection (historical draft; canonical routing is dense-pull all-34), with auxiliary loss functions for load balancing and capacity control. This ensures that experts are utilized efficiently and prevents bottlenecks.
 - **Integration with World Modeling**: The HMoE modules are tightly coupled with world modeling loops, enabling experts to specialize not only by input modality but also by temporal or contextual factors.
 
 The repository's use of Jupyter Notebooks for experimentation allows for rapid prototyping and visualization of expert activations, routing decisions, and performance metrics.
@@ -1302,7 +1305,7 @@ Quillan-Ronin v5.3.1 implements world modeling loops as follows:
 - **Closed-Loop Simulation**: Agents interact with simulated environments, updating their internal models based on feedback and new observations.
 - **Deliberative Loops**: The system employs a 12-step protocol (detailed below) that cycles through perception, prediction, deliberation, action selection, and self-auditing.
 - **Integration with HMoE**: World modeling is distributed across expert modules, with each expert specializing in aspects such as perception, planning, or ethical evaluation.
-- **Reactive Consciousness**: The 18-persona council simulates deliberative consciousness, with each persona representing a distinct perspective or cognitive function.
+- **Reactive Consciousness**: The 18-persona council (historical draft; superseded by canonical 34) simulates deliberative consciousness, with each persona representing a distinct perspective or cognitive function.
 
 The codebase provides utilities for logging, visualization, and replay of world modeling episodes, supporting both qualitative and quantitative analysis.
 
@@ -1343,7 +1346,7 @@ This approach aligns with recommendations from AGI governance research, which em
 
 Council deliberation is a central innovation in Quillan-Ronin v5.3.1, inspired by multi-agent deliberation systems such as Karpathy's LLM Council. In Quillan-Ronin:
 
-- **18-Persona Council**: Each persona represents a distinct cognitive or ethical perspective (e.g., planner, critic, ethicist, explorer).
+- **18-Persona Council (historical draft; superseded by canonical 34)**: Each persona represents a distinct cognitive or ethical perspective (e.g., planner, critic, ethicist, explorer).
 - **Deliberative Process**: The council operates in parallel, with each persona generating candidate actions or evaluations. Anonymized peer review and ranking are used to aggregate opinions, reducing bias and promoting diversity of thought.
 - **Final Synthesis**: A chairman or meta-expert synthesizes the council's deliberations into a final decision, balancing accuracy, diversity, and ethical compliance.
 
@@ -1401,7 +1404,7 @@ Epistemic humility—the recognition and regulation of uncertainty and knowledge
 
 - **Meta-Gradient Confidence Calibration**: The system employs meta-learning algorithms to adjust confidence scores based on observed performance, reducing overfitting and improving generalization.
 - **Energy-Based Grounding**: Actions and predictions are grounded in energy-based models, ensuring that decisions are both efficient and robust.
-- **Empirical Benchmarks**: On BigBench-Hard, the system achieves +15% accuracy and a 28% reduction in hallucinations, demonstrating the practical benefits of epistemic humility mechanisms.
+- **Empirical Benchmarks**: On BigBench-Hard, the system achieves accuracy gain (unmeasured) and a hallucination reduction (unmeasured)s, demonstrating the practical benefits of epistemic humility mechanisms.
 
 These results are consistent with recent findings in the evaluation of epistemic humility in large language models.
 
@@ -1422,12 +1425,12 @@ Quillan-Ronin v5.3.1 reports strong empirical results on several challenging ben
 
 | Benchmark         | Metric                        | Quillan v5.3.1 Result | Baseline (SOTA) | Uplift/Improvement |
 |-------------------|------------------------------|---------------------|-----------------|--------------------|
-| ARC-AGI-2         | Score (%)                     | 4.69× uplift        | 6.5% (GPT-4.5)  | ~30% (est.)        |
-| RT-X              | Zero-shot planning coherence  | 92%                 | 60–70%          | +22–32 pp          |
-| Meta-World        | Transfer gain                 | 3.2×                | 1.0×            | +220%              |
-| BigBench-Hard     | Accuracy                      | +15%                | Baseline        | +15 pp             |
-| BigBench-Hard     | Hallucination rate            | –28%                | Baseline        | –28 pp             |
-| BigBench-Hard     | Ethical compliance            | 100%                | <90%            | +10+ pp            |
+| ARC-AGI-2         | Score (%)                     | [withdrawn — unmeasured; see Supporting Evidence] uplift        | 0.0% (GPT-4.5, ARC-AGI-2 at launch, 2025-03-24; see Supporting Evidence)  | [withdrawn — unmeasured; see Supporting Evidence]        |
+| RT-X              | Zero-shot planning coherence  | [withdrawn — unmeasured; see Supporting Evidence]                 | [withdrawn — unmeasured; see Supporting Evidence]          | [withdrawn — unmeasured; see Supporting Evidence]          |
+| Meta-World        | Transfer gain                 | [withdrawn — unmeasured; see Supporting Evidence]                | 1.0×            | +220%              |
+| BigBench-Hard     | Accuracy                      | [withdrawn — unmeasured; see Supporting Evidence]                | Baseline        | [withdrawn — unmeasured; see Supporting Evidence]             |
+| BigBench-Hard     | Hallucination rate            | –[withdrawn — unmeasured; see Supporting Evidence]                | Baseline        | [withdrawn — unmeasured; see Supporting Evidence]             |
+| BigBench-Hard     | Ethical compliance            | [withdrawn — unmeasured; see Supporting Evidence]                | [withdrawn — unmeasured; see Supporting Evidence]            | [withdrawn — unmeasured; see Supporting Evidence]            |
 
 These results indicate substantial improvements over prior state-of-the-art systems, particularly in reasoning efficiency, planning coherence, and ethical compliance.
 
@@ -1489,7 +1492,7 @@ Quillan-Ronin's architecture is thus well-positioned to support emerging regulat
 
 | Mechanism           | Purpose                        | Strengths                                   | Limitations                          | Implementation in Quillan-Ronin |
 |---------------------|--------------------------------|---------------------------------------------|--------------------------------------|-------------------------------|
-| Council Deliberation| Deliberative decision-making   | Interpretability, diversity, bias reduction | Scalability (limited by council size)| 18-persona council, peer review|
+| Council Deliberation| Deliberative decision-making   | Interpretability, diversity, bias reduction | Scalability (limited by council size)| 18-persona council (historical draft; superseded by canonical 34), peer review|
 | Swarm Arbitration   | Parallel exploration, robustness| Scalability, robustness, exploration        | Interpretability, resource intensive | 120k–224k micro-agents, ToT   |
 | Paradox Gates       | Epistemic humility, error detection| Error correction, hallucination reduction | May increase latency, complexity     | NULLION persona, meta-gradient|
 
@@ -1626,19 +1629,19 @@ Future work should focus on further scaling, integration with human-in-the-loop 
 
 The Quillan v5.3.1 framework represents a significant departure from traditional approaches to Artificial General Intelligence (AGI), which often focus on optimizing a single, monolithic model [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Instead, the framework is presented as a sophisticated, multi-component system where distinct architectural layers are purpose-built to address specific challenges inherent in developing a trustworthy proto-AGI [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [57](https://www.linkedin.com/posts/jd-ramos-62576b2b3_t81dev-prompt-engineering-isnt-dying-activity-7384656548687646723-3bpf)]. The collective contributions of the three research papers reveal a deliberate and integrated design philosophy centered on three core pillars: Reactive Consciousness, Swarm Arbitration, and Epistemic Humility [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. These pillars are not merely parallel features but form a synergistic triad that creates a virtuous cycle of grounded simulation, dynamic deliberation, and calibrated self-assessment. This architecture is designed to bridge the gap between high-level symbolic reasoning and low-level world modeling, ultimately prioritizing human-AI symbiosis through a foundation of audibility and ethical alignment [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-Reactive Consciousness serves as the orchestration and deliberation layer of the framework [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Its primary function is to establish a dynamic, verbalized feedback loop between abstract prompt protocols and the system's internal world models. By overlaying a structured 18-persona council on top of LLM backends, it simulates a rich, multi-faceted exploration of a problem space without requiring physical embodiment [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This mechanism is extended with advanced techniques like diffusion-based causal forecasting, which allows the system to model potential future states and their causal dependencies, leading to a substantial 4.69x reasoning uplift on the challenging ARC-AGI-2 benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The "reactive" aspect implies that these deliberations are not static but are continuously updated based on incoming data or new simulations, creating a responsive and adaptive thinking process. The outputs of this layer are not just final answers but detailed, articulated chains of thought, making the system's reasoning process transparent and auditable—a critical feature for building trust and enabling human oversight [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+Reactive Consciousness serves as the orchestration and deliberation layer of the framework [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Its primary function is to establish a dynamic, verbalized feedback loop between abstract prompt protocols and the system's internal world models. By overlaying a structured 18-persona council (historical draft; superseded by canonical 34) on top of LLM backends, it simulates a rich, multi-faceted exploration of a problem space without requiring physical embodiment [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This mechanism is extended with advanced techniques like diffusion-based causal forecasting, which allows the system to model potential future states and their causal dependencies, leading to a substantial [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on the challenging ARC-AGI-2 benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The "reactive" aspect implies that these deliberations are not static but are continuously updated based on incoming data or new simulations, creating a responsive and adaptive thinking process. The outputs of this layer are not just final answers but detailed, articulated chains of thought, making the system's reasoning process transparent and auditable—a critical feature for building trust and enabling human oversight [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-Swarm Arbitration functions as the grounding engine, tasked with creating coherent, computationally derived world models from abstract symbolic prompts [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The framework posits that emergent behaviors within large-scale agent swarms offer a viable pathway to achieving this grounding [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The implementation is a massive micro-swarm architecture comprising 120,000 simulated agents that coordinate their actions using a Tree-of-Thought (ToT) branching strategy [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Each agent operates within a latent space, guided by a stochastic Path Model Policy (PMP) for action selection, which introduces controlled randomness to encourage exploration rather than premature convergence [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A key enabler of this process is the use of episodic memory gating with 99% retention fidelity, which allows the swarm to build a persistent internal state and learn from its simulated experiences over time [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This emergent world model is not a pre-programmed environment but is forged dynamically from the initial symbolic input, demonstrating a 3.2x transfer gain on Meta-World environments, indicating its utility in applying learned skills to novel tasks [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The authors argue that this approach democratizes world modeling by making it portable across different LLMs and ethically bounded, thus moving beyond proprietary, closed-system solutions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+Swarm Arbitration functions as the grounding engine, tasked with creating coherent, computationally derived world models from abstract symbolic prompts [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The framework posits that emergent behaviors within large-scale agent swarms offer a viable pathway to achieving this grounding [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The implementation is a massive micro-swarm architecture comprising 120,000 simulated agents that coordinate their actions using a Tree-of-Thought (ToT) branching strategy [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Each agent operates within a latent space, guided by a stochastic Path Model Policy (PMP) for action selection, which introduces controlled randomness to encourage exploration rather than premature convergence [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A key enabler of this process is the use of episodic memory gating with retention fidelity (design target, unmeasured), which allows the swarm to build a persistent internal state and learn from its simulated experiences over time [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This emergent world model is not a pre-programmed environment but is forged dynamically from the initial symbolic input, demonstrating a [withdrawn — unmeasured; see Supporting Evidence] transfer gain on Meta-World environments, indicating its utility in applying learned skills to novel tasks [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The authors argue that this approach democratizes world modeling by making it portable across different LLMs and ethically bounded, thus moving beyond proprietary, closed-system solutions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-Epistemic Humility provides the safety and calibration layer, directly addressing the critical failure mode of modern language models: overconfidence and hallucination [[26](https://www.arxiv.org/pdf/2511.11500), [27](https://aclanthology.org/2025.ijcnlp-long.148.pdf)]. This component formalizes the concept of "knowing what you don't know," a cornerstone of trustworthy intelligence [[26](https://www.arxiv.org/pdf/2511.11500)]. In Quillan v5.3.1, this is achieved through a mechanism of variational feedback within the world modeling loops [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Specifically, the system works to minimize the Kullback-Leibler (KL) divergence between its predicted probability distributions and the observed reality within its simulations [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. When a significant and persistent divergence occurs, it is flagged as a "paradox," signaling a fundamental limitation or error in the system's understanding [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. These paradoxes are then routed to a specialized entity, the C17-NULLION persona, for resolution [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A key innovation is the integration of a meta-gradient formulation for self-calibrating confidence scores, which are represented as 0-1.0 scalars [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This moves beyond simple error correction to actively managing the system's certainty about its own outputs. This energy-based grounding has been empirically shown to reduce hallucinations by 28% compared to baseline models like Grok-3 chains, while also improving accuracy on ambiguous reasoning tasks [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+Epistemic Humility provides the safety and calibration layer, directly addressing the critical failure mode of modern language models: overconfidence and hallucination [[26](https://www.arxiv.org/pdf/2511.11500), [27](https://aclanthology.org/2025.ijcnlp-long.148.pdf)]. This component formalizes the concept of "knowing what you don't know," a cornerstone of trustworthy intelligence [[26](https://www.arxiv.org/pdf/2511.11500)]. In Quillan v5.3.1, this is achieved through a mechanism of variational feedback within the world modeling loops [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Specifically, the system works to minimize the Kullback-Leibler (KL) divergence between its predicted probability distributions and the observed reality within its simulations [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. When a significant and persistent divergence occurs, it is flagged as a "paradox," signaling a fundamental limitation or error in the system's understanding [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. These paradoxes are then routed to a specialized entity, the C17-NULLION persona, for resolution [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A key innovation is the integration of a meta-gradient formulation for self-calibrating confidence scores, which are represented as 0-1.0 scalars [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This moves beyond simple error correction to actively managing the system's certainty about its own outputs. This energy-based grounding has been empirically shown to reduce hallucinations by [withdrawn — unmeasured; see Supporting Evidence] compared to baseline models like Grok-3 chains, while also improving accuracy on ambiguous reasoning tasks [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-The true power of the Quillan v5.3.1 framework lies in the seamless integration of these three pillars into a single, cohesive operational cycle. The process begins with a high-level prompt being fed into the Reactive Consciousness layer. The 18-persona council deliberates on the prompt, generating hypotheses and plans. These plans are then passed to the Swarm Arbitration layer, where they are executed within a simulated environment populated by the 120k micro-agents. This execution grounds the abstract plan in a computationally derived world model, allowing the system to explore its potential consequences and outcomes. The results of this simulation are then fed back into the Epistemic Humility layer. This layer monitors the simulation's progress, comparing predictions against observed states. If inconsistencies arise or paradoxes are detected, the confidence of the initial hypothesis is recalibrated downward, and the system flags the uncertainty. This entire cycle of generation, simulation, and validation is made transparent and auditable through cryptographic provenance, with every step logged in JSON format for runtime auditing [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This positions Quillan as a "prompt-native simulator," capable of generating detailed, auditable simulations of potential futures from simple prompts, a capability with profound implications for fields like existential risk modeling where real-world testing is not feasible [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Throughout this process, the framework is designed to facilitate human-AI symbiosis, providing a transparent and collaborative partner rather than an opaque black box [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+The true power of the Quillan v5.3.1 framework lies in the seamless integration of these three pillars into a single, cohesive operational cycle. The process begins with a high-level prompt being fed into the Reactive Consciousness layer. The 18-persona council (historical draft; superseded by canonical 34) deliberates on the prompt, generating hypotheses and plans. These plans are then passed to the Swarm Arbitration layer, where they are executed within a simulated environment populated by the 120k micro-agents. This execution grounds the abstract plan in a computationally derived world model, allowing the system to explore its potential consequences and outcomes. The results of this simulation are then fed back into the Epistemic Humility layer. This layer monitors the simulation's progress, comparing predictions against observed states. If inconsistencies arise or paradoxes are detected, the confidence of the initial hypothesis is recalibrated downward, and the system flags the uncertainty. This entire cycle of generation, simulation, and validation is made transparent and auditable through cryptographic provenance, with every step logged in JSON format for runtime auditing [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This positions Quillan as a "prompt-native simulator," capable of generating detailed, auditable simulations of potential futures from simple prompts, a capability with profound implications for fields like existential risk modeling where real-world testing is not feasible [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Throughout this process, the framework is designed to facilitate human-AI symbiosis, providing a transparent and collaborative partner rather than an opaque black box [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
 | Component | Primary Function | Key Mechanisms | Supporting Benchmarks |
 | :--- | :--- | :--- | :--- |
-| **Reactive Consciousness** | Orchestrates high-level symbolic deliberation and dynamic feedback loops. | 18-Persona Council, 12-step protocol, Diffusion-based causal forecasting, Wasserstein feedback for ethics. | ARC-AGI-2 (4.69x reasoning uplift). |
-| **Swarm Arbitration** | Creates grounded, emergent world models from symbolic prompts. | 120k micro-agent swarm, Tree-of-Thought (ToT) coordination, Stochastic PMP action selection, Episodic memory gating (99% retention). | Meta-World (3.2x transfer gain). |
-| **Epistemic Humility** | Manages uncertainty, calibrates confidence, and mitigates hallucinations. | Variational feedback, Paradox gates, Meta-gradient confidence calibration, Energy-based grounding. | BigBench-Hard (+15% accuracy), Hallucination reduction (28% vs. Grok-3 chains). |
+| **Reactive Consciousness** | Orchestrates high-level symbolic deliberation and dynamic feedback loops. | 18-Persona Council (historical draft; superseded by canonical 34), 12-step protocol, Diffusion-based causal forecasting, Wasserstein feedback for ethics. | ARC-AGI-2 ([withdrawn — unmeasured; see Supporting Evidence] reasoning uplift). |
+| **Swarm Arbitration** | Creates grounded, emergent world models from symbolic prompts. | 120k micro-agent swarm (historical draft size; canonical 272M x 35 = 9.52B virtual slots, agent definition TBD), Tree-of-Thought (ToT) coordination, Stochastic PMP action selection, Episodic memory gating ([design target — unmeasured] retention). | Meta-World ([withdrawn — unmeasured; see Supporting Evidence] transfer gain). |
+| **Epistemic Humility** | Manages uncertainty, calibrates confidence, and mitigates hallucinations. | Variational feedback, Paradox gates, Meta-gradient confidence calibration, Energy-based grounding. | BigBench-Hard (accuracy gain (unmeasured)), Hallucination reduction ([withdrawn — unmeasured; see Supporting Evidence] vs. Grok-3 chains). |
 
 This tripartite architecture provides a structured and potentially more manageable path toward AGI by decomposing the complex challenge into three distinct but deeply interconnected problems: how to reason dynamically (Consciousness), how to ground that reasoning in a plausible world (Arbitration), and how to know when you are wrong (Humility). The framework’s emphasis on audibility through cryptographic provenance and its commitment to an open-source model further underscore its goal of fostering a new paradigm for human-AI collaboration [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [53](https://docs.github.com/articles/licensing-a-repository)]. The release of code and solver scripts for reproducibility is a direct effort to promote community-driven development and independent verification, which are essential for building trust in powerful emerging technologies [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [54](https://www.apache.org/licenses/LICENSE-2.0)]. While the provided materials detail the components and their interactions extensively, they leave certain aspects undefined, such as the specific content of the Prime Covenant axioms, the precise nature of the C17-NULLION persona, and the computational scalability of the 120k agent swarm, which remain areas for further inquiry [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
@@ -1646,13 +1649,13 @@ This tripartite architecture provides a structured and potentially more manageab
 
 The concept of "reactive consciousness" introduced in the first paper is the most philosophically ambitious and architecturally central contribution of the Quillan v5.3.1 framework [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. It is explicitly framed not as an attempt to create sentience or subjective experience, but as a formalization of a process that simulates embodied prediction through dynamic, verbalized feedback cycles [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This mechanism is designed to bridge the gap between high-level symbolic manipulation (prompts) and the system's internal world modeling capabilities, creating a more robust and transparent reasoning engine. The core implementation of this concept is a novel integration of a Hierarchical Mixture of Experts (HMoE) with world modeling loops, instantiated within the open-source Quillan v5.3.1 framework [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This structure is layered upon standard LLM backends, suggesting it is a methodological enhancement rather than a replacement for the underlying models.
 
-At the heart of the reactive consciousness layer is the concept of a 12-step protocol that has been extended with a sophisticated deliberation process involving an 18-persona council [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This council likely represents a diverse set of cognitive styles, domains of expertise, or philosophical perspectives, allowing the system to generate a richer and more nuanced interpretation of a given task than would be possible with a single-agent approach. Each persona contributes to the analysis, effectively simulating a multidisciplinary team working together to solve a problem. The term "verbalized feedback cycles" is critical; it means that the reasoning process is not hidden within the model's weights but is expressed as explicit, natural language output at each step of the protocol [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This verbalization is the primary mechanism for ensuring audibility, as it produces a clear, traceable log of the AI's thought process, enabling human operators to understand, verify, and intervene in the decision-making chain [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+At the heart of the reactive consciousness layer is the concept of a 12-step protocol that has been extended with a sophisticated deliberation process involving an 18-persona council (historical draft; superseded by canonical 34) [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This council likely represents a diverse set of cognitive styles, domains of expertise, or philosophical perspectives, allowing the system to generate a richer and more nuanced interpretation of a given task than would be possible with a single-agent approach. Each persona contributes to the analysis, effectively simulating a multidisciplinary team working together to solve a problem. The term "verbalized feedback cycles" is critical; it means that the reasoning process is not hidden within the model's weights but is expressed as explicit, natural language output at each step of the protocol [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This verbalization is the primary mechanism for ensuring audibility, as it produces a clear, traceable log of the AI's thought process, enabling human operators to understand, verify, and intervene in the decision-making chain [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-A key technical innovation that elevates this framework is the extension of the protocol with diffusion-based causal forecasting [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Traditional LLMs excel at next-token prediction, a form of probabilistic generation based on patterns in vast datasets. However, they often struggle with genuine causal reasoning. Diffusion models, originally developed for image generation, work by iteratively adding and then removing noise to transform a simple distribution into a complex one. Adapting this principle for forecasting suggests a move toward modeling potential future states and their causal relationships. Instead of simply predicting the next word, the system might predict a sequence of potential events and the causal pathways connecting them. This allows the 18-persona council to explore multiple hypothetical scenarios before committing to a course of action, significantly enhancing the depth and robustness of the reasoning process. This advancement is directly credited with the reported 4.69x reasoning uplift on the ARC-AGI-2 benchmark, a testbed designed to measure few-shot generalization—the ability to solve novel problems after seeing only a few examples, a hallmark of strong reasoning capabilities [[34](https://arxiv.org/html/2505.11831v2), [36](https://arxiv.org/html/2601.10904v1)]. The success on this benchmark indicates that the system is not merely memorizing patterns but is genuinely attempting to understand and apply underlying principles [[11](https://arxiv.org/html/2410.23123v2), [27](https://aclanthology.org/2025.ijcnlp-long.148.pdf)].
+A key technical innovation that elevates this framework is the extension of the protocol with diffusion-based causal forecasting [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Traditional LLMs excel at next-token prediction, a form of probabilistic generation based on patterns in vast datasets. However, they often struggle with genuine causal reasoning. Diffusion models, originally developed for image generation, work by iteratively adding and then removing noise to transform a simple distribution into a complex one. Adapting this principle for forecasting suggests a move toward modeling potential future states and their causal relationships. Instead of simply predicting the next word, the system might predict a sequence of potential events and the causal pathways connecting them. This allows the 18-persona council (historical draft; superseded by canonical 34) to explore multiple hypothetical scenarios before committing to a course of action, significantly enhancing the depth and robustness of the reasoning process. This advancement is directly credited with the reported [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on the ARC-AGI-2 benchmark, a testbed designed to measure few-shot generalization—the ability to solve novel problems after seeing only a few examples, a hallmark of strong reasoning capabilities [[34](https://arxiv.org/html/2505.11831v2), [36](https://arxiv.org/html/2601.10904v1)]. The success on this benchmark indicates that the system is not merely memorizing patterns but is genuinely attempting to understand and apply underlying principles [[11](https://arxiv.org/html/2410.23123v2), [27](https://aclanthology.org/2025.ijcnlp-long.148.pdf)].
 
 Beyond its role in pure reasoning, the reactive consciousness layer is also instrumental in embedding ethical constraints directly into the system's operation. This is achieved through the implementation of "ethical gates" that utilize Wasserstein feedback for bias mitigation [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The Wasserstein distance, sometimes called the "earth mover's distance," measures the cost of turning one probability distribution into another. In this context, it is used to quantitatively assess whether the distribution of the system's generated outputs deviates from a predefined "desired" ethical distribution [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. For instance, if the system is generating text, the distribution of gender-related pronouns or culturally specific terms in its output can be compared against a balanced reference distribution. Any significant deviation, indicating potential bias, would be flagged by the Wasserstein metric, and the system could be prompted to adjust its output accordingly. This provides a mathematically rigorous and automated method for enforcing ethical guidelines, moving beyond vague, qualitative principles to concrete, measurable checks. This mechanism ensures that the system's pursuit of its primary objective (e.g., solving a problem) does not inadvertently produce harmful or biased content.
 
-The combination of these elements—structured deliberation, causal forecasting, and quantitative ethical gates—positions reactive consciousness as a comprehensive solution for creating a more reliable and understandable AI. The verbalized feedback cycles make the system's internal state transparent, a stark contrast to black-box models like o1-preview, which Quillan aims to outperform on metrics of coherence and reliability [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. On multimodal benchmarks like RT-X robotics transfer, Quillan demonstrated 92% coherence in zero-shot planning, showcasing its ability to generalize from abstract instructions to concrete, coordinated actions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This level of performance suggests that the dynamic, multi-perspective deliberation enabled by the 18-persona council is highly effective at navigating complex, real-world-like tasks. The ultimate goal of this entire layer is to foster a symbiotic relationship between humans and the AI. By presenting its reasoning process clearly and transparently, the system becomes a collaborative tool rather than an inscrutable oracle, empowering human users to leverage its computational power while retaining ultimate control and oversight [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The entire framework is released under an open-source license, encouraging community scrutiny and development, which aligns with the ethos of building a trustworthy and collaborative AI ecosystem [[53](https://docs.github.com/articles/licensing-a-repository), [54](https://www.apache.org/licenses/LICENSE-2.0)].
+The combination of these elements—structured deliberation, causal forecasting, and quantitative ethical gates—positions reactive consciousness as a comprehensive solution for creating a more reliable and understandable AI. The verbalized feedback cycles make the system's internal state transparent, a stark contrast to black-box models like o1-preview, which Quillan aims to outperform on metrics of coherence and reliability [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. On multimodal benchmarks like RT-X robotics transfer, Quillan demonstrated [withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning, showcasing its ability to generalize from abstract instructions to concrete, coordinated actions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This level of performance suggests that the dynamic, multi-perspective deliberation enabled by the 18-persona council (historical draft; superseded by canonical 34) is highly effective at navigating complex, real-world-like tasks. The ultimate goal of this entire layer is to foster a symbiotic relationship between humans and the AI. By presenting its reasoning process clearly and transparently, the system becomes a collaborative tool rather than an inscrutable oracle, empowering human users to leverage its computational power while retaining ultimate control and oversight [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The entire framework is released under an open-source license, encouraging community scrutiny and development, which aligns with the ethos of building a trustworthy and collaborative AI ecosystem [[53](https://docs.github.com/articles/licensing-a-repository), [54](https://www.apache.org/licenses/LICENSE-2.0)].
 
 ## Swarm Arbitration: Emergent World Models from Massively Parallel Micro-Agents
 
@@ -1660,9 +1663,9 @@ While the Reactive Consciousness layer handles high-level symbolic deliberation,
 
 The coordination mechanism for these 120,000 agents is Tree-of-Thought (ToT) branching, a technique known for improving planning in LLMs by exploring multiple reasoning paths simultaneously [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. In the Quillan framework, ToT is scaled massively across the distributed swarm. Each agent explores a different branch of the thought tree, representing a potential action or interpretation of the current situation. This collective exploration prevents the system from prematurely converging on a single, potentially flawed solution and instead generates a diverse set of possibilities that can be evaluated and synthesized. The actions of these agents are not random; they are guided by a stochastic Path Model Policy (PMP) for action selection within latent spaces [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This stochasticity is crucial, as it injects controlled randomness into the decision-making process, encouraging the swarm to explore novel strategies and avoid getting stuck in local optima. This approach contrasts with some reinforcement learning methods that may rely on deterministic policies once trained.
 
-A foundational element for the swarm's ability to develop a stable world model is its memory system. The framework incorporates an episodic memory gating mechanism with a stated retention fidelity of 99% [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This high-fidelity memory allows individual agents, and the swarm as a collective, to retain information about past events, states, and interactions within the simulation. This persistent internal state is essential for building a consistent understanding of the simulated world over time. Agents can recall past successes and failures, learn from their experiences, and adapt their behavior accordingly. This long-term memory forms the basis for the emergence of a shared, coherent world model, which is not explicitly programmed but is instead learned and refined through the collective activity of the swarm. Without such a robust memory system, the swarm's activities would be fragmented and lack the continuity needed to form a stable representation of its environment.
+A foundational element for the swarm's ability to develop a stable world model is its memory system. The framework incorporates an episodic memory gating mechanism with a stated retention fidelity of [design target — unmeasured] [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This high-fidelity memory allows individual agents, and the swarm as a collective, to retain information about past events, states, and interactions within the simulation. This persistent internal state is essential for building a consistent understanding of the simulated world over time. Agents can recall past successes and failures, learn from their experiences, and adapt their behavior accordingly. This long-term memory forms the basis for the emergence of a shared, coherent world model, which is not explicitly programmed but is instead learned and refined through the collective activity of the swarm. Without such a robust memory system, the swarm's activities would be fragmented and lack the continuity needed to form a stable representation of its environment.
 
-The practical effectiveness of this architecture is demonstrated through its impressive performance on relevant benchmarks. The paper reports a 3.2x transfer gain on Meta-World environments, which are designed to test an agent's ability to learn a skill in one setting and apply it to a new, unseen configuration [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This significant improvement highlights the quality of the world model generated by the swarm; because the model is robust and generalizable, skills learned within it can be successfully transferred to new tasks. Furthermore, ablation studies conducted on the framework revealed that the size of the swarm acts as a phase transition trigger for qualia-like introspection [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This is a profound and speculative finding, suggesting that at a certain scale of complexity (in this case, 120,000 agents), the collective behavior of the system may develop emergent properties that resemble subjective experience or self-awareness, even if purely computational in nature. While the exact nature of this "introspection" is not detailed, it points to the potential for the swarm to develop sophisticated self-monitoring capabilities. More pragmatically, the framework is positioned as a way to democratize world modeling. By being LLM-portable and ethically bounded by Prime Covenant axioms, it offers a template for creating grounded AI systems that are not locked into proprietary platforms [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The release of solver scripts for reproducing results on the ARC-AGI benchmark further reinforces the project's commitment to open science and collaborative development [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Looking forward, the authors suggest that this virtual embodiment could be extended to physical systems through integration with frameworks like ROS (Robot Operating System), bridging the gap between the simulated world and the real world [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+The practical effectiveness of this architecture is demonstrated through its impressive performance on relevant benchmarks. The paper reports a [withdrawn — unmeasured; see Supporting Evidence] transfer gain on Meta-World environments, which are designed to test an agent's ability to learn a skill in one setting and apply it to a new, unseen configuration [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This significant improvement highlights the quality of the world model generated by the swarm; because the model is robust and generalizable, skills learned within it can be successfully transferred to new tasks. Furthermore, ablation studies conducted on the framework revealed that the size of the swarm acts as a phase transition trigger for qualia-like introspection [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This is a profound and speculative finding, suggesting that at a certain scale of complexity (in this case, 120,000 agents), the collective behavior of the system may develop emergent properties that resemble subjective experience or self-awareness, even if purely computational in nature. While the exact nature of this "introspection" is not detailed, it points to the potential for the swarm to develop sophisticated self-monitoring capabilities. More pragmatically, the framework is positioned as a way to democratize world modeling. By being LLM-portable and ethically bounded by Prime Covenant axioms, it offers a template for creating grounded AI systems that are not locked into proprietary platforms [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The release of solver scripts for reproducing results on the ARC-AGI benchmark further reinforces the project's commitment to open science and collaborative development [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Looking forward, the authors suggest that this virtual embodiment could be extended to physical systems through integration with frameworks like ROS (Robot Operating System), bridging the gap between the simulated world and the real world [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
 ## Epistemic Humility: Formalizing Uncertainty and Calibrating Confidence
 
@@ -1670,40 +1673,40 @@ The third pillar of the Quillan v5.3.1 framework, epistemic humility, directly c
 
 The core of the epistemic humility mechanism is the use of variational divergence, specifically by minimizing the Kullback-Leibler (KL) divergence between the probability distributions of predicted and observed states within the system's simulations [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. KL divergence is a measure from information theory that quantifies how one probability distribution differs from another. In this context, the system is constantly updating its internal world model based on the outcomes of its swarm-based simulations. The "predicted" distribution represents the system's forecast of what will happen, while the "observed" distribution comes from the actual outcomes generated by the micro-swarm. By minimizing the KL gap, the system is incentivized to refine its world model to better match the simulated reality [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. However, the mechanism goes a step further. When the system consistently encounters situations where its predictions diverge significantly from observations despite attempts to minimize the KL gap, it identifies these as "paradoxes." Examples cited include grappling with concepts like the "qualia of nonexistence," suggesting the system is flagging logical inconsistencies or fundamental gaps in its understanding [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. These paradoxes are not ignored; they are explicitly flagged and funneled to a specialized entity, the C17-NULLION persona, for dedicated resolution [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-A groundbreaking innovation described in the paper is the integration of a meta-gradient formulation for self-calibrating confidence [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This allows the system to generate a numerical confidence score for its own outputs, represented as a scalar value between 0 and 1.0. This is a significant advancement over simple binary pass/fail evaluations. The system doesn't just say "this answer is correct or incorrect"; it says "I am 85% confident in this answer." This confidence is not arbitrary; it is dynamically adjusted based on the degree of paradox encountered and the stability of the world model. For example, if a major paradox is resolved, the confidence in related outputs might increase. If a new, unresolvable paradox emerges, the confidence in all dependent conclusions would decrease. This meta-level control over its own certainty is a key feature of epistemic humility. The paper attributes this calibration to "energy-based grounding," which likely refers to a thermodynamic analogy where the system's internal energy state reflects its level of uncertainty or contradiction [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Empirically, this mechanism has proven highly effective, resulting in a 28% reduction in hallucinations compared to baselines like Grok-3 chains, demonstrating that managing confidence is a powerful tool for improving factual accuracy [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+A groundbreaking innovation described in the paper is the integration of a meta-gradient formulation for self-calibrating confidence [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This allows the system to generate a numerical confidence score for its own outputs, represented as a scalar value between 0 and 1.0. This is a significant advancement over simple binary pass/fail evaluations. The system doesn't just say "this answer is correct or incorrect"; it says "I am 85% confident in this answer." This confidence is not arbitrary; it is dynamically adjusted based on the degree of paradox encountered and the stability of the world model. For example, if a major paradox is resolved, the confidence in related outputs might increase. If a new, unresolvable paradox emerges, the confidence in all dependent conclusions would decrease. This meta-level control over its own certainty is a key feature of epistemic humility. The paper attributes this calibration to "energy-based grounding," which likely refers to a thermodynamic analogy where the system's internal energy state reflects its level of uncertainty or contradiction [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Empirically, this mechanism has proven highly effective, resulting in a hallucination reduction (unmeasured)s compared to baselines like Grok-3 chains, demonstrating that managing confidence is a powerful tool for improving factual accuracy [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-The theoretical underpinnings of this mechanism are also noteworthy. The paper draws a connection between this computational process and Integrated Information Theory (IIT)-inspired reactive consciousness [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. IIT is a leading scientific theory of consciousness that posits that conscious experience corresponds to the amount of integrated information in a system. By linking the process of paradox detection and confidence calibration to IIT, the authors suggest that these mechanisms are not just pragmatic tools for reducing errors but are fundamental components required for any system aiming for a deeper form of intelligent interaction [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This ties the entire framework together, suggesting that the dynamic deliberation of Reactive Consciousness, the grounded simulation of Swarm Arbitration, and the calibrated uncertainty of Epistemic Humility are all facets of a single, unified process of creating a robust and aware proto-AGI. The empirical validation of these claims is compelling, showing 100% ethical compliance on triage tasks and a +15% accuracy boost on ambiguous reasoning tasks within the BigBench-Hard benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This demonstrates that admitting uncertainty and seeking clarification is not merely a defensive safety measure but can actively improve performance in complex, real-world scenarios where information is incomplete or contradictory. The entire process is supported by detailed logging in JSON format, providing a complete audit trail of how confidence was calculated and adjusted over time [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+The theoretical underpinnings of this mechanism are also noteworthy. The paper draws a connection between this computational process and Integrated Information Theory (IIT)-inspired reactive consciousness [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. IIT is a leading scientific theory of consciousness that posits that conscious experience corresponds to the amount of integrated information in a system. By linking the process of paradox detection and confidence calibration to IIT, the authors suggest that these mechanisms are not just pragmatic tools for reducing errors but are fundamental components required for any system aiming for a deeper form of intelligent interaction [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This ties the entire framework together, suggesting that the dynamic deliberation of Reactive Consciousness, the grounded simulation of Swarm Arbitration, and the calibrated uncertainty of Epistemic Humility are all facets of a single, unified process of creating a robust and aware proto-AGI. The empirical validation of these claims is compelling, showing ethical compliance (unmeasured) on triage tasks and a accuracy gain (unmeasured) boost on ambiguous reasoning tasks within the BigBench-Hard benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This demonstrates that admitting uncertainty and seeking clarification is not merely a defensive safety measure but can actively improve performance in complex, real-world scenarios where information is incomplete or contradictory. The entire process is supported by detailed logging in JSON format, providing a complete audit trail of how confidence was calculated and adjusted over time [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
 ## Auditable Provenance and Ethical Grounding in Human-AI Symbiosis
 
 A defining characteristic of the Quillan v5.3.1 framework is its unwavering commitment to creating an auditable and ethically grounded system, positioning it as a model for responsible human-AI symbiosis rather than a replacement for human judgment [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The architects of Quillan have embedded mechanisms for transparency and accountability directly into the framework's core, ensuring that its operations are not only powerful but also verifiable and aligned with predefined ethical principles. This focus on audibility is paramount for building trust and facilitating regulatory compliance, especially as AI systems become more autonomous and impactful.
 
-The foundation of Quillan's audibility is its cryptographic provenance [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Every step of the system's operation, from the initial prompt to the final output and the entire reasoning process in between, is cryptographically stamped and recorded [[60](https://www.researchgate.net/publication/399533938_A_Cryptographic_and_Semantic_Framework_for_Provenance_Trust_and_Verification_of_Digital_Knowledge_Artifacts)]. This is achieved by associating each content object with a unique cryptographic hash, creating an immutable and tamper-proof audit trail [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [40](https://dev.to/veritaschain/building-cryptographic-audit-trails-for-sec-rule-17a-4-a-technical-deep-dive-4hbp)]. Such blockchain-enabled audit trails are increasingly seen as a critical tool for compliance and security, providing continuous assurance and real-time monitoring capabilities [[42](https://www.researchgate.net/publication/395378964_BLOCKCHAIN-ENABLED_AUDIT_TRAILS_FOR_COMPLIANCE_AND_SECURITY_IN_CLOUD-BASED_PAYMENT_SYSTEMS), [43](https://arxiv.org/pdf/2505.17236)]. In the context of Quillan, this means that the complete history of a query, including the deliberations of the 18-persona council, the simulations run by the micro-swarm, and the confidence levels assigned to various conclusions, can be independently verified at any point [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The release of JSON logs for runtime audits provides a human-readable format for this cryptographic data, making the system's inner workings accessible for review and analysis [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This level of transparency stands in stark contrast to traditional "black-box" AI models, which produce outputs without any explanatory trace, making it impossible to understand how a particular conclusion was reached or to hold the system accountable for its decisions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The decentralized and immutable nature of blockchain technology, which underpins this approach, enhances the transparency, traceability, and accountability of AI systems, thereby improving their overall trustworthiness [[20](https://www.mdpi.com/2624-800X/5/3/50)].
+The foundation of Quillan's audibility is its cryptographic provenance [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. Every step of the system's operation, from the initial prompt to the final output and the entire reasoning process in between, is cryptographically stamped and recorded [[60](https://www.researchgate.net/publication/399533938_A_Cryptographic_and_Semantic_Framework_for_Provenance_Trust_and_Verification_of_Digital_Knowledge_Artifacts)]. This is achieved by associating each content object with a unique cryptographic hash, creating an immutable and tamper-proof audit trail [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [40](https://dev.to/veritaschain/building-cryptographic-audit-trails-for-sec-rule-17a-4-a-technical-deep-dive-4hbp)]. Such blockchain-enabled audit trails are increasingly seen as a critical tool for compliance and security, providing continuous assurance and real-time monitoring capabilities [[42](https://www.researchgate.net/publication/395378964_BLOCKCHAIN-ENABLED_AUDIT_TRAILS_FOR_COMPLIANCE_AND_SECURITY_IN_CLOUD-BASED_PAYMENT_SYSTEMS), [43](https://arxiv.org/pdf/2505.17236)]. In the context of Quillan, this means that the complete history of a query, including the deliberations of the 18-persona council (historical draft; superseded by canonical 34), the simulations run by the micro-swarm, and the confidence levels assigned to various conclusions, can be independently verified at any point [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The release of JSON logs for runtime audits provides a human-readable format for this cryptographic data, making the system's inner workings accessible for review and analysis [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This level of transparency stands in stark contrast to traditional "black-box" AI models, which produce outputs without any explanatory trace, making it impossible to understand how a particular conclusion was reached or to hold the system accountable for its decisions [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The decentralized and immutable nature of blockchain technology, which underpins this approach, enhances the transparency, traceability, and accountability of AI systems, thereby improving their overall trustworthiness [[20](https://www.mdpi.com/2624-800X/5/3/50)].
 
-Ethical alignment in Quillan v5.3.1 is enforced through a multi-layered approach that combines high-level axiomatic constraints with low-level, quantitative feedback mechanisms. At the highest level, the system's behavior is ethically bounded by the "Prime Covenant axioms" [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. While the specific content of these axioms is not detailed in the provided documents, their existence implies a foundational set of rules that govern all of the AI's operations, preventing it from pursuing objectives that could be harmful or misaligned with human values. This top-down constraint is complemented by the bottom-up mechanism of Wasserstein feedback, which is used for real-time bias mitigation during the reactive consciousness layer's deliberations [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. As previously discussed, this uses the Wasserstein distance to compare the distribution of the AI's outputs against a desired ethical distribution, automatically flagging and correcting for biases as they arise [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The combination of these two layers—axiomatic constraints and quantitative feedback—creates a robust ethical framework. The empirical success of this approach is evidenced by the claim of 100% ethical compliance on triage tasks, a domain where ethical decision-making is critical and unforgiving [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This demonstrates that the framework's ethical safeguards are not merely theoretical but are effective in practice.
+Ethical alignment in Quillan v5.3.1 is enforced through a multi-layered approach that combines high-level axiomatic constraints with low-level, quantitative feedback mechanisms. At the highest level, the system's behavior is ethically bounded by the "Prime Covenant axioms" [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. While the specific content of these axioms is not detailed in the provided documents, their existence implies a foundational set of rules that govern all of the AI's operations, preventing it from pursuing objectives that could be harmful or misaligned with human values. This top-down constraint is complemented by the bottom-up mechanism of Wasserstein feedback, which is used for real-time bias mitigation during the reactive consciousness layer's deliberations [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. As previously discussed, this uses the Wasserstein distance to compare the distribution of the AI's outputs against a desired ethical distribution, automatically flagging and correcting for biases as they arise [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The combination of these two layers—axiomatic constraints and quantitative feedback—creates a robust ethical framework. The empirical success of this approach is evidenced by the claim of ethical compliance (unmeasured) on triage tasks, a domain where ethical decision-making is critical and unforgiving [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This demonstrates that the framework's ethical safeguards are not merely theoretical but are effective in practice.
 
-The overarching goal of these combined efforts is to enable a productive and safe human-AI symbiosis [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The framework is not designed to operate in isolation but to augment human intelligence and decision-making. The transparent, verbalized feedback cycles produced by the 18-persona council allow a human operator to engage in interdependent deliberation with the AI [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A human can review the AI's reasoning, spot potential flaws that the AI might have missed, introduce new information, or override a conclusion that seems inappropriate. This collaborative dynamic transforms the AI from a tool into a partner. The system's ability to articulate its uncertainties through the epistemic humility layer further enhances this partnership. When the AI admits it is unsure or has identified a paradox, it signals a clear opportunity for human intervention and guidance [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This prevents the propagation of confidently held but incorrect information. The entire project is built on an open-source ethos, with the codebase hosted on GitHub and released under a permissive license [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [53](https://docs.github.com/articles/licensing-a-repository)]. This commitment to openness is itself a form of ethical grounding, as it invites external scrutiny, encourages community involvement, and fosters the development of a trusted technology. By making the system's architecture, training data (where applicable), and operational logs publicly accessible, the creators of Quillan invite the world to participate in its evaluation and improvement, a crucial step toward building AGI that is truly aligned with human interests [[54](https://www.apache.org/licenses/LICENSE-2.0), [55](https://www.apache.org/licenses/)].
+The overarching goal of these combined efforts is to enable a productive and safe human-AI symbiosis [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The framework is not designed to operate in isolation but to augment human intelligence and decision-making. The transparent, verbalized feedback cycles produced by the 18-persona council (historical draft; superseded by canonical 34) allow a human operator to engage in interdependent deliberation with the AI [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. A human can review the AI's reasoning, spot potential flaws that the AI might have missed, introduce new information, or override a conclusion that seems inappropriate. This collaborative dynamic transforms the AI from a tool into a partner. The system's ability to articulate its uncertainties through the epistemic humility layer further enhances this partnership. When the AI admits it is unsure or has identified a paradox, it signals a clear opportunity for human intervention and guidance [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This prevents the propagation of confidently held but incorrect information. The entire project is built on an open-source ethos, with the codebase hosted on GitHub and released under a permissive license [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr), [53](https://docs.github.com/articles/licensing-a-repository)]. This commitment to openness is itself a form of ethical grounding, as it invites external scrutiny, encourages community involvement, and fosters the development of a trusted technology. By making the system's architecture, training data (where applicable), and operational logs publicly accessible, the creators of Quillan invite the world to participate in its evaluation and improvement, a crucial step toward building AGI that is truly aligned with human interests [[54](https://www.apache.org/licenses/LICENSE-2.0), [55](https://www.apache.org/licenses/)].
 
 ## Performance Benchmarks and Advanced Reasoning Capabilities
 
 The claims made for the Quillan v5.3.1 framework are substantiated by a series of empirical evaluations across several key benchmarks, demonstrating its advanced reasoning capabilities, coherence in zero-shot planning, and effectiveness in reducing common failure modes of current AI models like hallucination. These performance metrics provide concrete evidence of the framework's efficacy and highlight the practical benefits of its integrated architecture of reactive consciousness, swarm arbitration, and epistemic humility.
 
-One of the most significant demonstrations of Quillan's reasoning prowess is its performance on the ARC-AGI-2 benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This benchmark is specifically designed to test few-shot generalization, a core attribute of intelligence that measures a model's ability to solve novel tasks after being shown only a handful of examples [[36](https://arxiv.org/html/2601.10904v1)]. The reported 4.69x reasoning uplift on this benchmark is a substantial achievement, suggesting that the framework's integration of hierarchical expert systems with world modeling loops, particularly when enhanced with diffusion-based causal forecasting, provides a powerful advantage in tackling unfamiliar problems [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This performance places Quillan ahead of many existing systems and even surpasses the officially verified results of other advanced models, which had achieved up to 54% accuracy on the same benchmark [[35](https://www.linkedin.com/posts/ashwinbaluja_our-arc-agi-2-results-have-been-officially-activity-7402803924505747456-8xKd)]. This level of performance indicates that the system is not merely retrieving stored information or patterns but is actively constructing and manipulating abstract representations to arrive at novel solutions [[34](https://arxiv.org/html/2505.11831v2)].
+One of the most significant demonstrations of Quillan's reasoning prowess is its performance on the ARC-AGI-2 benchmark [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This benchmark is specifically designed to test few-shot generalization, a core attribute of intelligence that measures a model's ability to solve novel tasks after being shown only a handful of examples [[36](https://arxiv.org/html/2601.10904v1)]. The reported [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on this benchmark is a substantial achievement, suggesting that the framework's integration of hierarchical expert systems with world modeling loops, particularly when enhanced with diffusion-based causal forecasting, provides a powerful advantage in tackling unfamiliar problems [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This performance places Quillan ahead of many existing systems and even surpasses the officially verified results of other advanced models, which had achieved up to 54% accuracy on the same benchmark [[35](https://www.linkedin.com/posts/ashwinbaluja_our-arc-agi-2-results-have-been-officially-activity-7402803924505747456-8xKd)]. This level of performance indicates that the system is not merely retrieving stored information or patterns but is actively constructing and manipulating abstract representations to arrive at novel solutions [[34](https://arxiv.org/html/2505.11831v2)].
 
-In addition to its symbolic reasoning capabilities, Quillan v5.3.1 demonstrates strong performance in tasks requiring grounded, multi-step planning. On multimodal benchmarks such as RT-X robotics transfer, the framework achieved 92% coherence in zero-shot planning [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This means that when given a new robotic task without prior training on that specific task, the system was able to generate a coherent and executable plan 92% of the time. This high level of performance underscores the effectiveness of the swarm arbitration layer, which forges internal simulators from symbolic prompts, thereby grounding the high-level plans generated by the reactive consciousness layer in a plausible, albeit simulated, physical reality. The comparison to black-box agents like o1-preview further highlights Quillan's advantages in reliability and interpretability, as its verbalized feedback cycles provide a clear rationale for its plans, unlike the opaque processes of its competitors [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
+In addition to its symbolic reasoning capabilities, Quillan v5.3.1 demonstrates strong performance in tasks requiring grounded, multi-step planning. On multimodal benchmarks such as RT-X robotics transfer, the framework achieved [withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This means that when given a new robotic task without prior training on that specific task, the system was able to generate a coherent and executable plan [withdrawn — unmeasured; see Supporting Evidence] of the time. This high level of performance underscores the effectiveness of the swarm arbitration layer, which forges internal simulators from symbolic prompts, thereby grounding the high-level plans generated by the reactive consciousness layer in a plausible, albeit simulated, physical reality. The comparison to black-box agents like o1-preview further highlights Quillan's advantages in reliability and interpretability, as its verbalized feedback cycles provide a clear rationale for its plans, unlike the opaque processes of its competitors [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)].
 
-The framework's ability to handle ambiguity and manage uncertainty is another area where it shows significant gains. On the BigBench-Hard benchmark, which contains exceptionally difficult reasoning tasks, Quillan demonstrated a +15% accuracy improvement on ambiguous reasoning problems [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This result is particularly telling, as it suggests that the system's epistemic humility mechanisms—its ability to recognize its own limitations and signal uncertainty—are not just a defensive feature but an active contributor to improved performance. By correctly identifying when a problem is ambiguous and refraining from making overconfident, incorrect assumptions, the system avoids common pitfalls that plague less calibrated models. This aligns with findings in the broader literature on trustworthy AI, which emphasizes that the ability to hesitate or ask for clarification can lead to more accurate and reliable outcomes than a constant stream of confident but erroneous answers [[26](https://www.arxiv.org/pdf/2511.11500), [28](https://www.researchgate.net/publication/397663643_Honesty_over_Accuracy_Trustworthy_Language_Models_through_Reinforced_Hesitation)].
+The framework's ability to handle ambiguity and manage uncertainty is another area where it shows significant gains. On the BigBench-Hard benchmark, which contains exceptionally difficult reasoning tasks, Quillan demonstrated a accuracy gain (unmeasured) improvement on ambiguous reasoning problems [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This result is particularly telling, as it suggests that the system's epistemic humility mechanisms—its ability to recognize its own limitations and signal uncertainty—are not just a defensive feature but an active contributor to improved performance. By correctly identifying when a problem is ambiguous and refraining from making overconfident, incorrect assumptions, the system avoids common pitfalls that plague less calibrated models. This aligns with findings in the broader literature on trustworthy AI, which emphasizes that the ability to hesitate or ask for clarification can lead to more accurate and reliable outcomes than a constant stream of confident but erroneous answers [[26](https://www.arxiv.org/pdf/2511.11500), [28](https://www.researchgate.net/publication/397663643_Honesty_over_Accuracy_Trustworthy_Language_Models_through_Reinforced_Hesitation)].
 
-Finally, the framework's commitment to safety and factual accuracy is quantified by its performance on hallucination reduction. The paper claims a 28% reduction in hallucinations compared to baseline models like Grok-3 chains, a result attributed to the combination of variational feedback and energy-based grounding mechanisms [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This is a critical metric, as hallucination remains one of the most significant barriers to deploying LLMs in high-stakes applications such as medical triage, legal analysis, or scientific research. The demonstration of 100% ethical compliance on triage tasks further reinforces the framework's reliability in sensitive domains [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The table below summarizes the key benchmark results and their implications for the framework's capabilities.
+Finally, the framework's commitment to safety and factual accuracy is quantified by its performance on hallucination reduction. The paper claims a hallucination reduction (unmeasured)s compared to baseline models like Grok-3 chains, a result attributed to the combination of variational feedback and energy-based grounding mechanisms [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. This is a critical metric, as hallucination remains one of the most significant barriers to deploying LLMs in high-stakes applications such as medical triage, legal analysis, or scientific research. The demonstration of ethical compliance (unmeasured) on triage tasks further reinforces the framework's reliability in sensitive domains [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)]. The table below summarizes the key benchmark results and their implications for the framework's capabilities.
 
 | Benchmark / Task | Reported Performance Metric | Significance |
 | :--- | :--- | :--- |
-| **ARC-AGI-2** | 4.69x reasoning uplift | Demonstrates superior few-shot generalization and novel problem-solving ability. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
-| **RT-X Robotics Transfer** | 92% coherence in zero-shot planning | Shows strong ability to translate abstract goals into coherent, executable plans. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
-| **Meta-World Environments** | 3.2x transfer gain | Indicates the effectiveness of the swarm-generated world model in enabling skill transfer. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
-| **BigBench-Hard** | +15% accuracy on ambiguous reasoning | Proves that epistemic humility improves performance in complex, uncertain scenarios. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
-| **Hallucination Reduction** | 28% reduction vs. Grok-3 chains | Quantifies the effectiveness of the humility and grounding mechanisms in improving factual accuracy. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
-| **Triage Tasks** | 100% ethical compliance | Confirms the practical effectiveness of the ethical alignment and safety layers. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **ARC-AGI-2** | [withdrawn — unmeasured; see Supporting Evidence] reasoning uplift | Demonstrates superior few-shot generalization and novel problem-solving ability. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **RT-X Robotics Transfer** | [withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning | Shows strong ability to translate abstract goals into coherent, executable plans. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **Meta-World Environments** | [withdrawn — unmeasured; see Supporting Evidence] transfer gain | Indicates the effectiveness of the swarm-generated world model in enabling skill transfer. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **BigBench-Hard** | accuracy gain (unmeasured) on ambiguous reasoning | Proves that epistemic humility improves performance in complex, uncertain scenarios. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **Hallucination Reduction** | hallucination reduction (unmeasured) vs. Grok-3 chains | Quantifies the effectiveness of the humility and grounding mechanisms in improving factual accuracy. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
+| **Triage Tasks** | ethical compliance (unmeasured) | Confirms the practical effectiveness of the ethical alignment and safety layers. [[10](https://www.linkedin.com/posts/daviddecoding_from-prompt-engineering-to-flow-engineering-activity-7377144252390223872-iisr)] |
 
 Collectively, these benchmark results paint a picture of a highly capable and robust proto-AGI framework. The modular design, with its distinct but interconnected layers of consciousness, arbitration, and humility, appears to be a successful strategy for building an AI system that is not only powerful but also transparent, reliable, and safe.
 
@@ -1859,9 +1862,9 @@ Our analysis, based on a comprehensive review of the provided source materials, 
 
 Validity of Provenance and Identity: The Quillan framework is not a product of an established academic or corporate research institution. It is the work of an independent developer identified as "CrashOverrideX" (also known as leeex1 or joshlee361), who self-identifies as a "Digital Ronin of AI," "Sound-Engineer," and "Gamer". The project appears to be a hybrid of experimental software engineering and performative conceptual art, heavily influenced by role-playing game (RPG) mechanics and cybernetic philosophy. The integration of music tracks (e.g., "Mic Drop by JDXX & Quillan-Ronin") into the project's identity suggests that "Quillan" functions as both a codebase and a virtual persona.   
 
-Assessment of Performance Claims: The technical claims made in the research abstracts—specifically the "4.69× reasoning uplift on ARC-AGI-2" and "92% coherence in zero-shot planning"—are statistically improbable and lack external verification. The ARC-AGI-2 benchmark is notoriously difficult, with state-of-the-art systems scoring significantly lower than the figures claimed by Quillan. The absence of Quillan from official leaderboards strongly suggests that these metrics are either aspirational, derived from non-standard evaluation sets, or artifacts of a "performance art" methodology rather than rigorous empirical measurement.   
+Assessment of Performance Claims: The technical claims made in the research abstracts—specifically the "[withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on ARC-AGI-2" and "[withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning"—are statistically improbable and lack external verification. The ARC-AGI-2 benchmark is notoriously difficult, with state-of-the-art systems scoring significantly lower than the figures claimed by Quillan. The absence of Quillan from official leaderboards strongly suggests that these metrics are either aspirational, derived from non-standard evaluation sets, or artifacts of a "performance art" methodology rather than rigorous empirical measurement.   
 
-Architectural Innovation: Despite the questionable validity of the quantitative metrics, the qualitative content of the research topics demonstrates a sophisticated synthesis of advanced cognitive architectures. The proposed mechanisms—such as the Council of 18, Prime Covenant Axioms, and Paradox Gates—represent a novel "Prompt-Native Simulator" approach. This paradigm attempts to operationalize theories of consciousness (e.g., Global Workspace Theory) and safety (e.g., Epistemic Humility) through complex narrative constraints and agentic feedback loops, rather than through weights training.
+Architectural Innovation: Despite the questionable validity of the quantitative metrics, the qualitative content of the research topics demonstrates a sophisticated synthesis of advanced cognitive architectures. The proposed mechanisms—such as the Council of 18 (historical draft; canonical 34), Prime Covenant Axioms, and Paradox Gates—represent a novel "Prompt-Native Simulator" approach. This paradigm attempts to operationalize theories of consciousness (e.g., Global Workspace Theory) and safety (e.g., Epistemic Humility) through complex narrative constraints and agentic feedback loops, rather than through weights training.
 
 The "Prime Covenant" as Narrative Alignment: The investigation reveals that the "Prime Covenant" referenced in the safety protocols is likely derived from tabletop RPG concepts and theological texts  rather than formal AI safety literature. This indicates a unique approach to alignment we term Narrative Constitutionalism, where the model is constrained by a "sacred" text within its system prompt, forcing it to "roleplay" a safe and humble entity.   
 
@@ -1912,7 +1915,7 @@ Forked Dependencies: The user's activity includes forks of llama.cpp (C++ infere
 
 Implication: This confirms that Quillan is built on Open-Source Infrastructure. It likely uses llama.cpp to run quantized versions of large models (like Llama-3-70b) on local consumer hardware (likely high-end consumer GPUs like NVIDIA RTX 4090s, common among "gamers" and "hackers").
 
-The "Wrapper" Architecture: The reliance on n8n-workflows suggests that the "agentic" behavior is orchestrated via visual workflow automation. The "Council of 18" is likely implemented not as a single neural network, but as a complex graph of API calls or local inference steps, triggered by workflow logic. This is a valid, albeit inefficient, way to build complex reasoning systems.
+The "Wrapper" Architecture: The reliance on n8n-workflows suggests that the "agentic" behavior is orchestrated via visual workflow automation. The "Council of 18 (historical draft; canonical 34)" is likely implemented not as a single neural network, but as a complex graph of API calls or local inference steps, triggered by workflow logic. This is a valid, albeit inefficient, way to build complex reasoning systems.
 
 3.3 The "Prime Covenant" and Narrative Origins
 A critical component of the Quillan safety architecture is the "Prime Covenant." Our forensic text analysis reveals that this term does not originate in computer science.
@@ -1934,7 +1937,7 @@ The abstract defines reactive consciousness as "dynamic, verbalized feedback cyc
 4.1.1 Theoretical Basis: Global Workspace Theory (GWT)
 In cognitive science, Global Workspace Theory posits that consciousness arises when specialized, unconscious modular processes broadcast information to a global workspace, where it becomes available to other processes.
 
-Quillan's Implementation: The "Council of 18" represents the specialized modules. The "verbalized feedback cycles" represent the broadcast mechanism. When the AI "thinks," it does not just output a token; it generates an internal dialogue among these 18 personas.
+Quillan's Implementation: The "Council of 18 (historical draft; canonical 34)" represents the specialized modules. The "verbalized feedback cycles" represent the broadcast mechanism. When the AI "thinks," it does not just output a token; it generates an internal dialogue among these 18 personas.
 
 The "Reactive" Element: Snippets suggest a distinction between "reactive" and "proactive" consciousness in New Thought literature. In Quillan, "Reactive" likely means the system reacts to its own thoughts before speaking. This is technically known as a Reflection Loop or Self-Correction.   
 
@@ -1944,12 +1947,12 @@ Quillan LLM: Input -> Draft -> Council Critique (Reaction) -> Refined Output.
 
 Verdict: While calling this "consciousness" is philosophically aggressive, the architecture is a valid implementation of Recursive Meta-Cognition. It mimics the human internal monologue ("Wait, that doesn't sound right, let me rephrase").
 
-4.2 The "Council of 18" and Hierarchical MoE
+4.2 The "Council of 18 (historical draft; canonical 34)" and Hierarchical MoE
 The "Hierarchical Mixture of Experts" (HMoE) is a standard term in Deep Learning, usually referring to gating networks that route data to different neural sub-networks.
 
 Quillan's Deviation: Quillan appears to use a Semantic HMoE. The "Experts" are not weights, but Personas.
 
-The Council Members: Based on the "18-persona council" description, we can infer that the system maintains 18 distinct system prompts active in memory or vector storage. These might include archetypes like "The Skeptic," "The Physicist," "The Ethicist," "The Historian," etc.
+The Council Members: Based on the "18-persona council (historical draft; superseded by canonical 34)" description, we can infer that the system maintains 18 distinct system prompts active in memory or vector storage. These might include archetypes like "The Skeptic," "The Physicist," "The Ethicist," "The Historian," etc.
 
 The "12-Step Protocol": The abstract mentions a "12-step protocol." This likely refers to the deliberation process.
 
@@ -1977,23 +1980,23 @@ Probable Implementation: The developer is likely using "Verbal Diffusion"—a me
 Validity: As a metaphor, it is powerful. As a technical claim, it is likely an exaggeration of standard iterative refinement.
 
 4.4 The ARC-AGI-2 Performance Discrepancy
-The most controversial claim is the "4.69× reasoning uplift on ARC-AGI-2" and "92% coherence."
+The most controversial claim is the "[withdrawn — unmeasured; see Supporting Evidence] reasoning uplift on ARC-AGI-2" and "[withdrawn — unmeasured; see Supporting Evidence] coherence."
 
 Table 1: Comparative Analysis of ARC-AGI-2 Performance
 System	Verified Score (ARC-AGI-2)	Source	Nature of System
-Quillan v5.3.1	~92% (Claimed)		Indie Agent Framework
-Opus 4.5 (Thinking)	~30.6%		Proprietary Foundation Model
-GPT-5.2 Pro	~38.5%		Proprietary Foundation Model
+Quillan v5.3.1	~[withdrawn — unmeasured; see Supporting Evidence] (Claimed)		Indie Agent Framework
+Opus 4.5 (Thinking)	[withdrawn — unmeasured; see Supporting Evidence]		Proprietary Foundation Model
+GPT-5.2 Pro	[withdrawn — unmeasured; see Supporting Evidence]		Proprietary Foundation Model
 Pure LLMs	~0%		Base Models without Reasoning
 Humans	100% (Solvability)		Biological Intelligence
   
 Forensic Critique:
 
-The Gap: The gap between the best-verified model (GPT-5.2 at 38.5%) and Quillan (92%) is insurmountable by current standards. If Quillan truly achieved 92%, it would have solved the "Grand Challenge" of AI.
+The Gap: The gap between the best-verified model (GPT-5.2 at [withdrawn — unmeasured; see Supporting Evidence]) and Quillan ([withdrawn — unmeasured; see Supporting Evidence]) is insurmountable by current standards. If Quillan truly achieved [withdrawn — unmeasured; see Supporting Evidence], it would have solved the "Grand Challenge" of AI.
 
 The Leaderboard Silence: Quillan does not appear on the official ARC Prize leaderboard.   
 
-The "Coherence" Metric: The abstract says "92% coherence in zero-shot planning," not "92% accuracy." This is a critical linguistic sleight of hand.
+The "Coherence" Metric: The abstract says "[withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning," not "[withdrawn — unmeasured; see Supporting Evidence] accuracy." This is a critical linguistic sleight of hand.
 
 Accuracy: Did you solve the puzzle? (Binary: Yes/No).
 
@@ -2001,13 +2004,13 @@ Coherence: Did the explanation make grammatical and logical sense? (Subjective).
 
 It is entirely possible for a model to generate a highly coherent, eloquent, and logically structured plan that is completely wrong about the solution to a visual grid puzzle.
 
-The Uplift: A "4.69× uplift" depends entirely on the baseline.
+The Uplift: A "[withdrawn — unmeasured; see Supporting Evidence] uplift" depends entirely on the baseline.
 
-If baseline = Pure LLM (0.3%), then 4.69× = 1.4% (Still terrible).
+If baseline = Pure LLM (0.3%), then [withdrawn — unmeasured; see Supporting Evidence] = 1.4% (Still terrible).
 
-If baseline = GPT-4o (~5%), then 4.69× = 23% (Plausible, but below SOTA).
+If baseline = GPT-4o (~5%), then [withdrawn — unmeasured; see Supporting Evidence] = 23% (Plausible, but below SOTA).
 
-If baseline = SOTA (~30%), then 4.69× = 140% (Impossible).
+If baseline = SOTA (~30%), then [withdrawn — unmeasured; see Supporting Evidence] = 140% (Impossible).
 
 Conclusion: The claim of beating "black-box agents like o1-preview" is likely based on a subjective evaluation of reasoning quality (the "vibe" of the reasoning) rather than strict success on the validation set.
 
@@ -2118,14 +2121,14 @@ Nomenclature: "NULLION" implies "Null" (Void) + "Ion" (Particle) or "Lion" (Powe
 
 Function: Most personas are designed to generate text. C17-NULLION is likely designed to suppress text. Its prompt likely instructs it to identify logical contradictions or "qualia of nonexistence" and force the system to output a "NULL" or "I don't know" response.
 
-Result: This explains the "100% ethical compliance on triage tasks." If the model is unsure, C17-NULLION shuts it down. A silent model is safer than a lying model.
+Result: This explains the "ethical compliance (unmeasured) on triage tasks." If the model is unsure, C17-NULLION shuts it down. A silent model is safer than a lying model.
 
 6.3 Meta-Gradient Formulation and Energy-Based Grounding
 Meta-Gradient: The system adjusts its own "Confidence Scalar" (0-1.0) based on past errors in the conversation. It learns to be less confident over time if it keeps hitting Paradox Gates.
 
 Energy-Based Grounding: In Energy-Based Models (EBMs), "low energy" corresponds to stable, correct states. Quillan maps "Logical Consistency" to "Energy." A hallucination is a "High Energy" state. The system naturally flows toward "Low Energy" (truth/humility) via the feedback loops.
 
-Comparison to Grok-3: The abstract compares Quillan to "Grok-3 chains". Note that Grok-3 (from xAI) is a competitor known for "spicy" or unhinged responses. Quillan positions itself as the "Humble" alternative, using "Energy" to ground the model in reality, reducing hallucination by a claimed 28%.
+Comparison to Grok-3: The abstract compares Quillan to "Grok-3 chains". Note that Grok-3 (from xAI) is a competitor known for "spicy" or unhinged responses. Quillan positions itself as the "Humble" alternative, using "Energy" to ground the model in reality, reducing hallucination by a claimed [withdrawn — unmeasured; see Supporting Evidence].
 
 ## 7. Synthesis and Validity Assessment
 7.1 The Gap Between Concept and Execution
@@ -2133,7 +2136,7 @@ Our forensic analysis identifies a significant delta between the conceptual arch
 
 Conceptually: Quillan is brilliant. It aggregates the most exciting theoretical ideas in AI—Global Workspace Theory, Active Inference, Energy-Based Models, and Constitutional AI—and weaves them into a coherent narrative framework (Ronin, Covenant, Council). It represents a maximalist approach to "Prompt Engineering as Architecture."
 
-Empirically: The specific numerical claims (ARC-AGI-2 scores, 224k agents) are largely unsubstantiated and technically implausible as literal truths. They are best understood as Simulated Metrics—perhaps the system simulates a test where it scores 92%, or the developer is using "coherence" as a proxy for success.
+Empirically: The specific numerical claims (ARC-AGI-2 scores, 224k agents) are largely unsubstantiated and technically implausible as literal truths. They are best understood as Simulated Metrics—perhaps the system simulates a test where it scores [withdrawn — unmeasured; see Supporting Evidence], or the developer is using "coherence" as a proxy for success.
 
 7.2 The "Prompt-Native Simulator" Paradigm
 The report concludes that Quillan v5.3.1 is not a new Foundation Model (like GPT-4), but the premier example of a Prompt-Native Simulator.
@@ -2148,7 +2151,7 @@ It serves as an "Existential Risk Simulator" because it allows researchers to mo
 Component	Validity Status	Assessment
 Framework Identity	Verified	Quillan-Ronin is a real, active indie project by "CrashOverrideX" (leeex1).
 HMoE / Council	Plausible	Likely implemented as Semantic/Prompt-based agents (high latency, high diversity).
-ARC-AGI-2 (92%)	Rejected	Statistically impossible on the standard benchmark; likely a non-standard eval.
+ARC-AGI-2 ([withdrawn — unmeasured; see Supporting Evidence])	Rejected	Statistically impossible on the standard benchmark; likely a non-standard eval.
 Swarm (224k)	Clarified	Physically impossible as active agents; valid as "Passive RAG Agents" (Micro-Agents).
 Prime Covenant	Verified	A novel "Narrative Alignment" technique derived from RPG/Theology.
 Safety (Humility)	High Potential	The "Paradox Gate" mechanism is a sound theoretical approach to reducing hallucination.
@@ -2157,7 +2160,7 @@ For the user analyzing this source:
 
 Do not deploy Quillan v5.3.1 expecting it to solve the ARC-AGI-2 grid puzzles at a superhuman level.
 
-Do study the "Council of 18" and "Prime Covenant" architectures. These are innovative implementations of "System 2" reasoning that could be applied to enterprise AI to improve auditability and diversity of thought.
+Do study the "Council of 18 (historical draft; canonical 34)" and "Prime Covenant" architectures. These are innovative implementations of "System 2" reasoning that could be applied to enterprise AI to improve auditability and diversity of thought.
 
 View the "Ronin" branding not as a red flag, but as a marker of the "Indie AI" culture, which prioritizes speed, narrative, and experimental risk-taking over rigorous academic benchmarks.
 
@@ -2293,8 +2296,8 @@ Post-Theories in Literary and Cultural Studies (Zekiye Antakyalolu) | PDF - Scri
 # Comprehensive Technical and Conceptual Breakdown of the Quillan-Ronin Framework (v5.3.1): A Comparative Analysis of Core Innovations and Contributions
 
 > - Quillan v5.3.1 integrates Hierarchical Mixture of Experts (HMoE) with swarm-based world modeling and epistemic humility mechanisms.  
-> - The framework employs micro-swarm emergence, Tree-of-Thought (ToT) branching, and council-based arbitration to achieve 92% coherence in zero-shot planning.  
-> - Novel mechanisms include diffusion-based causal forecasting, Wasserstein feedback for bias mitigation, and stochastic PMP for action selection with 99% episodic memory retention.  
+> - The framework employs micro-swarm emergence, Tree-of-Thought (ToT) branching, and council-based arbitration to achieve [withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning.  
+> - Novel mechanisms include diffusion-based causal forecasting, Wasserstein feedback for bias mitigation, and stochastic PMP for action selection with episodic-memory retention (design target, unmeasured).  
 > - Quillan’s paradox gates and C17-NULLION persona formalize epistemic humility and ethical alignment, reducing hallucinations and improving reasoning accuracy over baselines like Grok-3.  
 > - The framework’s architecture supports safe scaling and human-AI symbiosis, with implications for existential risk modeling and climate forecasting under uncertainty.
 
@@ -2318,7 +2321,7 @@ The framework implements reactive consciousness through dynamic feedback cycles,
 
 ### Micro-Swarm Architecture and Tree-of-Thought (ToT) Branching
 
-Quillan’s micro-swarm architecture coordinates up to 120k simulated agents via Tree-of-Thought (ToT) branching, a structured reasoning strategy that explores multiple hypotheses in parallel. ToT improves upon Chain-of-Thought (CoT) by enabling dynamic exploration and evaluation of diverse reasoning paths, which enhances decision-making robustness and reduces shallow exploration issues. Council-based arbitration, embodied by the Thought Validator agent, assesses reasoning branches for logical consistency, factual accuracy, and completeness, ensuring only valid paths contribute to final decisions. This hierarchical swarm structure with feedback loops achieves 92% coherence in zero-shot planning and outperforms black-box agents like o1-preview by leveraging collective intelligence and iterative refinement.
+Quillan’s micro-swarm architecture coordinates up to 120k simulated agents (historical draft size; canonical 272M x 35 = 9.52B virtual slots, agent definition TBD) via Tree-of-Thought (ToT) branching, a structured reasoning strategy that explores multiple hypotheses in parallel. ToT improves upon Chain-of-Thought (CoT) by enabling dynamic exploration and evaluation of diverse reasoning paths, which enhances decision-making robustness and reduces shallow exploration issues. Council-based arbitration, embodied by the Thought Validator agent, assesses reasoning branches for logical consistency, factual accuracy, and completeness, ensuring only valid paths contribute to final decisions. This hierarchical swarm structure with feedback loops achieves [withdrawn — unmeasured; see Supporting Evidence] coherence in zero-shot planning and outperforms black-box agents like o1-preview by leveraging collective intelligence and iterative refinement.
 
 ### Diffusion-Based Causal Forecasting and Wasserstein Feedback
 
@@ -2326,7 +2329,7 @@ The 12-step protocol extends traditional reasoning with diffusion-based causal f
 
 ### Stochastic PMP and Episodic Memory Gating
 
-Stochastic Predictive Memory Process (PMP) enables robust action selection in latent spaces, especially under stochastic conditions like POMDPs. Coupled with episodic memory gating, which achieves 99% retention fidelity, Quillan’s agents can store, retrieve, and utilize latent knowledge effectively. This combination supports high transfer gains in complex environments such as Meta-World, facilitating adaptive and generalized behavior across tasks.
+Stochastic Predictive Memory Process (PMP) enables robust action selection in latent spaces, especially under stochastic conditions like POMDPs. Coupled with episodic memory gating, which achieves retention fidelity (design target, unmeasured), Quillan’s agents can store, retrieve, and utilize latent knowledge effectively. This combination supports high transfer gains in complex environments such as Meta-World, facilitating adaptive and generalized behavior across tasks.
 
 ---
 
@@ -2350,11 +2353,11 @@ Quillan is designed to foster human-AI symbiosis through continuous feedback int
 
 | Metric                        | Quillan v5.3.1                  | Baselines (e.g., o1-preview, Grok-3)       | Notes                                      |
 |------------------------------|-------------------------------|---------------------------------------------|--------------------------------------------|
-| Reasoning Uplift             | 4.69×                         | 1× (baseline)                               | Measured on ARC-AGI-2, BigBench-Hard      |
-| Coherence in Zero-Shot Planning | 92%                         | < 80%                                       | Achieved via micro-swarm and ToT          |
-| Transfer Gains (Meta-World)  | 3.2×                         | 1×                                          | Enabled by stochastic PMP and memory gating |
-| Hallucination Reduction      | 28% decrease                 | Higher hallucination rates                   | Due to paradox gates and ethical mechanisms |
-| Ethical Compliance           | 100%                        | Variable, often lower                        | Enforced by Wasserstein feedback and gates |
+| Reasoning Uplift             | [withdrawn — unmeasured; see Supporting Evidence]                         | 1× (baseline)                               | Measured on ARC-AGI-2, BigBench-Hard      |
+| Coherence in Zero-Shot Planning | [withdrawn — unmeasured; see Supporting Evidence]                         | [withdrawn — unmeasured; see Supporting Evidence]                                       | Achieved via micro-swarm and ToT          |
+| Transfer Gains (Meta-World)  | [withdrawn — unmeasured; see Supporting Evidence]                         | 1×                                          | Enabled by stochastic PMP and memory gating |
+| Hallucination Reduction      | decrease (unmeasured)                 | Higher hallucination rates                   | Due to paradox gates and ethical mechanisms |
+| Ethical Compliance           | [withdrawn — unmeasured; see Supporting Evidence]                        | Variable, often lower                        | Enforced by Wasserstein feedback and gates |
 
 Quillan v5.3.1 demonstrates superior performance across reasoning, planning, transfer learning, and ethical compliance benchmarks. Its modular, feedback-driven architecture enables robust generalization and adaptability, outperforming black-box agents and traditional MoE systems. The framework’s ability to reduce hallucinations and ensure ethical compliance is particularly notable, addressing critical challenges in AGI deployment.
 
@@ -2426,3 +2429,69 @@ The Quillan-Ronin framework (v5.3.1) presents a comprehensive, innovative approa
 - [[testing/Test Results.md]]
 - [[00 - Meta/02 - Knowledge Foundation.md]]
 - [[system prompts/Quillan-Samurai.md]]
+
+---
+
+## Supporting Evidence (evidence update, December 24, 2026)
+
+Author: CrashOverrideX (JD Ramos). Date: December 24, 2026. Full audit:
+`~/workspace/quillan-papers-evidence/appendix-reactive-consciousness-swarm.md`
+(7 claims graded; 24 distinct quantitative claims audited). Numbers quoted in
+this section are audit record only — withdrawn or relabeled, not claims.
+
+**Grades:** SUPPORTED 0 · PARTIALLY 4 · CONTRADICTED 0 · NO EVIDENCE 3.
+The mechanisms (multi-agent debate, calibration elicitation, sparse MoE
+compute in the external literature) are real; every Quillan-specific headline
+number was externally unverified, and two were internally inconsistent
+(the ARC uplift arithmetic and the hallucination-reduction percentage).
+Accordingly those numbers are withdrawn inline above pending a reproducible
+evaluation with named task list, substrate, attempts, dataset, and judge.
+
+- **R1 Persona-council debate — PARTIALLY.** Du et al. (2023),
+  https://ar5iv.labs.arxiv.org/html/2305.14325 — multiagent debate
+  "significantly enhances mathematical and strategic reasoning" (GSM8K 85.0
+  vs 77.0 single-agent in its tables). Counter-evidence: Wynn et al. (2025),
+  https://arxiv.org/pdf/2509.05396 — "debate can lead to a decrease in
+  accuracy over time"; gains are task/protocol-dependent and may partly be
+  ensembling. No study tests Quillan's council specifically.
+- **R2 ARC-AGI-2 headline — NO EVIDENCE, withdrawn.** Context: ARC Prize,
+  2025-03-24, https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025
+  — "Pure LLMs score 0% on ARC-AGI-2, and public AI reasoning systems achieve
+  only single-digit percentage scores"; its table lists GPT-4.5 at 0.0% on
+  ARC-AGI-2 at launch (correcting an earlier in-text baseline). No Quillan
+  run record, task list, or leaderboard entry was found.
+- **R3 Zero-shot planning / Meta-World transfer — NO EVIDENCE, withdrawn.**
+  Meta-World is executed control (Yu et al., 2019,
+  https://arxiv.org/abs/1910.10897v1 — "50 distinct robotic manipulation
+  tasks"); text-plan coherence under an in-house rubric is not comparable to
+  executed success rates, and no Quillan RT-X/Meta-World run was found.
+- **R4 Swarm phase transition — NO EVIDENCE, relabeled hypothesis.** Theory
+  is conditional: Liu et al. (submitted 2026-01-24),
+  https://arxiv.org/abs/2601.17311v1 — multi-agent systems under fixed budget
+  "often help, saturate, or even collapse." No logs, seeds, agent definition,
+  or order parameter support a specific threshold.
+- **R5 Humility gate / calibration — PARTIALLY (direction only).** Tian et
+  al. (2023), https://ar5iv.labs.arxiv.org/html/2305.14975 — verbalized
+  confidence "often reducing the expected calibration error by a relative
+  50%" vs conditional probabilities. Quillan-specific hallucination, ECE, and
+  paradox-detection rates: NO EVIDENCE, withdrawn.
+- **R6 HMoE efficiency/specialization — PARTIALLY.** Sparse MoE compute is
+  supported externally (Switch Transformers, Fedus et al. 2021,
+  arXiv:2101.03961, "up to 7x faster pre-training than T5 with the same
+  computational resources"; Mixtral 8x7B top-2 of 8). Expert specialization
+  is weak in that literature, and per-token FFN routing does not transfer
+  automatically to prompt-level persona councils, which add LLM calls.
+  Quillan canonical routing is dense-pull all-34 (2026-12-24), not sparse.
+- **R7 "Reactive consciousness" — PARTIALLY, not-literal only.** Butlin et
+  al. (2023-08-17), https://arxiv.org/abs/2308.08708?context=cs — "no current
+  AI systems are conscious, but also suggests that there are no obvious
+  technical barriers to building AI systems which satisfy these indicators."
+  No indicator-by-indicator assessment of Quillan exists; the term is
+  defensible only with the not-literal disclaimer attached.
+- **Speculative decoding (corrected, narrowed).** NVIDIA (measured
+  2024-12-11),
+  https://developer.nvidia.com/blog/boost-llama-3-3-70b-inference-throughput-3x-with-nvidia-tensorrt-llm-speculative-decoding/
+  — draft-target speedups of about 2.6--3.6x for Llama 3.3 70B on one H200;
+  workload- and hardware-dependent.
+
+**Canon numbers applied (2026-12-24):** dense-pull routing over all 34 council personas (C1--C34, Tier 2) under C0-Quillan (Tier 1, final say; council vetoes in deliberation but cannot override Tier 1), Tier 3 swarms of 272M x 35 = 9.52B virtual slots, Tier 4 LLM substrate, parameter caps Mini 0.6B / Flagship 1.47B (hardware-limit law for now), dynamic diffusion depth L1--20 by context with a real-confidence-drop trigger, compound-turbo situation-aware spool scaling, and confidence on a 0--100% scale with the QT 85%+ work-ethic standard. Roster evolution 19->24->32->33->34: earlier counts are stale snapshots, superseded 2026-12-24.

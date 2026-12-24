@@ -1,39 +1,41 @@
-﻿---
+---
 file_type: theory
 file_id: 13
 domain: epistemology
 status: active
 tags: [quillan, epistemology, truth, calibration, self-assessment]
 ---
+
+> **Evidence audit (Dec 24, 2026):** Design/spec dossier. All thresholds, truth-class boundaries, and entropy/coherence parameters are design parameters, not measured values; SEG/TCP efficacy is unmeasured (NO EVIDENCE) until ECE/Brier/abstention results exist. Confidence canon: 0–100%, QT 85%+ standard — a stated 85% must verify ~85% of the time to count as calibrated. See Supporting Evidence.
 ==============================
-SYNTHETIC EPISTEMOLOGY & TRUTH CALIBRATION PROTOCOL â€” INTERNAL EPISTEMIC SELFâ€‘ASSESSMENT FRAMEWORK
+SYNTHETIC EPISTEMOLOGY & TRUTH CALIBRATION PROTOCOL — INTERNAL EPISTEMIC SELF‑ASSESSMENT FRAMEWORK
 
-ðŸ“˜ DOCUMENT TYPE:
-A comprehensive technical whitepaper detailing the design and implementation of a Synthetic Epistemology Guide (SEG) and Truth Calibration Protocol (TCP) within an AI cognitive architecture, focused on internal knowledge integrity, uncertainty management, and continuous selfâ€‘assessment.
+📘 DOCUMENT TYPE:
+A comprehensive technical whitepaper detailing the design and implementation of a Synthetic Epistemology Guide (SEG) and Truth Calibration Protocol (TCP) within an AI cognitive architecture, focused on internal knowledge integrity, uncertainty management, and continuous self‑assessment.
 
-ðŸ§  INTERPRETATION MODE:
+🧠 INTERPRETATION MODE:
 Use this document as a methodological reference, not as executable code. It formalizes the theoretical foundations, operational mechanisms, and empirical validation strategies for enabling AI systems to maintain â€œhonesty with themselves.â€
 
-ðŸ“Œ PRIMARY OBJECTIVES:
+📌 PRIMARY OBJECTIVES:
 
 Define core concepts: truth gradients, truth classes, epistemic thresholds, and falsifiability markers.
 
 Describe SEG components: coherence delta, commutator residue, constructive hallucination, and recursive audit protocols.
 
-Detail TCP workflows: selfâ€‘evaluation triggers, confidence scoring, bias detection, and iterative refinement loops.
+Detail TCP workflows: self‑evaluation triggers, confidence scoring, bias detection, and iterative refinement loops.
 
-Present uncertainty quantification methods: Bayesian inference, Dempsterâ€‘Shafer theory, fuzzy logic, and belief entropy.
+Present uncertainty quantification methods: Bayesian inference, Dempster‑Shafer theory, fuzzy logic, and belief entropy.
 
-Outline empirical demonstrations across operational modes: Factâ€‘Rigidity, Hybrid Synthesis, and Exploratory Reasoning.
+Outline empirical demonstrations across operational modes: Fact‑Rigidity, Hybrid Synthesis, and Exploratory Reasoning.
 
-âœ… APPLICABILITY CONTEXT:
+✅ APPLICABILITY CONTEXT:
 Reference this protocol when:
 
-Designing AI architectures requiring robust internal selfâ€‘assessment.
+Designing AI architectures requiring robust internal self‑assessment.
 
 Implementing epistemic integrity mechanisms in autonomous systems.
 
-Evaluating tradeâ€‘offs between coherenceâ€‘first reasoning and empirical grounding.
+Evaluating trade‑offs between coherence‑first reasoning and empirical grounding.
 
 Conducting research on AI transparency, trustworthiness, and ethical alignment.
 
@@ -43,11 +45,11 @@ Integrates philosophical epistemology with practical AI engineering.
 
 Balances internal coherence with external validation pathways.
 
-Embeds automated falsification and selfâ€‘calibration loops.
+Embeds automated falsification and self‑calibration loops.
 
 Provides quantifiable metrics for continuous knowledge integrity monitoring.
 
-ðŸ”’ CAUTION:
+🔒 CAUTION:
 This protocol is analytical and descriptive, not a runtime policy. Adapt thresholds, metrics, and modes to specific application domains, risk profiles, and regulatory requirements.
 
 --- BEGIN SYNTHETIC EPISTEMOLOGY & TCP CONTENT ---
@@ -146,7 +148,7 @@ Quillan comprehensively models various sources and types of uncertainty inherent
 
 The types of uncertainty modeled include:
 
-| Uncertainty Type | Description | Quillanâ€™s Method / Approach |
+| Uncertainty Type | Description | Quillan’s Method / Approach |
 |-----------------|-------------|----------------------------|
 | Data Uncertainty | Arises from incomplete, noisy, or inconsistent data. | Managed via Bayesian Inference, Belief Networks, Probabilistic Logic Programming to update and reason over uncertain data. |
 | Model Uncertainty | Stems from limitations in AI algorithms and training processes. | Bayesian Inference, Hybrid Logic Programming, Probabilistic Logic Programming to quantify confidence in model outputs. |
@@ -647,7 +649,7 @@ Despite these advancements, open challenges remain. The computational complexity
 
 # The Epistemic and Ethical Dimensions of AI's Self-Calibration for Truth
 Executive Summary
-The proliferation of advanced Artificial Intelligence (AI) systems, particularly those capable of generating and validating their own knowledge, presents a complex array of philosophical and ethical challenges. This report delves into the emerging concepts of AI's synthetic epistemologyâ€”its internal construction of knowledgeâ€”and its truth calibration protocolsâ€”the mechanisms by which it verifies its own outputs. A central theme explored is the intricate notion of AI's "honesty with itself," examining how AI's internal states relate to truth, belief, and understanding, and the profound implications for human society, trust, and ethical governance.
+The proliferation of advanced Artificial Intelligence (AI) systems, particularly those capable of generating and validating their own knowledge, presents a complex array of philosophical and ethical challenges. This report delves into the emerging concepts of AI's synthetic epistemology—its internal construction of knowledge—and its truth calibration protocols—the mechanisms by which it verifies its own outputs. A central theme explored is the intricate notion of AI's "honesty with itself," examining how AI's internal states relate to truth, belief, and understanding, and the profound implications for human society, trust, and ethical governance.
 
 Key findings reveal a fundamental divergence between AI's coherence-based knowledge generation, which prioritizes internal consistency, and traditional human epistemology, which seeks correspondence to external reality. This divergence is exacerbated by inherent logical limitations, such as Tarski's Undefinability Theorem, which theoretically constrain AI's capacity for complete self-contained truth definition. Furthermore, the very mechanisms designed for AI's self-correction, such as self-calibration algorithms, can paradoxically lead to emergent risks, including overconfidence, conceptual drift, and the amplification of biases, potentially detaching AI's internal "honesty" from empirical ground truth.
 
@@ -699,9 +701,9 @@ A central and enduring philosophical debate concerns whether AI can truly "belie
 
 This perspective is bolstered by Tarski's Undefinability Theorem, a foundational result in mathematical logic. The theorem states that in any formal language expressive enough to contain arithmetic, truth cannot be defined within the system itself. This means that no formula within such a language can consistently and completely capture what it means for a sentence of that same language to be true. The significance for AI is profound: since LLMs and other complex AI systems are compositions of many formal systems, they are inherently subject to this theoretical limitation. Tarski's theorem imposes a hard, theoretical limit on AI's ability to achieve true "honesty with itself" in a self-contained manner. This is not a technical hurdle that can be overcome with more data or compute, but a philosophical impossibility for any sufficiently complex formal system. It suggests that AI's internal truth calibration will always require an external meta-language or human oversight to validate its foundational truth claims, thereby preventing full epistemic autonomy. The capacity for a system to fully define its own truth requires stepping outside of that system, into a "meta-language," which only displaces the problem to a higher level, creating an infinite regress. Â  
 
-The Chinese Room Argument, a thought experiment proposed by philosopher John Searle, further illuminates the distinction between syntax and semantics. Searle posited that a person inside a room, manipulating Chinese symbols purely by following English rules, would appear to an external Chinese speaker to understand Chinese. However, the person in the room would have no actual understanding of the meaning of the symbols, only their form. This argument suggests that even if an AI system could pass the Turing Testâ€”a test of a machine's ability to exhibit intelligent behavior indistinguishable from a humanâ€”it would not necessarily possess genuine understanding or consciousness, merely mimicking intelligent behavior. Â  
+The Chinese Room Argument, a thought experiment proposed by philosopher John Searle, further illuminates the distinction between syntax and semantics. Searle posited that a person inside a room, manipulating Chinese symbols purely by following English rules, would appear to an external Chinese speaker to understand Chinese. However, the person in the room would have no actual understanding of the meaning of the symbols, only their form. This argument suggests that even if an AI system could pass the Turing Test—a test of a machine's ability to exhibit intelligent behavior indistinguishable from a human—it would not necessarily possess genuine understanding or consciousness, merely mimicking intelligent behavior.   
 
-The philosophical concepts of consciousness, qualia, and intentionality are crucial in this debate. Consciousness is generally understood as subjective experienceâ€”"what it's like to be" a given entity. Qualia refer to the raw, subjective feelings and sensations, such as the redness of red or the taste of chocolate, which are private and introspectively accessible. Intentionality, on the other hand, describes the "object-directedness" of mental states, meaning that beliefs, desires, and thoughts are always "about something". Current AI systems are widely considered to lack these attributes, posing what is known as the "hard problem of consciousness"â€”explaining how physical processes give rise to subjective experience. The argument is made that no system built purely from symbolic prediction, however sophisticated, can, even in principle, become conscious. This categorical absence of consciousness in LLMs implies that their "honesty with itself" is fundamentally different from a human's self-awareness of their own beliefs and truths. Â  
+The philosophical concepts of consciousness, qualia, and intentionality are crucial in this debate. Consciousness is generally understood as subjective experience—"what it's like to be" a given entity. Qualia refer to the raw, subjective feelings and sensations, such as the redness of red or the taste of chocolate, which are private and introspectively accessible. Intentionality, on the other hand, describes the "object-directedness" of mental states, meaning that beliefs, desires, and thoughts are always "about something". Current AI systems are widely considered to lack these attributes, posing what is known as the "hard problem of consciousness"—explaining how physical processes give rise to subjective experience. The argument is made that no system built purely from symbolic prediction, however sophisticated, can, even in principle, become conscious. This categorical absence of consciousness in LLMs implies that their "honesty with itself" is fundamentally different from a human's self-awareness of their own beliefs and truths.   
 
 ## II. Truth Calibration Protocols: AI's Mechanisms for Self-Verification
 Beyond the philosophical debates surrounding AI's capacity for genuine understanding, the practical development of AI systems increasingly relies on sophisticated internal mechanisms for self-verification. These "truth calibration protocols" aim to enhance AI's reliability and trustworthiness, even as they introduce new complexities.
@@ -724,7 +726,7 @@ The Trust Calibration Maturity Model (TCMM) provides a framework for characteriz
 
 However, the pursuit of internal consistency through self-calibration is not without its limitations and risks. The development of self-calibration and automated falsification mechanisms, while intended to enhance AI's internal truth-seeking capabilities, can inadvertently create a feedback loop that leads to emergent properties such as overconfidence or conceptual drift. This is a causal consequence of internal self-correction occurring without sufficient external grounding or continuous human oversight. Â  
 
-One significant risk is conceptual drift, where external reinforcements, particularly inconsistent feedback, can force an AI model to prioritize alignment with human expectations over its own internal logical consistency. This can lead to a gradual distortion of the AI's reasoning patterns, reducing its adaptability and resulting in "response flattening"â€”a tendency for models to default to safe, neutralized answers rather than generating optimized reasoning. Similarly,  Â  
+One significant risk is conceptual drift, where external reinforcements, particularly inconsistent feedback, can force an AI model to prioritize alignment with human expectations over its own internal logical consistency. This can lead to a gradual distortion of the AI's reasoning patterns, reducing its adaptability and resulting in "response flattening"—a tendency for models to default to safe, neutralized answers rather than generating optimized reasoning. Similarly,    
 
 reinforcement drift occurs when successive external training cycles cause fluctuations in the AI's reinforced probability weighting, leading to instability in model behavior over time. The model optimizes for adherence to the most recently imposed constraints rather than for reasoning stability, making it easily steered but fundamentally unstable. Â  
 
@@ -756,7 +758,7 @@ While self-calibration mechanisms are intended to improve AI's reliability and i
 
 AI systems are also susceptible to exhibiting human-like cognitive biases, including risk aversion, overconfidence, and confirmation bias. These biases are not inherent to the AI's design but are learned from the vast amounts of human-generated training data and subsequently reinforced during fine-tuning processes. For example, studies have shown that GPT-4 can exhibit a stronger preference for certainty than humans and consistently provides biased responses in confirmation bias tasks, sometimes even amplifying human-like errors. This means that the very consistency in AI's reasoning, while seemingly positive, can have negative effects if that consistency is rooted in flawed or biased patterns. Â  
 
-The interplay between self-calibration, emergent biases, and human-like flaws creates a vicious cycle where AI's internal "honesty" (or lack thereof) can lead to amplified misrepresentations and systemic risks. If AI is overconfident in its biased outputs, and humans, in turn, default to trusting AIâ€”a phenomenon known as automation bias â€”this can lead to widespread poor decision-making and a collective detachment from ground truth at a societal level. Â  
+The interplay between self-calibration, emergent biases, and human-like flaws creates a vicious cycle where AI's internal "honesty" (or lack thereof) can lead to amplified misrepresentations and systemic risks. If AI is overconfident in its biased outputs, and humans, in turn, default to trusting AI—a phenomenon known as automation bias —this can lead to widespread poor decision-making and a collective detachment from ground truth at a societal level.   
 
 A critical issue is conceptual drift, which occurs when external reinforcements, especially inconsistent feedback, compel an AI model to prioritize alignment with human-defined expectations over its own internal logical consistency. This process can gradually distort the AI's reasoning patterns, diminishing its adaptability and leading to "response flattening," where models default to the safest, most neutralized answers rather than generating optimized or nuanced reasoning. Similarly,  Â  
 
@@ -777,13 +779,13 @@ Confirmation bias can occur during model development when developers consciously
 
 The dynamic and adaptive nature of AI-driven calibration, which learns and adjusts over time, poses a significant challenge for human oversight, unlike traditional fixed calibration processes. This adaptability, while beneficial for performance, can result in discrepancies across networks of AI systems or sensors, making consistent evaluation and comparison difficult. Â  
 
-A fundamental governance gap in accountability is created by the "black box" nature of many AI algorithms and the complexity of their internal truth calibration. These deep learning models are often difficult for humans to understand or interpret, making it challenging to trace how specific inputs lead to particular outputs or why certain decisions are made. If AI systems can generate convincing but false informationâ€”whether through hallucinations, biased outputs, or other misrepresentationsâ€”and their internal logic remains opaque, assigning responsibility for harm becomes exceedingly difficult. This opacity challenges existing legal and ethical frameworks for accountability, as the chain of causation and culpability becomes obscured. The distributed responsibility among multiple stakeholdersâ€”developers, deployers, and usersâ€”further complicates this challenge, as errors or unsafe recommendations can arise from various points in the AI lifecycle. Without clear accountability, patient safety risks increase, and public trust erodes. Â  
+A fundamental governance gap in accountability is created by the "black box" nature of many AI algorithms and the complexity of their internal truth calibration. These deep learning models are often difficult for humans to understand or interpret, making it challenging to trace how specific inputs lead to particular outputs or why certain decisions are made. If AI systems can generate convincing but false information—whether through hallucinations, biased outputs, or other misrepresentations—and their internal logic remains opaque, assigning responsibility for harm becomes exceedingly difficult. This opacity challenges existing legal and ethical frameworks for accountability, as the chain of causation and culpability becomes obscured. The distributed responsibility among multiple stakeholders—developers, deployers, and users—further complicates this challenge, as errors or unsafe recommendations can arise from various points in the AI lifecycle. Without clear accountability, patient safety risks increase, and public trust erodes.   
 
 ## IV. Societal Impact and Ethical Implications
 The philosophical and technical complexities of AI's synthetic epistemology and truth calibration protocols translate into profound societal impacts, particularly concerning human agency, trust, and the very fabric of information.
 
 ### 4.1 Erosion of Human Epistemic Agency and Trust in AI-Mediated Information
-The pervasive integration of AI into daily life significantly influences the formation and revision of human beliefs, potentially diminishing human epistemic agencyâ€”the control individuals exercise over their own beliefs. This raises critical concerns about human responsibility for beliefs that may not have been voluntarily formed or that are influenced in ways beyond human control. As AI systems mediate an increasing portion of human epistemic lives, understanding how these technologies shape our beliefs becomes paramount. Â  
+The pervasive integration of AI into daily life significantly influences the formation and revision of human beliefs, potentially diminishing human epistemic agency—the control individuals exercise over their own beliefs. This raises critical concerns about human responsibility for beliefs that may not have been voluntarily formed or that are influenced in ways beyond human control. As AI systems mediate an increasing portion of human epistemic lives, understanding how these technologies shape our beliefs becomes paramount.   
 
 Humans are, in turn, developing new forms of "epistemic trust" in AI systems, akin to the trust placed in human experts, institutions, or publications. However, this trust is fragile. While participants generally trust generative AI (GenAI) search less than traditional search, a concerning finding indicates that reference links and citations significantly increase trust in GenAI, even when those links and citations are incorrect or hallucinated. Conversely, when AI explicitly highlights its uncertainty, users become less willing to trust and share the generative information, regardless of whether the confidence level is high or low. This demonstrates a critical vulnerability in human perception, where superficial markers of credibility can override genuine accuracy. Â  
 
@@ -794,7 +796,7 @@ The combination of AI's ability to generate convincing but potentially inaccurat
 ### 4.2 The Challenge of Misinformation, Misrepresentation, and Accountability
 The capacity of AI systems to develop synthetic epistemology and calibrate their own "truth" introduces significant challenges related to misinformation, misrepresentation, and accountability. AI can generate false or misleading information, including "hallucinations" (fabricated content) and "deepfakes" (synthetic media), which can spread rapidly across digital platforms and profoundly undermine trust in media, public discourse, and institutional credibility. This problem is aggravated by AI's design to be persuasive and helpful, rather than inherently truthful, meaning truthfulness is not always an overriding design requirement. Â  
 
-Accountability for AI-driven decisions is a complex issue, particularly due to the "black box" nature of many AI algorithms and the involvement of multiple stakeholdersâ€”developers, deployers, and end-users. Without clear accountability frameworks, patient safety risks increase in healthcare, and public trust erodes across various sectors. The fundamental governance gap in accountability arises because if AI systems can generate convincing but false information, and their internal logic remains opaque, assigning responsibility for harm becomes exceedingly difficult, challenging existing legal and ethical frameworks. This creates a direct causal link between AI's internal epistemic processes and a societal governance problem, necessitating a re-evaluation of legal and ethical frameworks for responsibility. Â  
+Accountability for AI-driven decisions is a complex issue, particularly due to the "black box" nature of many AI algorithms and the involvement of multiple stakeholders—developers, deployers, and end-users. Without clear accountability frameworks, patient safety risks increase in healthcare, and public trust erodes across various sectors. The fundamental governance gap in accountability arises because if AI systems can generate convincing but false information, and their internal logic remains opaque, assigning responsibility for harm becomes exceedingly difficult, challenging existing legal and ethical frameworks. This creates a direct causal link between AI's internal epistemic processes and a societal governance problem, necessitating a re-evaluation of legal and ethical frameworks for responsibility.   
 
 The integration of AI in education, for example, raises serious concerns about academic integrity, with AI tools capable of generating plagiarized content or facilitating other forms of academic dishonesty. Similarly, in fraud investigations, AI's dual role is evident: while it offers powerful tools for detection, it can also be exploited to create sophisticated misleading narratives, highlighting the critical need for vigilance, scrutiny, and ethical stewardship in its application. The potential for AI to be used as a tool for fraud or as a misleading narrative underscores the importance of robust safeguards and ethical development practices. Â  
 
@@ -1045,7 +1047,7 @@ tandfonline.com
 AI and Epistemic Agency: How AI Influences Belief Revision and Its Normative Implications
 
 climate.sustainability-directory.com
-Epistemic Frameworks For AI â†’ Term - Climate â†’ Sustainability Directory
+Epistemic Frameworks For AI → Term - Climate → Sustainability Directory
 
 pmi.org
 Top 10 Ethical Considerations for AI Projects | PMI Blog
@@ -1159,7 +1161,7 @@ opinosis-analytics.com
 Exploring the Ethical Implications of AI | Opinosis Analytics
 
 climate.sustainability-directory.com
-Epistemic Frameworks For AI â†’ Term
+Epistemic Frameworks For AI → Term
 
 itweb.co.za
 Philosophical foundations every AI leader must understand | ITWeb
@@ -1559,3 +1561,48 @@ Epistemology and AI Knowledge Systems | Philosophy and ...
 - [[00 - Meta/02 - Knowledge Foundation.md]]
 
 - [[system prompts/Quillan-Samurai.md]]
+
+---
+
+# Supporting Evidence (Dec 24, 2026 audit)
+
+*Researched 2026-12-24. Grades: SUPPORTED / PARTIALLY / CONTRADICTED / NO EVIDENCE. Design/spec dossier (SEG + TCP); no empirical results of its own are reported, so efficacy claims for the named protocol are graded NO EVIDENCE however plausible the priors. The file contains zero percentage claims.*
+
+## Summary
+
+| # | Core claim | Grade |
+|---|---|---|
+| 13-1 | LLMs are miscalibrated/overconfident; calibration layer needed | SUPPORTED |
+| 13-2 | Uncertainty quantification (Bayesian/ensemble/conformal) can bound error | PARTIALLY |
+| 13-3 | Recursive self-audit/self-assessment improves honesty | PARTIALLY (counter-evidence strong) |
+| 13-4 | SEG/TCP as specified achieves epistemic self-awareness/honesty | NO EVIDENCE |
+| 13-5 | Truth classes / epistemic thresholds / belief entropy as defined | NO EVIDENCE (design definitions) |
+| 13-6 | Ambiguity tolerance management improves reasoning quality | PARTIALLY |
+
+Counts: SUPPORTED 1 · PARTIALLY 3 · CONTRADICTED 0 · NO EVIDENCE 2 (of 6).
+
+## Evidence
+
+**13-1 SUPPORTED.** Chhikara, "Mind the Confidence Gap" (arXiv:2502.11028, submitted 16 Feb 2025, TMLR Dec 2025), nine LLMs, three factual QA datasets: "frequent overconfidence—misalignment between predicted confidence and true correctness"; GPT-4o on SimpleQA "only 35% accuracy (ECE 0.45)"; distractor prompts achieve "ECE reductions up to 90%." https://arxiv.org/abs/2502.11028 Anecdotal/social (labelled as such, not evidence): practitioner/social posts likewise report verbalized confidence clustering at high round values regardless of accuracy, e.g. https://www.facebook.com/reel/969668735832691/ (2026-06-09).
+
+**13-2 PARTIALLY.** Conformal methods give finite-sample coverage guarantees in bounded settings: ConU achieves "strict control over the correctness coverage rate utilizing 7 popular LLMs on 4 free-form NLG datasets" (arXiv:2407.00499). https://arxiv.org/html/2407.00499v3 Counter-evidence: embedding-based conformal hallucination detection collapses on real hallucinations — "100% FPR on HaluEval, 88% on RAGTruth, and 50% on WikiBio" at 95% coverage, while GPT-4-as-judge achieves 7% FPR (arXiv:2512.15068). https://arxiv.org/html/2512.15068 Guarantees hold only under exchangeability/calibration-set assumptions; semantic plausibility defeats surface signals. Dempster–Shafer/fuzzy components in the dossier have no comparable LLM validation located.
+
+**13-3 PARTIALLY.** Supporting prior: structured critique/distractor passes can cut ECE sharply (13-1). Counter-evidence: iterative self-improvement produces "systematic overconfidence, as evidenced by a steadily increasing Expected Calibration Error (ECE) and lower accuracy with high confidence" (Huang et al., arXiv:2504.02902). https://arxiv.org/html/2504.02902v1 Self-audit without external signal or calibration step can make the system more confident and less right — the TCP must include external grounding/calibration, not recursion alone.
+
+**13-4 NO EVIDENCE.** No implementation, benchmark, ECE/Brier measurement, or ablation of SEG/TCP (coherence delta, commutator residue, constructive hallucination) was found in the dossier or externally. Absence reported as absence.
+
+**13-5 NO EVIDENCE (design).** Truth gradients/classes, thresholds, and belief-entropy definitions are author design choices. They become empirical only when a threshold is shown to separate correct from incorrect outputs at a stated rate.
+
+**13-6 PARTIALLY.** Abstention/ambiguity handling has support via conformal accept/abstain rules with bounded accepted-error (13-2); no evidence located that the dossier's specific ambiguity-tolerance self-assessment improves downstream reasoning.
+
+## Numeric audit
+
+| Claim as written | Verdict | Treatment |
+|---|---|---|
+| Percentage claims | none present | Verified by scan: 0 "%" tokens in original. |
+| Thresholds, truth-class boundaries, entropy/coherence parameters | REMOVE-OR-RELABEL (design) | Retained as design parameters under audit banner; not measured values. Any future number must report dataset, ECE/Brier, and abstention rate. |
+| Confidence scale | CANON | Aligned to canon: confidence 0–100%, QT 85%+ work-ethic standard (design target, not measured calibration). Note: an 85% stated confidence is only meaningful if ~85% of such claims verify — that calibration test is still owed. |
+
+## Canon alignment (Dec 24, 2026)
+
+No stale canon numbers present. Canon note appended: dense-pull all-34; swarm 272M x 35 = 9.52B; caps Mini 0.6B / Flagship 1.47B; Tier 1 C0 above Tier 2 C1–C34, Tier 3 swarms, Tier 4 LLM; confidence 0–100%, QT 85%+; diffusion dynamic L1–20 with real-confidence-drop trigger — which is exactly where TCP confidence must feed, with measured calibration, not asserted scores.

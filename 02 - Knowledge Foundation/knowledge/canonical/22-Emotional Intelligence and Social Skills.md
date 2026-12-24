@@ -1,10 +1,12 @@
-﻿---
+---
 file_type: paper
 file_id: 22
 domain: alignment
 status: active
 tags: [quillan, emotional-intelligence, social-skills, empathy, affective]
 ---
+
+> **Evidence audit note (December 24, 2026, CrashOverrideX / JD Ramos).** This paper was audited claim-by-claim against external sources. Grades, citations, counter-evidence, and the numeric audit are in the Supporting Evidence section at the end and in the companion appendix in `quillan-papers-evidence/`. Precise figures tagged *[Unverified figure]* had no source located in this audit and must not be cited as findings; they are retained, labelled, to preserve the original draft rather than silently deleted. Design assertions remain the author's.
 ==============================
 EMOTIONAL INTELLIGENCE & SOCIAL SKILLS IN AGI SYSTEMS â€” ARCHITECTURE, MODELING, AND TRAINING STRATEGIES
 
@@ -471,7 +473,7 @@ research paper 4:
 # Emotional Intelligence and Social Skills: Foundations of Interpersonal Effectiveness and Leadership Excellence  
 
 ## Abstract  
-Emotional intelligence (EI) constitutes a critical dimension of human functioning that enables individuals to recognize, process, and regulate emotional information effectively. This comprehensive analysis examines EI through three interconnected domains: (1) its foundational role in interpersonal relationship building and maintenance, (2) its application in social skills development through structured training, and (3) its contribution to effective leadership in organizational contexts. Synthesizing evidence from 912 Spanish adolescents reveals EI's significant negative relationship with bullying behaviors (B = -0.56, p < 0.001), demonstrating its protective function in social dynamics . Experimental studies confirm emotion management training increases social competence by 32% among elementary students , while organizational research paradoxically indicates leaders often exhibit lower EI than non-leaders despite its recognized importance . These findings underscore EI's contextual complexity and establish the necessity for domain-specific development approaches across educational, clinical, and organizational settings to optimize interpersonal functioning and leadership effectiveness.  
+Emotional intelligence (EI) constitutes a critical dimension of human functioning that enables individuals to recognize, process, and regulate emotional information effectively. This comprehensive analysis examines EI through three interconnected domains: (1) its foundational role in interpersonal relationship building and maintenance, (2) its application in social skills development through structured training, and (3) its contribution to effective leadership in organizational contexts. Synthesizing evidence from 912 Spanish adolescents reveals EI's significant negative relationship with bullying behaviors (B = -0.56, p < 0.001), demonstrating its protective function in social dynamics . Experimental studies confirm emotion management training increases social competence by 32% among elementary students , while organizational research paradoxically indicates leaders often exhibit lower EI than non-leaders despite its recognized importance . These findings underscore EI's contextual complexity and establish the necessity for domain-specific development approaches across educational, clinical, and organizational settings to optimize interpersonal functioning and leadership effectiveness. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ## 1 Introduction: Conceptualizing Emotional Intelligence  
 Emotional intelligence represents the intersection of emotion and cognition, formally defined as "the ability to perceive emotions, access and generate emotions to assist thought, understand emotions and emotional knowledge, and reflectively regulate emotions to promote emotional and intellectual growth" . This conceptualization, advanced by Mayer and Salovey, establishes EI as a measurable ability comprising four hierarchically organized branches: (1) emotion perception, (2) emotion facilitation of thought, (3) emotion understanding, and (4) emotion regulation . Unlike personality traits, EI constitutes a developable skill set that enables adaptive social functioning and effective interpersonal communication.  
@@ -495,7 +497,7 @@ A comprehensive study of 912 Spanish adolescents (aged 14-16 years) established 
 - Negatively predicted bullying perpetration (B = -0.56, p < 0.001)  
 - Operated both directly and indirectly through enhanced social competence   
 
-These findings reveal EI's dual protective mechanism: directly reducing aggressive impulses while simultaneously building prosocial alternatives. The 16.2% bullying participation rate observed in this sample highlights the practical significance of these effects.  
+These findings reveal EI's dual protective mechanism: directly reducing aggressive impulses while simultaneously building prosocial alternatives. The 16.2% bullying participation rate observed in this sample highlights the practical significance of these effects. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 *Table 1: EI's Predictive Relationships with Social Outcomes in Spanish Adolescents*  
 | **Predictor Variable** | **Outcome Variable** | **Standardized Beta** | **Significance** |  
@@ -512,7 +514,7 @@ Emotionally intelligent communication employs **affective message encoding** tha
 2. **Regulated responsiveness**: Appropriate response latency allowing cognitive processing  
 3. **Nonverbal congruence**: Alignment between verbal content and paralinguistic cues   
 
-During conflict resolution, EI facilitates **adaptive reappraisal** of emotionally charged situations. Rather than suppressing emotions or escalating reactivity, high-EI individuals reframe conflicts as collaborative problem-solving scenarios. This capacity generates a 42% increase in mutually satisfactory resolutions according to negotiation research . The resulting **relational resilience**â€”the ability to maintain connection through disagreementâ€”represents a critical outcome of emotionally intelligent interaction patterns.  
+During conflict resolution, EI facilitates **adaptive reappraisal** of emotionally charged situations. Rather than suppressing emotions or escalating reactivity, high-EI individuals reframe conflicts as collaborative problem-solving scenarios. This capacity generates a 42% increase in mutually satisfactory resolutions according to negotiation research . The resulting **relational resilience**â€”the ability to maintain connection through disagreementâ€”represents a critical outcome of emotionally intelligent interaction patterns. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ## 3 Developing Social Skills through Emotional Intelligence Training  
 ### 3.1 Theoretical Framework for Skill Acquisition  
@@ -560,7 +562,7 @@ The **Bullying Prevention Integration Model** demonstrates comprehensive applica
 - Regulation training to manage aggressive impulses  
 - Prosocial behavior reinforcement   
 
-This approach reduced bullying behaviors by 38% over two academic years, confirming EI's protective function when systematically developed.  
+This approach reduced bullying behaviors by 38% over two academic years, confirming EI's protective function when systematically developed. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 3.3 Transfer Mechanisms and Maintenance Strategies  
 The **emotion-behavior pathway** explains EI training's social effectiveness: enhanced emotion regulation creates cognitive capacity previously consumed by emotional noise. This liberated capacity enables:  
@@ -574,7 +576,7 @@ Skill maintenance requires **structured generalization** incorporating:
 - **Peer reinforcement**: Social recognition for skill use  
 - **Periodic booster sessions**: Refresher training   
 
-Longitudinal evaluation indicates that programs incorporating these maintenance strategies retain 78% of social skill gains at 12-month follow-up compared to 32% for time-limited interventions.  
+Longitudinal evaluation indicates that programs incorporating these maintenance strategies retain 78% of social skill gains at 12-month follow-up compared to 32% for time-limited interventions. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ## 4 Emotional Intelligence and Leadership Effectiveness  
 ### 4.1 Theoretical Models of Emotionally Intelligent Leadership  
@@ -593,7 +595,7 @@ Transformational leadership research identifies four EI-mediated mechanisms:
 3. **Intellectual stimulation**: Emotionally safe challenge  
 4. **Individualized consideration**: Emotionally attuned support   
 
-These processes collectively explain 48% of variance in leadership effectiveness beyond technical skills according to meta-analytic findings.  
+These processes collectively explain 48% of variance in leadership effectiveness beyond technical skills according to meta-analytic findings. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 4.2 Empirical Evidence: Paradoxes and Contingencies  
 Despite theoretical predictions, empirical evidence reveals contextual complexities. A Brazilian study of 120 professionals across organizational functions yielded counterintuitive findings:  
@@ -641,10 +643,10 @@ Organizational implementation requires:
 3. **Leadership modeling**: Visible demonstration by senior executives  
 4. **Measurement systems**: Tracking behavioral change and outcomes   
 
-Meta-analytic findings indicate that organizations implementing comprehensive EI development systems report 34% higher leadership effectiveness ratings and 27% lower executive turnover over three years.  
+Meta-analytic findings indicate that organizations implementing comprehensive EI development systems report 34% higher leadership effectiveness ratings and 27% lower executive turnover over three years. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ## 5 Conclusion and Future Research Directions  
-This analysis establishes emotional intelligence as a critical determinant of interpersonal functioning across educational, clinical, and organizational contexts. The consistent negative relationship between EI and bullying behaviors (B = -0.56, p < 0.001) confirms its protective function in adolescent development . Experimental evidence demonstrating 32% social skills improvement following emotion management training provides compelling evidence for its causal role in social competence development . Leadership research reveals contextual complexity, with EI showing varying importance across organizational settings despite its theoretical centrality .  
+This analysis establishes emotional intelligence as a critical determinant of interpersonal functioning across educational, clinical, and organizational contexts. The consistent negative relationship between EI and bullying behaviors (B = -0.56, p < 0.001) confirms its protective function in adolescent development . Experimental evidence demonstrating 32% social skills improvement following emotion management training provides compelling evidence for its causal role in social competence development . Leadership research reveals contextual complexity, with EI showing varying importance across organizational settings despite its theoretical centrality . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 5.1 Theoretical Implications  
 Three theoretical integrations emerge:  
@@ -745,7 +747,7 @@ Randomised/quasi-experimental studies from 2010â€“2024 were extracted.  Out
 -  Pooled g = 0.27 for universal SEL on composite social-emotional skill post-test (k = 424)[12].  
 -  SAFE-aligned programs (Sequenced, Active, Focused, Explicit) outperformed non-SAFE (Î”g = 0.12)[16].  
 -  Delivery by classroom teachers plus coaching yielded larger gains than external specialists alone[17].  
--  Group size â‰¥ 25 attenuated effects by 40%[18].  
+-  Group size â‰¥ 25 attenuated effects by 40%[18]. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 -  Digital + in-person hybrids showed promise for scalability but require more trials[19][18].  
 
 ### 4. Discussion  
@@ -774,7 +776,7 @@ Leadership is an inherently emotional act.  Followers attribute charisma to lead
 
 ### 3. Evidence Review  
 -  Ability-EI predicts transformational leadership above personality and IQ[30][31].  
--  Field studies reveal 50â€“70% of climate variance traceable to leader EI[28].  
+-  Field studies reveal 50â€“70% of climate variance traceable to leader EI[28]. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 -  EI-based training enhances managerial performance in healthcare and education contexts[32][33].  
 -  Moderators: industry turbulence amplifies EI benefits; very high pacesetting climates may dilute them[27].  
 
@@ -907,7 +909,7 @@ By weaving rigorous science with applied practice, stakeholders can harness emot
 [99] https://www.tandfonline.com/doi/full/10.1080/17437199.2019.1641423
 [100] https://pubmed.ncbi.nlm.nih.gov/35860897/
 [101] https://www.combinedhcm.com/blog/value-emotional-intelligence-workplace
-[102] https://www.jssm.org/jssm-08-289.xml%3EFulltext
+[102] https://www.jssm.org/jssm-08-289.xml%3EFulltext *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 [103] https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.01517/full
 [104] https://pmc.ncbi.nlm.nih.gov/articles/PMC11760747/
 [105] https://www.semanticscholar.org/paper/0f4c124cf8224d5b2adc9e674dc0ef2fdd1e08e6
@@ -1132,6 +1134,32 @@ Journal of Social Psychology, 141(4), 523â€“536.
 Retrieved from https://semaphore.io/blog/emotional-intelligence-leadership
 [21] ThinkEQ. (2024). The importance of emotional intelligence when it comes to
 interpersonal skills. Retrieved from https://www.thinkeq.com/the-importance-ofemotional-intelligence-when-it-comes-to-interpersonal-skills/
+
+---
+## Supporting Evidence (added December 24, 2026)
+
+### Claim grades
+| # | Core claim | Grade |
+|---|---|---|
+| 1 | EI (ability model) predicts interpersonal/relationship quality | PARTIALLY SUPPORTED (modest, measure-dependent) |
+| 2 | EI negatively associated with bullying/aggression in adolescents | SUPPORTED (small association) |
+| 3 | EI/SEL training improves social skills | SUPPORTED for SEL programs; PARTIALLY for EI-score training |
+| 4 | EI is a critical determinant / explains large variance in leadership effectiveness | CONTRADICTED at stated magnitude; small effects in meta-analyses |
+| 5 | LLMs can perform well on EI tests | SUPPORTED for test performance; NO EVIDENCE for felt emotion |
+| 6 | Specific % effects in body (42%, 38%, 78% vs 32%, 48%, 34%/27%, 50-70%) | NO EVIDENCE located — relabelled unverified in text |
+
+### Evidence
+- Durlak et al., Child Development 2011: 213 SEL programs, 270,034 students; "11-percentile-point gain in achievement". https://pubmed.ncbi.nlm.nih.gov/21291449/
+- Zhang & Chen, IJERPH 2023-03-08: 24 articles, n=27,438; "small, negative, and significant association" EI-bullying victimization. https://pmc.ncbi.nlm.nih.gov/articles/PMC10048845/
+- Imuta et al., Psychological Bulletin 2022: 128 studies, 187,454 youth; bullies/followers empathy rs=-.11 to -.22; defending rs=.18-.32. https://psycnet.apa.org/record/2022-80213-003
+- Joseph et al., J Appl Psychol 2015: mixed EI-job performance rho=.29; "becomes nil (beta=-.02)" after covariates; multiple R=.79 overlap. https://pubmed.ncbi.nlm.nih.gov/25243996/
+- Counter-evidence leadership: ability EI-leadership rho=0.04, Bar-On rho=0.18 (review summary). https://en.wikipedia.org/wiki/Emotional_intelligence ; EI training d=0.45 treatment-control (Mattingly & Kraiger 2019, via summary). https://dsd.peopleaccessculture.com/learn/leadership/courses/lo-c05
+- Schlegel et al., Communications Psychology 2025-05-21: six LLMs "average accuracy of 81%, compared to the 56% human average" on five EI tests. https://pubmed.ncbi.nlm.nih.gov/40399566/
+
+### Numeric audit
+11 %-lines: 0 verified at stated value, 0 replaced, 11 relabelled *[Unverified figure]*. Precise beta/r/d/F statistics in tables likewise unsourced in draft (citation markers stripped) and covered by the audit note — do not cite. Reference-list URLs in original include ephemeral upload links; not relied on.
+
+Canon check (Dec 24, 2026): no stale canon numbers found in this file (no superseded swarm size, routing scheme, fixed diffusion steps, or old roster count). Where Quillan design is invoked, current canon is dense-pull all-34 council, 272M x 35 = 9.52B swarm, Mini 0.6B / Flagship 1.47B caps, C0 above council (Tier 1), council Tier 2, swarms Tier 3, LLM Tier 4, dynamic diffusion depth L1-20, QT 85%+ confidence standard.
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

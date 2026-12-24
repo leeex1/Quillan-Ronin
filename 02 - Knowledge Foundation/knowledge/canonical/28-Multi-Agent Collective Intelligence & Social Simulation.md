@@ -5,6 +5,8 @@ domain: architecture
 status: active
 tags: [quillan, multi-agent, collective, swarm, social-simulation]
 ---
+
+> **Evidence audit (Dec 24, 2026):** Emergent sandbox social behavior and task-specific debate gains are supported; social-simulation validity for human forecasting is not. The LMCB 99.5%/20,000-checkpoint figure is a design target with no measured compliance rate (see Supporting Evidence). Canon (Dec 24, 2026): dense-pull all-34 council routing (not sparse/top-k); swarm 272M x 35 = 9.52B; caps Mini 0.6B / Flagship 1.47B; C0-Quillan Tier 1 above council, C1-C34 council Tier 2, swarms Tier 3, LLM Tier 4; confidence 0-100% with QT 85%+ work-ethic standard; diffusion dynamic depth L1-20.
 ==============================
 MULTI-AGENT COLLECTIVE INTELLIGENCE & SOCIAL SIMULATION â€” EMERGENT DYNAMICS, SYSTEMS DESIGN, AND BEHAVIORAL MODELING
 
@@ -116,7 +118,7 @@ Computational sociology and network science are critical in designing and analyz
     * **Flocking rules**: Simple rules for separation, alignment, and cohesion enable agents to move as a coherent unit while avoiding collisions.
     * **Market-based coordination**: Agents "bid" for tasks or resources, dynamically allocating responsibilities based on simulated economic principles.
     * **Consensus algorithms**: Agents iteratively adjust their states (e.g., position, opinion) based on their neighbors' states until a collective agreement is reached.
-    Network science helps analyze the **efficiency and robustness** of these coordination protocols under different network topologies and communication constraints. For instance, sparse networks might hinder rapid coordination, while overly dense networks could lead to information overload or stagnation.
+    Network science helps analyze the **efficiency and robustness** of these coordination protocols under different network topologies and communication constraints. For instance, sparse networks might hinder rapid coordination, while overly dense networks could lead to information overload or stagnation. [Canon clarification, Dec 24, 2026: sparse/dense here describes general agent communication graphs, not Quillan council routing, which is dense-pull all-34.]
 
 * **Conflict Resolution Strategies**: In multi-agent systems, conflicts can arise from differing objectives, incomplete information, resource competition, or divergent opinions. Effective conflict resolution is essential for maintaining swarm coherence and achieving collective goals. From a computational sociology perspective, strategies include:
     * **Negotiation protocols**: Agents engage in iterative bargaining processes to reach mutually agreeable solutions, often formalized using game theory concepts.
@@ -382,7 +384,7 @@ Impact of "Humanized" Agents: The "LeeX-Humanized Protocol" (File 4) and "AI Per
 
 Responsibility and Accountability: When individual agents interact to produce an outcome, determining which agent (or the collective) is responsible for a harmful emergent property can be challenging. ABM can help trace the causal pathways of interactions to pinpoint points of ethical failure, informing the design of clear accountability frameworks.
 
-The "LMCB (Lee's Moral Compass Beacon)" formula (File 8) in the NextVerse architecture explicitly aims for "99.5% ethical compliance in 20,000 checkpoints," demonstrating a quantitative approach to embedding ethical behavior at the individual agent level, which is critical for robust interpersonal dynamics.
+The "LMCB (Lee's Moral Compass Beacon)" formula (File 8) in the NextVerse architecture explicitly aims for "99.5% ethical compliance in 20,000 checkpoints" [design target, Dec 24, 2026 audit: no measured compliance rate, checkpoint definition, or evaluation is reported; do not quote as an achieved figure], demonstrating a quantitative design approach to embedding ethical behavior at the individual agent level, which is critical for robust interpersonal dynamics.
 
 3. Emergence of Group-Level Beliefs and Norms: Governing Collective Morality ðŸ’¡
 The emergence of group-level beliefs and social norms within MACI systems is a critical area for machine ethics. While emergent norms can be beneficial (e.g., collective adherence to safety protocols), they can also be ethically problematic (e.g., amplification of harmful stereotypes, formation of prejudiced "echo chambers"). Machine ethics focuses on proactively managing these emergent properties.
@@ -574,3 +576,22 @@ As AI systems become more complex and autonomous, forming their own "collectives
 - [[system prompts/Quillan-Samurai.md]]
 - [[00 - Meta/02 - Knowledge Foundation.md]]
 
+
+---
+
+## Supporting Evidence (added Dec 24, 2026)
+
+Grades: SUPPORTED / PARTIALLY / CONTRADICTED / NO EVIDENCE. Full audit:
+`~/workspace/quillan-papers-evidence/appendix-28-multi-agent-collective-intelligence.md`.
+
+| Claim | Grade | Evidence |
+|---|---|---|
+| Role-based agents with memory/reflection produce emergent social behavior | SUPPORTED at sandbox scale | Park et al., UIST '23 / arXiv:2304.03442, https://arxiv.org/html/2304.03442 — 25 agents in Smallville autonomously spread Valentine's party invitations, formed relationships, coordinated attendance over two days. |
+| Multi-agent debate improves reasoning/factuality | PARTIALLY | Du et al., arXiv:2305.14325, 23 May 2023, https://arxiv.org/pdf/2305.14325 — GSM8K 85.0 vs 77.0 single-agent; arithmetic 81.8 vs 67.0; MMLU 71.1 vs 63.9. Counter: MAST taxonomy, 1,600+ traces, 14 failure modes, gains "often minimal" and confounded with extra compute, https://rillor.com/insights/why-multi-agent-llm-systems-fail/report |
+| Agent societies simulate human societies for policy inference | PARTIALLY | PNAS, 13 Jun 2025, https://www.pnas.org/doi/abs/10.1073/pnas.2501660122 — LLMs fail to replicate human behavior distributions in the 11-20 game. Fewer than half of social-simulation studies assess behavioral variance; outputs homogenize, https://arxiv.org/html/2506.19806v2 Exploratory use supported; forecasting not. |
+| Coordination/topology shapes collective outcomes | PARTIALLY | MAST failure categories (design, misalignment, verification) show structure drives outcomes; no universal optimum. |
+| LMCB 99.5% ethical compliance in 20,000 checkpoints | NO EVIDENCE as measured rate | Internal design target; relabeled in text. |
+| Emergence from shared memory, goal propagation, role differentiation | PARTIALLY | Consistent with Park et al. memory/reflection/planning ablations for believability; collective intelligence as an outcome variable is unmeasured here. |
+
+Numeric audit: only substantive figure was the LMCB target, relabeled.
+No stale canon figures were present.

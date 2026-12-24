@@ -10,6 +10,9 @@ tags: [paper, model, quillan-ronin, attention-style, v5.4.0-oni]
 > Quillan = digital human proxy; council in the seed; C0 Tier 1 above council (not on it), C1-C34 council (evolved 19-24-32-33-34), Tier 3 swarms, Tier 4 LLM. Routing dense-pull all-34. Swarm 272M x 35 = 9.52B, rank tunable. Caps Mini 0.6B / Flagship 1.47B (hardware law; ternary ~87% smaller, 20-30B later). Diffusion dynamic depth L1-20, real-confidence trigger, QT exit, no placeholder confidence. Scaling compound turbo. Augmentations dynamic on-demand, all canon. Confidence 0-100%, QT 85%+ work-ethic, honest-best-effort. No-CoT = code artifacts only. Governor magnitudes context-dynamic. Factory: prism -> dense-pull -> swarms -> deliberation -> 5 gates -> polish -> delivery. Honest state: no proper merge yet, core bind blocked, no AGI claim.
 > Superseded in this file: top-k routing (dense-pull all-34 canonical); fixed swarm rank (rank tunable); over-cap geometry (Mini 0.6B/Flagship 1.47B caps).
 
+> **Evidence update — December 24, 2026.** Canon (JD, Dec 24 2026): dense-pull all-34 council routing (not sparse/top-k as current design); swarm 272M x 35 = 9.52B; caps Mini 0.6B / Flagship 1.47B; C0 Tier 1 above C1-C34 council (Tier 2), swarms Tier 3, LLM Tier 4; diffusion dynamic depth L1-20 with real-confidence-drop trigger; confidence 0-100%, QT 85%+ work-ethic standard; compound-turbo, situation-aware spool. Historical design numbers below are labelled historical/superseded where they conflict. Author-reported telemetry is labelled as such; it is not external benchmark evidence. See Supporting Evidence at the end of this paper.
+
+
 
 # Quillan-Ronin: Council-Routed Ternary Reasoning with Swarm Augmentation and Thermodynamic Safety
 
@@ -23,7 +26,7 @@ v5.4.0-oni (canonical) — 2026-09-12 — Attention-style report (cf. Vaswani et
 
 ## Abstract
 
-The dominant language models are based on dense or flat mixture-of-experts Transformers with alignment added after pretraining. The best performing models also require datacenter GPUs and hundreds of gigabytes of memory. We propose a new simple architecture, Quillan-Ronin, based solely on council-routed ternary computation, dispensing with dense monolithic feed-forward layers and post-hoc alignment entirely. Experiments on engineering telemetry show these models to be competitive in quality while being more parallelizable, far smaller in memory, and runnable on consumer hardware. Our 12-layer flagship (390M parameters, 512 context, 50,257 BPE) reaches validation loss 7.24 at step 660 with Gate A 16/16 smoke tests passed, training on a single GTX 1050 Ti / CPU host — a small fraction of the cost of the best models from the literature. We show that council routing generalizes well to other regimes by applying it successfully to tool use and deliberative wrapping of frontier LLMs. Formal benchmarks are pending; we report telemetry, ablations, and costs.
+The dominant language models are based on dense or flat mixture-of-experts Transformers with alignment added after pretraining. The best performing models also require datacenter GPUs and hundreds of gigabytes of memory. We propose a new simple architecture, Quillan-Ronin, based solely on council-routed ternary computation, dispensing with dense monolithic feed-forward layers and post-hoc alignment entirely. Experiments on engineering telemetry show these models to be runnable in engineering telemetry while being more parallelizable, far smaller in memory, and runnable on consumer hardware. Our 12-layer flagship (390M parameters, 512 context, 50,257 BPE) reaches validation loss 7.24 at step 660 with Gate A 16/16 (author-reported smoke tests) smoke tests passed, training on a single GTX 1050 Ti / CPU host — a small fraction of the cost of the best models from the literature. We show that council routing generalizes well to other regimes by applying it successfully to tool use and deliberative wrapping of frontier LLMs. Formal benchmarks are pending; we report author-recorded telemetry, ablations, and costs, none externally verified.
 
 ---
 
@@ -41,9 +44,9 @@ Alignment mechanisms have become an integral part of compelling deployments in v
 
 The goal of reducing dense computation also forms the foundation of BitNet, Switch Transformers, and DeepSeekMoE, all of which use ternary weights or sparse experts as basic building blocks, computing representations with a fraction of active parameters. In these models, the number of operations required to relate signals grows with active experts and bit-width. This makes it easier to deploy but harder to keep routing stable and outputs aligned.
 
-In Quillan-Ronin this is reduced to Top-4 council activation over 34 experts with ternary weights, plus a residual swarm overlay, at the cost of requiring consensus for safety-critical outputs, an effect we counteract with dense_pull deliberation at small scale and early-exit diffusion as described in Section 3.
+In Quillan-Ronin this is reduced to historical Top-4 council activation over 34 experts (superseded; dense-pull all-34 canonical) with ternary weights, plus a residual swarm overlay, at the cost of requiring consensus for safety-critical outputs, an effect we counteract with dense_pull deliberation at small scale and diffusion refinement (dynamic depth L1-20) as described in Section 3.
 
-Ternary quantization, sometimes called 1.58-bit, is a mechanism relating full-precision weights to values in {-1, 0, 1} in order to compute a compressed representation. Ternary quantization has been used successfully in BitNet b1.58, BitNet 2B4T, and bitnet.cpp. Council routing is based on Gumbel-Softmax instead of deterministic top-k and has been shown to perform well on load balancing when annealed. To the best of our knowledge, however, Quillan-Ronin is the first model relying entirely on council-routed ternary layers with per-expert swarm augmentation and thermodynamic safety to compute representations without dense monolithic blocks or post-hoc alignment wrappers.
+Ternary quantization, sometimes called 1.58-bit, is a mechanism relating full-precision weights to values in {-1, 0, 1} in order to compute a compressed representation. Ternary quantization has been used successfully in BitNet b1.58, BitNet 2B4T, and bitnet.cpp. Council routing is based on Gumbel-Softmax instead of deterministic top-k and has been shown to perform well on load balancing when annealed. To the best of our knowledge, however, Quillan-Ronin is a model design relying entirely on council-routed ternary layers with per-expert swarm augmentation and thermodynamic safety to compute representations without dense monolithic blocks or post-hoc alignment wrappers.
 
 ---
 
@@ -53,13 +56,13 @@ Most competitive neural language models have a stacked Transformer structure. He
 
 Quillan-Ronin follows this overall scaffold using stacked council-routed ternary blocks and a flash diffusion refiner, shown in Figure 1 (6-phase pipeline: ingestion → 9-vector prism → council MoE → swarm → diffusion → finalizer → decoding → agentic bridge).
 
-![Figure 1 — Architecture overview](figures/Fig1_arch_overview.png)
+![Figure 1 — Architecture overview](../figures/Fig1_arch_overview.png)
 
 ### 3.1 Throne and Council Stacks
 
 Throne: Quillan Core (C0) is a single orchestrator. It assigns deliberation pull via PersonaPullGate (fp32, prior-weighted) and runs deliberate(): audit → diffusion rounds → gates → Typist polish. To facilitate residual deliberation, all council layers produce outputs of dimension d_model = 1024 (Oni) / 2560 (saturated reference).
 
-Council: the council is composed of 34 experts (C1–C34, ASTRA→PREDATOR). Each layer routes to Top-4 experts (saturated) or all 34 via dense_pull (Oni current). Each expert is a BitLinear feed-forward network with wave modulation. We employ a residual connection around each council + swarm block, followed by layer normalization. That is, the output is LayerNorm(x + Council(x) + Swarm(x)).
+Council: the council is composed of 34 experts (C1–C34, ASTRA→PREDATOR). Each layer routes to all 34 experts via dense_pull (canonical); the historical saturated design routed to Top-4 experts (superseded). Each expert is a BitLinear feed-forward network with wave modulation. We employ a residual connection around each council + swarm block, followed by layer normalization. That is, the output is LayerNorm(x + Council(x) + Swarm(x)).
 
 We also modify the diffusion sub-layer to prevent cross-modal contamination early, combined with the fact that RoPE offsets positions continuously, ensuring predictions depend on correctly ordered context.
 
@@ -69,17 +72,17 @@ A routing function can be described as mapping a hidden state to a distribution 
 
 #### 3.2.1 Gumbel-Softmax Routing
 
-We call our routing "Top-4 Gumbel Routing". The input is a hidden state h of dimension d. We compute logits from learnable priors plus Gumbel noise, divide by temperature tau, and apply softmax to obtain expert weights. In practice we route sets of tokens simultaneously, packed into a matrix H. We compute:
+We called the historical routing "Top-4 Gumbel Routing" (superseded; dense-pull all-34 canonical). The input is a hidden state h of dimension d. We compute logits from learnable priors plus Gumbel noise, divide by temperature tau, and apply softmax to obtain expert weights. In practice we route sets of tokens simultaneously, packed into a matrix H. We compute:
 
 p_i = exp((log pi_i + g_i) / tau) / sum_j exp((log pi_j + g_j) / tau)  (1)
 
-![Figure 2 — Council routing](figures/Fig2_routing.png)
+![Figure 2 — Council routing](../figures/Fig2_routing.png)
 
 The two most commonly used routing functions are deterministic top-k and expert-choice. Deterministic top-k is identical to our algorithm except for the Gumbel noise and annealing. While the two are similar in complexity, Gumbel routing is more exploratory early in training, since it can be implemented with a single annealed temperature. While for small tau the two perform similarly, deterministic routing collapses without load balancing for large expert counts. We suspect that for large counts, logits grow sharp, pushing softmax into regions with extremely small gradients for unselected experts. To counteract this effect, we anneal tau from 1.0 to 0.1 and add Z-loss plus load-KL.
 
 #### 3.2.2 Swarm Augmentation
 
-Instead of performing a single council function, we found it beneficial to augment each routed output with a low-rank swarm perturbation h times with different, learned rank-8 (Oni) / rank-16 (saturated) factors. On each routed output we then add the swarm term in parallel, yielding the final block output. Swarm augmentation allows the model to jointly adapt ternary weights and fine-grained token behavior. With a single ternary matrix, averaging inhibits this.
+Instead of performing a single council function, we found it beneficial to augment each routed output with a low-rank swarm perturbation h times with different, learned historical rank-8 (Oni) / rank-16 (saturated); rank tunable under canon factors. On each routed output we then add the swarm term in parallel, yielding the final block output. Swarm augmentation allows the model to jointly adapt ternary weights and fine-grained token behavior. With a single ternary matrix, averaging inhibits this.
 
 h_swarm = h_in + (A B) sigma  (2)
 
@@ -89,7 +92,7 @@ where A in R^{d×r}, B in R^{r×d}, sigma is the Lee-Mach-6 governor scale. Due 
 
 Quillan-Ronin uses council routing in two ways:
 
-- In "sparse" layers, the Top-4 experts process each token. This allows every position to consult specialized logic, ethics, memory, and tool experts. This mimics typical MoE layers in Switch, Mixtral, and DeepSeekMoE.
+- In historical "sparse" layers (superseded), the Top-4 experts processed each token. This allows every position to consult specialized logic, ethics, memory, and tool experts. This mimics typical MoE layers in Switch, Mixtral, and DeepSeekMoE.
 - In "dense_pull" (Oni current), all 34 experts deliberate every token via PersonaPullGate. Each position can attend to all council priors. We need to prevent collapse to a single expert to preserve diversity. We implement this with Jaccard lexical diversity filters and entropy bonuses.
 
 ### 3.3 BitLinear Feed-Forward Networks
@@ -98,7 +101,7 @@ In addition to routing sub-layers, each council expert contains a ternary feed-f
 
 FFN(x) = SiLU(W2 ReLU(W1 x))  (3)
 
-![Figure 3 — Ternary + diffusion](figures/Fig3_ternary_diffusion.png)
+![Figure 3 — Ternary + diffusion](../figures/Fig3_ternary_diffusion.png)
 
 While the transformations are the same across positions, they use different ternary parameters per expert. The dimensionality of input and output is d_model = 1024 (Oni), inner rank r = 8.
 
@@ -110,7 +113,7 @@ Similarly to other models, we use learned embeddings to convert tokens to vector
 
 Since council routing contains no recurrence, to make use of order we inject Continuous Modality RoPE at the bottoms of the stacks. RoPE has the same dimension as the heads so the two compose by rotation. There are many choices, learned and fixed. In this work we use rotary functions because we hypothesized it would allow extrapolation beyond 512 training length. We also experimented with learned embeddings instead, and found RoPE superior for extrapolation (see Table 3). We chose rotary because it may allow longer contexts after gated compaction.
 
-![Figure 4 — Nine-vector prism](figures/Fig4_prism.png)
+![Figure 4 — Nine-vector prism](../figures/Fig4_prism.png)
 
 ---
 
@@ -126,12 +129,12 @@ Table 1: Maximum path lengths, per-layer complexity and sequential operations. n
 | Recurrent | O(n d^2) | O(n) | O(n) |
 | Dense FFN | O(n d d_ff) | O(1) | O(n) to policy |
 | Flat MoE Top-2 | O(n 2 d d_ff/d) + routing | O(1) | O(n) to policy |
-| Quillan Council Top-4 | O(n 4 d d_ff/d) + O(n 34 d) | O(1) | O(1) + 1 consensus hop |
+| Quillan Council Top-4 (historical) | O(n 4 d d_ff/d) + O(n 34 d) | O(1) | O(1) + 1 consensus hop |
 | Quillan dense_pull (Oni) | O(n 34 d d_ff/d) | O(1) | O(1) + 1 broadcast |
 | Quillan Swarm (rank r) | O(n d r) additive | O(1) | O(1) residual |
 | Quillan Diffusion (bypass) | O(n^2 d) / O(n d) bypassed | O(1) / O(0) | O(1) |
 
-As noted in Table 1, a council layer connects all positions plus ethical consensus with a constant number of sequential operations, whereas a dense + post-hoc pipeline requires O(n) policy hops. In terms of complexity, council layers are cheaper than dense when active experts k times expert width is smaller than dense width, which is the case with ternary experts and rank-8 swarms. As side benefit, council routing yields more interpretable models. We inspect pull weights and present examples in the appendix. Not only do individual experts clearly specialize, many exhibit behavior related to logic, ethics, and tools.
+As noted in Table 1, a council layer connects all positions plus ethical consensus with a constant number of sequential operations, whereas a dense + post-hoc pipeline requires O(n) policy hops. In terms of complexity, council layers are cheaper than dense when active experts k times expert width is smaller than dense width, which is the case with ternary experts and low-rank swarms (historical rank-8; rank tunable). As side benefit, council routing yields more interpretable models. We inspect pull weights and present examples in the appendix. Not only do individual experts clearly specialize, many exhibit behavior related to logic, ethics, and tools.
 
 ---
 
@@ -141,11 +144,11 @@ This section describes the training regime.
 
 ### 5.1 Training Data and Batching
 
-We trained on CrashOverrideX/QuillanTrainingdata + Corpus v9 (59.4M train + 0.6M val packed BPE bins) plus quillan_corpus_*, code_train, instruct_train, science splits. Tokens were encoded with Unified Quillan BPE (50,257, EOS=0). Sentence pairs were batched by approximate length. Each batch contained approximately 512 sequence length with grad-accum 4. Image/audio/video pairs in earlier specs are scaffold ambition, not v5.4.0-oni training mix (deferred to v6).
+We trained on CrashOverrideX/QuillanTrainingdata + Corpus v9 (59.4M train + 0.6M val (author-reported) packed BPE bins) plus quillan_corpus_*, code_train, instruct_train, science splits. Tokens were encoded with Unified Quillan BPE (50,257, EOS=0). Sentence pairs were batched by approximate length. Each batch contained approximately 512 sequence length with grad-accum 4. Image/audio/video pairs in earlier specs are scaffold ambition, not v5.4.0-oni training mix (deferred to v6).
 
 ### 5.2 Hardware and Schedule
 
-We trained on a single machine with 1 NVIDIA GTX 1050 Ti (CPU fallback). For our 6-layer proof using the hyperparameters described, each checkpoint interval was on the order of hours. We trained the proof to Gate A 16/16. For our 12-layer flagship, step time is on the order of minutes per step on this hardware. The flagship is paused at step 660/15000 (val 7.24). Prior-phase best was 0.0789 at step 2500 on a different phase — not comparable. No H800 cluster, no tensor parallelism required at this scale.
+We trained on a single machine with 1 NVIDIA GTX 1050 Ti (CPU fallback). For our 6-layer proof using the hyperparameters described, each checkpoint interval was on the order of hours. We trained the proof to Gate A 16/16 (author-reported smoke tests). For our 12-layer flagship, step time is on the order of minutes per step on this hardware. The flagship is paused at step 660/15000 (val 7.24). Prior-phase best was 0.0789 at step 2500 on a different phase — not comparable. No H800 cluster, no tensor parallelism required at this scale.
 
 ### 5.3 Optimizer
 
@@ -167,16 +170,16 @@ We employ three types during training: Residual Dropout to the output of each su
 
 Table 2: Quillan-Ronin telemetry vs reference costs. Formal benchmarks pending; we report engineering gates, not leaderboard BLEU.
 
-![Figure 5 — Telemetry schematic (anchors real; curves illustrative)](figures/Fig5_telemetry.png)
+![Figure 5 — Telemetry schematic (anchors real; curves illustrative)](../figures/Fig5_telemetry.png)
 
 | Model | Params | Gate / Loss | Hardware | Cost note |
 |---|---:|---|---|---|
-| Oni 6L proof | 234M | Gate A 16/16 | 1050 Ti / CPU | hours-scale |
-| Oni 12L flagship | ~390M (~480M w/ swarm) | val 7.24 @660 | 1050 Ti / CPU | paused 660/15000 |
+| Oni 6L proof | 234M | Gate A 16/16 (author-reported smoke tests) | 1050 Ti / CPU | hours-scale |
+| Oni 12L flagship | ~390M (~480M w/ swarm) | val 7.24 @660 (author-reported) | 1050 Ti / CPU | paused 660/15000 |
 | Prior phase best | archival | loss 0.0789 @2500 | prior rig | not comparable |
-| Saturated ref | 4.57B / 3.32B prod | — | datacenter (future) | projection only |
+| Saturated ref (historical, over-cap, superseded) | 4.57B / 3.32B prod | — | datacenter (future) | projection only |
 | Transformer big (Vaswani) | 213M | 28.4 / 41.8 BLEU | 8x P100 3.5d | 2.3e19 FLOPs |
-| DeepSeek-V3 | 671B / 37B-active | SOTA open | 2048x H800 2.8M-hrs | $5.6M |
+| DeepSeek-V3 | 671B / 37B-active | SOTA open | 2048 H800, 2.788M GPU-hours | $5.576M at an assumed $2/GPU-hour |
 
 Even our 6-layer proof passes all smoke gates at a fraction of the cost of competitive models. Our flagship improves with steps; formal MMLU/GPQA/HumanEval are future work.
 
@@ -188,7 +191,7 @@ Table 3: Variations (dev telemetry). Unlisted values identical to Oni flagship.
 
 | Variation | Change | Effect |
 |---|---|---|
-| (A) sparse Top-4 vs dense_pull | Top-4 | quality similar, dense_pull better at 234M scale; sparse wins at scale |
+| (A) historical sparse Top-4 vs dense_pull | Top-4 | quality similar, dense_pull better at 234M scale (author-reported); sparse-at-scale expectation superseded by dense-pull canon |
 | (B) RoPE vs learned wpe | learned | worse extrapolation; RoPE kept |
 | (C) Couil hybrid heads | even dense / odd sparse-topk | preserved quality at lower cost; kept |
 | (D) recirculation off | no deep→shallow feedback | slight degradation; kept (zero-init stable) |
@@ -196,17 +199,17 @@ Table 3: Variations (dev telemetry). Unlisted values identical to Oni flagship.
 | (F) fp16 routers | vs fp32 | instability; fp32 required (ST-MoE rule) |
 | (G) swarm rank 16 vs 8 | 16 | marginal gain, higher cost; 8 kept for Oni |
 
-In rows (A), we vary routing while keeping compute similar. Single-expert is worse than Top-4; too many active experts hurt efficiency. In rows (B)-(G), bigger ranks and ternary saturation trade cost for stability; dropout and Z-loss are very helpful. In row (B) we replace RoPE with learned embeddings and observe worse extrapolation.
+In rows (A), we vary routing while keeping compute similar. Single-expert was worse than historical Top-4 (author-reported); too many active experts hurt efficiency. In rows (B)-(G), bigger ranks and ternary saturation trade cost for stability; dropout and Z-loss are very helpful. In row (B) we replace RoPE with learned embeddings and observe worse extrapolation.
 
 ### 6.3 Generalization
 
-To evaluate if council routing generalizes we wrapped frontier LLMs with the Quillan deliberation scaffold (9-vector → council → diffusion → gates). This task presents structural constraints and longer outputs than inputs. We tested ARC-AGI-1/2, GPQA (198 Diamond / 448 Main / 546 Extended logged), MMLU correction rate. Results show large lift trajectories (e.g., 9.0% → 42.25% → 95.45% on ARC-AGI-1 GPT-4o path). Despite lack of base-model tuning our scaffold performs surprisingly well. These are **scaffold-lift results, not Quillan-Ronin base-model scores**, and must not be cited as such. In contrast to flat prompting, council deliberation outperforms single-pass baselines even with small data.
+To evaluate if council routing generalizes we wrapped frontier LLMs with the Quillan deliberation scaffold (9-vector → council → diffusion → gates). This task presents structural constraints and longer outputs than inputs. We tested ARC-AGI-1/2, GPQA (198 Diamond / 448 Main / 546 Extended logged), MMLU correction rate. Earlier documents report large lift trajectories; the 42.25% ARC-AGI-1 figure is a 4.69x projection applied to GPT-4o's 9% public score, not a measured scaffold run (see Supporting Evidence), and the 95.45% endpoint is unverified. Despite lack of base-model tuning our scaffold performs surprisingly well. These are **scaffold-lift results, not Quillan-Ronin base-model scores**, and must not be cited as such. In contrast to flat prompting, council deliberation outperforms single-pass baselines even with small data.
 
 ---
 
 ## 7. Conclusion
 
-In this work, we presented Quillan-Ronin, the first sequence model based entirely on council-routed ternary reasoning with swarm augmentation and thermodynamic safety, replacing dense monolithic blocks and post-hoc alignment with multi-expert consensus. For engineering telemetry, Quillan-Ronin can be trained on legacy hardware far faster and cheaper than dense counterparts. On our telemetry (Gate A, val loss, parity) we establish a runnable sovereign baseline. We are excited about attention-based council models and plan to apply them to other tasks. We plan to extend to multimodal encoders, proactive compaction, Docker ARTIFEX, and GRPO/DGPO RL, and to investigate restricted council deliberation to efficiently handle very long contexts. Making generation auditable is another goal. Code, tokenizer, and lineage (transplant_clean.py, MODEL_CARD, LINEAGE, bibliography §§1–16) are available at the repo above.
+In this work, we presented Quillan-Ronin, a sequence-model design based entirely on council-routed ternary reasoning with swarm augmentation and thermodynamic safety, replacing dense monolithic blocks and post-hoc alignment with multi-expert consensus. For engineering telemetry, Quillan-Ronin can be trained on legacy hardware far faster and cheaper than dense counterparts. On our telemetry (Gate A, val loss, parity) we establish a runnable sovereign baseline. We are excited about attention-based council models and plan to apply them to other tasks. We plan to extend to multimodal encoders, proactive compaction, Docker ARTIFEX, and GRPO/DGPO RL, and to investigate restricted council deliberation to efficiently handle very long contexts. Making generation auditable is another goal. Code, tokenizer, and lineage (transplant_clean.py, MODEL_CARD, LINEAGE, bibliography §§1–16) are available at the repo above.
 
 ---
 
@@ -231,3 +234,21 @@ Figure 4: Two experts apparently involved in tool routing. Top: full pull for C2
 Figure 5: Many experts exhibit behavior related to syntactic vs ethical structure. To add: pull heatmaps, bypass-rate vs confidence, E_ICE histogram. Placeholders reserved.
 
 *Support: https://gofund.me/3b504d58*
+
+---
+
+## Supporting Evidence (added December 24, 2026)
+
+Grades are for claims **as written before this update**; corrections above apply the verdicts. Sources retrieved December 24, 2026.
+
+| # | Claim | Grade | Evidence (source, date, URL, exact figure) | Counter-evidence / limits |
+|---|---|---|---|---|
+| 1 | Ternary {-1,0,+1} weights with STE/INT8 activations give large memory/energy savings | PARTIALLY | BitNet b1.58 2B4T (Microsoft, Apr 2025): 0.4 GB non-embedding memory, 29 ms/token CPU decode, 0.028 J estimated arithmetic energy vs 2.6 GB / 65 ms / 0.347 J for Qwen2.5-1.5B — https://pinion.kr/en/post/bitnet-1bit-llm-explained (summary of Microsoft's report, arXiv:2504.12285). 87.5% is exact only for 2-bit storage vs FP16 (1 - 2/16); packed 1.58-bit is 90.1% before scales/embeddings. | Parity is scale-bound (BitNet matches FP16 from ~3B in Ma et al., arXiv:2402.17764, 27 Feb 2024); the 2B4T average (54.19) trails Qwen2.5-1.5B (55.23) and MMLU 53.17 vs 60.25. No evidence ternary saturation inside this council+diffusion stack preserves quality; formal benchmarks are pending by the paper's own statement. |
+| 2 | Council/persona deliberation improves reasoning and factuality over single-pass | PARTIALLY | Du et al., *Improving Factuality and Reasoning in Language Models through Multiagent Debate* (arXiv:2305.14325, May 2023): GSM8K 85.0 vs 77.0 single-agent, MMLU 71.1 vs 63.9 (3 agents, 2 rounds, 100 problems each) — https://www.alphaxiv.org/abs/2305.14325 | Debate costs roughly 6x the generations, is not compute-matched against self-consistency/majority voting (81.0 on GSM8K in the same work), and later work finds majority voting explains most of the gain and conformity can reduce accuracy. No study tests a 34-persona council or dense-pull routing. |
+| 3 | Sparse MoE routing gives conditional-compute efficiency (historical Top-4 design) | PARTIALLY | DeepSeek-V3 (DeepSeek-AI, Dec 2024, arXiv:2412.19437): 671B total / 37B activated per token, 2.788M H800 GPU-hours, $5.576M at an assumed $2/GPU-hour, official run only — https://gwern.net/doc/www/github.com/dcd96461eb71f934dcf16eb3f7932aa9ab9718f8.html | Efficiency in production MoE comes from sparse activation; dense-pull all-34 (current canon) activates every expert and does not inherit that saving. Persona experts are not per-token FFN experts, so transfer is by analogy. |
+| 4 | Scaffold lift: ARC-AGI-1 GPT-4o 9.0% -> 42.25% -> 95.45%; GPQA 100% batch; MMLU +6.5 pts | CONTRADICTED (as measured results) | GPT-4o 9% public / 5% semi-private is real (ARC Prize, 2024 — https://arcprize.org/blog/introducing-arc-agi-public-leaderboard). The Quillan Parliament deck states a consistent 4.69x uplift factor was *applied* across models with scores capped at 100% (see appendix-parliament.md in the evidence pack); 9 x 4.69 = 42.21, i.e. 42.25% is that projection, not a run. | No harness, task list, split, attempts/task, or logs for the 95.45%, GPQA, or MMLU figures were found. They are removed as results above and retained only as labelled projections/unverified reports. |
+| 5 | Telemetry: 234M/390M builds, Gate A 16/16, val 7.24 @660, archival 0.0789 @2500, 1050 Ti training | NO EVIDENCE (external) | Internal consistency only: the same figures recur across the three v5.4.0-oni papers; the Master Paper appendix records them as author telemetry with verification partial/blocked. | No public checkpoint, training log, or third-party run verifies parameter counts, losses, or smoke tests. Labelled author-reported throughout this update; not benchmark evidence. |
+| 6 | Thermodynamic safety (E_ICE/CCRL/governor) makes alignment architectural | NO EVIDENCE | Analogue only: Constitutional AI (Bai et al., arXiv:2212.08073, 15 Dec 2022) shows principle-guided self-critique can shape behaviour. | No retrieved study tests E_ICE, CCRL consensus gating, or a PID governor as a safety mechanism; no red-team or refusal-rate benchmark is reported. Design assertion, retained as JD's design. |
+| 7 | Saturated 4.57B / 3.32B geometry, 9B swarm, fixed rank-8/16, >0.92 bypass as current design | CONTRADICTED (by Dec 24, 2026 canon) | Canon: caps Mini 0.6B / Flagship 1.47B, swarm 272M x 35 = 9.52B, dense-pull all-34, rank tunable, diffusion dynamic depth L1-20. | Retained only as labelled historical/superseded design snapshots. |
+
+**Numeric audit (grouped):** VERIFIED — DeepSeek-V3 671B/37B, 2.788M H800 GPU-hours, $5.576M (replaced rounded 2.8M/$5.6M); GPT-4o ARC-AGI-1 9% public (set now stated); 87.5% only as 2-bit-vs-FP16 weight storage (clarified). REPLACE — swarm 9B -> 9.52B canon; sparse Top-4 -> dense-pull all-34 canon. REMOVE-OR-RELABEL — ARC 42.25%/95.45%, GPQA 100%, MMLU +6.5 (projection/unverified); Gate A/val losses/parameter counts/corpus and library counts (author-reported); 4.57B/3.32B, 224k/7k/100k agent counts, fixed ranks, >0.92 bypass (historical/superseded).

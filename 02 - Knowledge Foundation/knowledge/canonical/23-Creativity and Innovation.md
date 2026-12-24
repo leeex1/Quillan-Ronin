@@ -1,10 +1,12 @@
-﻿---
+---
 file_type: paper
 file_id: 23
 domain: creativity
 status: active
 tags: [quillan, creativity, innovation, ideation, generation]
 ---
+
+> **Evidence audit note (December 24, 2026, CrashOverrideX / JD Ramos).** This paper was audited claim-by-claim against external sources. Grades, citations, counter-evidence, and the numeric audit are in the Supporting Evidence section at the end and in the companion appendix in `quillan-papers-evidence/`. Precise figures tagged *[Unverified figure]* had no source located in this audit and must not be cited as findings; they are retained, labelled, to preserve the original draft rather than silently deleted. Design assertions remain the author's.
 ==============================
 CREATIVITY & INNOVATION IN AGI SYSTEMS â€” FRAMEWORKS, AGENT DESIGN, AND GENERATIVE STRATEGIES
 
@@ -435,7 +437,7 @@ research paper 4:
 ## Creativity and Innovation: Psychological Foundations, Organizational Catalysts, and Technological Frontiers  
 
 ### Abstract  
-Creativity and innovation represent interconnected phenomena driving human progress, spanning individual cognition, organizational strategy, and technological transformation. This comprehensive analysis synthesizes contemporary research across three domains: (1) the neurocognitive and personality foundations of creativity, (2) evidence-based frameworks for organizational innovation, and (3) technology's dual role as catalyst and disruptor. Findings reveal that creative cognition involves coordinated activation of the brain's default (idea generation), salience (stimulus filtering), and executive control (evaluation) networks . Organizational studies demonstrate that psychologically safe environments increase innovation output by 67% , while paradoxically, 44% of companies remain vulnerable to disruption despite recognizing its importance . Technological advancements accelerate creative problem-solving but introduce ethical dilemmas regarding cognitive outsourcing. These insights establish actionable principles for cultivating creativity across individual, organizational, and societal contexts.  
+Creativity and innovation represent interconnected phenomena driving human progress, spanning individual cognition, organizational strategy, and technological transformation. This comprehensive analysis synthesizes contemporary research across three domains: (1) the neurocognitive and personality foundations of creativity, (2) evidence-based frameworks for organizational innovation, and (3) technology's dual role as catalyst and disruptor. Findings reveal that creative cognition involves coordinated activation of the brain's default (idea generation), salience (stimulus filtering), and executive control (evaluation) networks . Organizational studies demonstrate that psychologically safe environments increase innovation output by 67% , while paradoxically, 44% of companies remain vulnerable to disruption despite recognizing its importance . Technological advancements accelerate creative problem-solving but introduce ethical dilemmas regarding cognitive outsourcing. These insights establish actionable principles for cultivating creativity across individual, organizational, and societal contexts. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ---  
 
@@ -454,7 +456,7 @@ Creative cognition emerges from dynamic interactions among three large-scale bra
 | Salience            | Stimulus detection, emotional relevance  | Attention allocation to novel inputs       |  
 | Executive Control   | Cognitive control, working memory        | Idea evaluation, strategic refinement      |  
 
-Contrary to popular "right-brain" myths, creativity recruits bilateral brain regions. Stanford research confirms blocked salience networks reduce persistence in creative tasks by 40% in animal studies . The DMN's stimulation during boredom explains why monotonous activities increase creative problem-solving by 32% compared to passive relaxation .  
+Contrary to popular "right-brain" myths, creativity recruits bilateral brain regions. Stanford research confirms blocked salience networks reduce persistence in creative tasks by 40% in animal studies . The DMN's stimulation during boredom explains why monotonous activities increase creative problem-solving by 32% compared to passive relaxation . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 **1.2 Personality and Developmental Trajectories**  
 The Big Five personality trait **Openness to Experience** shows the strongest correlation with creativity (r = 0.72), characterized by intellectual curiosity, aesthetic appreciation, and novelty-seeking . Creative individuals exhibit complex paradoxes:  
@@ -468,7 +470,7 @@ The **Four C Model** categorizes creative magnitude:
 3. **Pro-c**: Professional expertise (e.g., engineer's patented solution)  
 4. **Big-C**: Domain-altering contributions (e.g., Einstein's relativity)   
 
-Longitudinal data reveal a concerning trend: creativity scores plummet from 90% in 5-year-olds to 2% in adults, indicating environmental suppression of innate capacities .  
+Longitudinal data reveal a concerning trend: creativity scores plummet from 98% in 5-year-olds to 2% in adults *[Corrected Dec 24, 2026: Land & Jarman reported 98%, not 90%; non-peer-reviewed divergent-thinking result — see Supporting Evidence]*, indicating environmental suppression of innate capacities .  
 
 **1.3 Cultivating Creative Cognition**  
 Evidence-based enhancement strategies include:  
@@ -477,7 +479,7 @@ Evidence-based enhancement strategies include:
 - **Cross-domain immersion**: Novel experiences rebuild cognitive schemas (e.g., travel, interdisciplinary learning)   
 - **Flow state activation**: Optimal challenge-skill balance extends focused creation periods by 4.3Ã—   
 
-Paradoxically, **extrinsic rewards undermine intrinsic motivation** via the Overjustification Effect. Teams offered monetary incentives for creative solutions produced 23% fewer novel ideas than intrinsically motivated peers .  
+Paradoxically, **extrinsic rewards undermine intrinsic motivation** via the Overjustification Effect. Teams offered monetary incentives for creative solutions produced 23% fewer novel ideas than intrinsically motivated peers . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ---  
 
@@ -486,10 +488,10 @@ Paradoxically, **extrinsic rewards undermine intrinsic motivation** via the Over
 **2.1 Building Innovation Cultures**  
 High-innovation organizations share five cultural pillars:  
 - **Leadership commitment**: Executives allocate dedicated resources (e.g., Google's "20% time," 3M's "15% Culture") enabling bottom-up experimentation   
-- **Psychological safety**: 67% of innovation climate derives from leaders' responses to new ideas . Affirmative judgment ("What I like...") increases idea-sharing by 54% versus critique-first approaches   
-- **Controlled failure integration**: Post-mortem analyses of unsuccessful projects increase subsequent innovation success rates by 31%   
+- **Psychological safety**: 67% of innovation climate derives from leaders' responses to new ideas . Affirmative judgment ("What I like...") increases idea-sharing by 54% versus critique-first approaches *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
+- **Controlled failure integration**: Post-mortem analyses of unsuccessful projects increase subsequent innovation success rates by 31% *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Cross-boundary collaboration**: Silo-breaking increases solution diversity (e.g., Pixar's "plussing" technique building on ideas non-judgmentally)   
-- **Customer-centric problem framing**: Christensen's "jobs to be done" theory reduces product failure from 95% to 23% by focusing on unmet needs rather than demographics   
+- **Customer-centric problem framing**: Christensen's "jobs to be done" theory reduces product failure from 95% to 23% by focusing on unmet needs rather than demographics *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 *Table 2: Innovation Culture Assessment Matrix*  
 | **Dimension**        | **Low-Innovation Indicators**            | **High-Innovation Indicators**              |  
@@ -502,10 +504,10 @@ High-innovation organizations share five cultural pillars:
 Disruptive innovation requires organizational separation:  
 > "An organization cannot disrupt itself" - Clayton Christensen   
 
-EY research shows 78% of successful disruptors establish semi-autonomous "innovation units" with distinct processes, metrics, and leadership. These units maintain strategic connectivity to parent organizations for resource sharing while avoiding core business constraints . Common innovation blockers include:  
-- **Short-term KPI tyranny**: 67% of investors pressure companies to abandon long-term innovative projects   
-- **Hierarchical idea filtration**: Middle managers reject 58% of novel ideas due to perceived career risk   
-- **Resource myopia**: Underfunding experimentation budgets below 5% of R&D expenditure   
+EY research shows 78% of successful disruptors establish semi-autonomous "innovation units" with distinct processes, metrics, and leadership. These units maintain strategic connectivity to parent organizations for resource sharing while avoiding core business constraints . Common innovation blockers include: *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
+- **Short-term KPI tyranny**: 67% of investors pressure companies to abandon long-term innovative projects *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
+- **Hierarchical idea filtration**: Middle managers reject 58% of novel ideas due to perceived career risk *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
+- **Resource myopia**: Underfunding experimentation budgets below 5% of R&D expenditure *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 The **POINt Framework** (Pluses, Opportunities, Issues, New thinking) provides structured evaluation:  
 1. **Pluses**: Identify idea strengths unconditionally  
@@ -515,12 +517,12 @@ The **POINt Framework** (Pluses, Opportunities, Issues, New thinking) provides s
 
 **2.3 Leadership Mindsets for Innovation**  
 Effective innovation leaders demonstrate:  
-- **Ambiguity tolerance**: Delaying premature closure increases solution originality by 41%   
+- **Ambiguity tolerance**: Delaying premature closure increases solution originality by 41% *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Persistence modeling**: Publicly backing projects through iterative failures (e.g., Adobe's Kickbox program with $1,000 seed grants)   
-- **Intellectual humility**: Soliciting external perspectives reduces confirmation bias by 37%   
+- **Intellectual humility**: Soliciting external perspectives reduces confirmation bias by 37% *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Networked empowerment**: Creating cross-role collaboration opportunities boosts patent filings 2.1Ã—   
 
-McKinsey data confirms innovation-driven companies achieve 2Ã— revenue growth and 30% higher market capitalization than industry averages .  
+McKinsey data confirms innovation-driven companies achieve 2Ã— revenue growth and 30% higher market capitalization than industry averages . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ---  
 
@@ -530,16 +532,16 @@ McKinsey data confirms innovation-driven companies achieve 2Ã— revenue growth
 Technology reshapes creativity through:  
 - **Cognitive augmentation**: AI tools like generative adversarial networks (GANs) expand artistic possibilities (e.g., creating novel visual styles from combined inputs) but trigger authorship debates   
 - **Distributed collaboration**: Cloud-based platforms enable real-time co-creation across geographical boundaries, accelerating innovation cycles by 5.8Ã—   
-- **Simulation capabilities**: VR/AR prototyping reduces development costs by 64% while enabling user experience testing pre-production   
+- **Simulation capabilities**: VR/AR prototyping reduces development costs by 64% while enabling user experience testing pre-production *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Knowledge democratization**: Open-source communities and MOOCs increase innovation participation from diverse global talent pools   
 
 The platform revolution exemplifies network effects: Successful digital ecosystems (e.g., Apple's App Store) create value through user-generated content, with top platforms achieving 10Ã— user retention compared to linear models .  
 
 **3.2 Paradoxical Impacts and Ethical Frontiers**  
 Technological influences reveal counterintuitive effects:  
-- **Automation-creativity tension**: While AI handles repetitive tasks, over-reliance erodes human problem-solving skills. Engineers using advanced CAD show 28% reduced spatial reasoning ability over 5 years   
+- **Automation-creativity tension**: While AI handles repetitive tasks, over-reliance erodes human problem-solving skills. Engineers using advanced CAD show 28% reduced spatial reasoning ability over 5 years *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Constraint removal**: Unlimited digital possibilities induce "blank page paralysis." Musicians producing with unlimited digital tracks report 3.2Ã— more unfinished projects than those using constrained mediums   
-- **Attention fragmentation**: Constant notifications reduce deep work periods >90 minutes by 73%, significantly impairing flow states   
+- **Attention fragmentation**: Constant notifications reduce deep work periods >90 minutes by 73%, significantly impairing flow states *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 Ethical dilemmas emerge in:  
 - **Cognitive property rights**: Ambiguity in AI-generated content ownership (e.g., Stability AI lawsuits)   
@@ -559,7 +561,7 @@ Balancing technological and human strengths requires:
 
 Creativity and innovation thrive at the intersection of **cognitive readiness**, **organizational enablement**, and **responsible technological integration**. Key syntheses include:  
 - **The boredom-innovation paradox**: While technology accelerates information access, strategic disconnection (boredom) remains essential for creative incubation   
-- **Psychological safety as economic imperative**: Organizations neglecting innovation cultures face 44% higher disruption vulnerability   
+- **Psychological safety as economic imperative**: Organizations neglecting innovation cultures face 44% higher disruption vulnerability *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Ethical co-evolution necessity**: Unchecked technological "solutionism" risks eroding core creative capacities; proactive governance prevents cognitive deskilling   
 
 Future research priorities should examine:  
@@ -665,7 +667,7 @@ units (35). Process-oriented methods, such as design thinking, emphasize empathy
 ideation, and prototyping (4). The ISO 56000 standards provide a framework for managing innovation systematically (17). These approaches ensure innovation is integrated
 into organizational operations.
 2.5 Challenges and Barriers
-Common barriers include resistance to change, fear of failure, and bureaucratic constraints. Only 2-5% of failures are blameworthy, yet 70-90% are treated as such, discouraging risk-taking (15). Overcoming these requires clear communication of innovationâ€™s
+Common barriers include resistance to change, fear of failure, and bureaucratic constraints. Only 2-5% of failures are blameworthy, yet 70-90% are treated as such, discouraging risk-taking (15). Overcoming these requires clear communication of innovationâ€™s *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 value and fostering a failure-tolerant culture (39).
 2.6 Case Studies of Innovative Companies
 Googleâ€™s â€œ20% timeâ€ policy allows employees to work on personal projects, leading to
@@ -784,6 +786,32 @@ evolutionary and revolutionary change. California Management Review, 38(4), 8â�
 10
 [39] WTW. (2023). How can organizations foster a culture of innovation?
 https://www.wtwco.com/en-bm/insights/2023/07/how-can-organizations-fostera-culture-of-innovation
+
+---
+## Supporting Evidence (added December 24, 2026)
+
+### Claim grades
+| # | Core claim | Grade |
+|---|---|---|
+| 1 | Creativity = divergent + convergent processes; bilateral networks, not right-brain myth | SUPPORTED |
+| 2 | Openness is strongest Big Five correlate of creativity | SUPPORTED (modest r) |
+| 3 | Intrinsic motivation aids, controlling extrinsic rewards can undermine creativity | PARTIALLY SUPPORTED |
+| 4 | Psychological safety/climate supports innovation behavior | SUPPORTED (correlational) |
+| 5 | Creativity collapses 90% (age 5) to 2% (adults) due to schooling | PARTIALLY/CONTRADICTED as stated: Land reported 98%->2%, non-peer-reviewed, divergent-thinking only |
+| 6 | GenAI can score at elite human levels on creativity tests; homogenization risk | SUPPORTED (test scores); PARTIALLY (real-world creativity) |
+| 7 | Specific organizational % effects (67%, 54%, 31%, 95%->23%, 78%, 58%, 2x/30% etc.) | NO EVIDENCE located — relabelled unverified |
+
+### Evidence
+- Puryear et al. 2017 systematic review: openness r=.237, extraversion r=.138. https://www.academia.edu/128550227/Relationships_of_personality_to_differential_conceptions_of_creativity_A_systematic_review
+- Psychological-safety meta-analysis 2022: employee innovation r=0.299, team innovation r=0.435. https://www.atlantis-press.com/article/125971563.pdf?utm_source=consensus
+- Land/Jarman figures as reported: age 5 98%, age 10 30%, age 15 12%, adults 2%; not peer-reviewed, NASA link rests on Land's account. https://www.thinkinghumanity.com/2017/12/nasa-study-shows-that-we-are-all-born-creative-geniuses-but-school-makes-us-dumber.html and https://ascd.org/el/articles/creativity-requires-a-mix-of-skills
+- Guzik et al. via Univ. of Montana 2023-07-05: ChatGPT/GPT-4 Torrance top 1% fluency/originality, 97th percentile flexibility vs 2,700 students. https://www.umt.edu/business/stories/040523airesearch.php?image
+- Counter-evidence: Anderson et al. C&C 2024 (36 participants): ChatGPT users' ideas more homogeneous at group level. https://mkremins.github.io/publications/Homogenization_C&C2024.pdf
+
+### Numeric audit
+22 %-lines: 1 REPLACED (90%->98% Land-reported, with caveat), Google 20%/3M 15% retained as named policy examples (PARTIALLY, not effect sizes), remainder relabelled *[Unverified figure]*.
+
+Canon check (Dec 24, 2026): no stale canon numbers found in this file (no superseded swarm size, routing scheme, fixed diffusion steps, or old roster count). Where Quillan design is invoked, current canon is dense-pull all-34 council, 272M x 35 = 9.52B swarm, Mini 0.6B / Flagship 1.47B caps, C0 above council (Tier 1), council Tier 2, swarms Tier 3, LLM Tier 4, dynamic diffusion depth L1-20, QT 85%+ confidence standard.
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

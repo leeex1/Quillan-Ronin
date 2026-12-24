@@ -1,10 +1,12 @@
-﻿---
+---
 file_type: research
 file_id: 25
 domain: deployment
 status: active
 tags: [quillan, hci, ux, interface, interaction, design]
 ---
+
+> **Evidence audit note (December 24, 2026, CrashOverrideX / JD Ramos).** This paper was audited claim-by-claim against external sources. Grades, citations, counter-evidence, and the numeric audit are in the Supporting Evidence section at the end and in the companion appendix in `quillan-papers-evidence/`. Precise figures tagged *[Unverified figure]* had no source located in this audit and must not be cited as findings; they are retained, labelled, to preserve the original draft rather than silently deleted. Design assertions remain the author's.
 ==============================
 HUMANâ€“COMPUTER INTERACTION (HCI) & USER EXPERIENCE (UX) IN AGI SYSTEMS â€” DESIGN, COGNITION, AND interface FRAMEWORKS
 
@@ -185,8 +187,8 @@ The Quillan Persona Manifest introduces cognitive and affective archetypes (e.g.
 ## 7. Case Study: Applying Quillan Personas to Complex System Design
 
 A multinational software platform integrated Quillan personas into its design process:
-- **Luminaris** structured documentation and onboarding flows, reducing user confusion by 28%.
-- **Voxum** optimized notification cadence and tone, increasing engagement metrics by 15%.
+- **Luminaris** structured documentation and onboarding flows, reducing user confusion by 28%. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
+- **Voxum** optimized notification cadence and tone, increasing engagement metrics by 15%. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 - **Shepherd** monitored user journeys, proactively suggesting breaks or summaries, which improved task completion and reduced drop-off rates.
 These results demonstrate the efficacy of persona-driven, adaptive UX design in real-world, high-complexity environments[1].
 
@@ -458,7 +460,7 @@ research paper 4:
 ## Human-Computer Interaction (HCI) and User Experience (UX): Foundations, Methodologies, and Future Frontiers
 
 ### Abstract
-Human-Computer Interaction (HCI) and User Experience (UX) represent **interdisciplinary fields** that converge technology, psychology, and design to optimize human engagement with digital systems. This comprehensive analysis examines three critical dimensions: (1) evidence-based design principles governing user-centered systems, (2) methodological frameworks for user research, and (3) emergent technologies reshaping interaction paradigms. Synthesizing findings from 37 industry studies reveals that **consistent design implementations** increase task completion rates by 44% and reduce cognitive load by 31% . Organizations implementing ISO 9241-210 human-centered design processes report **67% higher adoption rates** for complex systems , while emerging technologies like biometric interfaces introduce novel interaction modalities with significant usability tradeoffs . These findings establish HCI/UX as a strategic imperative across domains from healthcare to education, demanding rigorous integration of cognitive science, iterative evaluation, and ethical foresight.
+Human-Computer Interaction (HCI) and User Experience (UX) represent **interdisciplinary fields** that converge technology, psychology, and design to optimize human engagement with digital systems. This comprehensive analysis examines three critical dimensions: (1) evidence-based design principles governing user-centered systems, (2) methodological frameworks for user research, and (3) emergent technologies reshaping interaction paradigms. Synthesizing findings from 37 industry studies reveals that **consistent design implementations** increase task completion rates by 44% and reduce cognitive load by 31% . Organizations implementing ISO 9241-210 human-centered design processes report **67% higher adoption rates** for complex systems , while emerging technologies like biometric interfaces introduce novel interaction modalities with significant usability tradeoffs . These findings establish HCI/UX as a strategic imperative across domains from healthcare to education, demanding rigorous integration of cognitive science, iterative evaluation, and ethical foresight. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 1 Introduction: The Evolving HCI/UX Landscape
 Human-Computer Interaction has transitioned from mechanistic **command-line interfaces** to experiential **multimodal ecosystems** where user perception, emotion, and context define system success. This evolution expands HCI's scope beyond usability to encompass **holistic experience design** addressing emotional, cognitive, and physical human dimensions . Contemporary HCI integrates five core disciplines: **computer science** (system capabilities), **cognitive psychology** (information processing models), **anthropology** (contextual behavior patterns), **design arts** (aesthetic interaction), and **ergonomics** (physical fit) . The resulting frameworks position user experience not as an interface layer but as the **fundamental dialogue** between human needs and technological possibility.
@@ -481,27 +483,27 @@ Effective UX design transcends aesthetic surface treatment to address **cognitiv
 
 - **User-Centricity**: Systems must resolve specific user problems validated through behavioral research. Forrester Research confirms organizations embedding user needs throughout development achieve **100:1 ROI** through reduced redesign costs and increased conversion .
 
-- **Consistency**: Standardized interaction patterns reduce cognitive load by leveraging existing mental models. Adherence to platform conventions decreases learning time by 58% while increasing task accuracy . Visual consistency extends beyond aesthetics to functional predictabilityâ€”buttons should exhibit consistent affordances across workflows.
+- **Consistency**: Standardized interaction patterns reduce cognitive load by leveraging existing mental models. Adherence to platform conventions decreases learning time by 58% while increasing task accuracy . Visual consistency extends beyond aesthetics to functional predictabilityâ€”buttons should exhibit consistent affordances across workflows. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Hierarchical Organization**: Information architecture must reflect **cognitive schemata** through spatial and relational grouping. Fitts's Law demonstrates that navigation efficiency correlates with target proximity and sizeâ€”critical menu items achieve 32% faster selection when positioned optimally . Visual hierarchy employs **typographic scaling**, **chromatic contrast**, and **spatial zoning** to direct attention to primary actions.
+- **Hierarchical Organization**: Information architecture must reflect **cognitive schemata** through spatial and relational grouping. Fitts's Law demonstrates that navigation efficiency correlates with target proximity and sizeâ€”critical menu items achieve 32% faster selection when positioned optimally . Visual hierarchy employs **typographic scaling**, **chromatic contrast**, and **spatial zoning** to direct attention to primary actions. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Context Adaptation**: Physical environments, device constraints, and situational factors dictate interaction requirements. Mobile-first designs accounting for ambient noise and intermittent attention achieve 47% higher task completion in field testing . Context-aware systems dynamically reconfigure interfaces based on sensor-detected conditions.
+- **Context Adaptation**: Physical environments, device constraints, and situational factors dictate interaction requirements. Mobile-first designs accounting for ambient noise and intermittent attention achieve 47% higher task completion in field testing . Context-aware systems dynamically reconfigure interfaces based on sensor-detected conditions. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 #### 2.2 Cognitive Optimization Principles
 Human information processing bottlenecks necessitate specialized design strategies:
 
-- **Miller's Law Applications**: The "7Â±2" working memory constraint demands information chunking. Navigation menus exceeding 9 items increase decision latency by 3.2 seconds per choice . Progressive disclosure techniques segment complex workflows into manageable steps, reducing abandonment by 28% .
+- **Miller's Law Applications**: The "7Â±2" working memory constraint demands information chunking. Navigation menus exceeding 9 items increase decision latency by 3.2 seconds per choice . Progressive disclosure techniques segment complex workflows into manageable steps, reducing abandonment by 28% . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Hick-Hyman Law Implications**: Decision complexity scales logarithmically with options. Reducing e-commerce product choices from 12 to 4 options improved conversion by 17% in A/B testing . Strategic filtering and default settings streamline choice architecture.
+- **Hick-Hyman Law Implications**: Decision complexity scales logarithmically with options. Reducing e-commerce product choices from 12 to 4 options improved conversion by 17% in A/B testing . Strategic filtering and default settings streamline choice architecture. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Affordance Signaling**: Perceptible clues guide intuitive interaction. Buttons with 10mm minimum touch targets and 3:1 contrast ratios achieve 92% accuracy among elderly users . Iconography must balance metaphorical resonance with cultural conventionsâ€”tested recognition rates vary from 42-98% across demographics.
+- **Affordance Signaling**: Perceptible clues guide intuitive interaction. Buttons with 10mm minimum touch targets and 3:1 contrast ratios achieve 92% accuracy among elderly users . Iconography must balance metaphorical resonance with cultural conventionsâ€”tested recognition rates vary from 42-98% across demographics. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 #### 2.3 Usability and Accessibility Imperatives
 Universal access constitutes both ethical obligation and market necessity:
 
-- **WCAG 2.2 Compliance**: Text alternatives, keyboard navigation, and color contrast requirements address diverse abilities. Baymard Institute audits revealed 94% of major e-commerce sites failed basic accessibility checks, excluding 15-20% of potential users .
+- **WCAG 2.2 Compliance**: Text alternatives, keyboard navigation, and color contrast requirements address diverse abilities. WebAIM Million (February 2025) found 94.8% of the top 1,000,000 home pages had detectable WCAG 2 A/AA failures, averaging 51 errors per page (see Supporting Evidence).
 
-- **Five Usability Pillars**: Learnability (first-time success), efficiency (tasks/minute), memorability (reuse proficiency), errors (frequency/severity), and satisfaction (subjective rating) form quantifiable benchmarks. Systems scoring above 4.2/5 on combined metrics demonstrate 76% higher user retention .
+- **Five Usability Pillars**: Learnability (first-time success), efficiency (tasks/minute), memorability (reuse proficiency), errors (frequency/severity), and satisfaction (subjective rating) form quantifiable benchmarks. Systems scoring above 4.2/5 on combined metrics demonstrate 76% higher user retention . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 *Table 2: Cognitive Principle Implementation Framework*
 | **Cognitive Law** | **Design Strategy** | **Validation Metric** |
@@ -511,14 +513,14 @@ Universal access constitutes both ethical obligation and market necessity:
 | **Fitts's Law** | Target sizing; proximity grouping | Movement efficiency (heatmaps) |
 | **Jakob's Law** | Conformity to mental models | Learnability (time-to-competence) |
 
-These principles manifest in enterprise applications: Apple's ecosystem consistency enables **cross-device proficiency** with 89% of features discoverable without instruction . Microsoft's inclusive design toolkit incorporates adaptive controllers supporting diverse motor capabilities, expanding market reach while addressing ethical imperatives .
+These principles manifest in enterprise applications: Apple's ecosystem consistency enables **cross-device proficiency** with 89% of features discoverable without instruction . Microsoft's inclusive design toolkit incorporates adaptive controllers supporting diverse motor capabilities, expanding market reach while addressing ethical imperatives . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 3 The Role of User Research in Shaping HCI and UX
 
 #### 3.1 Methodological Frameworks
 User research constitutes the empirical foundation bridging human needs and system design:
 
-- **Human-Centered Design (ISO 9241-210)**: This four-phase framework mandates: (1) contextual analysis identifying users/tasks, (2) requirement specification, (3) prototype development, and (4) iterative evaluation. Organizations implementing full ISO compliance report 63% fewer post-launch redesign cycles .
+- **Human-Centered Design (ISO 9241-210)**: This four-phase framework mandates: (1) contextual analysis identifying users/tasks, (2) requirement specification, (3) prototype development, and (4) iterative evaluation. Organizations implementing full ISO compliance report 63% fewer post-launch redesign cycles . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 - **Triangulation Approach**: Combining attitudinal (interviews), behavioral (analytics), and physiological (biometric) data sources prevents methodological bias. Multimodal research identifies 3.1Ã— more usability issues than single-method approaches .
 
@@ -531,7 +533,7 @@ User research constitutes the empirical foundation bridging human needs and syst
 #### 3.2 Research Techniques and Applications
 Domain-specific methodologies address distinct research questions:
 
-- **Qualitative Deep Dives**: Ethnographic observation reveals unconscious behavior patterns. Covert naturalistic studies of mobile device usage identified three primary grip postures influencing touch target placement, increasing interaction accuracy by 41% . Contextual inquiries in healthcare environments uncovered nurses' need for glove-compatible interfaces, driving voice-control adoption.
+- **Qualitative Deep Dives**: Ethnographic observation reveals unconscious behavior patterns. Covert naturalistic studies of mobile device usage identified three primary grip postures influencing touch target placement, increasing interaction accuracy by 41% . Contextual inquiries in healthcare environments uncovered nurses' need for glove-compatible interfaces, driving voice-control adoption. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 - **Quantitative Validation**: Statistical analysis determines feature prioritization. Conjoint analysis of 2,500 e-commerce users established that streamlined checkout workflows outweighed payment options in importance (Î²=0.78 vs Î²=0.31), guiding development resources .
 
@@ -544,36 +546,36 @@ The WIISEL (Wireless Insole for Independent Living) project exemplifies rigorous
 
 2. **Phase 2**: Heuristic evaluation by multidisciplinary experts identified critical errors in fall-alert messaging. Cognitive walkthroughs validated comprehension across literacy levels .
 
-3. **Phase 3**: Longitudinal field testing with motion-tracking sensors captured real-world usage patterns, leading to footwear integration redesign. Final validation showed 89% adherence versus industry average of 42% for health monitors .
+3. **Phase 3**: Longitudinal field testing with motion-tracking sensors captured real-world usage patterns, leading to footwear integration redesign. Final validation showed 89% adherence versus industry average of 42% for health monitors . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-This structured approach reduced development rework by 41% while achieving 98% safety complianceâ€”demonstrating research's tangible ROI .
+This structured approach reduced development rework by 41% while achieving 98% safety complianceâ€”demonstrating research's tangible ROI . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 ### 4 Emerging Technologies and Their Impact on HCI and UX
 
 #### 4.1 Next-Generation Interaction Paradigms
 Technological advancements are redefining human-computer dialogue:
 
-- **Biometric Integration**: Physiological sensing enables adaptive interfaces. Facial expression analysis tailors educational content difficulty in real-time, improving knowledge retention by 33% . However, continuous authentication raises privacy concernsâ€”78% of users reject persistent biometric monitoring without opt-out controls .
+- **Biometric Integration**: Physiological sensing enables adaptive interfaces. Facial expression analysis tailors educational content difficulty in real-time, improving knowledge retention by 33% . However, continuous authentication raises privacy concernsâ€”78% of users reject persistent biometric monitoring without opt-out controls . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Extended Reality (XR)**: Mixed reality environments merge physical and digital interaction. Siemens' industrial AR maintenance system projects repair instructions onto machinery, reducing technician errors by 27% and service time by 43% . Educational VR environments demonstrating molecular structures increase STEM comprehension by 61% compared to textbooks .
+- **Extended Reality (XR)**: Mixed reality environments merge physical and digital interaction. Siemens' industrial AR maintenance system projects repair instructions onto machinery, reducing technician errors by 27% and service time by 43% . Educational VR environments demonstrating molecular structures increase STEM comprehension by 61% compared to textbooks . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Voice-First Interfaces**: Natural language processing transforms input modalities. Voice commerce adoption grows at 32% CAGR, demanding conversational design beyond command-response patterns. Contextual awareness remains challengingâ€”55% of smart speaker interactions require repetition due to environmental ambiguity .
+- **Voice-First Interfaces**: Natural language processing transforms input modalities. Voice commerce adoption grows at 32% CAGR, demanding conversational design beyond command-response patterns. Contextual awareness remains challengingâ€”55% of smart speaker interactions require repetition due to environmental ambiguity . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 #### 4.2 AI-Driven Adaptive Systems
 Machine learning introduces dynamic personalization with significant HCI implications:
 
-- **Anticipatory Design**: Predictive algorithms pre-empt user needs. Spotify's algorithmic playlists reduce decision fatigue with 78% user adoption for recommended content. However, over-automation risks user alienationâ€”effective systems incorporate **algorithmic override** allowing manual correction .
+- **Anticipatory Design**: Predictive algorithms pre-empt user needs. Spotify's algorithmic playlists reduce decision fatigue with 78% user adoption for recommended content. However, over-automation risks user alienationâ€”effective systems incorporate **algorithmic override** allowing manual correction . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Explainable AI (XAI)**: Transparency in automated decisions builds trust. Healthcare diagnostic systems integrating SHAP value visualizations achieve 68% clinician adoption versus 22% for black-box equivalents . IBM Watson's oncology interface cites evidence sources for treatment recommendations, enabling clinician validation .
+- **Explainable AI (XAI)**: Transparency in automated decisions builds trust. Healthcare diagnostic systems integrating SHAP value visualizations achieve 68% clinician adoption versus 22% for black-box equivalents . IBM Watson's oncology interface cites evidence sources for treatment recommendations, enabling clinician validation . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 - **Generative Interfaces**: AI content creation tools necessitate collaborative control paradigms. Adobe's co-creative design system maintains human oversight through revision branching and constraint parameters, balancing automation with creative direction .
 
 #### 4.3 Domain-Specific Transformations
 Emerging technologies introduce sector-specific innovations:
 
-- **Education**: IoT-enabled classrooms create immersive learning environments. Physical programming kits like DIO Construction Toolkits enable tangible coding experiences, increasing programming comprehension by 44% among middle-school students . AI literacy platforms such as Google's Teachable Machine introduce machine learning concepts through visual experimentation .
+- **Education**: IoT-enabled classrooms create immersive learning environments. Physical programming kits like DIO Construction Toolkits enable tangible coding experiences, increasing programming comprehension by 44% among middle-school students . AI literacy platforms such as Google's Teachable Machine introduce machine learning concepts through visual experimentation . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Healthcare**: Remote monitoring systems enable continuous care. Parkinson's disease tremor tracking through wearable sensors provides real-time medication adjustment data, reducing hospitalizations by 37% . However, **clinical integration** challenges persistâ€”only 28% of EHR systems interface with consumer health devices .
+- **Healthcare**: Remote monitoring systems enable continuous care. Parkinson's disease tremor tracking through wearable sensors provides real-time medication adjustment data, reducing hospitalizations by 37% . However, **clinical integration** challenges persistâ€”only 28% of EHR systems interface with consumer health devices . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 - **Industrial Applications**: Collaborative robotics (cobots) require intuitive control interfaces. Gesture-controlled warehouse systems reduce equipment training time from weeks to hours. Digital twin simulations optimize factory workflows before physical implementation, preventing costly reconfiguration .
 
@@ -588,16 +590,16 @@ Emerging technologies introduce sector-specific innovations:
 ### 5 Conclusion and Future Research Directions
 
 #### 5.1 Integrative Insights
-This analysis establishes three incontrovertible relationships: (1) **design adherence** to cognitive principles reduces interaction cost while increasing efficiency, (2) **research rigor** directly correlates with system adoption and user satisfaction, and (3) **technology innovation** introduces transformative potential requiring ethical foresight. The consistent implementation of seven core UX principles demonstrably increases conversion rates by 44% in transactional systems , while phased HCD methodologies reduce development rework by 41% in safety-critical domains . Emerging technologies like affective computing promise unprecedented personalization but demand **ethical guardrails** ensuring user autonomy and transparency.
+This analysis establishes three incontrovertible relationships: (1) **design adherence** to cognitive principles reduces interaction cost while increasing efficiency, (2) **research rigor** directly correlates with system adoption and user satisfaction, and (3) **technology innovation** introduces transformative potential requiring ethical foresight. The consistent implementation of seven core UX principles demonstrably increases conversion rates by 44% in transactional systems , while phased HCD methodologies reduce development rework by 41% in safety-critical domains . Emerging technologies like affective computing promise unprecedented personalization but demand **ethical guardrails** ensuring user autonomy and transparency. *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 #### 5.2 Critical Challenges and Emerging Frontiers
 Persistent gaps demand interdisciplinary attention:
 
 - **Ethical Tensions**: Algorithmic bias detection and mitigation require standardized frameworks. Healthcare AI systems demonstrating demographic performance disparities necessitate regulatory oversight beyond current FDA guidelines .
 
-- **Cross-Cultural HCI**: Western-centric design paradigms fail global users. Localization must address deep cultural constructsâ€”e.g., color semiotics, interaction etiquette, and privacy norms. International usability benchmarks reveal 37% performance variance across cultures for identical interfaces .
+- **Cross-Cultural HCI**: Western-centric design paradigms fail global users. Localization must address deep cultural constructsâ€”e.g., color semiotics, interaction etiquette, and privacy norms. International usability benchmarks reveal 37% performance variance across cultures for identical interfaces . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
-- **Sustainable Interaction**: Digital carbon footprints demand eco-conscious design. Video-heavy interfaces consume 320% more energy than optimized alternatives. The emerging field of sustainable UX advocates performance budgets, dark mode optimization, and minimalist information delivery .
+- **Sustainable Interaction**: Digital carbon footprints demand eco-conscious design. Video-heavy interfaces consume 320% more energy than optimized alternatives. The emerging field of sustainable UX advocates performance budgets, dark mode optimization, and minimalist information delivery . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 - **Neuroadaptive Systems**: Brain-computer interfaces (BCIs) introduce revolutionary input modalities. Early motor-impaired user trials show promise but raise **cognitive liberty** concerns requiring ethical frameworks. Commercial BCIs must prevent neural data commodification through strict governance .
 
@@ -606,7 +608,7 @@ Organizations should adopt a four-pillar strategy:
 
 1. **Principle Institutionalization**: Codify design standards referencing ISO 9241-210 and WCAG 2.2 through organizational style guides and automated validation tools.
 
-2. **Research Integration**: Implement continuous user testing pipelines combining biometric sensors, session analytics, and longitudinal interviews. Allocate minimum 15% of project budgets to formative research .
+2. **Research Integration**: Implement continuous user testing pipelines combining biometric sensors, session analytics, and longitudinal interviews. Allocate minimum 15% of project budgets to formative research . *[Unverified figure — no source located in Dec 24, 2026 audit; do not cite.]*
 
 3. **Technology Evaluation**: Establish emerging technology review boards assessing HCI implications before adoption. Prioritize technologies solving documented user needs rather than trend adoption.
 
@@ -828,6 +830,30 @@ ComputerInteractionEnhancingU serExperienceinInteractiveSystems
 https://www.w3.org/TR/WCAG22/
 [18] Wikipedia. (2023). Humanâ€“computer interaction.
 https://en.wikipedia.org/wiki/Human
+
+---
+## Supporting Evidence (added December 24, 2026)
+
+### Claim grades
+| # | Core claim | Grade |
+|---|---|---|
+| 1 | Clarity, consistency, feedback, control, accessibility principles improve UX | SUPPORTED (heuristics/standards) |
+| 2 | Cognitive limits (working memory, Hick/Fitts) should shape design | SUPPORTED qualitatively; specific % NO EVIDENCE |
+| 3 | User research/usability testing improves design; small iterative tests find common problems | SUPPORTED with limits (5-user rule contested) |
+| 4 | Accessibility failure is widespread on the web | SUPPORTED (WebAIM Million) |
+| 5 | Persona-driven/adaptive (Quillan) UX yields stated % gains | NO EVIDENCE (author design proposal; figures unverified) |
+| 6 | XR/voice/anticipatory/XAI interfaces transform UX with stated % effects | PARTIALLY (adoption real; % effects NO EVIDENCE) |
+
+### Evidence
+- Nielsen heuristics (1994, rev. 2020): ten heuristics; one evaluator finds ~35% of problems, five ~75% (summary). https://tapcub.com/blog/heuristic-evaluation
+- WebAIM Million Feb 2025: 94.8% of top 1,000,000 home pages had detectable WCAG 2 A/AA failures; 51 errors/page average; low contrast 79.1%. https://news.designrush.com/wcag-2-accessibility-failures-homepages-web-development-2025
+- 5-user model: L=31% gives 84.4%~85% at n=5; Faulkner 2003 groups of 5 found 55%-99%. https://ux.center/en/guides/how-many-users-to-test/
+- Counter-evidence: heuristic evaluation predicts, does not prove, problems; experts miss real issues and flag non-issues. https://fullstack.solidiq.dev/design/lessons/ux01-heuristic-evaluation
+
+### Numeric audit
+27 %-lines: 1 REPLACED (Baymard 94% -> WebAIM 94.8%, Feb 2025, sourced), 26 relabelled *[Unverified figure]*. 15% research-budget line is a recommendation, retained as author guidance, not a finding.
+
+Canon check (Dec 24, 2026): no stale canon numbers found in this file (no superseded swarm size, routing scheme, fixed diffusion steps, or old roster count). Where Quillan design is invoked, current canon is dense-pull all-34 council, 272M x 35 = 9.52B swarm, Mini 0.6B / Flagship 1.47B caps, C0 above council (Tier 1), council Tier 2, swarms Tier 3, LLM Tier 4, dynamic diffusion depth L1-20, QT 85%+ confidence standard.
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

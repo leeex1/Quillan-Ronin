@@ -222,12 +222,12 @@ ar5iv.labs.arxiv.org
 arxiv.org
 . For example, in a simplified reasoning task, one sub-circuit might detect which rule to apply, another applies the rule’s logical operator, and a third writes the final answer
 arxiv.org
-. In effect, the model has learned an implicit Boolean circuit that mirrors human logical steps. Conversely, pure statistical LLM output can be unfaithful, yielding contradictions or invalid logic; combining LLMs with external symbolic solvers dramatically improves reliability. The LOGIC-LM framework, for instance, uses an LLM to translate a question into a symbolic form and then runs a logic solver, boosting accuracy by ~39% on logic benchmarks
+. In effect, the model has learned an implicit Boolean circuit that mirrors human logical steps. Conversely, pure statistical LLM output can be unfaithful, yielding contradictions or invalid logic; combining LLMs with external symbolic solvers dramatically improves reliability. The LOGIC-LM framework, for instance, uses an LLM to translate a question into a symbolic form and then runs a logic solver, boosting accuracy by 39.2% on average over standard prompting (and 18.4% over chain-of-thought prompting, GPT-3.5 backbone, five logical-reasoning datasets; Pan et al., EMNLP 2023)
 aclanthology.org
 aclanthology.org
 . Similarly, integrating symbolic expressions into chain-of-thought (SymbCoT) was shown to "boost reasoning fidelity"
 ar5iv.labs.arxiv.org
-, and choosing a stronger SAT/SMT solver yields up to 50% accuracy gains
+ (SymbCoT is fully LLM-based and uses no external SAT/SMT solver; Xu et al., ACL 2024, report consistent improvements over CoT across five datasets — the earlier 'up to 50% from a stronger solver' figure is removed as unsourced, Dec 24, 2026)
 ar5iv.labs.arxiv.org
 . Example (Illustrative Reasoning): Consider the task:
 Rules: 
@@ -720,7 +720,7 @@ apartresearch.com
 apartresearch.com
 . This demonstrates that LLMs can parse and reason about discrete security specifications, but also that formal methods are needed to verify their conclusions. Conversely, LLMs can be useful in automating the creation of formal proofs from natural-language protocol descriptions, essentially serving as a bridge between informal text and symbolic crypto proofs. Homomorphic encryption and privacy-preserving inference: On the protective side, researchers have developed encryption-friendly LLM architectures. Rho et al. (2024) propose a transformer variant using homomorphic encryption (HE), allowing the model to run in encrypted space
 arxiv.org
-. HE relies on modular arithmetic – a purely discrete cryptographic technique – and supports limited computation on ciphertexts. The modified architecture uses Gaussian kernels and low-rank adaptation to reduce the HE overhead, achieving 2.3× speedups in encrypted inference while matching plaintext accuracy
+. HE relies on modular arithmetic – a purely discrete cryptographic technique – and supports limited computation on ciphertexts. The modified architecture uses Gaussian kernels and low-rank adaptation to reduce the HE overhead, achieving 2.3x speedups in encrypted inference (and 6.94x for fine-tuning) on a modified BERT-style transformer under CKKS, with performance comparable to — not identical to — plaintext models (Rho et al., 2025)
 arxiv.org
 . This shows that by aligning LLM design with discrete cryptographic operations (e.g. making matrix multiplications mod 
 m
@@ -1251,7 +1251,7 @@ interval (Poisson) . These distributions are the foundation for many machine lea
 are crucial for representing uncertainty in classification tasks, ranking systems, and decision-making
 processes . For LLMs, the challenge is twofold: first, to reason about uncertain information
 provided in their context, and second, to quantify their own internal uncertainty about their outputs.
-Current LLMs are notoriously overconfident, often claiming 100% certainty even when their
+Current LLMs can be poorly calibrated and overconfident in verbalized confidence even when their (the earlier unqualified 'often claiming 100% certainty' wording is relabeled as a qualitative calibration claim, not a measured rate, Dec 24, 2026)
 responses are factually incorrect . To combat this, researchers are developing a suite of uncertainty
 quantification (UQ) methods. Token-level UQ estimates uncertainty based on the entropy of the
 model's probability distribution over the next token . Self-verbalized UQ encourages the model to
@@ -1896,6 +1896,23 @@ Do LLMs Dream of Discrete Algorithms? https://arxiv.org/html/2506.23408v1
 Discrete Mathematics - (Relations) https://www3.cs.stonybrook.edu/~pramod.ganapathi/doc/
 discrete-mathematics/Relations.pdf
 Intro to Relations | Discrete Math https://www.youtube.com/watch?v=HXFHVRS1ZW8
+
+
+## Supporting Evidence (Dec 24, 2026)
+
+Paper-or-spec: PAPER (survey/whitepaper mapping Rosen discrete math to LLM design). Canon (Dec 24, 2026): dense-pull all-34; swarm 272M x 35 = 9.52B; Mini 0.6B / Flagship 1.47B caps; C0 Tier 1 above C1-C34 council, swarms Tier 3, LLM Tier 4; diffusion dynamic L1-20; confidence 0-100%, QT 85%+. No stale canon numbers found (sparse = sparse attention/circuits, not routing).
+## Core claims
+Logic/solvers, graph theory, probability/Bayes, combinatorics, automata, cryptography (HE) can augment LLMs via symbolic reasoning, RAG/routing, calibration, circuit minimization.
+## Evidence grades
+- SUPPORTED: Logic-LM +39.2% avg over standard prompting, +18.4% over CoT (GPT-3.5, 5 datasets). Pan et al., EMNLP 2023. https://aclanthology.org/2023.findings-emnlp.248.pdf
+- PARTIALLY SUPPORTED: SymbCoT improves over CoT consistently on 5 datasets, fully LLM-based, no external solver. Xu et al., ACL 2024. https://arxiv.org/abs/2405.18357 — CONTRADICTED sub-claim removed: 'stronger SAT/SMT solver yields up to 50%' (no source; SymbCoT uses no such solver).
+- SUPPORTED (scoped): HE-friendly BERT-style transformer 2.3x inference / 6.94x fine-tuning speedup, comparable-not-identical plaintext performance. Rho et al. 2025. https://www.alphaxiv.org/abs/2410.02486 Counter: small 2-layer BERT-style model, GLUE only — not frontier LLM proof.
+- PARTIALLY / relabeled: LLM overconfidence/calibration — qualitative, no measured '100% certainty' rate sourced; wording corrected.
+- NO EVIDENCE (design proposals): Rosen-chapter-to-Quillan mappings, circuit-minimization and routing proposals are JD design assertions, untested as stated.
+Social/anecdotal (labelled, not evidence): social.search Dec 24, 2026 surfaced popular CoT explainers (e.g. Instagram reel https://www.instagram.com/reel/DZN8e5TvOmv/ , 2026-06-05) — anecdotal only, no grade rests on it. Reddit-derived data is noted where it is the dataset itself (SCRUPLES).
+## Numeric audit
+VERIFIED: 2.3x HE (scoped). REPLACE: ~39% -> 39.2%/18.4% with baselines. REMOVE-OR-RELABEL: 50% solver gain removed; 100% certainty relabeled qualitative. 0.2% Bayes example retained as Rosen textbook example, not an LLM measurement.
+
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

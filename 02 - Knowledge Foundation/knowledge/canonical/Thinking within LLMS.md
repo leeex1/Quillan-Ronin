@@ -225,7 +225,7 @@ PAL implementations use few-shot prompting with code exemplars and can be integr
 
 #### Applications and Use Cases
 
-- **Mathematical Reasoning**: Outperforms much larger models using CoT alone (e.g., Codex with PAL surpasses PaLM-540B on GSM8K by 15% top-1 accuracy).
+- **Mathematical Reasoning**: Outperforms much larger models using CoT alone (e.g., Codex with PAL surpasses PaLM-540B CoT on GSM8K by 15.1 points (72.0% vs 56.9%)).
 - **Algorithmic Tasks**: Excels in symbolic and procedural reasoning.
 - **Code Generation and Verification**: Used in programming assistants and automated theorem proving.
 
@@ -365,7 +365,7 @@ To facilitate side-by-side comparison, the following table summarizes key paradi
 
 ### Reasoning and Multi-Step Problem Solving
 
-Structured reasoning paradigms have dramatically improved LLM performance on tasks requiring multi-step inference, planning, and logical deduction. For example, ToT increased GPT-4’s success rate on the Game of 24 from 4% (CoT) to 74%, while PAL achieved a 15% absolute gain over PaLM-540B on GSM8K.
+Structured reasoning paradigms have dramatically improved LLM performance on tasks requiring multi-step inference, planning, and logical deduction. For example, ToT increased GPT-4’s success rate on the Game of 24 from 4% (CoT) to 74%, while PAL achieved a 15.1-point absolute gain over PaLM-540B CoT on GSM8K (72.0% vs 56.9%).
 
 ### Transparency and Interpretability
 
@@ -750,15 +750,15 @@ The Chain-of-Thought (CoT) paradigm represents the initial and most influential 
 . Its primary implementation strategy involves modifying the input prompt to include examples of this intermediate reasoning, a method known as few-shot CoT 
 . An alternative, zero-shot approach simply appends a directive like "Let's think step by step" to the user's query, which has been shown to be effective even without providing demonstration examples 
 . The impact of CoT on LLM capabilities has been profound, significantly improving performance on arithmetic, commonsense, and symbolic reasoning benchmarks where multi-step inference is required 
-. For instance, on the GSM8K math benchmark, CoT improved PaLM's accuracy from a baseline of 17.9% to 58.1% 
+. For instance, on the GSM8K math benchmark, CoT improved PaLM-540B's accuracy from a baseline of 17.9% to 56.9% (58.6% with an external calculator; Wei et al., 2022) 
 . It also enhances transparency and interpretability, making the model's decision-making process more visible and auditable, which is critical for high-stakes applications in fields like law and medicine 
 .
 
 Despite its success, Chain-of-Thought is fraught with limitations. Its greatest weakness is its susceptibility to hallucination; because it relies exclusively on the model's internal knowledge, it can produce plausible-sounding but factually incorrect reasoning chains 
-. An extensive error analysis revealed that while CoT reduces some failure modes compared to direct input-output prompting, it introduces new ones related to factual inaccuracies, with one study finding that 56% of CoT errors involved hallucinated facts or reasoning 
+. An extensive error analysis revealed that while CoT reduces some failure modes compared to direct input-output prompting, it introduces new ones related to factual inaccuracies, with the ReAct human error analysis on HotpotQA finding hallucination accounted for 56% of CoT failures in that sampled bucket (Yao et al., 2023) — a task-scoped figure, not a universal CoT error rate 
 . Furthermore, the faithfulness of CoT rationales is a subject of debate. Research indicates that generated explanations often do not accurately reflect the model's true internal decision-making process, sometimes serving as post-hoc rationalizations rather than genuine deliberation 
 . This unfaithful behavior can be detrimental, as biased contexts can lead the model to select an incorrect answer despite a correct CoT rationale 
-. Another critical limitation is its strong dependence on model scale. CoT emerges as an emergent ability in sufficiently large models, typically those with over 60 billion parameters, and shows minimal to no improvement, or even negative impacts, on smaller models 
+. Another critical limitation is its strong dependence on model scale. CoT emerges as an emergent ability in sufficiently large models, in Wei et al.'s 2022 setup typically only at roughly 100 billion parameters and above (later work disputes sharp emergence thresholds; see Supporting Evidence), and shows minimal to no improvement, or even negative impacts, on smaller models 
 . To address these shortcomings, several advanced variants have been developed. Self-Consistency improves upon standard CoT by generating multiple diverse reasoning paths for a single problem and selecting the most consistent final answer through majority voting 
 . This ensemble method has been shown to boost performance by up to 23 percentage points on larger models 
 . Auto-CoT automates the creation of high-quality demonstration examples, clustering questions and using zero-shot CoT to generate reasoning chains, which has been found to match or exceed manually designed prompts across ten datasets 
@@ -835,7 +835,7 @@ The ReAct (Reasoning and Acting) framework, introduced by Yao et al. in 2022, is
 Scratchpad Reasoning refers to the practice of allowing an LLM to use an internal memory buffer, or 'scratchpad,' to store intermediate computations and notes during a reasoning process 
 . This concept addresses the challenge of maintaining state and tracking complex calculations across multiple steps, which can be difficult for a purely autoregressive model. The scratchpad serves as a temporary workspace where the model can jot down partial results, variables, or key facts, analogous to how a human might use a physical scratchpad to work through a math problem. This internal state management enhances accuracy in multi-step calculations and planning by offloading part of the cognitive burden from the model's attention mechanism 
 . One prominent implementation involves supervised fine-tuning, where models are explicitly trained to emit intermediate computational steps into a scratchpad format 
-. Studies have shown that this approach can dramatically improve accuracy, for instance, boosting performance from 35% to 95% on addition tasks 
+. Studies have shown that this approach can dramatically improve accuracy, for instance, enabling models to solve multi-digit addition beyond a critical size where direct-answer baselines fail, and raising few-shot polynomial-evaluation accuracy from 8.8% to 20.1% (137B model; Nye et al., 2021) — the earlier unsourced '35% to 95%' addition figure is removed (Dec 24, 2026) 
 . While less frequently discussed as a standalone paradigm compared to others, scratchpad reasoning underpins many other techniques and is essential for maintaining coherence in long, complex reasoning chains. Its main advantage is the enhancement of accuracy in computationally intensive tasks, while its disadvantage is the added complexity of managing the scratchpad state and the need for specialized training or prompting strategies 
 .
 
@@ -845,8 +845,8 @@ Program-Aided Language Models (PAL), introduced by Gao et al. in 2022, take the 
 . This neuro-symbolic approach leverages the LLM's strengths in natural language understanding and program synthesis while delegating the exacting task of calculation to a reliable interpreter 
 . The conceptual foundation is that many reasoning errors in LLMs stem from weaknesses in arithmetic and logic, even when the underlying reasoning chain is correct 
 . By offloading computation, PAL avoids these common pitfalls entirely. Its implementation involves a prompting strategy that instructs the model to generate code instead of a direct answer, followed by secure execution in a sandboxed environment 
-. The empirical results for PAL are striking. On the GSM8K math benchmark, PAL with Codex achieved 72.0% accuracy, surpassing the 65.6% of CoT with PaLM-540B by a remarkable 15 points 
-. Crucially, PAL demonstrates exceptional robustness to numerical complexity. When tested on GSM-HARD, a modified version of GSM8K with much larger numbers, CoT performance dropped to around 20%, while PAL maintained an accuracy of 61.2% 
+. The empirical results for PAL are striking. On the GSM8K math benchmark, PAL with Codex achieved 72.0% accuracy, surpassing CoT with PaLM-540B (56.9%) by 15.1 points and CoT with the same Codex model (65.6%) by 6.4 points (Gao et al., 2023) 
+. Crucially, PAL demonstrates exceptional robustness to numerical complexity. When tested on GSM-HARD, a modified version of GSM8K with much larger numbers, CoT (Codex) performance dropped to 23.1%, while PAL maintained an accuracy of 61.2% 
 . This resilience extends to symbolic and algorithmic tasks, where PAL achieves near-perfect accuracy on problems involving date understanding, object counting, and algorithmic sorting 
 . The quality of the generated code is paramount; meaningful variable names and comments significantly improve performance by grounding symbols to real-world entities 
 . While highly effective for precise tasks, the limitations of PAL include its dependency on the model's ability to generate correct code syntax and the security risks associated with executing arbitrary code, necessitating strict sandboxing 
@@ -1034,7 +1034,7 @@ ar5iv.labs.arxiv.org
 ar5iv.labs.arxiv.org
 . Implementation: In practice, CoT is implemented via prompting. Either a zero-shot prompt (“Let’s think step by step”) or a few-shot prompt with example Q&A pairs that include intermediate reasoning is given to the LLM. For example, Wei et al. showed that including a few math problems solved step-by-step dramatically improves performance on similar tasks
 ar5iv.labs.arxiv.org
-. No model fine-tuning is required; CoT exploits the LLM’s in-context learning ability. In effect, CoT is a one-shot or few-shot strategy: the prompt is of the form “Q: [question]? A: [reasoning steps] … therefore answer is X.” and the model continues the reasoning. Strengths: CoT can unlock emergent reasoning in very large models. It often leads to dramatic accuracy gains on complex tasks. For instance, prompting PaLM-540B with CoT exemplars attained state-of-the-art on the GSM8K math benchmark, surpassing fine-tuned models by ~15%
+. No model fine-tuning is required; CoT exploits the LLM’s in-context learning ability. In effect, CoT is a one-shot or few-shot strategy: the prompt is of the form “Q: [question]? A: [reasoning steps] … therefore answer is X.” and the model continues the reasoning. Strengths: CoT can unlock emergent reasoning in very large models. It often leads to dramatic accuracy gains on complex tasks. For instance, prompting PaLM-540B with CoT exemplars attained state-of-the-art on the GSM8K math benchmark, surpassing the prior fine-tuned GPT-3-with-verifier result (55.0%) by 1.9 points, at 56.9% (Wei et al., 2022; earlier '~15%' removed as incorrect, Dec 24, 2026)
 ar5iv.labs.arxiv.org
 . A key advantage is interpretability: the model’s generated “thoughts” give insight into its reasoning, providing a form of transparency
 ar5iv.labs.arxiv.org
@@ -1172,7 +1172,7 @@ arxiv.org
 arxiv.org
 . Overall, these methods improve consistency, though they do not fully eliminate failures (a wrong intermediate step still leads to a wrong answer).
 Specialization and Modularity: These paradigms modularize reasoning, enabling hybrid systems. For example, an LLM can focus on abstraction (planning, decomposition) while a tool handles execution. This synergy has opened new applications (e.g. LLM-powered agents). Moreover, some paradigms (like ToT) suggest new training directions: e.g. future LMs could be trained to plan or search, embodying Tree-of-Thought internally.
-Performance: Empirically, each paradigm yields performance gains on benchmark tasks in its domain. Table-of-content tasks (GSM8K math) improved from ~40% to ~85% accuracy using CoT or PAL
+Performance: Empirically, each paradigm yields performance gains on benchmark tasks in its domain. GSM8K accuracy improved from 17.9% (PaLM-540B standard prompting) to 56.9% with CoT (Wei et al., 2022) and to 72.0% with PAL+Codex (Gao et al., 2023) — the earlier unsourced '~40% to ~85%' range is removed (Dec 24, 2026)
 ar5iv.labs.arxiv.org
 arxiv.org
 . Multi-hop QA jumps by 10–20 points with ReAct or GoT. Hard puzzles unsolvable by greedy LMs become solvable with ToT. These leaps demonstrate that LLM capabilities are not fixed but can be dramatically enhanced by the right prompting or system architecture.
@@ -1311,6 +1311,25 @@ promptingguide
 lumagroup
 
 aclanthology
+
+
+## Supporting Evidence (Dec 24, 2026)
+
+Paper-or-spec: PAPER (survey of CoT/ToT/GoT/WoT/PAL/scratchpad/ReAct). Canon (Dec 24, 2026): dense-pull all-34; swarm 272M x 35 = 9.52B; Mini 0.6B / Flagship 1.47B caps; C0 Tier 1 above C1-C34 council, swarms Tier 3, LLM Tier 4; diffusion dynamic L1-20; confidence 0-100%, QT 85%+. Spec-sync header already present; top-k only as superseded note.
+## Evidence grades
+- SUPPORTED: ToT Game of 24 GPT-4 4% CoT -> 74% ToT (IO 7.3%). Yao et al. 2023. https://arxiv.org/abs/2305.10601 Counter: 3 hand-crafted tasks, 5-100x token cost.
+- SUPPORTED: GoT sorting quality +62% over ToT, cost >31% lower. Besta et al. 2023/AAAI 2024. https://arxiv.org/abs/2308.09687
+- SUPPORTED: PAL+Codex GSM8K 72.0% vs PaLM-540B CoT 56.9% (+15.1pts) vs Codex CoT 65.6% (+6.4pts); GSM-HARD PAL 61.2% vs CoT 23.1%. Gao et al. 2023. https://arxiv.org/html/2211.10435v2
+- SUPPORTED: CoT PaLM-540B GSM8K 17.9% -> 56.9% (58.6% +calculator). Wei et al. 2022. https://ar5iv.labs.arxiv.org/html/2201.11903
+- SUPPORTED: ReAct ALFWorld +34pts, WebShop +10pts absolute vs imitation/RL. Yao et al. 2022/ICLR 2023. https://arxiv.org/abs/2210.03629v1 ; hallucination 56% of CoT failures is that paper's HotpotQA human-analysis bucket only.
+- SUPPORTED: LLMCompiler Movie Recommendation 3.74x speedup, 6.73x cost reduction vs ReAct (GPT). Kim et al. 2023/ICML 2024. https://arxiv.org/html/2312.04511v3
+- PARTIALLY: scratchpad addition (qualitative solve-vs-fail; polynomial 8.8%->20.1% few-shot 137B). Nye et al. 2021. https://www.alphaxiv.org/abs/2112.00114
+- PARTIALLY/CONTRADICTED threshold: CoT emergence ~100B in Wei setup, not 60B; Schaeffer et al. 2023 argue sharp emergence is partly metric artifact. Counter-evidence retained.
+- NO EVIDENCE: WoT/hybrid superiority as general claim; paradigm rankings beyond cited benchmarks.
+Social/anecdotal (labelled, not evidence): social.search Dec 24, 2026 surfaced popular CoT explainers (e.g. Instagram reel https://www.instagram.com/reel/DZN8e5TvOmv/ , 2026-06-05) — anecdotal only, no grade rests on it. Reddit-derived data is noted where it is the dataset itself (SCRUPLES).
+## Numeric audit
+VERIFIED: 4/74/7.3, 62/31, 72.0/61.2, 34/10, 3.74/6.73, 17.9. REPLACE: 58.1->56.9; 60B->~100B (scoped); PAL 65.6-as-PaLM corrected to 56.9 PaLM / 65.6 Codex; GSM-HARD ~20->23.1. REMOVE: 35->95 addition, ~40->85 GSM8K, ~15% over fine-tuned (actual +1.9pts).
+
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]

@@ -5,6 +5,8 @@ domain: creativity
 status: active
 tags: [quillan, novelty, exploration, creativity, discovery]
 ---
+
+> **Evidence audit (Dec 24, 2026):** Design dossier; the Novelty Explorer as specified is unbuilt/unevaluated (NO EVIDENCE for its discovery efficacy). Novelty search, quality-diversity, curiosity, and Voyager-pattern priors are graded in Supporting Evidence, including noisy-TV/reward-hacking counter-evidence. All scores/metrics in text are design definitions.
 ==============================
 "NOVELTY EXPLORER" AGENT ARCHITECTURE — OPEN-ENDED CREATIVITY & AUTONOMOUS DISCOVERY FRAMEWORK
 
@@ -312,3 +314,48 @@ link.springer.com
 
 - [[system prompts/Quillan-Samurai.md]]
 - [[00 - Meta/02 - Knowledge Foundation.md]]
+
+---
+
+# Supporting Evidence (Dec 24, 2026 audit)
+
+*Researched 2026-12-24. Grades: SUPPORTED / PARTIALLY / CONTRADICTED / NO EVIDENCE. Technical design dossier (three embedded papers); the named agent is specified, not built/evaluated. Zero percentage claims in original.*
+
+## Summary
+
+| # | Core claim | Grade |
+|---|---|---|
+| 18-1 | Novelty search beats objective search on deceptive problems | SUPPORTED |
+| 18-2 | Quality-diversity/MAP-Elites archives produce diverse high-quality solutions | SUPPORTED |
+| 18-3 | Curiosity/intrinsic reward drives open-ended exploration | PARTIALLY (noisy-TV, reward hacking) |
+| 18-4 | LLM agents can do open-ended discovery with curriculum + archive (Voyager pattern) | PARTIALLY |
+| 18-5 | Novelty Explorer architecture as specified achieves continuous discovery | NO EVIDENCE |
+| 18-6 | Feedback/novelty evaluation protocols make deployment safe/reliable | PARTIALLY |
+
+Counts: SUPPORTED 2 · PARTIALLY 3 · CONTRADICTED 0 · NO EVIDENCE 1 (of 6).
+
+## Evidence
+
+**18-1 SUPPORTED.** Lehman & Stanley, "Abandoning Objectives: Evolution Through the Search for Novelty Alone" (Evolutionary Computation, 2011; DOI in secondary survey https://github.com/enkhbold470/creative-agent/blob/HEAD/creative-ai-research/02-mechanisms/open-ended-self-improvement.md): rewarding behavioural novelty alone solves deceptive maze problems where fitness gradient traps search. Modern confirmation: unsupervised QD "efficiently solve deceptive optimization problems without domain expertise," AURORA-XCon "improving by up to 34%" over best hand-crafted-feature QD baseline in some cases (GECCO 2025, arXiv:2504.01915). https://arxiv.org/html/2504.01915 Limit: pure novelty wastes effort on novel-but-useless behaviour when objective is not deceptive.
+
+**18-2 SUPPORTED.** MAP-Elites (Mouret & Clune 2015) discretizes behaviour space, keeps best elite per cell; coverage + QD-score measure illumination (survey summary). https://courseshub.world/evolutionary-learning/module5-novelty-quality-diversity Archive-of-stepping-stones structure recurs in Voyager skill library and later agent archives (18-4).
+
+**18-3 PARTIALLY.** Pathak et al. ICM (2017) and Burda et al. RND (2018): RND first to exceed average human on Montezuma's Revenge without demonstrations, mean return 10K/9 runs, best run 17.5K finding all 24 rooms (OpenAI, 2018). https://openai.com/index/reinforcement-learning-with-prediction-based-rewards/ Counter-evidence, same source: noisy-TV problem — agent "finds a source of randomness … and keeps observing it, always experiencing a high intrinsic reward." Curiosity must distinguish learnable novelty from irreducible noise; dossier's evaluator design does not yet show that separation.
+
+**18-4 PARTIALLY.** Voyager (arXiv:2305.16291, 25 May 2023, rev. 19 Oct 2023): "3.3x more unique items, travels 2.3x longer distances, and unlocks key tech tree milestones up to 15.3x faster than prior SOTA"; skill library transfers to a new world. https://arxiv.org/abs/2305.16291?context=cs Limits: Minecraft only, GPT-4 black-box dependence, no scientific-discovery validation. IMGEP-style goal exploration cited in dossier is established in robotics literature generally, but no figure in-file was verified.
+
+**18-5 NO EVIDENCE.** No implementation, run log, novelty-score distribution, or discovery outcome for the specified Ideation/Planner/Executor/Analyzer/Archive/Orchestrator system was found in-file or externally.
+
+**18-6 PARTIALLY.** Self-verification/feedback loops matter measurably in Voyager ablations (removing self-verification cuts discovered items sharply per secondary analysis https://calchasquant.com/library/papers/arxiv-2305-16291/); but feedback can also entrench error (self-correction degradation, see appendix-13) and novelty metrics can be gamed. Protocols are plausible safeguards, not proven ones for this agent.
+
+## Numeric audit
+
+| Claim as written | Verdict | Treatment |
+|---|---|---|
+| Percentage claims | none present | Verified by scan: 0 "%" tokens. |
+| Module counts, workflow stages, metric definitions (novelty score, diversity) | KEEP-DESIGN | Author design parameters; become empirical only with reported runs (coverage, QD-score, discovery rate vs baseline). |
+| Example systems (IMGEP etc.) | KEEP (qualitative) | No unverified figures attached in-file. |
+
+## Canon alignment (Dec 24, 2026)
+
+No stale canon numbers present. Canon note appended: dense-pull all-34; swarm 272M x 35 = 9.52B; caps Mini 0.6B / Flagship 1.47B; Tier 1 C0 above Tier 2 C1–C34, Tier 3 swarms, Tier 4 LLM; confidence 0–100%, QT 85%+; diffusion dynamic L1–20; compound-turbo situation-aware spool for exploration compute.

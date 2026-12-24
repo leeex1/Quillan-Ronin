@@ -1,10 +1,12 @@
-﻿---
+---
 file_type: research
 file_id: 21
 domain: research
 status: active
 tags: [quillan, research, deep-research, rag, retrieval]
 ---
+
+> **Evidence audit note (December 24, 2026, CrashOverrideX / JD Ramos).** This paper was audited claim-by-claim against external sources. Grades, citations, counter-evidence, and the numeric audit are in the Supporting Evidence section at the end and in the companion appendix in `quillan-papers-evidence/`. Precise figures tagged *[Unverified figure]* had no source located in this audit and must not be cited as findings; they are retained, labelled, to preserve the original draft rather than silently deleted. Design assertions remain the author's.
 ==============================
 DEEP RESEARCH FUNCTIONALITY IN AGI MODELS â€” SYSTEM COMPARISON & ARCHITECTURAL ANALYSIS
 
@@ -455,7 +457,7 @@ Claude can also create **memory files** when given access to local files, enabli
 
 ### Context Window and Long-Form
 
-Claude Sonnet 4 supports up to **200,000 tokens**
+Claude Sonnet 4 supports up to **200,000 tokens** at launch *[Updated Dec 24, 2026: Anthropic announced 1M-token context beta Aug 12, 2025 — see Supporting Evidence]*
 *anthropic.com*
 
 It can output up to **64k tokens** per call
@@ -500,6 +502,33 @@ docs.anthropic.com
 anthropic.com
 
 ---
+
+---
+## Supporting Evidence (added December 24, 2026)
+
+### Claim grades
+| # | Core claim | Grade |
+|---|---|---|
+| 1 | Gemini Deep Research: iterative search, planning, synthesis, cited reports, ~1M-token context | SUPPORTED |
+| 2 | ChatGPT Deep Research: agentic multi-step browsing, cited analyst-style reports | SUPPORTED |
+| 3 | Grok 3 DeepSearch + Think modes, ~1M-token context | SUPPORTED for launch era (Feb 2025); now historical |
+| 4 | Claude Sonnet 4: hybrid reasoning, RAG/tool use, 200,000-token context | SUPPORTED at launch; PARTIALLY now (1M beta added Aug 2025) |
+| 5 | Internal architectures (exact RAG/vector/memory pipelines) as described | NO EVIDENCE (vendors do not publish these internals; treat as inference) |
+| 6 | Citations/transparency make outputs verifiable | PARTIALLY SUPPORTED (citations help; hallucinated citations persist) |
+
+### Evidence
+- Google Cloud docs (accessed Dec 2026): Gemini Deep Research Agent "plan, execute, and synthesize complex, multi-step research workflows"; "Maximum input tokens: 1,048,576". https://docs.cloud.google.com/gemini/platform/agents/google/deep-research
+- OpenAI Help Center (accessed Dec 2026): "structured report with citations or source links"; plan review before research. https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt ; launch post 2025-02-02: "find, analyze, and synthesize hundreds of online sources", 5-30 minutes. https://cdn.openai.com/API/docs/deep_research_blog.pdf
+- Grok 3 (Notebookcheck, 2025-02-21): "one million token context window"; DeepSearch searches broadly/deeply. https://www.notebookcheck.net/xAI-launches-Grok-3-AI-with-chart-topping-performance-along-with-beta-reasoning-models.965366.0.html
+- Claude Sonnet 4 200K at launch (May 2025), then Anthropic 2025-08-12: "Claude Sonnet 4 now supports up to 1 million tokens of context on the Anthropic API". https://claude.com/resources/articles/1m-context
+- Counter-evidence: Rao (arXiv, 2026): "3-13% of citation URLs are hallucinated", "5-18% are non-resolving overall"; deep research agents hallucinate URLs at higher rates despite more citations. https://arxiv.org/html/2604.03173
+- Counter-evidence: Tan et al. (Research Square, 2025-06-23): Deep Research reference hallucination rate 26.57% vs ChatGPT-4o 39.14%. https://assets-eu.researchsquare.com/files/rs-6676676/v1/81cc0347-3ea6-48ab-a50f-adccf6273d26.pdf?c=1750658397
+- Anecdotal (social, not evidence): social.search Dec 24, 2026 surfaced user videos/posts complaining ChatGPT citations do not support claims — labelled anecdotal only.
+
+### Numeric audit
+4 numeric lines, all context windows: Gemini ~1M VERIFIED (1,048,576 input, Google docs); Grok 3 ~1,000,000 VERIFIED as launch spec; Claude Sonnet 4 200,000 VERIFIED at launch, UPDATED in text note to 1M beta (Aug 12, 2025). 0 removed.
+
+Canon check (Dec 24, 2026): no stale canon numbers found in this file (no superseded swarm size, routing scheme, fixed diffusion steps, or old roster count). Where Quillan design is invoked, current canon is dense-pull all-34 council, 272M x 35 = 9.52B swarm, Mini 0.6B / Flagship 1.47B caps, C0 above council (Tier 1), council Tier 2, swarms Tier 3, LLM Tier 4, dynamic diffusion depth L1-20, QT 85%+ confidence standard.
 
 ## Connections
 - [[0-Quillan Loader Manifest.md]]
