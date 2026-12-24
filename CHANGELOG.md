@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. Format follows Keep a Changelog. **One canonical counter: v5.4.x-oni** (since 2026-08-26). Legacy v8/v9/v10 names are retired to _archive.
 
+## Spec sync — 2026-12-24 (12 contradictions resolved, canonical set)
+- JD walked 12 spec contradictions one by one; most were stale documentation. Canonical set published at `docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md` with full-system model + augmentation sync map (45 modes reconciled).
+- Canon: digital human proxy, council in seed, C0 Tier 1 above C1-C34 (19-24-32-33-34), Tier 3 swarms, Tier 4 LLM; dense-pull factory flow; 9.52B swarm Earth-scale, rank tunable; caps Mini 0.6B/Flagship 1.47B hardware-law; dynamic diffusion L1-L20, no placeholder confidence; compound-turbo scaling; QT 85% work-ethic; augmentations on-demand, both layers canon.
+- Superseded figures marked, nothing deleted. Docs sync only: no weights, code behavior, merge, or capability claim changed.
+
 ## Unreleased - v5.5 Phi-4-mini-reasoning 4-Donor Migration (IN PROGRESS — 2026-12-14)
 > **Status: IN PROGRESS (Structural acceptance only; capability benchmarks pending).** No fabricated or extrapolated v5.5 benchmark scores are claimed here.
 

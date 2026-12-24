@@ -28,6 +28,8 @@ base_model_relation: merge
 # Note: donors are Phi-4m + Llama + BitNet + Falcon3 and contribute to Flagship/Mini as a group. Mistral/Mixtral MoE is conceptual lineage only (research origin for historical sparse-routing experiments, superseded — the current council is dense-pull, all 34 experts on every token, no top-k/sparse routing) — no Mistral weights were transplanted.
 ---
 
+> **Spec sync (Dec 24, 2026):** Canonical design set resolved (12 contradictions, stale-doc sync): dense-pull factory flow, 9.52B swarm, caps Mini 0.6B/Flagship 1.47B hardware-law, tier law C0 above C1-C34, compound turbo, QT 85%. See `docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md` in the GitHub repo. Spec sync only — no capability/merge claim change.
+
 
 | | |
 | :--- | :--- |
