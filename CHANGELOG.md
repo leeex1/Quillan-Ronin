@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Format follows Keep a Changelog. **One canonical counter: v5.4.x-oni** (since 2026-08-26). Legacy v8/v9/v10 names are retired to _archive.
 
+## Status update — 2026-12-24 evening (three models, converter gate)
+- Full honest status: [`docs/status/STATUS-2026-12-24-evening.md`](docs/status/STATUS-2026-12-24-evening.md). None of Mini/Flagship/Dragon is done or talking yet; all three blocked at the same merge/converter mismatch gate. Mini PPL 273.4/loops/OOD 0%, Flagship PPL 39.2/not converged (1.574B header vs 1.47B cap unresolved), Dragon blank-state, longest fix. Order Mini → Flagship → Dragon, testing last.
+- Mismatch measured: donors alone CE 2.4–3.9, merged seat model pooled CE 11.9489 (near random). Correspondence experiment `0ca9f829` complete — no decision rule fired, quality 100/100; soft routing ties baseline/beats random, hard permutation/rotation damage like random. Proper-merge withheld, core bind blocked.
+- Universal slot locked: Quillan geometry defines the universal code (all donors convert into Quillan tensors); each donor contributes 100% of its knowledge ≈25% of Quillan. Converter audit v2 `f5ce7e9f` running, no verdict yet; early cells weak, labeled partial.
+- Sequence: audit verdict → converter build exact-hash approval → CE test toward donor range → merge proof → core bind/training. No capability claim changed by this entry.
+
 ## Spec sync — 2026-12-24 (12 contradictions resolved, canonical set)
 - JD walked 12 spec contradictions one by one; most were stale documentation. Canonical set published at `docs/spec-sync-2026-12-24/CANONICAL-SET-2026-12-24.md` with full-system model + augmentation sync map (45 modes reconciled).
 - Canon: digital human proxy, council in seed, C0 Tier 1 above C1-C34 (19-24-32-33-34), Tier 3 swarms, Tier 4 LLM; dense-pull factory flow; 9.52B swarm Earth-scale, rank tunable; caps Mini 0.6B/Flagship 1.47B hardware-law; dynamic diffusion L1-L20, no placeholder confidence; compound-turbo scaling; QT 85% work-ethic; augmentations on-demand, both layers canon.
