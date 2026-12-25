@@ -1,7 +1,10 @@
 # Quillan-Ronin — Status, 2026-12-24 (evening)
 
 Honest status as of the evening of December 24, 2026. Prove it or don't claim it:
-nothing below is a capability claim beyond what was measured.
+nothing below is a capability claim beyond what was measured. Note: the
+correspondence verdict and converter-audit-v2 state below are newer than the
+repo system model (which still lists the correspondence experiment as
+running) — bringing the record current is the point of this update.
 
 ## The three models
 
@@ -9,9 +12,19 @@ nothing below is a capability claim beyond what was measured.
 the same gate: the merge/converter mismatch.**
 
 - **Mini — first in line.** 665M parameters with the union tokenizer, inside
-  cap. Last verified perplexity **273.4**, generation loops, out-of-domain
-  talking **0%**. This is the model the converter work is trying to unlock first.
-- **Flagship — second.** Perplexity **39.2**, repetitive generation, not
+  cap. Generation loops, out-of-domain talking **0%**. This is the model the
+  converter work is trying to unlock first.
+  - **Perplexity discrepancy, unresolved — both figures on record, neither
+    picked silently:** repo README/AGENTS canonical (measured 2026-12-16,
+    held-out) CE **5.5117** / PPL **247.6**, lm-eval 0.128; internal
+    model-audit record (also dated 2026-12-16) CE **5.611** / PPL **273.4**,
+    same lm-eval 0.128. Same date and lm-eval suggest the same checkpoint
+    under different probes/splits, but the sources do not establish that, so
+    which figure is the canonical current-Mini PPL stays flagged open until
+    re-measured on one declared probe. Either way: not converged, target
+    PPL ≤7 unmet by a wide margin.
+- **Flagship — second.** Perplexity **39.2453** (CE 3.66983, 2026-12-16;
+  repo and audit records agree), repetitive generation, not
   converged. Size conflict unresolved: header count **1.574B** vs the
   **1.47B cap**.
 - **Dragon — last.** Falcon3-geometry body, longest fix. Serves as basically
