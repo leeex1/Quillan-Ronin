@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Format follows Keep a Changelog. **One canonical counter: v5.4.x-oni** (since 2026-08-26). Legacy v8/v9/v10 names are retired to _archive.
 
+## Status update — 2026-12-26 (caps corrected, shell fixes, WSP build)
+- Full status: [`docs/status/STATUS-2026-12-26.md`](docs/status/STATUS-2026-12-26.md). Caps corrected Dec 25: Mini ≤0.7B / Flagship ≤1.7B (VRAM-set, same full system size-only), superseding 0.6B/1.47B.
+- Shell fixes in build copy: configs construct 666.5M/1.695B, gates enforced, tests 98/98 + 25/25 + 14/14. Neither model converged/talking; activation 0/137.
+- WSP Mini tensors built hash `d359cb55`: ternary audit 0 bad/528, donor accounting 1.0; union 718.8M over cap vs owner slice 652.8M, vocab decision pending; CE unmeasured. No proper-merge claim, core bind blocked.
+- Identity: multi-voiced voice note + interaction correction approved Dec 26. Union tokenizer files added under research/2026-12-merge/.
+
 ## Status update — 2026-12-24 evening (three models, converter gate)
 - Full honest status: [`docs/status/STATUS-2026-12-24-evening.md`](docs/status/STATUS-2026-12-24-evening.md). None of Mini/Flagship/Dragon is done or talking yet; all three blocked at the same merge/converter mismatch gate. Mini loops/OOD 0% (PPL discrepancy flagged in status doc: repo canonical 247.6 vs audit record 273.4, both 2026-12-16, unresolved), Flagship PPL 39.2453/not converged (1.574B header vs 1.47B cap unresolved), Dragon blank-state, longest fix. Order Mini → Flagship → Dragon, testing last.
 - Mismatch measured: donors alone CE 2.4–3.9, merged seat model pooled CE 11.9489 (near random). Correspondence experiment `0ca9f829` complete — no decision rule fired, quality 100/100; soft routing ties baseline/beats random, hard permutation/rotation damage like random. Proper-merge withheld, core bind blocked.
